@@ -1,13 +1,18 @@
 """Build a conservative camera -> locality registry from GeoNames (CC BY 4.0).
 No location is inferred from a stream number or a TV channel.
 """
-import hashlib, io, json, re, sys, unicodedata, urllib.request, zipfile
+import csv, hashlib, io, json, math, re, sys, unicodedata, urllib.request, zipfile
+from urllib.parse import urlsplit, unquote
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PLAYLIST = HERE.parents[1] / 'Kamery-pogodowe.m3u8'
 OUT = HERE / 'cards' / 'locations.json'
+REPORT = HERE / 'cards' / 'lokalizacje-do-uzupelnienia.csv'
+REVIEW = HERE / 'cards' / 'lokalizacje-rozpoznane.csv'
+MANUAL = HERE / 'lokalizacje-reczne.csv'
+ALGORITHM = 2
 POLISH = {'Miasta','Jeziora i inne miejsca','Kościoły','Góry, stoki narciarskie','Plaże','Peregrinus-PL'}
 SKIP = {'TV','Telewizja Polska','EXPLORE.ORG - Afryka i nie tylko'}
 COUNTRIES = {'polska':'PL','hiszpania':'ES','czechy':'CZ','niemcy':'DE','francja':'FR','wlochy':'IT','anglia':'GB','szkocja':'GB','wielka brytania':'GB','usa':'US','kanada':'CA','australia':'AU','rosja':'RU','brazylia':'BR','chorwacja':'HR','wegry':'HU','gruzja':'GE','kirgistan':'KG','kazachstan':'KZ','slowenia':'SI','slowacja':'SK','rumunia':'RO','macedonia polnocna':'MK','grecja':'GR','turcja':'TR','rpa':'ZA','botswana':'BW','bulgaria':'BG','portoryko':'PR','japonia':'JP','korea poludniowa':'KR','chiny':'CN','tajlandia':'TH','norwegia':'NO','austria':'AT','szwajcaria':'CH','belgia':'BE','holandia':'NL','portugalia':'PT','izrael':'IL','nowa zelandia':'NZ','ukraina':'UA','litwa':'LT','lotwa':'LV','estonia':'EE','finlandia':'FI','szwecja':'SE','dania':'DK','islandia':'IS','irlandia':'IE','andora':'AD','cypr':'CY','malta':'MT','serbia':'RS','czarnogora':'ME','albania':'AL'}
@@ -27,7 +32,10 @@ def norm(s):
     return ' '.join(re.sub(r'[\W_]+',' ',''.join(c for c in s if not unicodedata.combining(c))).split())
 
 def entries(text):
-    result=[]
+    return sorted({(group,name) for group,name,*_ in metadata(text)})
+
+def metadata(text):
+    result=set()
     for line in text.splitlines():
         line=line.strip()
         if not line.startswith('#EXTINF:'): continue
@@ -36,10 +44,64 @@ def entries(text):
             if c=='"': quoted=not quoted
             elif c==',' and not quoted: break
         else: continue
-        name=line[i+1:].strip()
-        group=re.search(r'group-title="([^"]*)"',line[:i],re.I)
-        result.append((group.group(1) if group and group.group(1) else 'Bez kategorii',name or 'Kamera'))
-    return sorted(set(result))
+        name=line[i+1:].strip() or 'Kamera'
+        attrs={k.lower():v for k,v in re.findall(r'([\w-]+)="([^"]*)"',line[:i])}
+        result.add((attrs.get('group-title') or 'Bez kategorii',name,attrs.get('tvg-logo',''),attrs.get('tvg-lat',''),attrs.get('tvg-lon',''),attrs.get('tvg-location',''),attrs.get('tvg-country','')))
+    return sorted(result)
+
+def coords(lat,lon):
+    try:
+        a,b=float(str(lat).replace(',','.')),float(str(lon).replace(',','.'))
+        if math.isfinite(a) and math.isfinite(b) and -90<=a<=90 and -180<=b<=180:
+            return round(a,4),round(b,4)
+    except (ValueError,TypeError): pass
+    return None
+
+def explicit(title,lat,lon,cc=''):
+    xy=coords(lat,lon)
+    if xy is None: return None
+    a,b=xy
+    ident='gps-'+hashlib.sha1(f'{a:.4f},{b:.4f}'.encode()).hexdigest()[:16]
+    return (ident,title,a,b,cc.upper() if re.fullmatch(r'[A-Za-z]{2}',cc or '') else '',0)
+
+def manual_rows():
+    rows={}
+    if MANUAL.exists():
+        with MANUAL.open(encoding='utf-8-sig',newline='') as f:
+            for r in csv.DictReader(f,delimiter=';'):
+                key=(r.get('grupa','').strip(),r.get('nazwa_kamery','').strip())
+                if all(key):
+                    rows[key]=explicit(r.get('miejscowosc','').strip() or key[1],r.get('lat',''),r.get('lon',''),r.get('kraj','').strip())
+                    if rows[key] is None: print('Nieprawidlowe GPS w CSV:',key)
+    return rows
+
+def meteobox_hint(logo):
+    try:
+        u=urlsplit(logo)
+        if u.scheme not in ('http','https') or u.hostname not in ('meteobox.pl','www.meteobox.pl'): return ''
+        m=re.fullmatch(r'/api-svg/polska/[^/]+/([^/]+)-pl\.svg',unquote(u.path),re.I)
+        return norm(re.sub(r'-\d+$','',m.group(1))) if m else ''
+    except ValueError: return ''
+
+# Allow Polish case endings only for the comparison with a known Meteobox locality.
+def corroborates(name,hint):
+    n=norm(name)
+    if re.search(r'(?:^| )'+re.escape(hint)+r'(?: |$)',n): return True
+    a=hint.split()
+    if len(a)!=1 or len(hint)<5: return False
+    stem=hint
+    if stem.endswith(('a','o','e')): stem=stem[:-1]
+    return bool(re.search(r'(?:^| )'+re.escape(stem)+r'(?:a|u|ie|y|i|em|owie|owej|owska|owskie|owski)?(?: |$)',n))
+
+def write_csv(path,header,rows):
+    tmp=path.with_suffix('.tmp')
+    with tmp.open('w',encoding='utf-8-sig',newline='') as f:
+        writer=csv.writer(f,delimiter=';')
+        writer.writerow(header)
+        # Neutralize formulas when opening user-supplied camera names in Excel.
+        for row in rows:
+            writer.writerow([("'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v) for v in row])
+    tmp.replace(path)
 
 def download(name):
     req=urllib.request.Request('https://download.geonames.org/export/dump/'+name+'.zip',headers={'User-Agent':'LG-camera-weather/1.0'})
@@ -111,30 +173,67 @@ def resolve(group,name,index):
     return None
 
 def build():
-    e=entries(PLAYLIST.read_text(encoding='utf-8-sig'))
-    signature=hashlib.sha256(json.dumps(e,ensure_ascii=False).encode()).hexdigest()
-    if OUT.exists():
+    e=metadata(PLAYLIST.read_text(encoding='utf-8-sig'))
+    manual=manual_rows()
+    signature=hashlib.sha256(json.dumps([ALGORITHM,e,sorted((list(k),v) for k,v in manual.items())],ensure_ascii=False).encode()).hexdigest()
+    if OUT.exists() and REPORT.exists() and REVIEW.exists():
         old=json.loads(OUT.read_text(encoding='utf-8'))
         if old.get('signature')==signature and old.get('version')==1:
             print('Registry unchanged:',len(old['cameras']),'mapped')
             return
     index=load_index()
     locations,cameras,unresolved={}, {}, []
-    for group,name in e:
-        p=resolve(group,name,index)
+    missing,review=[],[]
+    variants=defaultdict(list)
+    for group,name,logo,lat,lon,label,cc in e:
+        variants[(group,name)].append((logo,lat,lon,label,cc))
+    for (group,name),rows in sorted(variants.items()):
+        if group in {'TV','Telewizja Polska'}: continue
+        logo,lat,lon,label,cc=rows[0]
+        hint=meteobox_hint(logo)
+        given=[explicit(lab or name,la,lo,c) for _,la,lo,lab,c in rows if la or lo]
+        p,source,reason=None,'','Brak jednoznacznej lokalizacji'
+        if given:
+            ids={x[0] for x in given if x}
+            if None in given or len(ids)!=1:
+                reason='Bledne lub sprzeczne GPS; rozroznij nazwy kamer'
+            else:
+                p,source=given[0],'GPS M3U8'
+        elif (group,name) in manual:
+            p=manual[(group,name)]
+            if p: source='GPS CSV'
+            else: reason='Nieprawidlowe GPS w CSV'
+        elif group not in SKIP and not name.isdigit():
+            p=resolve(group,name,index)
+            if p: source='GeoNames / nazwa'
+            if hint:
+                # The logo may be copied from an unrelated town; never use an
+                # uncorroborated logo for an automatic location.
+                m=choose(index.get(hint,{}),'PL',True)
+                if not p and m and corroborates(name,hint):
+                    p,source=m,'Meteobox + nazwa'
+                elif not p and m:
+                    reason='Meteobox wymaga potwierdzenia'
+        else:
+            reason='Numerowana kamera; wymagane GPS lub wpis reczny'
         if not p:
-            if group not in SKIP: unresolved.append([group,name])
+            unresolved.append([group,name])
+            missing.append([group,name,hint,'','','','',reason])
             continue
         gid,title,lat,lon,cc,_=p
         ident='geo-'+gid
-        locations[ident]={'id':ident,'name':title,'lat':round(lat,4),'lon':round(lon,4),'country':cc}
+        locations[ident]={'id':ident,'name':title,'lat':round(lat,4),'lon':round(lon,4),'country':cc,'source':'gps' if source.startswith('GPS') else 'geonames'}
         cameras[group+'\x1f'+name]=ident
-    result={'version':1,'signature':signature,'source':'GeoNames CC BY 4.0 / manual overrides','locations':locations,'cameras':cameras,'unresolved':unresolved,'unique_entries':len(e)}
+        suggestion=title+' - '+name if norm(title)!=norm(name) and not norm(name).startswith(norm(title)+' ') else name
+        review.append([group,name,title,cc,lat,lon,source,hint,suggestion])
+    result={'version':1,'signature':signature,'source':'GeoNames CC BY 4.0 / manual GPS / Meteobox locality hints','locations':locations,'cameras':cameras,'unresolved':unresolved,'unique_entries':len(variants)}
     OUT.parent.mkdir(exist_ok=True)
+    write_csv(REPORT,['grupa','nazwa_kamery','wskazowka_meteobox','miejscowosc','kraj','lat','lon','uwagi'],missing)
+    write_csv(REVIEW,['grupa','nazwa_kamery','miejscowosc','kraj','lat','lon','zrodlo','wskazowka_meteobox','sugerowana_nazwa'],review)
     tmp=OUT.with_suffix('.tmp')
     tmp.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
     tmp.replace(OUT)
-    print('Registry:',len(cameras),'mapped,',len(locations),'localities,',len(unresolved),'unresolved; TV and numbered Explore entries excluded.')
+    print('Registry:',len(cameras),'mapped,',len(locations),'localities,',len(unresolved),'unresolved (including numbered Explore entries).')
 
 def test():
     ix={'warszawa':{'1':('1','Warszawa',52.23,21.01,'PL',1700000)},'gdansk':{'2':('2','Gdańsk',54.35,18.65,'PL',460000)},'springfield':{'3':('3','Springfield',1,1,'US',10000),'4':('4','Springfield',2,2,'US',9000)}}
@@ -145,6 +244,14 @@ def test():
     assert resolve('EXPLORE.ORG - Afryka i nie tylko','1',ix) is None
     assert resolve('Telewizja Polska','Warszawa',ix) is None
     assert resolve('Miasta','Warszawa - Praga',ix)[4]=='PL'
+    assert coords('52,23','21.01')==(52.23,21.01)
+    assert coords('nan','0') is None and coords('91','0') is None
+    assert explicit('Explore 1','-24.2','31.4','ZA')[0].startswith('gps-')
+    assert meteobox_hint('https://www.meteobox.pl/api-svg/polska/p/paczkow-1-pl.svg')=='paczkow'
+    assert meteobox_hint('https://example.org/api-svg/polska/p/paczkow-pl.svg')==''
+    assert corroborates('Rynek w Bochni','bochnia')
+    assert not corroborates('Hotel Heron - Gródek na Dunajcem','swidnik')
+    assert metadata('#EXTINF:-1 tvg-lat="52.23" tvg-lon="21.01" group-title="Miasta", Test')[0][3:5]==('52.23','21.01')
     print('Registry tests OK')
 
 if __name__=='__main__':
