@@ -2,7 +2,10 @@ const assert=require('node:assert/strict'),T=require('./ticker.js'),d=require('.
 assert.equal(T.cityFor(d,{name:'Widok na most Andrzeja w Głuchołazach',group:'Miasta'},{name:'Głuchołazy',country:'PL'}),'glucholazy');
 assert.equal(T.cityFor(d,{name:'Supraśl - Widok na Pałac Buchholtzów',group:'Miasta'},null),'suprasl');
 assert.equal(T.cityFor(d,{name:'Praga',group:'Miasta'},null),'');
-assert.equal(T.messages(d,'opole',{name:'Opole - Ratusz'},'events','2026-11-30').length,1);
-assert.equal(T.messages(d,'opole',{name:'Opole - Ratusz'},'events','2027-01-01').length,0);
-assert.ok(T.messages(d,'opole',{name:'Opole - Ratusz'},'auto','2026-11-30')[0].label.startsWith('MIEJSCE'));
-console.log('Ticker tests OK');
+const both=T.messages(d,'opole',{name:'Opole - Ratusz'},'2026-11-30');
+assert.ok(both.places.length>0&&both.events.length>0);
+assert.ok(both.places[0].text.includes('ratusz'));
+assert.equal(T.messages(d,'opole',{name:'Opole - Ratusz'},'2027-01-01').events.length,0);
+assert.ok(T.messages(d,'milowka',{name:'Milówka'},'2026-11-30').places.length);
+assert.deepEqual(T.messages(d,'',{name:'Nieznana'},'2026-11-30'),{places:[],events:[]});
+console.log('Dual ticker tests OK');

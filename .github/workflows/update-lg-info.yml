@@ -6,6 +6,9 @@ on:
   push:
     paths:
       - 'test/lg-info/update_events.py'
+      - 'test/lg-info/ticker.js'
+      - 'test/lg-info/index.html'
+      - 'test/lg-info/test_ticker.cjs'
       - 'test/lg-info/content.json'
       - '.github/workflows/update-lg-info.yml'
 permissions:

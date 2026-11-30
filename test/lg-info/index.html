@@ -3,24 +3,27 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#fff;font:18px Arial,sans-serif}header{padding:10px 14px}.bar{display:flex;align-items:center;flex-wrap:wrap;margin:4px 0}button,select,input{font:inherit;padding:9px;background:#24394b;color:white;border:1px solid #8294a5;border-radius:5px;margin:3px;min-height:42px}button:focus,select:focus,input:focus{outline:3px solid #ffcf45}#cam{flex:1;min-width:180px;max-width:95vw}#search{width:210px;max-width:95vw}#group{max-width:95vw}#stage{position:relative;background:#000;width:100%;height:65vh;overflow:hidden}video{width:100%;height:100%;object-fit:contain}#weather{position:absolute;right:2%;top:3%;width:12%;max-height:75%;object-fit:contain;pointer-events:none;background:transparent;border-radius:5px}#stage.full{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:10;outline:none}#name,#clock,#hint{position:absolute;background:rgba(0,0,0,.7);padding:7px 10px;border-radius:4px;pointer-events:none}#name{bottom:3%;left:2%}#clock{bottom:3%;right:2%}#hint{top:3%;left:2%;font-size:16px;display:none;max-width:90%}#status,#info{padding:6px 14px;font-size:15px;color:#cad8e4}#settings[hidden]{display:none}#stage:not(.full) #hint{display:none}.small{font-size:15px;color:#cad8e4}a{color:#b6daff}button[disabled]{opacity:.4}
 
-#ticker{position:absolute;bottom:0;left:0;right:0;z-index:3;display:flex;align-items:center;color:#fff;padding:6px 12px;min-height:42px;font-size:clamp(14px,1.35vw,25px);line-height:1.25;pointer-events:none}
+#ticker{position:absolute;bottom:0;left:0;right:0;z-index:3;color:#fff;line-height:1.25;pointer-events:none;font-size:clamp(14px,1.35vw,25px)}
 #ticker[hidden]{display:none}
-#tickerLabel{font-weight:bold;flex:0 0 auto;margin-right:14px;padding-right:12px;border-right:1px solid #91aabc;max-width:28%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bce3ff}
-#tickerText{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-#tickerSource{font-size:.68em;opacity:.85;white-space:nowrap;max-width:18%;overflow:hidden;text-overflow:ellipsis;margin-left:12px}
-#stage.withTicker #name,#stage.withTicker #clock{bottom:var(--ticker-bottom,10%)}
+.tickerRow{display:flex;align-items:center;padding:5px 12px;min-height:32px;background:rgba(8,24,38,.85);border-top:1px solid rgba(180,210,230,.30)}
+.tickerRow + .tickerRow{background:rgba(19,38,53,.85)}
+.tickerLabel{font-weight:bold;flex:0 0 8.5em;margin-right:12px;padding-right:10px;border-right:1px solid #91aabc;white-space:nowrap;color:#bce3ff;font-size:.83em}
+#eventRow .tickerLabel{color:#f9dd9e}
+.tickerText{flex:1;min-width:0;overflow-wrap:break-word;word-wrap:break-word}
+.tickerSource{font-size:.68em;opacity:.85;white-space:nowrap;max-width:16%;overflow:hidden;text-overflow:ellipsis;margin-left:12px}
+#stage.withTicker #name,#stage.withTicker #clock{bottom:var(--ticker-bottom,14%)}
 </style></head><body>
 <header><strong>Kamery LG – informacje PILOT</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
 <div class="bar"><select id="group" aria-label="Grupa kamer"></select><input id="search" type="search" placeholder="Szukaj miejscowości" aria-label="Szukaj kamery"><select id="cam" aria-label="Kamera"></select></div>
 <div class="bar"><button id="play">Odtwórz</button><button id="prev">◀ Poprzednia</button><button id="next">Następna ▶</button><button id="fav">☆ Ulubiona</button><button id="full">Pełny ekran</button><button id="settingsButton">Ustawienia</button><button id="reload">Odśwież listę</button></div>
 <div id="settings" hidden><div class="bar"><button id="size">Pogoda: 12%</button><button id="opacity">Krycie: 100%</button><button id="position">Prawy górny</button><button id="toggle">Pogoda: wł.</button><button id="nameToggle">Nazwa: wł.</button><button id="clockToggle">Zegar: wył.</button></div>
-<div class="bar"><label for="rotation">Zmiana kamer:</label><select id="rotation"><option value="0">Wyłączona</option><option value="1">1 minuta</option><option value="5">5 minut</option><option value="10">10 minut</option><option value="15">15 minut</option><option value="30">30 minut</option></select><span class="small">Odtwarzanie: automatyczne</span></div><div class="bar"><button id="tickerMode">Pasek: auto</button><button id="tickerSize">Pasek: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div></div>
+<div class="bar"><label for="rotation">Zmiana kamer:</label><select id="rotation"><option value="0">Wyłączona</option><option value="1">1 minuta</option><option value="5">5 minut</option><option value="10">10 minut</option><option value="15">15 minut</option><option value="30">30 minut</option></select><span class="small">Odtwarzanie: automatyczne</span></div><div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div></div>
 </header>
-<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="name"></span><span id="clock" style="display:none"></span><span id="hint"></span><div id="ticker" hidden><span id="tickerLabel"></span><span id="tickerText"></span><span id="tickerSource"></span></div></div>
+<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="name"></span><span id="clock" style="display:none"></span><span id="hint"></span><div id="ticker" hidden><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
-<div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK lub Powrót – menu. Czerwony: poprzednia, zielony: następna, żółty: pogoda, niebieski: ulubione. Kamera pozostaje bez zmian przy odświeżaniu listy.</div>
+<div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK lub Powrót – menu. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. Ulubione dostępne w menu. Kamera pozostaje bez zmian przy odświeżaniu listy.</div>
 <script src="../lg-weather/weather.js?v=20261130"></script>
-<script src="ticker.js?v=1"></script>
+<script src="ticker.js?v=2-dual"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
 <script>
 (function(){
@@ -28,14 +31,14 @@
 var $=function(id){return document.getElementById(id)},v=$('video'),weather=$('weather'),stage=$('stage'),cam=$('cam'),group=$('group'),search=$('search');
 var sizes=[5,8,10,12,15,18,25,35,45],opacities=[20,40,60,80,100],positions=['Prawy górny','Lewy górny','Prawy dolny','Lewy dolny'];
 var items=[],visible=[],byKey=Object.create(null),selected=null,hls=null,attempt=0,refreshTask=null,retryTimer=null,rotationTimer=null,hintTimer=null,retryCount=0,lastProgress=Date.now(),lastTime=-1,active=false,engineMode='native',progressSince=0,retryEpoch=0;
-var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,last:'',favorites:[],tickerMode:'auto',tickerSize:6,tickerOpacity:85,tickerTime:20};
+var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20};
 function load(){
  var data={};try{data=JSON.parse(localStorage.getItem('lgCamerasInfoPilot')||localStorage.getItem('lgCamerasWeatherPilot')||'{}')||{}}catch(e){}
  var p={};Object.keys(defaults).forEach(function(k){p[k]=typeof data[k]===typeof defaults[k]?data[k]:defaults[k]});
  if(sizes.indexOf(p.size)<0)p.size=12;if(opacities.indexOf(p.opacity)<0)p.opacity=100;if([0,1,2,3].indexOf(p.position)<0)p.position=0;if([0,1,5,10,15,30].indexOf(p.rotation)<0)p.rotation=0;
  if(!Array.isArray(p.favorites))p.favorites=[];return p
 }
-var p=load();var ticker=new CameraTicker({stage:stage,element:$('ticker'),label:$('tickerLabel'),text:$('tickerText'),source:$('tickerSource'),settings:p,selected:function(){return selected},location:function(item){return WeatherPilot.find(item.name,item.group)}});function save(){try{localStorage.setItem('lgCamerasInfoPilot',JSON.stringify(p))}catch(e){}}
+var p=load();var ticker=new CameraTicker({stage:stage,element:$('ticker'),placeRow:$('placeRow'),eventRow:$('eventRow'),placeText:$('placeText'),placeSource:$('placeSource'),eventText:$('eventText'),eventSource:$('eventSource'),settings:p,selected:function(){return selected},location:function(item){return WeatherPilot.find(item.name,item.group)}});function save(){try{localStorage.setItem('lgCamerasInfoPilot',JSON.stringify(p))}catch(e){}}
 function status(s){$('status').textContent=s;if(stage.classList.contains('full')&&/Błąd|Ponawiam|niedostępny|nie udało/i.test(s))hint(s)}
 function hint(s){$('hint').textContent=s;$('hint').style.display='block';clearTimeout(hintTimer);hintTimer=setTimeout(function(){$('hint').style.display='none'},3500)}
 function option(el,value,label){var o=document.createElement('option');o.value=value;o.textContent=label;el.appendChild(o)}
@@ -73,7 +76,7 @@ function applySettings(){
  $('name').style.display=p.name?'block':'none';$('clock').style.display=p.clock?'block':'none';
  $('size').textContent='Pogoda: '+p.size+'%';$('opacity').textContent='Krycie: '+p.opacity+'%';$('position').textContent=positions[p.position];$('toggle').textContent='Pogoda: '+(p.weather?'wł.':'wył.');$('nameToggle').textContent='Nazwa: '+(p.name?'wł.':'wył.');$('clockToggle').textContent='Zegar: '+(p.clock?'wł.':'wył.');$('rotation').value=String(p.rotation);
  if(!p.weather)weather.style.display='none';else if(selected&&(selected.logo||WeatherPilot.find(selected.name,selected.group))&&weather.complete&&weather.naturalWidth)weather.style.display='block';
- ticker.updateSettings();$('tickerMode').textContent='Pasek: '+({auto:'auto',events:'wydarzenia',places:'miejsca',off:'wył.'}[p.tickerMode]||'auto');$('tickerSize').textContent='Pasek: '+p.tickerSize+'%';$('tickerOpacity').textContent='Krycie paska: '+p.tickerOpacity+'%';$('tickerTime').textContent='Zmiana: '+p.tickerTime+' s';
+ ticker.updateSettings();$('tickerToggle').textContent='Informacje: '+(p.tickerEnabled?'wł.':'wył.');$('tickerSize').textContent='Paski: '+p.tickerSize+'%';$('tickerOpacity').textContent='Krycie paska: '+p.tickerOpacity+'%';$('tickerTime').textContent='Zmiana: '+p.tickerTime+' s';
 }
 var weatherRequest=0,weatherKey='',weatherBucket=-1,weatherCache={};
 function image(){
@@ -176,8 +179,8 @@ $('position').onclick=function(){p.position=(p.position+1)%positions.length;save
 $('toggle').onclick=function(){p.weather=!p.weather;save();applySettings();image()};$('nameToggle').onclick=function(){p.name=!p.name;save();applySettings()};$('clockToggle').onclick=function(){p.clock=!p.clock;save();applySettings()};
 $('rotation').onchange=function(){p.rotation=Number(this.value);save();armRotation()};
 function cycle(key,values){p[key]=values[(values.indexOf(p[key])+1)%values.length];save();applySettings();ticker.select()}
-$('tickerMode').onclick=function(){cycle('tickerMode',['auto','events','places','off'])};$('tickerSize').onclick=function(){cycle('tickerSize',[4,6,8,10])};$('tickerOpacity').onclick=function(){cycle('tickerOpacity',[60,75,85,100])};$('tickerTime').onclick=function(){cycle('tickerTime',[10,20,30])};
-function full(on){if(on){stage.classList.add('full');stage.focus();hint('P+/P− lub ↑/↓ kamery • ←/→ rozmiar • żółty: pogoda • niebieski: ulubione • OK: menu')}else{stage.classList.remove('full');$('hint').style.display='none';$('full').focus()}}
+$('tickerToggle').onclick=function(){p.tickerEnabled=!p.tickerEnabled;save();applySettings();ticker.select()};$('tickerSize').onclick=function(){cycle('tickerSize',[4,6,8,10])};$('tickerOpacity').onclick=function(){cycle('tickerOpacity',[60,75,85,100])};$('tickerTime').onclick=function(){cycle('tickerTime',[10,20,30])};
+function full(on){if(on){stage.classList.add('full');ticker.updateSettings();stage.focus();hint('P+/P− lub ↑/↓ kamery • ←/→ rozmiar • żółty: pogoda • niebieski: informacje • OK: menu')}else{stage.classList.remove('full');ticker.updateSettings();$('hint').style.display='none';$('full').focus()}}
 $('full').onclick=function(){full(true)};
 document.addEventListener('keydown',function(e){
  var k=e.keyCode||e.which, key=e.key, code=e.code;
@@ -186,7 +189,7 @@ document.addEventListener('keydown',function(e){
   var minus=k===428||k===34||key==='ChannelDown'||key==='PageDown'||code==='ChannelDown'||code==='PageDown';
   var color=k>=403&&k<=406?k:({ColorF0Red:403,ColorF1Green:404,ColorF2Yellow:405,ColorF3Blue:406,Red:403,Green:404,Yellow:405,Blue:406}[key]||0);
   if(color){e.preventDefault();e.stopPropagation();if(!e.repeat){
-   if(color===403)step(-1);else if(color===404)step(1);else if(color===405){$('toggle').click();hint(p.weather?'Pogoda włączona':'Pogoda wyłączona')}else if(color===406&&selected){$('fav').click();hint(isFav(selected.key)?'Dodano do ulubionych':'Usunięto z ulubionych')}
+   if(color===403)step(-1);else if(color===404)step(1);else if(color===405){$('toggle').click();hint(p.weather?'Pogoda włączona':'Pogoda wyłączona')}else if(color===406){$('tickerToggle').click();hint(p.tickerEnabled?'Informacje włączone':'Informacje wyłączone')}
   }return}
   if(plus||minus){e.preventDefault();e.stopPropagation();if(!e.repeat)step(plus?1:-1);return}
   if(k===38||k===40||k===37||k===39||k===13||k===27||k===461||k===10009){e.preventDefault();if(k===38||k===40)step(k===40?1:-1);else if(k===37||k===39)changeSize(k===39?1:-1);else full(false)}
