@@ -6,7 +6,7 @@ async function main(){
  assert.equal(W.locations.length,5);assert.equal(W.find('WARSZAWA - Odolany').id,'odolany');assert.equal(W.find('Niechorze - widok na latarnię').id,'niechorze');assert.ok(W.render(W.locations[0],demo).includes('2,5°C'));assert.ok(W.render(W.locations[0],null).includes('Brak aktualnych danych'));
  assert.equal(W.find('Praga').id,'praga');assert.equal(W.find('Praha').id,'praga');assert.equal(W.find('Prague').id,'praga');assert.equal(W.find('Warszawa - Praga'),undefined);
  const svg=W.render(W.locations[4],demo);assert.ok(svg.includes('Dziś'));assert.ok(svg.includes('Jutro'));assert.ok(svg.includes('↓ -2° ↑ 3°'));assert.ok(svg.includes('↓ 1° ↑ 7°'));assert.ok(svg.includes('data-weather-ts="946728000000"'));assert.ok(W.url(W.locations[4]).includes('forecast_days=3'));
- if(process.argv.includes('--test')){const t=spawnSync('python3',[path.join(__dirname,'locations.py'),'--test'],{stdio:'inherit'});assert.equal(t.status,0);console.log('Test generatora OK (GPS, Meteobox, GeoNames; aktualnosc kart)');return}
+ if(process.argv.includes('--test')){const t=spawnSync('python3',[path.join(__dirname,'locations.py'),'--test'],{stdio:'inherit'});assert.equal(t.status,0);console.log('Test generatora OK (GPS, Meteobox, GeoNames; aktualnosc kart; przeglad lokalizacji)');return}
  await fs.mkdir(dir,{recursive:true});
  const task=spawnSync('python3',[path.join(__dirname,'locations.py')],{stdio:'inherit',timeout:110000});
  if(task.status!==0)console.error('Nie udało się odświeżyć indeksu lokalizacji – zachowano dotychczasowy.');
