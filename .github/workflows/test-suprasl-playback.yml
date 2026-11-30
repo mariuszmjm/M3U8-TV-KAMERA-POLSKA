@@ -1,0 +1,40 @@
+name: Test Supraśl streams
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/test-suprasl-playback.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Manifest and CORS
+        shell: bash
+        run: |
+          origin='https://mariuszmjm.github.io'
+          for id in 1 2; do
+            url="https://panolive.pl:8083/cam/suprasl${id}_hd/playlist.m3u8"
+            echo "::group::Supraśl $id"
+            if curl --connect-timeout 8 --max-time 15 --location --silent --show-error -D "/tmp/h$id" -H "Origin: $origin" -o "/tmp/m$id" "$url"; then
+              grep -Ei 'HTTP/|access-control-|content-type:|location:' "/tmp/h$id" || true
+              head -n 25 "/tmp/m$id"
+            else
+              echo "HTTPS/DNS/connection failed"
+            fi
+            echo "::endgroup::"
+          done
+      - name: Inspect stream codec
+        shell: bash
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+          fi
+          for id in 1 2; do
+            url="https://panolive.pl:8083/cam/suprasl${id}_hd/playlist.m3u8"
+            echo "::group::Codec $id"
+            timeout 18 ffprobe -v error -show_entries stream=codec_type,codec_name,profile,width,height,pix_fmt -of json "$url" || true
+            echo "::endgroup::"
+          done

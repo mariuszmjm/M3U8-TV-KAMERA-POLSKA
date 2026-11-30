@@ -116,6 +116,7 @@ function armRotation(){
  clearTimeout(rotationTimer);if(p.rotation&&visible.length>1)rotationTimer=setTimeout(function(){step(1);armRotation()},p.rotation*60000)
 }
 function supportsJs(item){return !!(item&&/\.m3u8(?:[?#]|$)/i.test(item.url)&&window.Hls&&Hls.isSupported())}
+function supraslStream(item){return !!(item&&/^https:\/\/panolive\.pl:8083\/cam\/suprasl[12]_hd\/playlist\.m3u8(?:[?#]|$)/i.test(item.url))}
 function retry(reason){
  if(!active||!selected||retryTimer)return;
  if(retryCount>=3){active=false;status('Błąd: '+reason+' – wybierz Odtwórz lub inną kamerę.');return}
@@ -134,7 +135,7 @@ function start(item,again,preferred){
  if(!item)return;active=false;clearTimeout(retryTimer);retryTimer=null;if(!again)retryCount=0;
  selected=item;p.last=item.key;save();attempt++;var token=attempt;
  if(hls){hls.destroy();hls=null}v.pause();v.removeAttribute('src');v.load();
- engineMode=preferred==='js'&&supportsJs(item)?'js':'native';
+ engineMode=(preferred==='js'||(!preferred&&supraslStream(item)))&&supportsJs(item)?'js':'native';
  lastProgress=Date.now();lastTime=-1;progressSince=0;active=true;
  $('name').textContent=item.name;image();updateFav();cam.value=item.key;if(cam.selectedIndex<0&&visible.length)cam.selectedIndex=0;
  status('Łączenie: '+item.name+' – '+(engineMode==='native'?'HLS natywny':'HLS.js')+' (auto)');
@@ -153,7 +154,7 @@ v.ontimeupdate=function(){if(active&&!v.paused&&v.readyState>=2&&v.currentTime!=
 }};
 v.onerror=function(){if(active&&v.error)retry('błąd odtwarzania '+v.error.code)};
 v.onended=function(){if(active)retry('koniec transmisji')};
-setInterval(function(){if(active&&selected&&Date.now()-lastProgress>(progressSince?45000:25000))retry('brak postępu obrazu')},5000);
+setInterval(function(){if(active&&selected&&Date.now()-lastProgress>(progressSince?45000:(supraslStream(selected)?15000:25000)))retry('brak postępu obrazu')},5000);
 function step(delta){if(!visible.length)return;var i=visible.findIndex(function(x){return selected&&x.key===selected.key});i=i<0?(delta>0?0:visible.length-1):(i+delta+visible.length)%visible.length;start(visible[i],false)}
 function choose(){var x=byKey[cam.value];if(x)start(x,false)}
 cam.onchange=choose;$('play').onclick=choose;$('prev').onclick=function(){step(-1)};$('next').onclick=function(){step(1)};
