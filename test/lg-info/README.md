@@ -3,3 +3,6 @@ Otwórz /test/lg-info/. Kopia odtwarzacza pogodowego z dnia wdrożenia, korzysta
 
 ## Dwa paski i pilot
 Dwa paski równocześnie: TURYSTYKA na górze, WYDARZENIA poniżej. Bez powtarzania nazwy miejscowości w etykietach. Brak wydarzeń w bazie oznaczony jawnie. Dla kamer spoza pilota paski ukryte. Niebieski w pełnym ekranie włącza/wyłącza oba paski; żółty pogodę; czerwony poprzednia kamera, zielony następna. Ulubione nadal w menu. Wysokość, krycie i czas zmiany zachowane; bez przełączania trybu wydarzenia/miejsca. Oba paski mają własną rotację. Pozostałe funkcje bez zmian.
+
+## 2.1 – odporność uruchomienia
+Pasek i jego startowe dane są osadzone w HTML, a pełna baza data.json pobierana niezależnie z limitem czasu 8 s. Skrypty pogody i HLS.js ładowane asynchronicznie, by nie blokować startu playlisty. Playlista: limit 12 s, jawny komunikat błędu i ponowienie po 15 s przy starcie. Przy pierwszym uruchomieniu domyślna kamera Opole – Ratusz, zachowanie ostatniej kamery w pilocie. Aktualizacja informacji nie blokuje obrazu.

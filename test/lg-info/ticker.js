@@ -31,7 +31,7 @@ function messages(data,key,item,today){
  return {places:places,events:events};
 }
 function CameraTicker(o){
- var self=this,data=null,items={places:[],events:[]},pi=0,ei=0,timer=null,key='',lastLoad=0,busy=false;
+ var self=this,data=o.seed||null,items={places:[],events:[]},pi=0,ei=0,timer=null,key='',lastLoad=0,busy=false;
  function hide(){o.element.hidden=true;o.stage.classList.remove('withTicker');var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom='3%'}
  function render(){
   if(!key||!o.settings.tickerEnabled){hide();return}
@@ -54,7 +54,7 @@ function CameraTicker(o){
   o.element.style.fontSize=Math.max(14,Math.min(32,Math.round(window.innerWidth*vw/100)))+'px';render();
  };
  self.repositionWeather=function(w,pos){if(pos>=2&&!o.element.hidden)w.style.bottom=((o.element.offsetHeight||80)+Math.round(o.stage.clientHeight*.03))+'px'};
- self.load=function(){if(busy)return;busy=true;fetch('data.json?v='+Math.floor(Date.now()/3600000),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status);return r.json()}).then(function(d){if(d.version===1&&d.cities){data=d;self.select()}}).catch(function(){}).then(function(){busy=false});lastLoad=Date.now()};
+ self.load=function(){if(busy)return;busy=true;lastLoad=Date.now();o.getJson('data.json?v='+Math.floor(Date.now()/3600000),8000).then(function(d){if(d.version===1&&d.cities){data=d;self.select()}}).catch(function(){lastLoad=Date.now()-3500000}).then(function(){busy=false})};
  setInterval(function(){if(Date.now()-lastLoad>=3600000)self.load()},60000);
  window.addEventListener('resize',self.updateSettings);
 }

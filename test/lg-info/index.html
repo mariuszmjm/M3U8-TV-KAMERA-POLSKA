@@ -13,7 +13,7 @@
 .tickerSource{font-size:.68em;opacity:.85;white-space:nowrap;max-width:16%;overflow:hidden;text-overflow:ellipsis;margin-left:12px}
 #stage.withTicker #name,#stage.withTicker #clock{bottom:var(--ticker-bottom,14%)}
 </style></head><body>
-<header><strong>Kamery LG – informacje PILOT</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
+<header><strong>Kamery LG – informacje PILOT 2.1</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
 <div class="bar"><select id="group" aria-label="Grupa kamer"></select><input id="search" type="search" placeholder="Szukaj miejscowości" aria-label="Szukaj kamery"><select id="cam" aria-label="Kamera"></select></div>
 <div class="bar"><button id="play">Odtwórz</button><button id="prev">◀ Poprzednia</button><button id="next">Następna ▶</button><button id="fav">☆ Ulubiona</button><button id="full">Pełny ekran</button><button id="settingsButton">Ustawienia</button><button id="reload">Odśwież listę</button></div>
 <div id="settings" hidden><div class="bar"><button id="size">Pogoda: 12%</button><button id="opacity">Krycie: 100%</button><button id="position">Prawy górny</button><button id="toggle">Pogoda: wł.</button><button id="nameToggle">Nazwa: wł.</button><button id="clockToggle">Zegar: wył.</button></div>
@@ -22,23 +22,92 @@
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="name"></span><span id="clock" style="display:none"></span><span id="hint"></span><div id="ticker" hidden><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK lub Powrót – menu. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. Ulubione dostępne w menu. Kamera pozostaje bez zmian przy odświeżaniu listy.</div>
-<script src="../lg-weather/weather.js?v=20261130"></script>
-<script src="ticker.js?v=2-dual"></script>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
+<script async src="../lg-weather/weather.js?v=20261130"></script>
+<script>
+(function(root){
+'use strict';
+function norm(s){s=String(s||'').toLowerCase();if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return s.replace(/ł/g,'l').replace(/[^a-z0-9]+/g,' ').trim()}
+function cityFor(data,item,location){
+ if(!item||!data)return '';
+ var n=norm(item.name), loc=norm(location&&location.name), cc=location&&location.country;
+ var names=Object.keys(data.cities);
+ for(var i=0;i<names.length;i++){
+  var k=names[i], c=data.cities[k];
+  if(c.aliases.some(function(a){var v=norm(a);return loc===v||loc.indexOf(v+' ')===0})&&(!cc||cc===c.country))return k;
+ }
+ for(var j=0;j<names.length;j++){
+  var key=names[j],city=data.cities[key];
+  if(city.country==='CZ'&&item.group!=='Miasta ze świata'&&item.group!=='TEST')continue;
+  if(city.aliases.some(function(a){var v=norm(a);return n===v||n.indexOf(v+' ')===0}))return key;
+ }
+ return '';
+}
+function localDay(){var d=new Date();try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}}
+function dateLabel(s){return s.slice(8,10)+'.'+s.slice(5,7)}
+function messages(data,key,item,today){
+ if(!key||!data.cities[key])return {places:[],events:[]};
+ var c=data.cities[key], n=norm(item.name), places=[], events=[];
+ var special=(c.objects||[]).filter(function(o){return o.match.some(function(m){return n.indexOf(norm(m))>=0})});
+ special.concat(c.facts||[]).forEach(function(f){if(f.text)places.push({text:f.text,source:f.source})});
+ var next=new Date(today+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+14);var limit=isNaN(next.getTime())?today:next.toISOString().slice(0,10);
+ (data.events||[]).filter(function(e){return e.city===key&&e.start&&e.end&&e.end>=today&&e.start<=limit}).sort(function(a,b){return a.start.localeCompare(b.start)}).forEach(function(e){
+  var when=e.start===e.end?dateLabel(e.start):dateLabel(e.start)+'–'+dateLabel(e.end);
+  events.push({text:when+(e.time?' • '+e.time:'')+' – '+e.title+(e.venue?' • '+e.venue:''),source:e.source});
+ });
+ return {places:places,events:events};
+}
+function CameraTicker(o){
+ var self=this,data=o.seed||null,items={places:[],events:[]},pi=0,ei=0,timer=null,key='',lastLoad=0,busy=false;
+ function hide(){o.element.hidden=true;o.stage.classList.remove('withTicker');var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom='3%'}
+ function render(){
+  if(!key||!o.settings.tickerEnabled){hide();return}
+  var a=items.places.length?items.places[pi%items.places.length]:{text:'Brak opisu turystycznego w bazie.',source:''};
+  var e=items.events.length?items.events[ei%items.events.length]:{text:'Brak najbliższych wydarzeń w dostępnej bazie.',source:''};
+  o.placeText.textContent=a.text;o.placeSource.textContent=a.source||'';o.eventText.textContent=e.text;o.eventSource.textContent=e.source||'';
+  o.element.hidden=false;o.stage.classList.add('withTicker');
+  var off=(o.element.offsetHeight||80)+Math.round(o.stage.clientHeight*.03);o.stage.style.setProperty('--ticker-bottom',off+'px');
+  var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom=off+'px';
+ }
+ function arm(){clearInterval(timer);if(!key||!o.settings.tickerEnabled)return;timer=setInterval(function(){
+  var item=o.selected();if(data&&item)items=messages(data,key,item,localDay());pi++;ei++;render()
+ },Math.max(10,Number(o.settings.tickerTime)||20)*1000)}
+ self.select=function(){var item=o.selected();key=cityFor(data,item,item&&o.location(item));items=data&&item?messages(data,key,item,localDay()):{places:[],events:[]};pi=0;ei=0;render();arm()};
+ self.updateSettings=function(){
+  var size=Number(o.settings.tickerSize)||6,alpha=(Number(o.settings.tickerOpacity)||85)/100;
+  o.placeRow.style.minHeight=o.eventRow.style.minHeight=Math.max(32,Math.round(o.stage.clientHeight*size/100))+'px';
+  o.placeRow.style.background='rgba(8,24,38,'+alpha+')';o.eventRow.style.background='rgba(19,38,53,'+alpha+')';
+  var vw={4:1.15,6:1.35,8:1.65,10:1.95}[size]||1.35;
+  o.element.style.fontSize=Math.max(14,Math.min(32,Math.round(window.innerWidth*vw/100)))+'px';render();
+ };
+ self.repositionWeather=function(w,pos){if(pos>=2&&!o.element.hidden)w.style.bottom=((o.element.offsetHeight||80)+Math.round(o.stage.clientHeight*.03))+'px'};
+ self.load=function(){if(busy)return;busy=true;lastLoad=Date.now();o.getJson('data.json?v='+Math.floor(Date.now()/3600000),8000).then(function(d){if(d.version===1&&d.cities){data=d;self.select()}}).catch(function(){lastLoad=Date.now()-3500000}).then(function(){busy=false})};
+ setInterval(function(){if(Date.now()-lastLoad>=3600000)self.load()},60000);
+ window.addEventListener('resize',self.updateSettings);
+}
+root.CameraTicker=CameraTicker;
+if(typeof module!=='undefined')module.exports={norm:norm,cityFor:cityFor,messages:messages};
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
 <script>
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id)},v=$('video'),weather=$('weather'),stage=$('stage'),cam=$('cam'),group=$('group'),search=$('search');
+window.addEventListener('error',function(e){if($('status').textContent.indexOf('Pobieranie playlisty')===0)$('status').textContent='Błąd uruchomienia: '+(e.message||'skrypt niedostępny')});
+function deadline(task,ms){return new Promise(function(resolve,reject){var t=setTimeout(function(){reject(Error('przekroczono czas pobierania'))},ms);task.then(function(x){clearTimeout(t);resolve(x)},function(e){clearTimeout(t);reject(e)})})}
+function getJson(url,ms){return deadline(fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}),ms)}
+function weatherApi(){return window.WeatherPilot||{find:function(){return null},setRegistry:function(){},get:function(){return Promise.reject(Error('Pogoda niedostępna'))}}}
 var sizes=[5,8,10,12,15,18,25,35,45],opacities=[20,40,60,80,100],positions=['Prawy górny','Lewy górny','Prawy dolny','Lewy dolny'];
 var items=[],visible=[],byKey=Object.create(null),selected=null,hls=null,attempt=0,refreshTask=null,retryTimer=null,rotationTimer=null,hintTimer=null,retryCount=0,lastProgress=Date.now(),lastTime=-1,active=false,engineMode='native',progressSince=0,retryEpoch=0;
 var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20};
 function load(){
- var data={};try{data=JSON.parse(localStorage.getItem('lgCamerasInfoPilot')||localStorage.getItem('lgCamerasWeatherPilot')||'{}')||{}}catch(e){}
+ var data={};try{var own=localStorage.getItem('lgCamerasInfoPilot');data=JSON.parse(own||localStorage.getItem('lgCamerasWeatherPilot')||'{}')||{};if(!own)data.last=''}catch(e){}
  var p={};Object.keys(defaults).forEach(function(k){p[k]=typeof data[k]===typeof defaults[k]?data[k]:defaults[k]});
  if(sizes.indexOf(p.size)<0)p.size=12;if(opacities.indexOf(p.opacity)<0)p.opacity=100;if([0,1,2,3].indexOf(p.position)<0)p.position=0;if([0,1,5,10,15,30].indexOf(p.rotation)<0)p.rotation=0;
  if(!Array.isArray(p.favorites))p.favorites=[];return p
 }
-var p=load();var ticker=new CameraTicker({stage:stage,element:$('ticker'),placeRow:$('placeRow'),eventRow:$('eventRow'),placeText:$('placeText'),placeSource:$('placeSource'),eventText:$('eventText'),eventSource:$('eventSource'),settings:p,selected:function(){return selected},location:function(item){return WeatherPilot.find(item.name,item.group)}});function save(){try{localStorage.setItem('lgCamerasInfoPilot',JSON.stringify(p))}catch(e){}}
+var p=load();var ticker=new CameraTicker({seed:{"version":1,"cities":{"warszawa":{"name":"Warszawa","country":"PL","aliases":["Warszawa"],"facts":[{"text":"Stare Miasto w Warszawie odbudowano po zniszczeniach II wojny światowej; w 1980 r. wpisano je na listę UNESCO.","source":"UNESCO"}],"objects":[{"match":["Pałac Kultury","PKiN"],"text":"Pałac Kultury i Nauki otwarto w 1955 r. Taras widokowy znajduje się na 30. piętrze.","source":"PKiN"},{"match":["Plac Zamkowy"],"text":"Na Placu Zamkowym stoją Zamek Królewski i kolumna Zygmunta III Wazy.","source":"Informacja turystyczna"}]},"opole":{"name":"Opole","country":"PL","aliases":["Opole"],"facts":[{"text":"Opole jest znane jako stolica polskiej piosenki; od 1963 r. odbywa się tu Krajowy Festiwal Polskiej Piosenki.","source":"Informacja turystyczna"}],"objects":[{"match":["Ratusz","Aleja Gwiazd"],"text":"Na opolskim Rynku znajduje się ratusz i Aleja Gwiazd Polskiej Piosenki.","source":"Informacja turystyczna"},{"match":["Piastowska"],"text":"Wieża Piastowska jest pozostałością zamku książąt opolskich.","source":"Informacja turystyczna"}]},"suprasl":{"name":"Supraśl","country":"PL","aliases":["Supraśl"],"facts":[{"text":"Supraśl to uzdrowisko w Puszczy Knyszyńskiej, znane z klasztoru prawosławnego i Muzeum Ikon.","source":"Informacja turystyczna"}],"objects":[{"match":["Pałac Buchholtzów"],"text":"Pałac Buchholtzów jest zabytkową rezydencją fabrykancką z przełomu XIX i XX wieku.","source":"Informacja turystyczna"}]},"glucholazy":{"name":"Głuchołazy","country":"PL","aliases":["Głuchołazy"],"facts":[{"text":"Głuchołazy leżą u podnóża Gór Opawskich, nad Białą Głuchołaską, niedaleko granicy czeskiej.","source":"Informacja turystyczna"}],"objects":[{"match":["most Andrzeja"],"text":"Kamera pokazuje okolice mostu Andrzeja w Głuchołazach, nad Białą Głuchołaską.","source":"Opis kamery"}]},"karpacz":{"name":"Karpacz","country":"PL","aliases":["Karpacz"],"facts":[{"text":"Karpacz leży u podnóża Śnieżki, najwyższego szczytu Karkonoszy.","source":"Informacja turystyczna"}],"objects":[{"match":["Wang"],"text":"Świątynia Wang to średniowieczny drewniany kościół przeniesiony w XIX wieku z Norwegii.","source":"Informacja turystyczna"},{"match":["Biały Jar"],"text":"Biały Jar to rejon Karpacza, z którego prowadzą szlaki w Karkonosze.","source":"Informacja turystyczna"}]},"zakopane":{"name":"Zakopane","country":"PL","aliases":["Zakopane"],"facts":[{"text":"Zakopane jest ważnym ośrodkiem kultury podhalańskiej, turystyki górskiej i sportów zimowych.","source":"Informacja turystyczna"}],"objects":[{"match":["Wielka Krokiew"],"text":"Wielka Krokiew im. Stanisława Marusarza to jedna z najbardziej znanych skoczni narciarskich w Polsce.","source":"Informacja turystyczna"},{"match":["Gubałówka"],"text":"Gubałówka jest popularnym punktem widokowym na Tatry i Zakopane.","source":"Informacja turystyczna"}]},"zator":{"name":"Zator","country":"PL","aliases":["Zator"],"facts":[{"text":"Zator jest znany z hodowli karpia i atrakcji turystycznych Doliny Karpia.","source":"Informacja turystyczna"}],"objects":[{"match":["Rynek"],"text":"Rynek Zatora przypomina o wielowiekowej historii miasta i dawnego księstwa zatorskiego.","source":"Informacja turystyczna"}]},"milowka":{"name":"Milówka","country":"PL","aliases":["Milówka"],"facts":[{"text":"Milówka leży w Beskidzie Żywieckim nad Sołą; miejscowość jest związana z zespołem Golec uOrkiestra.","source":"Informacja turystyczna"}],"objects":[]},"krakow":{"name":"Kraków","country":"PL","aliases":["Kraków"],"facts":[{"text":"Historyczne centrum Krakowa znalazło się na pierwszej liście światowego dziedzictwa UNESCO w 1978 r.","source":"UNESCO"}],"objects":[{"match":["Wawel"],"text":"Wawel jest historyczną siedzibą polskich monarchów i miejscem koronacji oraz pochówku królów.","source":"Informacja turystyczna"},{"match":["Rynek Główny"],"text":"Rynek Główny wytyczono podczas lokacji Krakowa w 1257 r.; w jego centrum stoją Sukiennice.","source":"Informacja turystyczna"}]},"praga":{"name":"Praga","country":"CZ","aliases":["Praga","Praha","Prague"],"facts":[{"text":"Praga leży nad Wełtawą. Jej historyczne centrum jest wpisane na listę światowego dziedzictwa UNESCO.","source":"UNESCO"}],"objects":[]}},"events":[{"city":"opole","title":"Jarmark bożonarodzeniowy na Rynku","start":"2026-11-27","end":"2026-12-23","time":"","venue":"Rynek","source":"Miasto Opole","url":"https://www.opole.pl/dla-mieszkanca/wydarzenia"},{"city":"krakow","title":"Operowy Jarmark Świąteczny","start":"2026-12-05","end":"2026-12-06","time":"10:00–19:30","venue":"Opera Krakowska, Lubicz 48","source":"Opera Krakowska","url":"https://opera.krakow.pl/spektakle/operowy-jarmark-swiateczny-2026"}],"fetched":null},getJson:getJson,stage:stage,element:$('ticker'),placeRow:$('placeRow'),eventRow:$('eventRow'),placeText:$('placeText'),placeSource:$('placeSource'),eventText:$('eventText'),eventSource:$('eventSource'),settings:p,selected:function(){return selected},location:function(item){return weatherApi().find(item.name,item.group)}});function save(){try{localStorage.setItem('lgCamerasInfoPilot',JSON.stringify(p))}catch(e){}}
 function status(s){$('status').textContent=s;if(stage.classList.contains('full')&&/Błąd|Ponawiam|niedostępny|nie udało/i.test(s))hint(s)}
 function hint(s){$('hint').textContent=s;$('hint').style.display='block';clearTimeout(hintTimer);hintTimer=setTimeout(function(){$('hint').style.display='none'},3500)}
 function option(el,value,label){var o=document.createElement('option');o.value=value;o.textContent=label;el.appendChild(o)}
@@ -75,14 +144,14 @@ function applySettings(){
  weather.style.top=p.position<2?'3%':'auto';weather.style.bottom=p.position>=2?'3%':'auto';weather.style.right=p.position%2===0?'2%':'auto';weather.style.left=p.position%2===1?'2%':'auto';ticker.repositionWeather(weather,p.position);
  $('name').style.display=p.name?'block':'none';$('clock').style.display=p.clock?'block':'none';
  $('size').textContent='Pogoda: '+p.size+'%';$('opacity').textContent='Krycie: '+p.opacity+'%';$('position').textContent=positions[p.position];$('toggle').textContent='Pogoda: '+(p.weather?'wł.':'wył.');$('nameToggle').textContent='Nazwa: '+(p.name?'wł.':'wył.');$('clockToggle').textContent='Zegar: '+(p.clock?'wł.':'wył.');$('rotation').value=String(p.rotation);
- if(!p.weather)weather.style.display='none';else if(selected&&(selected.logo||WeatherPilot.find(selected.name,selected.group))&&weather.complete&&weather.naturalWidth)weather.style.display='block';
+ if(!p.weather)weather.style.display='none';else if(selected&&(selected.logo||weatherApi().find(selected.name,selected.group))&&weather.complete&&weather.naturalWidth)weather.style.display='block';
  ticker.updateSettings();$('tickerToggle').textContent='Informacje: '+(p.tickerEnabled?'wł.':'wył.');$('tickerSize').textContent='Paski: '+p.tickerSize+'%';$('tickerOpacity').textContent='Krycie paska: '+p.tickerOpacity+'%';$('tickerTime').textContent='Zmiana: '+p.tickerTime+' s';
 }
 var weatherRequest=0,weatherKey='',weatherBucket=-1,weatherCache={};
 function image(){
  var token=++weatherRequest, item=selected;
  if(!item||!p.weather){weather.style.display='none';return}
- var l=WeatherPilot.find(item.name,item.group),bucket=Math.floor(Date.now()/600000);
+ var l=weatherApi().find(item.name,item.group),bucket=Math.floor(Date.now()/600000);
  function current(){return token===weatherRequest&&selected&&selected.key===item.key&&p.weather}
  function display(src){if(!current())return;if(weather.getAttribute('src')!==src){weather.style.display='none';weather.src=src}else if(weather.complete&&weather.naturalWidth)weather.style.display='block'}
  if(!l){weatherKey='';if(!item.logo){weather.removeAttribute('src');weather.style.display='none';return}display(item.logo+(item.logo.indexOf('?')<0?'?':'&')+'refresh='+Math.floor(Date.now()/600000));return}
@@ -104,11 +173,11 @@ function image(){
  }).catch(function(){
   if(!current())return;
   if(oldSvg)display(staleImage(oldSvg));
-  return timed(WeatherPilot.get(l),10000).then(function(c){
-   var src=asImage(WeatherPilot.render(l,c));weatherCache[l.id]={bucket:bucket,src:src};display(src)
+  return timed(weatherApi().get(l),10000).then(function(c){
+   var src=asImage(weatherApi().render(l,c));weatherCache[l.id]={bucket:bucket,src:src};display(src)
   }).catch(function(){
    if(oldSvg){display(staleImage(oldSvg));return}
-   display(asImage(WeatherPilot.render(l,null)))
+   display(asImage(weatherApi().render(l,null)))
   })
  })
 }
@@ -117,7 +186,7 @@ function changeSize(delta){var i=sizes.indexOf(p.size);p.size=sizes[(i+delta+siz
 function clock(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function refresh(){
  if(refreshTask)return refreshTask;
- refreshTask=fetch('../../Kamery-pogodowe.m3u8?ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status);return r.text()}).then(function(s){
+ refreshTask=deadline(fetch('../../Kamery-pogodowe.m3u8?ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.text()}),12000).then(function(s){
   var list=parse(s);if(!list.length)throw Error('Pusta lista');items=list;byKey=Object.create(null);items.forEach(function(x){byKey[x.key]=x});
   if(selected&&byKey[selected.key]){selected=byKey[selected.key];image()}
   renderGroups();render();return true
@@ -200,11 +269,12 @@ document.addEventListener('keydown',function(e){
 var registryVersion='',registryBusy=false;
 function loadRegistry(){
  if(registryBusy)return;registryBusy=true;
- fetch('../lg-weather/cards/locations.json?v='+Math.floor(Date.now()/300000),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status);return r.json()}).then(function(data){
-  if(data&&data.version===1&&data.signature!==registryVersion){WeatherPilot.setRegistry(data);registryVersion=data.signature;if(selected){image();ticker.select()}}
+ if(!window.WeatherPilot){registryBusy=false;return}
+ getJson('../lg-weather/cards/locations.json?v='+Math.floor(Date.now()/300000),8000).then(function(data){
+  if(data&&data.version===1&&data.signature!==registryVersion){weatherApi().setRegistry(data);registryVersion=data.signature;if(selected){image();ticker.select()}}
  }).catch(function(){}).then(function(){registryBusy=false})
 }
-applySettings();ticker.load();clock();loadRegistry();setInterval(loadRegistry,300000);setInterval(clock,15000);setInterval(image,600000);setInterval(refresh,300000);
-refresh().then(function(ok){if(!ok)return;var x=byKey[p.last]||items.find(function(x){return normalize(x.name)==='chojnice'})||items[0];if(x)start(x,false)});
+applySettings();ticker.load();clock();loadRegistry();setTimeout(loadRegistry,3000);setTimeout(loadRegistry,10000);setInterval(loadRegistry,300000);setInterval(clock,15000);setInterval(image,600000);setInterval(refresh,300000);
+function boot(){refresh().then(function(ok){if(!ok){setTimeout(function(){if(!items.length)boot()},15000);return}if(selected)return;var x=byKey[p.last]||items.find(function(x){return normalize(x.name)==='opole - ratusz'})||items[0];if(x)start(x,false)})}boot();
 })();
 </script></body></html>
