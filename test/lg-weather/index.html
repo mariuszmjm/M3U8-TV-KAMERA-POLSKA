@@ -70,7 +70,7 @@ var weatherRequest=0,weatherKey='',weatherBucket=-1,weatherCache={};
 function image(){
  var token=++weatherRequest, item=selected;
  if(!item||!p.weather){weather.style.display='none';return}
- var l=WeatherPilot.find(item.name,item.group),bucket=Math.floor(Date.now()/1800000);
+ var l=WeatherPilot.find(item.name,item.group),bucket=Math.floor(Date.now()/600000);
  function current(){return token===weatherRequest&&selected&&selected.key===item.key&&p.weather}
  function display(src){if(!current())return;if(weather.getAttribute('src')!==src){weather.style.display='none';weather.src=src}else if(weather.complete&&weather.naturalWidth)weather.style.display='block'}
  if(!l){weatherKey='';if(!item.logo){weather.removeAttribute('src');weather.style.display='none';return}display(item.logo+(item.logo.indexOf('?')<0?'?':'&')+'refresh='+Math.floor(Date.now()/600000));return}
@@ -78,24 +78,24 @@ function image(){
  weatherKey=l.id;
  var cache=weatherCache[l.id];
  if(cache&&cache.bucket===bucket){display(cache.src);return}
- var staticUrl='cards/'+l.id+'.svg?refresh='+bucket+'&v=2', oldSvg=null;
+ var staticUrl='cards/'+l.id+'.svg?refresh='+bucket+'&v=3', oldSvg=null;
  function asImage(svg){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+ function staleImage(svg){return asImage(svg.replace(/Open-Meteo • prognoza: min ↓ \/ max ↑/,'Open-Meteo • DANE NIEAKTUALNE'))}
  function timed(task,ms){return new Promise(function(resolve,reject){var t=setTimeout(function(){reject(Error('timeout'))},ms);task.then(function(v){clearTimeout(t);resolve(v)},function(e){clearTimeout(t);reject(e)})})}
  // Prefer a recent generated card. Compare UTC timestamps independently of TV timezone.
  timed(fetch(staticUrl,{cache:'no-store'}).then(function(r){if(!r.ok)throw Error(r.status);return r.text()}),8000).then(function(svg){
   if(!/<svg[\s>]/.test(svg)||svg.indexOf('Brak aktualnych danych')>=0)throw Error('brak karty');
   oldSvg=svg;
   var m=svg.match(/data-weather-ts="(\d+)"/);
-  if(!m||Math.abs(Date.now()-Number(m[1]))>(/^geo-/.test(l.id)?18000000:10800000))throw Error('stara karta');
-  weatherCache[l.id]={bucket:bucket,src:staticUrl};display(staticUrl);
+  if(!m||Math.abs(Date.now()-Number(m[1]))>2700000)throw Error('stara karta');
+  var src=asImage(svg);weatherCache[l.id]={bucket:bucket,src:src};display(src);
  }).catch(function(){
   if(!current())return;
-  if(oldSvg)display(staticUrl);
+  if(oldSvg)display(staleImage(oldSvg));
   return timed(WeatherPilot.get(l),10000).then(function(c){
    var src=asImage(WeatherPilot.render(l,c));weatherCache[l.id]={bucket:bucket,src:src};display(src)
   }).catch(function(){
-   if(oldSvg){display(staticUrl);return}
-   if(item.logo){display(item.logo);return}
+   if(oldSvg){display(staleImage(oldSvg));return}
    display(asImage(WeatherPilot.render(l,null)))
   })
  })
