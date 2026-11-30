@@ -1,6 +1,7 @@
 import csv, datetime as dt, html, io, json, re, sys, unicodedata, urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from enrich_places import expand,enrich,REG
 HERE=Path(__file__).resolve().parent
 URL='https://www.gov.pl/web/kultura/odkryj-kulture'
 def norm(s):
@@ -24,7 +25,11 @@ def parse_page(page):
             except (ValueError,TypeError):continue
     raise ValueError('Nie znaleziono osadzonej tabeli CSV')
 def event_rows(rows,cities,today):
-    mapping={norm(a):k for k,c in cities.items() if c['country']=='PL' for a in c['aliases']}
+    matches={}
+    for k,c in cities.items():
+        if c['country']=='PL':
+            for a in c['aliases']:matches.setdefault(norm(a),set()).add(k)
+    mapping={a:next(iter(keys)) for a,keys in matches.items() if len(keys)==1}
     out=[]
     for r in rows:
         k=mapping.get(norm(r.get('Miejscowość','') or ''))
@@ -39,6 +44,9 @@ def event_rows(rows,cities,today):
 def build():
     today=dt.datetime.now(ZoneInfo('Europe/Warsaw')).date()
     base=json.loads((HERE/'content.json').read_text(encoding='utf-8'))
+    if REG.exists():expand(base,json.loads(REG.read_text(encoding='utf-8')))
+    try:enrich(base)
+    except Exception as e:print('Opis miejsc: zachowano dane bazowe',str(e)[:150])
     path=HERE/'data.json'
     old=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
     try:
@@ -50,10 +58,10 @@ def build():
         if not rows:raise ValueError('empty source')
         events=event_rows(rows,base['cities'],today)
         fetched=dt.datetime.now(dt.timezone.utc).isoformat()
-        print('MKiDN:',len(rows),'rows;',len(events),'pilot events')
+        print('MKiDN:',len(rows),'rows;',len(events),'events for camera localities')
     except Exception as e:
         print('Source unavailable; keep dated last results:',type(e).__name__,str(e)[:150])
-        events=[x for x in old.get('events',[]) if x.get('source')=='MKiDN']
+        events=[x for x in old.get('events',[]) if x.get('source')=='MKiDN' and x.get('city') in base['cities']]
         fetched=old.get('fetched')
     allrows=base['events']+events
     seen=set();out=[]

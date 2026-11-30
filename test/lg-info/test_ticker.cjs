@@ -8,4 +8,7 @@ assert.ok(both.places[0].text.includes('ratusz'));
 assert.equal(T.messages(d,'opole',{name:'Opole - Ratusz'},'2027-01-01').events.length,0);
 assert.ok(T.messages(d,'milowka',{name:'Milówka'},'2026-11-30').places.length);
 assert.deepEqual(T.messages(d,'',{name:'Nieznana'},'2026-11-30'),{places:[],events:[]});
+const ext={cities:{'pl-x':{name:'X',country:'PL',aliases:['X'],lat:52,lon:20,facts:[]}},cameras:{'Miasta\u001fTest':'pl-x'},locationKeys:{'abc':'pl-x'},events:[]};
+assert.equal(T.cityFor(ext,{name:'Test',group:'Miasta'},null),'pl-x');
+assert.ok(T.messages(ext,'pl-x',{name:'Test'},'2026-11-30').places[0].text.includes('Położenie'));
 console.log('Dual ticker tests OK');

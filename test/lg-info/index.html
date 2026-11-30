@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kamery LG – informacje PILOT</title>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kamery LG – informacje 3.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#fff;font:18px Arial,sans-serif}header{padding:10px 14px}.bar{display:flex;align-items:center;flex-wrap:wrap;margin:4px 0}button,select,input{font:inherit;padding:9px;background:#24394b;color:white;border:1px solid #8294a5;border-radius:5px;margin:3px;min-height:42px}button:focus,select:focus,input:focus{outline:3px solid #ffcf45}#cam{flex:1;min-width:180px;max-width:95vw}#search{width:210px;max-width:95vw}#group{max-width:95vw}#stage{position:relative;background:#000;width:100%;height:65vh;overflow:hidden}video{width:100%;height:100%;object-fit:contain}#weather{position:absolute;right:2%;top:3%;width:12%;max-height:75%;object-fit:contain;pointer-events:none;background:transparent;border-radius:5px}#stage.full{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:10;outline:none}#name,#clock,#hint{position:absolute;background:rgba(0,0,0,.7);padding:7px 10px;border-radius:4px;pointer-events:none}#name{bottom:3%;left:2%}#clock{bottom:3%;right:2%}#hint{top:3%;left:2%;font-size:16px;display:none;max-width:90%}#status,#info{padding:6px 14px;font-size:15px;color:#cad8e4}#settings[hidden]{display:none}#stage:not(.full) #hint{display:none}.small{font-size:15px;color:#cad8e4}a{color:#b6daff}button[disabled]{opacity:.4}
 
@@ -13,7 +13,7 @@
 .tickerSource{font-size:.68em;opacity:.85;white-space:nowrap;max-width:16%;overflow:hidden;text-overflow:ellipsis;margin-left:12px}
 #stage.withTicker #name,#stage.withTicker #clock{bottom:var(--ticker-bottom,14%)}
 </style></head><body>
-<header><strong>Kamery LG – informacje PILOT 2.1</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
+<header><strong>Kamery LG – informacje 3.0</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
 <div class="bar"><select id="group" aria-label="Grupa kamer"></select><input id="search" type="search" placeholder="Szukaj miejscowości" aria-label="Szukaj kamery"><select id="cam" aria-label="Kamera"></select></div>
 <div class="bar"><button id="play">Odtwórz</button><button id="prev">◀ Poprzednia</button><button id="next">Następna ▶</button><button id="fav">☆ Ulubiona</button><button id="full">Pełny ekran</button><button id="settingsButton">Ustawienia</button><button id="reload">Odśwież listę</button></div>
 <div id="settings" hidden><div class="bar"><button id="size">Pogoda: 12%</button><button id="opacity">Krycie: 100%</button><button id="position">Prawy górny</button><button id="toggle">Pogoda: wł.</button><button id="nameToggle">Nazwa: wł.</button><button id="clockToggle">Zegar: wył.</button></div>
@@ -29,16 +29,18 @@
 function norm(s){s=String(s||'').toLowerCase();if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return s.replace(/ł/g,'l').replace(/[^a-z0-9]+/g,' ').trim()}
 function cityFor(data,item,location){
  if(!item||!data)return '';
+ var exact=data.cameras&&data.cameras[item.group+'\u001f'+item.name];if(exact&&data.cities[exact])return exact;
+ if(location&&data.locationKeys&&data.locationKeys[location.id])return data.locationKeys[location.id];
  var n=norm(item.name), loc=norm(location&&location.name), cc=location&&location.country;
  var names=Object.keys(data.cities);
  for(var i=0;i<names.length;i++){
   var k=names[i], c=data.cities[k];
-  if(c.aliases.some(function(a){var v=norm(a);return loc===v||loc.indexOf(v+' ')===0})&&(!cc||cc===c.country))return k;
+  if(c.aliases.some(function(a){var v=norm(a);return loc===v||(k==='warszawa'&&loc.indexOf(v+' ')===0)})&&(!cc||cc===c.country))return k;
  }
  for(var j=0;j<names.length;j++){
   var key=names[j],city=data.cities[key];
   if(city.country==='CZ'&&item.group!=='Miasta ze świata'&&item.group!=='TEST')continue;
-  if(city.aliases.some(function(a){var v=norm(a);return n===v||n.indexOf(v+' ')===0}))return key;
+  if(!location&&city.aliases.some(function(a){var v=norm(a);return n===v||n.indexOf(v+' ')===0}))return key;
  }
  return '';
 }
@@ -49,6 +51,7 @@ function messages(data,key,item,today){
  var c=data.cities[key], n=norm(item.name), places=[], events=[];
  var special=(c.objects||[]).filter(function(o){return o.match.some(function(m){return n.indexOf(norm(m))>=0})});
  special.concat(c.facts||[]).forEach(function(f){if(f.text)places.push({text:f.text,source:f.source})});
+ if(!places.length&&typeof c.lat==='number'&&typeof c.lon==='number'){var country=c.country||'';try{if(country&&typeof Intl.DisplayNames==='function')country=new Intl.DisplayNames(['pl'],{type:'region'}).of(country)}catch(e){} places.push({text:'Położenie geograficzne: '+(country?country+' • ':'')+Math.abs(c.lat).toFixed(2)+'°'+(c.lat<0?'S':'N')+', '+Math.abs(c.lon).toFixed(2)+'°'+(c.lon<0?'W':'E')+'. Opis turystyczny w przygotowaniu.',source:'Baza lokalizacji'})}
  var next=new Date(today+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+14);var limit=isNaN(next.getTime())?today:next.toISOString().slice(0,10);
  (data.events||[]).filter(function(e){return e.city===key&&e.start&&e.end&&e.end>=today&&e.start<=limit}).sort(function(a,b){return a.start.localeCompare(b.start)}).forEach(function(e){
   var when=e.start===e.end?dateLabel(e.start):dateLabel(e.start)+'–'+dateLabel(e.end);
@@ -57,12 +60,12 @@ function messages(data,key,item,today){
  return {places:places,events:events};
 }
 function CameraTicker(o){
- var self=this,data=o.seed||null,items={places:[],events:[]},pi=0,ei=0,timer=null,key='',lastLoad=0,busy=false;
+ var self=this,data=o.seed||null,items={places:[],events:[]},pi=0,ei=0,timer=null,key='',lastLoad=0,busy=false,hasCamera=false;
  function hide(){o.element.hidden=true;o.stage.classList.remove('withTicker');var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom='3%'}
  function render(){
-  if(!key||!o.settings.tickerEnabled){hide();return}
-  var a=items.places.length?items.places[pi%items.places.length]:{text:'Brak opisu turystycznego w bazie.',source:''};
-  var e=items.events.length?items.events[ei%items.events.length]:{text:'Brak najbliższych wydarzeń w dostępnej bazie.',source:''};
+  if(!hasCamera||!o.settings.tickerEnabled){hide();return}
+  var a=items.places.length?items.places[pi%items.places.length]:{text:key?'Brak opisu turystycznego w bazie.':'Nie ustalono jeszcze lokalizacji tej kamery.',source:''};
+  var e=items.events.length?items.events[ei%items.events.length]:{text:key?'Brak najbliższych wydarzeń w dostępnej bazie.':'Wydarzenia dostępne po ustaleniu lokalizacji.',source:''};
   o.placeText.textContent=a.text;o.placeSource.textContent=a.source||'';o.eventText.textContent=e.text;o.eventSource.textContent=e.source||'';
   o.element.hidden=false;o.stage.classList.add('withTicker');
   var off=(o.element.offsetHeight||80)+Math.round(o.stage.clientHeight*.03);o.stage.style.setProperty('--ticker-bottom',off+'px');
@@ -71,7 +74,7 @@ function CameraTicker(o){
  function arm(){clearInterval(timer);if(!key||!o.settings.tickerEnabled)return;timer=setInterval(function(){
   var item=o.selected();if(data&&item)items=messages(data,key,item,localDay());pi++;ei++;render()
  },Math.max(10,Number(o.settings.tickerTime)||20)*1000)}
- self.select=function(){var item=o.selected();key=cityFor(data,item,item&&o.location(item));items=data&&item?messages(data,key,item,localDay()):{places:[],events:[]};pi=0;ei=0;render();arm()};
+ self.select=function(){var item=o.selected(),loc=item&&o.location(item);hasCamera=!!item&&item.group!=='TV'&&item.group!=='Telewizja Polska';key=cityFor(data,item,loc);items=data&&item?messages(data,key,item,localDay()):{places:[],events:[]};if(!key&&loc&&hasCamera){items.places=[{text:'Położenie geograficzne: '+loc.name+' • '+Math.abs(loc.lat).toFixed(2)+'°, '+Math.abs(loc.lon).toFixed(2)+'°. Opis w przygotowaniu.',source:'Baza lokalizacji'}]}pi=0;ei=0;render();arm()};
  self.updateSettings=function(){
   var size=Number(o.settings.tickerSize)||6,alpha=(Number(o.settings.tickerOpacity)||85)/100;
   o.placeRow.style.minHeight=o.eventRow.style.minHeight=Math.max(32,Math.round(o.stage.clientHeight*size/100))+'px';

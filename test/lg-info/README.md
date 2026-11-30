@@ -6,3 +6,6 @@ Dwa paski równocześnie: TURYSTYKA na górze, WYDARZENIA poniżej. Bez powtarza
 
 ## 2.1 – odporność uruchomienia
 Pasek i jego startowe dane są osadzone w HTML, a pełna baza data.json pobierana niezależnie z limitem czasu 8 s. Skrypty pogody i HLS.js ładowane asynchronicznie, by nie blokować startu playlisty. Playlista: limit 12 s, jawny komunikat błędu i ponowienie po 15 s przy starcie. Przy pierwszym uruchomieniu domyślna kamera Opole – Ratusz, zachowanie ostatniej kamery w pilocie. Aktualizacja informacji nie blokuje obrazu.
+
+## 3.0 – wszystkie kamery
+Dane miejscowości wynikają z rejestru pogody (dokładne klucze grupa+nazwa oraz identyfikatory GPS). Import MKiDN obejmuje wszystkie jednoznaczne polskie miejscowości. Wikipedia PL: maksymalnie 60 tytułów na przebieg, 20 w jednym zapytaniu, kontrola współrzędnych do 15 km, brak stron ujednoznaczniających; cache 90 dni dla opisów i 30 dni dla braku wyniku. Informacje bazowe GPS są widoczne od razu; opisy uzupełniają się stopniowo. Brak danych nie jest brakiem wydarzeń w rzeczywistości. Kamery nierozpoznane pokazują komunikat, kanały TV pozostają bez pasków. Nie pobiera się dodatkowych stron z TV. Źródło i licencja Wikipedii w JSON.

@@ -1,4 +1,4 @@
-name: LG information pilot
+name: LG information all cameras
 on:
   workflow_dispatch:
   schedule:
@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'test/lg-info/update_events.py'
+      - 'test/lg-info/enrich_places.py'
       - 'test/lg-info/ticker.js'
       - 'test/lg-info/index.html'
       - 'test/lg-info/test_ticker.cjs'
@@ -19,9 +20,10 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - run: python3 test/lg-info/enrich_places.py
       - run: python3 test/lg-info/update_events.py --test
       - run: node --check test/lg-info/ticker.js
       - run: node test/lg-info/test_ticker.cjs
@@ -30,7 +32,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add test/lg-info/data.json
+          git add test/lg-info/data.json test/lg-info/wiki-cache.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update LG information pilot events"
           git pull --rebase origin main
