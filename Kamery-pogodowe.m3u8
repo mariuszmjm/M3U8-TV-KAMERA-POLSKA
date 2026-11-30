@@ -199,7 +199,7 @@ https://hoktastream2.webcamera.pl/poznan_cam_a2ec1b/poznan_cam_a2ec1b.stream/pla
 https://s1.worldcam.live:8082/gniezno3/tracks-v1/mono.ts.m3u8?token=c7303d4fcaac7cbc7e538683324b0914cd8ec07ef0f83801041ad5ae82eef9de
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/g/glogow-pl.svg" group-title="Miasta",Głogów
 https://s1.worldcam.live:8082/glogow2/tracks-v1/mono.ts.m3u8?token=b57b92b8d60dbf06287a30023dcfbb3cbd5f27e471e8313adbc34d66585c3645
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/l/leszno-pl.svg" group-title="Miasta",Kalisz Rynek
+#EXTINF:-1   group-title="Miasta",Kalisz Rynek
 https://streaming.airmax.pl/cambox_20251128/index.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/g/gorzow-wielkopolski-pl.svg" group-title="Miasta",GORZÓW WIELKOPOLSKI - panorama na miasto
 https://hoktastream4.webcamera.pl/gorzow_cam_0e7519/gorzow_cam_0e7519.stream/playlist.m3u8
@@ -239,7 +239,7 @@ https://streaming.airmax.pl/02polanica/index.m3u8
 https://stream.devices.pl:5443/LiveApp/streams/023273871045625560087218.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/k/klodzko-pl.svg" group-title="Miasta",Kłodzko
 https://stream.devices.pl:5443/LiveApp/streams/434229517092329191383030.m3u8
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/n/nowa-ruda-pl.svg" group-title="Miasta",Międzylesie
+#EXTINF:-1   group-title="Miasta",Międzylesie
 https://streaming.airmax.pl/miedzylesie/index.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/w/wroclaw-pl.svg" group-title="Miasta",Wrocław - widok na Stare Miasto
 https://hoktastream1.webcamera.pl/wroclaw_przed_cam_16c68e/wroclaw_przed_cam_16c68e.stream/playlist.m3u8
@@ -307,9 +307,9 @@ https://hoktastream4.webcamera.pl/oswiecim_cam_f19b05/oswiecim_cam_f19b05.stream
 https://stream4.stimotion.pl/live/chorzow1.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/c/chorzow-pl.svg" group-title="Miasta",Chorzów - widok na Pocztę
 https://1726104577.rsc.cdn77.org/live/pgB1435.stream/playlist.m3u8
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/c/chorzow-pl.svg" group-title="Miasta",Katowice - widok na Spodek i Rondo Ziętka
+#EXTINF:-1   group-title="Miasta",Katowice - widok na Spodek i Rondo Ziętka
 https://hoktastream2.webcamera.pl/katowice_cam_2bcad5/katowice_cam_2bcad5.stream/playlist.m3u8
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/c/chorzow-pl.svg" group-title="Miasta",Katowice - Rynek
+#EXTINF:-1   group-title="Miasta",Katowice - Rynek
 https://hoktastream2.webcamera.pl/katowice_cam_88da9e/katowice_cam_88da9e.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/b/bedzin-pl.svg" group-title="Miasta",Będzin
 https://streaming.airmax.pl/bedzin2/index.m3u8
@@ -876,7 +876,7 @@ https://hoktastream2.webcamera.pl/pkl_cam_473633/pkl_cam_473633.stream/playlist.
 https://hoktastream4.webcamera.pl/wielka-krokiew_cam_4adb77/wielka-krokiew_cam_4adb77.stream/playlist.m3u8
 #EXTINF:-1  group-title="Góry, stoki narciarskie",Polana Szymoszkowa - Zakopane
 https://hoktastream1.webcamera.pl/skywind_cam_85105a/skywind_cam_85105a.stream/playlist.m3u8
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/z/zakopane-pl.svg" group-title="Góry, stoki narciarskie",KANIÓWKA - Białka Tatrzańska
+#EXTINF:-1   group-title="Góry, stoki narciarskie",KANIÓWKA - Białka Tatrzańska
 https://hoktastream1.webcamera.pl/skywind_cam_bfed73/skywind_cam_bfed73.stream/playlist.m3u8
 #EXTINF:-1  group-title="Góry, stoki narciarskie",GUBAŁÓWKA - widok na Tatry
 https://hoktastream1.webcamera.pl/pkl_cam_cc787e/pkl_cam_cc787e.stream/playlist.m3u8
@@ -3492,13 +3492,13 @@ https://stream.sumer.net.pl/cam/beskidzkiraj.m3u8
 https://stream.mazury24.eu/m_ogonki/index.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/swidnik-pl.svg" group-title="Jeziora i inne miejsca",Świdnik - Pumptruck i skatepark
 https://s1.worldcam.live:8082/swidnik2/index.m3u8?token=349df7318235086c5c16a846c6bc1dae0182a855c2214057792de1f35f699c7c
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/swidnik-pl.svg" group-title="Jeziora i inne miejsca",Hotel Heron - Gródek na Dunajcem
+#EXTINF:-1   group-title="Jeziora i inne miejsca",Hotel Heron - Gródek na Dunajcem
 https://53c7d208964cd.streamlock.net/ipcamstream360/AlarmService1/playlist.m3u8
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/swidnik-pl.svg" group-title="Jeziora i inne miejsca",Hotel Tremonti - Karpacz
+#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/k/karpacz-pl.svg" group-title="Jeziora i inne miejsca",Hotel Tremonti - Karpacz
 https://7004.szczecin.pl/0live/streams/widoki1.m3u8
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/swidnik-pl.svg" group-title="Jeziora i inne miejsca",Jastarnia
+#EXTINF:-1   group-title="Jeziora i inne miejsca",Jastarnia
 https://edge9.popler.tv/popler_publishlive2/netrix/playlist.m3u8?wmsAuthSign=c2VydmVyX3RpbWU9OC81LzIwMjUgMTowMjoyNCBQTSZoYXNoX3ZhbHVlPThScFNIelRkK3lsUXRuck9ITE5Yanc9PSZ2YWxpZG1pbnV0ZXM9NQ==
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/swidnik-pl.svg" group-title="Jeziora i inne miejsca",Uzdrowisko Horyniec Sp. z o.o.
+#EXTINF:-1   group-title="Jeziora i inne miejsca",Uzdrowisko Horyniec Sp. z o.o.
 https://stream.mat-sat.pl/str/horynieczdroj.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Osieczna - Jezioro Łoniewskie /Leszno
 https://streaming.airmax.pl/systemri1/index.m3u8
