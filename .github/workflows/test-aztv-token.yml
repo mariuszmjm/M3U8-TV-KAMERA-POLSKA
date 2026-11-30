@@ -1,0 +1,35 @@
+name: TEST AZTV token and availability
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/test-aztv-token.yml'
+      - 'scripts/test_aztv_token.py'
+permissions:
+  contents: read
+concurrency:
+  group: aztv-diagnostic
+  cancel-in-progress: false
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/test_aztv_token.py --test
+      - run: python scripts/test_aztv_token.py
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f aztv-diagnostic/podsumowanie.md ]; then
+            cat aztv-diagnostic/podsumowanie.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AZTV-diagnostyka
+          path: aztv-diagnostic/
+          retention-days: 14
