@@ -12,7 +12,8 @@ OUT = HERE / 'cards' / 'locations.json'
 REPORT = HERE / 'cards' / 'lokalizacje-do-uzupelnienia.csv'
 REVIEW = HERE / 'cards' / 'lokalizacje-rozpoznane.csv'
 MANUAL = HERE / 'lokalizacje-reczne.csv'
-ALGORITHM = 2
+AUTO = HERE / 'discovery' / 'verified.csv'
+ALGORITHM = 3
 POLISH = {'Miasta','Jeziora i inne miejsca','Kościoły','Góry, stoki narciarskie','Plaże','Peregrinus-PL'}
 SKIP = {'TV','Telewizja Polska','EXPLORE.ORG - Afryka i nie tylko'}
 COUNTRIES = {'polska':'PL','hiszpania':'ES','czechy':'CZ','niemcy':'DE','francja':'FR','wlochy':'IT','anglia':'GB','szkocja':'GB','wielka brytania':'GB','usa':'US','kanada':'CA','australia':'AU','rosja':'RU','brazylia':'BR','chorwacja':'HR','wegry':'HU','gruzja':'GE','kirgistan':'KG','kazachstan':'KZ','slowenia':'SI','slowacja':'SK','rumunia':'RO','macedonia polnocna':'MK','grecja':'GR','turcja':'TR','rpa':'ZA','botswana':'BW','bulgaria':'BG','portoryko':'PR','japonia':'JP','korea poludniowa':'KR','chiny':'CN','tajlandia':'TH','norwegia':'NO','austria':'AT','szwajcaria':'CH','belgia':'BE','holandia':'NL','portugalia':'PT','izrael':'IL','nowa zelandia':'NZ','ukraina':'UA','litwa':'LT','lotwa':'LV','estonia':'EE','finlandia':'FI','szwecja':'SE','dania':'DK','islandia':'IS','irlandia':'IE','andora':'AD','cypr':'CY','malta':'MT','serbia':'RS','czarnogora':'ME','albania':'AL'}
@@ -64,10 +65,10 @@ def explicit(title,lat,lon,cc=''):
     ident='gps-'+hashlib.sha1(f'{a:.4f},{b:.4f}'.encode()).hexdigest()[:16]
     return (ident,title,a,b,cc.upper() if re.fullmatch(r'[A-Za-z]{2}',cc or '') else '',0)
 
-def manual_rows():
+def manual_rows(path=MANUAL):
     rows={}
-    if MANUAL.exists():
-        with MANUAL.open(encoding='utf-8-sig',newline='') as f:
+    if path.exists():
+        with path.open(encoding='utf-8-sig',newline='') as f:
             for r in csv.DictReader(f,delimiter=';'):
                 key=(r.get('grupa','').strip(),r.get('nazwa_kamery','').strip())
                 if all(key):
@@ -174,7 +175,10 @@ def resolve(group,name,index):
 
 def build():
     e=metadata(PLAYLIST.read_text(encoding='utf-8-sig'))
+    auto={k:v for k,v in manual_rows(AUTO).items() if v is not None}
     manual=manual_rows()
+    automatic_keys=set(auto)-set(manual)
+    manual={**auto,**manual}
     signature=hashlib.sha256(json.dumps([ALGORITHM,e,sorted((list(k),v) for k,v in manual.items())],ensure_ascii=False).encode()).hexdigest()
     if OUT.exists() and REPORT.exists() and REVIEW.exists():
         old=json.loads(OUT.read_text(encoding='utf-8'))
@@ -201,7 +205,7 @@ def build():
                 p,source=given[0],'GPS M3U8'
         elif (group,name) in manual:
             p=manual[(group,name)]
-            if p: source='GPS CSV'
+            if p: source='GPS dostawcy' if (group,name) in automatic_keys else 'GPS CSV'
             else: reason='Nieprawidlowe GPS w CSV'
         elif group not in SKIP and not name.isdigit():
             p=resolve(group,name,index)

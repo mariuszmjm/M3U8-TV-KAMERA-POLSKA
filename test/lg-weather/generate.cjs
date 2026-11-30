@@ -8,8 +8,6 @@ async function main(){
  const svg=W.render(W.locations[4],demo);assert.ok(svg.includes('Dziś'));assert.ok(svg.includes('Jutro'));assert.ok(svg.includes('↓ -2° ↑ 3°'));assert.ok(svg.includes('↓ 1° ↑ 7°'));assert.ok(svg.includes('data-weather-ts="946728000000"'));assert.ok(W.url(W.locations[4]).includes('forecast_days=3'));
  if(process.argv.includes('--test')){const t=spawnSync('python3',[path.join(__dirname,'locations.py'),'--test'],{stdio:'inherit'});assert.equal(t.status,0);console.log('Test generatora OK (GPS, Meteobox, GeoNames; aktualnosc kart; przeglad lokalizacji; uzupelnienie nazw)');return}
  await fs.mkdir(dir,{recursive:true});
- const task=spawnSync('python3',[path.join(__dirname,'locations.py')],{stdio:'inherit',timeout:110000});
- if(task.status!==0)console.error('Nie udało się odświeżyć indeksu lokalizacji – zachowano dotychczasowy.');
  let failures=0;
  for(const l of W.locations){
   try{

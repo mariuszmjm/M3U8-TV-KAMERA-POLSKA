@@ -1,0 +1,43 @@
+name: LG camera location discovery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '9 */6 * * *'
+  push:
+    paths:
+      - 'test/lg-weather/discover_locations.py'
+      - 'test/lg-weather/locations.py'
+      - 'test/lg-weather/lokalizacje-reczne.csv'
+      - '.github/workflows/discover-lg-locations.yml'
+permissions:
+  contents: write
+concurrency:
+  group: lg-location-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 test/lg-weather/discover_locations.py --test
+      - run: python3 test/lg-weather/locations.py --test
+      - name: Discover bounded metadata
+        run: python3 test/lg-weather/discover_locations.py
+      - name: Rebuild location registry
+        if: always() && !cancelled()
+        run: python3 test/lg-weather/locations.py
+      - name: Commit location data only
+        if: always() && !cancelled()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- test/lg-weather/discovery/ test/lg-weather/cards/locations.json test/lg-weather/cards/lokalizacje-do-uzupelnienia.csv test/lg-weather/cards/lokalizacje-rozpoznane.csv
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update camera location registry and discovery reports"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || { git rebase --abort; exit 1; }
+            git push origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1
