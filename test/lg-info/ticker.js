@@ -24,31 +24,28 @@ function messages(data,key,item,today){
  if(!key||!data.cities[key])return {places:[],events:[]};
  var c=data.cities[key], n=norm(item.name), places=[], events=[];
  var special=(c.objects||[]).filter(function(o){return o.match.some(function(m){return n.indexOf(norm(m))>=0})});
- special.concat(c.facts||[]).forEach(function(f){if(f.text)places.push({text:f.text,source:f.source})});
- if(!places.length&&typeof c.lat==='number'&&typeof c.lon==='number'){var country=c.country||'';try{if(country&&typeof Intl.DisplayNames==='function')country=new Intl.DisplayNames(['pl'],{type:'region'}).of(country)}catch(e){} places.push({text:'Położenie geograficzne: '+(country?country+' • ':'')+Math.abs(c.lat).toFixed(2)+'°'+(c.lat<0?'S':'N')+', '+Math.abs(c.lon).toFixed(2)+'°'+(c.lon<0?'W':'E')+'. Opis turystyczny w przygotowaniu.',source:'Baza lokalizacji'})}
+ (c.objects||[]).concat(c.facts||[]).forEach(function(f){if(f.text&&f.source!=='Opis kamery'&&!places.some(function(p){return p.text===f.text}))places.push({text:f.text,source:f.source})});
  var next=new Date(today+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+14);var limit=isNaN(next.getTime())?today:next.toISOString().slice(0,10);
- (data.events||[]).filter(function(e){return e.city===key&&e.start&&e.end&&e.end>=today&&e.start<=limit}).sort(function(a,b){return a.start.localeCompare(b.start)}).forEach(function(e){
-  var when=e.start===e.end?dateLabel(e.start):dateLabel(e.start)+'–'+dateLabel(e.end);
-  events.push({text:when+(e.time?' • '+e.time:'')+' – '+e.title+(e.venue?' • '+e.venue:''),source:e.source});
- });
+ (data.events||[]).filter(function(e){if(e.city!==key||e.municipal!==true||!e.published)return false;var day=new Date(today+'T12:00:00Z');day.setUTCDate(day.getUTCDate()-7);return e.published>=day.toISOString().slice(0,10)&&e.published<=today}).sort(function(a,b){return b.published.localeCompare(a.published)}).forEach(function(e){events.push({text:dateLabel(e.published)+' – '+e.title,source:e.source})});
  return {places:places,events:events};
 }
+function randomIndex(n,previous){if(n<2)return 0;var r=Math.floor(Math.random()*(n-(previous>=0?1:0)));return previous>=0&&r>=previous?r+1:r}
 function CameraTicker(o){
  var self=this,data=o.seed||null,items={places:[],events:[]},pi=0,ei=0,timer=null,key='',lastLoad=0,busy=false,hasCamera=false;
  function hide(){o.element.hidden=true;o.stage.classList.remove('withTicker');var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom='3%'}
  function render(){
   if(!hasCamera||!o.settings.tickerEnabled){hide();return}
-  var a=items.places.length?items.places[pi%items.places.length]:{text:key?'Brak opisu turystycznego w bazie.':'Nie ustalono jeszcze lokalizacji tej kamery.',source:''};
-  var e=items.events.length?items.events[ei%items.events.length]:{text:key?'Brak najbliższych wydarzeń w dostępnej bazie.':'Wydarzenia dostępne po ustaleniu lokalizacji.',source:''};
+  var a=items.places.length?items.places[pi%items.places.length]:{text:'Brak informacji turystycznej.',source:''};
+  var e=items.events.length?items.events[ei%items.events.length]:{text:'Brak informacji',source:''};
   o.placeText.textContent=a.text;o.placeSource.textContent=a.source||'';o.eventText.textContent=e.text;o.eventSource.textContent=e.source||'';
   o.element.hidden=false;o.stage.classList.add('withTicker');
   var off=(o.element.offsetHeight||80)+Math.round(o.stage.clientHeight*.03);o.stage.style.setProperty('--ticker-bottom',off+'px');
   var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom=off+'px';
  }
  function arm(){clearInterval(timer);if(!key||!o.settings.tickerEnabled)return;timer=setInterval(function(){
-  var item=o.selected();if(data&&item)items=messages(data,key,item,localDay());pi++;ei++;render()
+  var item=o.selected();if(data&&item)items=messages(data,key,item,localDay());pi=randomIndex(items.places.length,items.places.length?pi%items.places.length:-1);ei++;render()
  },Math.max(10,Number(o.settings.tickerTime)||20)*1000)}
- self.select=function(){var item=o.selected(),loc=item&&o.location(item);hasCamera=!!item&&item.group!=='TV'&&item.group!=='Telewizja Polska';key=cityFor(data,item,loc);items=data&&item?messages(data,key,item,localDay()):{places:[],events:[]};if(!key&&loc&&hasCamera){items.places=[{text:'Położenie geograficzne: '+loc.name+' • '+Math.abs(loc.lat).toFixed(2)+'°, '+Math.abs(loc.lon).toFixed(2)+'°. Opis w przygotowaniu.',source:'Baza lokalizacji'}]}pi=0;ei=0;render();arm()};
+ self.select=function(){var item=o.selected(),loc=item&&o.location(item);hasCamera=!!item&&item.group!=='TV'&&item.group!=='Telewizja Polska';key=cityFor(data,item,loc);items=data&&item?messages(data,key,item,localDay()):{places:[],events:[]};pi=randomIndex(items.places.length,-1);ei=0;render();arm()};
  self.updateSettings=function(){
   var size=Number(o.settings.tickerSize)||6,alpha=(Number(o.settings.tickerOpacity)||85)/100;
   o.placeRow.style.minHeight=o.eventRow.style.minHeight=Math.max(32,Math.round(o.stage.clientHeight*size/100))+'px';
@@ -62,5 +59,5 @@ function CameraTicker(o){
  window.addEventListener('resize',self.updateSettings);
 }
 root.CameraTicker=CameraTicker;
-if(typeof module!=='undefined')module.exports={norm:norm,cityFor:cityFor,messages:messages};
+if(typeof module!=='undefined')module.exports={norm:norm,cityFor:cityFor,messages:messages,randomIndex:randomIndex};
 })(typeof window!=='undefined'?window:globalThis);
