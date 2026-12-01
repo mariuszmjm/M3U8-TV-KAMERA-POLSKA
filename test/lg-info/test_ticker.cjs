@@ -13,3 +13,8 @@ assert.equal(T.cityFor(ext,{name:'Test',group:'Miasta'},null),'pl-x');
 assert.equal(T.messages(ext,'pl-x',{name:'Test'},'2026-11-30').places.length,0);
 console.log('Dual ticker tests OK');
 const news=JSON.parse(JSON.stringify(d));news.events=[{city:'opole',title:'Aktualność',published:'2026-11-30',municipal:true,source:'Urząd miasta/gminy'},{city:'opole',title:'Stare',published:'2026-11-01',municipal:true},{city:'krakow',title:'Inne miasto',published:'2026-11-30',municipal:true},{city:'opole',title:'Nieoficjalne',published:'2026-11-30'}];assert.equal(T.messages(news,'opole',{name:'Opole'},'2026-12-01').events.length,1);for(let i=0;i<100;i++){assert.notEqual(T.randomIndex(3,1),1);assert.ok(T.randomIndex(3,-1)<3)};
+
+news.events.push({city:'opole',kind:'culture_event',title:'Jarmark',start:'2026-12-05',end:'2026-12-10',municipal:true},{city:'opole',kind:'culture_event',title:'Za późno',start:'2026-12-30',municipal:true},{city:'opole',kind:'culture_event',title:'Zakończony',start:'2026-11-25',end:'2026-11-30',municipal:true},{city:'opole',kind:'culture_news',title:'Zapowiedź koncertu',published:'2026-11-30',municipal:true});
+assert.deepEqual(T.messages(news,'opole',{name:'Opole'},'2026-12-01').events.map(e=>e.text),['05.12–10.12 – Jarmark']);
+assert.deepEqual(T.messages(news,'opole',{name:'Opole'},'2026-12-11').events,[]);
+assert.equal(T.messages(news,'opole',{name:'Opole'},'2026-11-30').events.length,2);
