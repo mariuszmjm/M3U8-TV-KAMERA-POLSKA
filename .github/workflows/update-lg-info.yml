@@ -25,6 +25,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - run: python3 test/lg-info/enrich_places.py
       - run: python3 test/lg-info/update_events.py --test
       - run: node --check test/lg-info/ticker.js
@@ -37,5 +40,17 @@ jobs:
           git add test/lg-info/data.json test/lg-info/wiki-cache.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update LG information pilot events"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            git fetch origin main
+            git reset --hard origin/main
+            python3 test/lg-info/update_events.py
+            git add test/lg-info/data.json test/lg-info/wiki-cache.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh LG information after concurrent repository update"
+          done
+          echo "Unable to publish after three attempts"
+          exit 1
