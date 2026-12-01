@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from enrich_places import expand,enrich,REG
+from enrich_places import expand,enrich,REG,norm
 HERE=Path(__file__).resolve().parent
 SOURCES={
 'opole':['https://www.opole.pl/rss-aktualnosci.xml'],
@@ -65,22 +65,40 @@ def local_news(key,urls,today):
         except Exception as e:print(key,type(e).__name__)
     unique={r['title']:r for r in out}
     return sorted(unique.values(),key=lambda x:x['published'],reverse=True)[:15]
+def catalog_sources(base):
+    result={k:list(v) for k,v in SOURCES.items() if k in base['cities']}
+    for filename,country in [('municipal-pl.json','PL'),('municipal-world.json',None)]:
+        path=HERE/filename
+        if not path.exists():continue
+        catalog=json.loads(path.read_text(encoding='utf-8'))
+        normalized={norm(k):v for k,v in catalog.items()}
+        for key,city in base['cities'].items():
+            cc=city.get('country','')
+            if (country and cc!=country) or (not country and cc=='PL'):continue
+            label=norm(city['name'] if country else cc+'|'+city['name'])
+            url=normalized.get(label)
+            if isinstance(url,str) and url.startswith('https://'):
+                result.setdefault(key,[])
+                if url not in result[key]:result[key].append(url)
+    return result
 def build():
     today=dt.datetime.now(ZoneInfo('Europe/Warsaw')).date()
     base=json.loads((HERE/'content.json').read_text(encoding='utf-8'))
     if REG.exists():expand(base,json.loads(REG.read_text(encoding='utf-8')))
     try:enrich(base)
     except Exception as e:print('Tourism:',type(e).__name__)
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        batches=list(pool.map(lambda p:local_news(p[0],p[1],today),[(k,v) for k,v in SOURCES.items() if k in base['cities']]))
+    sources=catalog_sources(base)
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        batches=list(pool.map(lambda p:local_news(p[0],p[1],today),sources.items()))
     base['events']=[r for batch in batches for r in batch]
     base['fetched']=dt.datetime.now(dt.timezone.utc).isoformat()
     path=HERE/'data.json';tmp=path.with_suffix('.tmp')
     tmp.write_text(json.dumps(base,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');tmp.replace(path)
-    print('Municipal news:',len(base['events']),'configured municipalities:',len(SOURCES))
+    print('Municipal news:',len(base['events']),'configured municipalities:',len(sources))
 def test():
     raw=b'<rss><channel><item><title>Test</title><link>https://www.opole.pl/news</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate></item><item><title>Other</title><link>https://example.com/news</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>'
     assert len(parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
     assert not parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,20))
+    assert 'opole' in catalog_sources({'cities':{'opole':{'name':'Opole','country':'PL'}}})
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
