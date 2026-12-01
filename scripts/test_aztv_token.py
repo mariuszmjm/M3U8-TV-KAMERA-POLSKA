@@ -1,5 +1,6 @@
 """Read-only AZTV diagnostic. No signature creation, refresh or playlist writes."""
-import csv, datetime as dt, html, json, re, sys, time
+import csv, datetime as dt, html, json, re, sys, time, socket, ssl
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
@@ -27,6 +28,16 @@ class Redirect(HTTPRedirectHandler):
         if not allowed(newurl):raise ValueError('redirect outside permitted hosts')
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 
+def network_reason(e):
+    reason=getattr(e,'reason',e)
+    if isinstance(reason,socket.gaierror):return 'dns'
+    if isinstance(reason,(TimeoutError,socket.timeout)):return 'timeout'
+    if isinstance(reason,ssl.SSLError):return 'tls'
+    if isinstance(reason,ConnectionRefusedError):return 'connection_refused'
+    if isinstance(reason,ConnectionResetError):return 'connection_reset'
+    if isinstance(reason,ValueError):return 'invalid_or_outside_scope'
+    return 'network_other'
+
 def read(url,origin=None,limit=LIMIT):
     if not allowed(url):return {'status':'URL poza zakresem','body':'','headers':{},'url':url}
     headers={'User-Agent':UA,'Accept':'*/*'}
@@ -38,7 +49,7 @@ def read(url,origin=None,limit=LIMIT):
     except HTTPError as e:
         return {'status':str(e.code),'body':'','headers':dict((k.lower(),v) for k,v in e.headers.items()),'url':e.geturl()}
     except Exception as e:
-        return {'status':type(e).__name__,'body':'','headers':{},'url':url}
+        return {'status':type(e).__name__,'body':'','headers':{},'url':url,'network_reason':network_reason(e)}
 
 def meta(url):
     p=urlsplit(url);q=parse_qs(p.query,keep_blank_values=True);low={k.lower():v for k,v in q.items()}
@@ -140,13 +151,32 @@ def published_hls(body,base):
     return candidates[:3]
 
 
+def classify(r, initial):
+    status=r['status']
+    if manifest_info(r['body'])[0]=='tak':return 'manifest_available'
+    if status in ('401','403'):
+        remaining=initial['seconds_remaining']
+        if isinstance(remaining,int) and remaining<0:return 'access_denied_expired_marker'
+        return 'access_denied_unconfirmed_reason'
+    if status in ('404','410'):return 'not_found_or_removed_unconfirmed'
+    if status=='429':return 'rate_limited'
+    if status.startswith('5') and len(status)==3:return 'server_error'
+    if status=='200':return 'http_200_not_hls'
+    return r.get('network_reason',status)
+
 def probe(row):
     group,name,url=row;initial=meta(url)
-    r=read(url,ORIGIN);final=meta(r['url'])
+    r=read(url,ORIGIN)
+    first_status=r['status'];first_reason=classify(r,initial);attempts=1
+    # Retry only potentially transient failures, never authorization or rate-limit denials.
+    if first_reason in ('dns','timeout','connection_reset','connection_refused','network_other','server_error'):
+        time.sleep(1)
+        r=read(url,ORIGIN);attempts=2
+    final=meta(r['url'])
     is_hls,variants,segments,child_params=manifest_info(r['body'])
     cors=r['headers'].get('access-control-allow-origin','')
     # Never print raw URLs, signed query values, body contents, or response headers containing credentials.
-    return {**media_probe(r),'group':group,'camera':name,'host':initial['host'],'final_host':final['host'],'query_params':initial['params'],'redirect_query_params':final['params'],'schash':initial['schash'],'conn_id':initial['conn_id'],'expiry_utc':initial['scendtime_utc'],'seconds_remaining':initial['seconds_remaining'],'http':r['status'],'hls':is_hls,'variants':variants,'segments':segments,'child_query_params':child_params,'cors':cors if cors in ('*',ORIGIN,'null') else ('other' if cors else ''),'cors_for_lg':cors in ('*',ORIGIN)}
+    return {**media_probe(r),'attempts':attempts,'first_http':first_status,'first_reason':first_reason,'reason':classify(r,initial),'recovered_on_retry':attempts==2 and manifest_info(r['body'])[0]=='tak','group':group,'camera':name,'host':initial['host'],'final_host':final['host'],'query_params':initial['params'],'redirect_query_params':final['params'],'schash':initial['schash'],'conn_id':initial['conn_id'],'expiry_utc':initial['scendtime_utc'],'seconds_remaining':initial['seconds_remaining'],'http':r['status'],'hls':is_hls,'variants':variants,'segments':segments,'child_query_params':child_params,'cors':cors if cors in ('*',ORIGIN,'null') else ('other' if cors else ''),'cors_for_lg':cors in ('*',ORIGIN)}
 
 class Sources(HTMLParser):
     def __init__(self):super().__init__(convert_charrefs=True);self.urls=[]
@@ -194,6 +224,13 @@ def run():
     with ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(probe,rows))
     official_status,pages=public_pages()
     write_csv(OUT/'kamery.csv',results);write_csv(OUT/'nasielsk-strony.csv',pages)
+    failed=[x for x in results if x['hls']!='tak' or not x['segment_sample_ok']]
+    write_csv(OUT/'niedostepne.csv',failed)
+    hosts=[]
+    for host in sorted({x['host'] for x in results}):
+        rr=[x for x in results if x['host']==host]
+        hosts.append({'host':host,'total':len(rr),'hls_ok':sum(x['hls']=='tak' for x in rr),'media_ok':sum(x['segment_sample_ok'] for x in rr),'failed_manifest':sum(x['hls']!='tak' for x in rr),'recovered':sum(x['recovered_on_retry'] for x in rr)})
+    write_csv(OUT/'cdn.csv',hosts)
     good=sum(x['hls']=='tak' for x in results)
     cors=sum(x['cors_for_lg'] for x in results if x['hls']=='tak')
     lines=['# Test AZTV – '+dt.datetime.now(dt.timezone.utc).isoformat(),'','Wpisy: %d; manifest HLS: %d; HLS z CORS dla GitHub Pages: %d.'%(len(results),good,cors),'','Strona urzędu Nasielsk HTTP: '+official_status,'','## Nasielsk','']
@@ -201,6 +238,15 @@ def run():
         if 'nasielsk' in x['camera'].lower():lines.append('- '+x['camera']+': HTTP '+x['http']+', HLS '+x['hls']+', parametry: '+(x['query_params'] or 'brak'))
     for x in pages:lines.append('- '+x['page'].rsplit('/',1)[-1]+': HTTP '+x['http']+', scendtime '+str(x['mentions_scendtime'])+', schash '+str(x['mentions_schash']))
     lines+=['','## Etap 2: segmenty','', 'Segmenty z rozpoznanym formatem: %d; segmenty z CORS: %d.'%(sum(x['segment_sample_ok'] for x in results),sum(x['segment_sample_ok'] and x['segment_cors'] for x in results)), 'Publiczne adresy bez podpisu: %d; poprawne manifesty: %d; poprawne probki segmentow: %d.'%(sum(x['public_unsigned_hls_candidates'] for x in pages),sum(x['public_unsigned_hls_ok'] for x in pages),sum(x['public_unsigned_media_ok'] for x in pages))]
+    lines+=['','## Etap 3: przyczyny niedostepnosci','']
+    for reason,n in sorted(Counter(x['reason'] for x in results if x['hls']!='tak').items()):
+        lines.append('- '+reason+': '+str(n))
+    lines+=['','## CDN','']
+    for h in hosts:
+        lines.append('- %s: HLS %d/%d; media %d; odzyskane po ponowieniu %d'%(h['host'],h['hls_ok'],h['total'],h['media_ok'],h['recovered']))
+    lines+=['','## Niedostepne wpisy','']
+    for x in failed:
+        lines.append('- '+x['camera']+' | '+x['host']+' | '+x['reason']+' | HTTP '+x['http']+' | segment '+x['segment_http'])
     lines+=['','## Wnioski i ograniczenia','','HTTP 200 i #EXTM3U potwierdzają dostępność manifestu, nie odtwarzanie segmentów. Brak CORS może wpływać na HLS.js; nie rozstrzyga działania Native. HTTP 401/403 nie dowodzi sam w sobie tokenizacji. Statyczny HTML nie ujawnia danych generowanych wyłącznie w JavaScript. Test pobiera maksymalnie 4096 bajtow wybranego segmentu i nie zapisuje obrazu. Nie potwierdza ciaglego odtwarzania ani zgodnosci z telewizorem. Nie modyfikuje parametrow autoryzacji ani playlisty.']
     (OUT/'podsumowanie.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print('\n'.join(lines))
@@ -215,6 +261,11 @@ def test():
     assert child_uris('#EXTM3U\n#EXTINF:4,\na.ts\n')[1]==['a.ts']
     assert published_hls('https://cdn01.aztv.pl/a.m3u8',OFFICIAL)==['https://cdn01.aztv.pl/a.m3u8']
     assert not published_hls('https://cdn01.aztv.pl/a.m3u8?schash=x',OFFICIAL)
+    assert network_reason(URLError(socket.gaierror(-2,'test')))=='dns'
+    assert network_reason(URLError(TimeoutError()))=='timeout'
+    assert classify({'status':'403','body':''},{'seconds_remaining':-1})=='access_denied_expired_marker'
+    assert classify({'status':'404','body':''},{'seconds_remaining':''})=='not_found_or_removed_unconfirmed'
+    assert classify({'status':'200','body':'<html>'},{'seconds_remaining':''})=='http_200_not_hls'
     print('AZTV parser tests OK')
 
 if __name__=='__main__':test() if '--test' in sys.argv else run()
