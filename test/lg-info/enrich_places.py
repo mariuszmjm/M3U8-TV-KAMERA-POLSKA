@@ -31,7 +31,7 @@ def candidate(c):
     # A title with local qualifier is tried as written, not guessed by dropping the qualifier.
     return c['name'].replace(' – ',' – ').strip()
 def request(titles):
-    params=dict(action='query',format='json',formatversion=2,redirects=1,prop='extracts|coordinates|pageprops|info',inprop='url',exintro=1,explaintext=1,exlimit=20,exchars=450,colimit=50,ppprop='disambiguation',maxlag=5,titles='|'.join(titles))
+    params=dict(action='query',format='json',formatversion=2,redirects=1,prop='extracts|coordinates|pageprops|info',inprop='url',exintro=1,explaintext=1,exlimit=20,exchars=1200,colimit=50,ppprop='disambiguation',maxlag=5,titles='|'.join(titles))
     req=urllib.request.Request('https://pl.wikipedia.org/w/api.php?'+urllib.parse.urlencode(params),headers={'User-Agent':UA,'Accept':'application/json'})
     with urllib.request.urlopen(req,timeout=12) as r:
         raw=r.read(2_000_001)
@@ -57,16 +57,29 @@ def fact(page,c):
     url=page.get('fullurl','')
     if not url.startswith('https://pl.wikipedia.org/'):return None
     return dict(text=txt,source='Wikipedia • CC BY-SA',url=url,license='https://creativecommons.org/licenses/by-sa/4.0/',title=page.get('title',''))
+def facts_from_page(page,c):
+    first=fact(page,c)
+    if not first:return []
+    text=' '.join((page.get('extract') or '').split())
+    sentences=re.split(r'(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])',text)
+    out=[]
+    for sentence in sentences:
+        if not 65<=len(sentence)<=300:continue
+        if not re.search(r'zabyt|zamek|pałac|muze|history|histori|kośció|katedr|park|turyst|uzdrow|szlak|rynek|założ|powsta|UNESCO|architektur|festiwal|twierdz|most|wież|klasztor|ratusz|atrakc',sentence,re.I):continue
+        row=dict(first,text=sentence)
+        if row not in out:out.append(row)
+    return out[:6] or [first]
 def enrich(base,limit=60):
     cache=json.loads(CACHE.read_text(encoding='utf-8')) if CACHE.exists() else {}
     now=int(time.time())
     def cachekey(c):return '|'.join([c.get('country',''),norm(c['name']),str(round(c['lat'],3)),str(round(c['lon'],3))])
     todo=[]
     for k,c in base['cities'].items():
-        if c.get('facts') or 'lat' not in c:continue
+        if 'lat' not in c:continue
         ck=cachekey(c);entry=cache.get(ck,{})
-        if entry.get('fact'):c['facts']=[entry['fact']]
-        if now-entry.get('at',0)>(90 if entry.get('fact') else 30)*86400:todo.append((k,c,ck))
+        oldfacts=entry.get('facts') or ([entry['fact']] if entry.get('fact') else [])
+        c['facts']=c.get('facts',[])+[x for x in oldfacts if x not in c.get('facts',[])]
+        if entry.get('version')!=2 or now-entry.get('at',0)>(90 if oldfacts else 30)*86400:todo.append((k,c,ck))
     todo.sort(key=lambda x:cache.get(x[2],{}).get('at',0))
     done=0
     for i in range(0,min(limit,len(todo)),20):
@@ -75,10 +88,11 @@ def enrich(base,limit=60):
         except Exception as e:
             print('Wikipedia unavailable:',str(e)[:160]);break
         for k,c,ck in batch:
-            f=fact(pages.get(candidate(c),{}),c)
+            facts=facts_from_page(pages.get(candidate(c),{}),c)
             old=cache.get(ck,{})
-            cache[ck]={'at':now,'fact':f or old.get('fact')}
-            if cache[ck]['fact']:c['facts']=[cache[ck]['fact']]
+            kept=facts or old.get('facts') or ([old['fact']] if old.get('fact') else [])
+            cache[ck]={'at':now,'version':2,'facts':kept}
+            c['facts']=c.get('facts',[])+[x for x in kept if x not in c.get('facts',[])]
             done+=1
         time.sleep(1)
     tmp=CACHE.with_suffix('.tmp');tmp.write_text(json.dumps(cache,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');tmp.replace(CACHE)
