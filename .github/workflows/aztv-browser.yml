@@ -1,0 +1,36 @@
+name: AZTV 4E - public browser observation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/aztv-browser.yml'
+permissions:
+  contents: read
+concurrency:
+  group: aztv-browser
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/aztv_monitor.py test
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/aztv_monitor.py browser
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f aztv-monitor/summary.md ]; then
+            cat aztv-monitor/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AZTV-browser
+          path: aztv-monitor/
+          retention-days: 7
