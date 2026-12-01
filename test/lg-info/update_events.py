@@ -1,5 +1,5 @@
 """Municipal-only local news, with conservative source and date checks."""
-import datetime as dt, json, re, sys, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import datetime as dt, json, re, sys, html, collections, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
@@ -27,10 +27,142 @@ def fetch(url,origin):
         if len(raw)>2_000_000:raise ValueError('too large')
         return raw
 class FeedLinks(HTMLParser):
-    def __init__(self):super().__init__();self.links=[]
+    def __init__(self):super().__init__();self.links=[];self.sections=[];self.ld=[];self.in_ld=False
     def handle_starttag(self,tag,attrs):
         a=dict(attrs)
         if tag=='link' and a.get('type') in ('application/rss+xml','application/atom+xml') and a.get('href'):self.links.append(a['href'])
+        if tag=='a' and a.get('href'):
+            p=urllib.parse.urlsplit(a['href']).path.rstrip('/')
+            if re.search(r'/(aktualnosci|aktualności|wydarzenia|wiadomosci|wiadomości|news|events|actualites|aktuelles|nachrichten|noticias|novinky|aktuality|kalendarz)(?:\.html)?
+def parse_date(s):
+    try:return dt.datetime.fromisoformat(s.replace('Z','+00:00')).date()
+    except (ValueError,TypeError):
+        try:return parsedate_to_datetime(s).date()
+        except (ValueError,TypeError,OverflowError):return None
+def parse_feed(raw,key,origin,today):
+    root=ET.fromstring(raw);out=[]
+    for item in root.iter():
+        if item.tag.split('}')[-1] not in ('item','entry'):continue
+        fields={x.tag.split('}')[-1]:x for x in item}
+        def val(*names):
+            for n in names:
+                if n in fields:return ''.join(fields[n].itertext()).strip()
+            return ''
+        title=' '.join(val('title').split())[:220]
+        link=val('link')
+        if not link and 'link' in fields:link=fields['link'].get('href','')
+        link=urllib.parse.urljoin(origin,link) if link else ''
+        date=parse_date(val('pubDate','published','updated','date'))
+        if not title or not date or not link.startswith('https://') or not same(link,origin) or not today-dt.timedelta(days=7)<=date<=today:continue
+        out.append(dict(city=key,title=title,published=date.isoformat(),kind='local_news',source='Urząd miasta/gminy',url=link,municipal=True))
+    return out
+def local_news(key,urls,today):
+    out=[];errors=[];checked=0;methods=set()
+    for origin in urls:
+        queue=[origin];seen=set()
+        while queue and len(seen)<6:
+            u=queue.pop(0)
+            if u in seen or not same(u,origin):continue
+            seen.add(u)
+            try:
+                raw=fetch(u,origin);checked+=1
+                try:
+                    root=ET.fromstring(raw)
+                    if root.tag.split('}')[-1] in ('rss','feed','RDF'):
+                        rows=parse_feed(raw,key,origin,today);out.extend(rows)
+                        if rows:methods.add('RSS')
+                        continue
+                except ET.ParseError:pass
+                parser=FeedLinks();parser.feed(raw.decode('utf-8','replace'))
+                rows=structured_news(parser,key,u,today);out.extend(rows)
+                if rows:methods.add('HTML JSON-LD')
+                for href in parser.links[:3]+parser.sections[:3]:
+                    target=urllib.parse.urljoin(u,href)
+                    if target.startswith('https://') and same(target,origin) and target not in seen and target not in queue:queue.append(target)
+            except Exception as e:errors.append(type(e).__name__+': '+str(e)[:100])
+    unique={r['title']:r for r in out}
+    limit=35 if key in ('pl-gdansk','warszawa','krakow','pl-wroclaw','pl-poznan','pl-lodz') else 15
+    rows=sorted(unique.values(),key=lambda x:x['published'],reverse=True)[:limit]
+    return rows,dict(checked=checked,methods=sorted(methods),errors=errors[:8],sources=urls,events=len(rows))
+def catalog_sources(base):
+    result={k:list(v) for k,v in SOURCES.items() if k in base['cities']}
+    for filename,country in [('municipal-pl.json','PL'),('municipal-world.json',None)]:
+        path=HERE/filename
+        if not path.exists():continue
+        catalog=json.loads(path.read_text(encoding='utf-8'))
+        normalized={norm(k):v for k,v in catalog.items()}
+        for key,city in base['cities'].items():
+            cc=city.get('country','')
+            if (country and cc!=country) or (not country and cc=='PL'):continue
+            label=norm(city['name'] if country else cc+'|'+city['name'])
+            url=normalized.get(label)
+            if isinstance(url,str) and url.startswith('https://'):
+                result.setdefault(key,[])
+                if url not in result[key]:result[key].append(url)
+    return result
+def build():
+    today=dt.datetime.now(ZoneInfo('Europe/Warsaw')).date()
+    base=json.loads((HERE/'content.json').read_text(encoding='utf-8'))
+    if REG.exists():expand(base,json.loads(REG.read_text(encoding='utf-8')))
+    try:enrich(base)
+    except Exception as e:print('Tourism:',type(e).__name__)
+    sources=catalog_sources(base)
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        batches=list(pool.map(lambda p:local_news(p[0],p[1],today),sources.items()))
+    base['events']=[r for rows,diag in batches for r in rows]
+    diagnostics=dict(zip(sources,(diag for rows,diag in batches)))
+    counts=collections.Counter(base.get('cameras',{}).values())
+    audit=[]
+    for key,c in base['cities'].items():
+        if not counts[key]:continue
+        d=diagnostics.get(key,dict(checked=0,methods=[],errors=[],sources=[],events=0))
+        audit.append(dict(city=key,name=c['name'],country=c['country'],cameras=counts[key],status='ok' if d['events'] else 'no_source' if not d['sources'] else 'no_recent_items' if d['checked'] else 'unreachable',**d))
+    base['municipalAudit']=audit
+    print('Coverage:',sum(x['status']=='ok' for x in audit),'/',len(audit),'localities;',sum(x['cameras'] for x in audit if x['status']=='ok'),'/',sum(x['cameras'] for x in audit),'cameras')
+    print('Status:',dict(collections.Counter(x['status'] for x in audit)))
+    base['fetched']=dt.datetime.now(dt.timezone.utc).isoformat()
+    path=HERE/'data.json';tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(base,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');tmp.replace(path)
+    print('Municipal news:',len(base['events']),'configured municipalities:',len(sources))
+def test():
+    raw=b'<rss><channel><item><title>Test</title><link>https://www.opole.pl/news</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate></item><item><title>Other</title><link>https://example.com/news</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>'
+    assert len(parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
+    assert not parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,20))
+    assert 'opole' in catalog_sources({'cities':{'opole':{'name':'Opole','country':'PL'}}})
+    assert len(catalog_sources({'cities':{'pl-gdansk':{'name':'Gdańsk','country':'PL'}}})['pl-gdansk'])>=4
+    p=FeedLinks();p.feed('<script type="application/ld+json">{"@type":"NewsArticle","headline":"Test HTML","url":"https://opole.pl/a","datePublished":"2026-11-30"}</script><a href="/aktualnosci">News</a>')
+    assert len(structured_news(p,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
+    assert p.sections==['/aktualnosci']
+    print('Municipal feed tests OK')
+if __name__=='__main__':test() if '--test' in sys.argv else build()
+,p,re.I):self.sections.append(a['href'])
+        if tag=='script' and a.get('type')=='application/ld+json':self.in_ld=True;self.ld.append('')
+    def handle_data(self,data):
+        if self.in_ld:self.ld[-1]+=data
+    def handle_endtag(self,tag):
+        if tag=='script':self.in_ld=False
+def structured_news(parser,key,origin,today):
+    out=[]
+    def walk(x):
+        if isinstance(x,list):
+            for y in x:walk(y)
+        elif isinstance(x,dict):
+            types=x.get('@type',[])
+            if isinstance(types,str):types=[types]
+            if any(t in ('NewsArticle','Article','BlogPosting','ReportageNewsArticle') for t in types):
+                title=' '.join(html.unescape(str(x.get('headline') or x.get('name') or '')).split())[:220]
+                link=x.get('url') or x.get('mainEntityOfPage') or ''
+                if isinstance(link,dict):link=link.get('@id','')
+                link=urllib.parse.urljoin(origin,link) if isinstance(link,str) and link else ''
+                published=parse_date(str(x.get('datePublished','')))
+                if title and link and same(link,origin) and link.startswith('https://') and published and today-dt.timedelta(days=7)<=published<=today:
+                    out.append(dict(city=key,title=title,published=published.isoformat(),kind='local_news',source='Urząd miasta/gminy',url=link,municipal=True))
+            for y in x.values():
+                if isinstance(y,(dict,list)):walk(y)
+    for raw in parser.ld:
+        try:walk(json.loads(raw))
+        except (ValueError,TypeError,RecursionError):continue
+    return out
 def parse_date(s):
     try:return dt.datetime.fromisoformat(s.replace('Z','+00:00')).date()
     except (ValueError,TypeError):
