@@ -26,7 +26,9 @@ function messages(data,key,item,today){
  var special=(c.objects||[]).filter(function(o){return o.match.some(function(m){return n.indexOf(norm(m))>=0})});
  (c.objects||[]).concat(c.facts||[]).forEach(function(f){if(f.text&&f.source!=='Opis kamery'&&!places.some(function(p){return p.text===f.text}))places.push({text:f.text,source:f.source})});
  var next=new Date(today+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+14);var limit=isNaN(next.getTime())?today:next.toISOString().slice(0,10);
- (data.events||[]).filter(function(e){if(e.city!==key||e.municipal!==true||!e.published)return false;var day=new Date(today+'T12:00:00Z');day.setUTCDate(day.getUTCDate()-7);return e.published>=day.toISOString().slice(0,10)&&e.published<=today}).sort(function(a,b){return b.published.localeCompare(a.published)}).forEach(function(e){events.push({text:dateLabel(e.published)+' – '+e.title,source:e.source})});
+ var eligible=(data.events||[]).filter(function(e){if(e.city!==key||e.municipal!==true)return false;if(e.kind==='culture_event')return e.start&&e.start<=limit&&(e.end||e.start)>=today;var day=new Date(today+'T12:00:00Z');day.setUTCDate(day.getUTCDate()-7);return e.published&&e.published>=day.toISOString().slice(0,10)&&e.published<=today});
+ var cultural=eligible.filter(function(e){return e.kind==='culture_event'}), announcements=eligible.filter(function(e){return e.kind==='culture_news'});
+ (cultural.length?cultural:announcements.length?announcements:eligible).forEach(function(e){var label=e.kind==='culture_event'?dateLabel(e.start)+(e.end&&e.end!==e.start?'–'+dateLabel(e.end):''):dateLabel(e.published);events.push({text:label+' – '+e.title,source:e.source})});
  return {places:places,events:events};
 }
 function randomIndex(n,previous){if(n<2)return 0;var r=Math.floor(Math.random()*(n-(previous>=0?1:0)));return previous>=0&&r>=previous?r+1:r}
