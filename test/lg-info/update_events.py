@@ -1,5 +1,5 @@
 """Municipal-only local news, with conservative source and date checks."""
-import datetime as dt, json, re, sys, html, collections, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import datetime as dt, json, re, sys, html, collections, math, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
@@ -25,6 +25,8 @@ SOURCES={
 'zakopane':['https://www.zakopane.pl/strefa-miejska/aktualnosci'],
 }
 FALLBACKS={
+    "pl-serock": {"https://www.kultura.serock.pl/537%2Ckalendarz-imprez":"Centrum Kultury i Czytelnictwa w Serocku","https://www.kultura.serock.pl/":"Centrum Kultury i Czytelnictwa w Serocku"},
+    "pl-lowicz": {"https://lok.art.pl/":"Łowicki Ośrodek Kultury","https://lowiczon.pl/kalendarz/":"Łowicz ON"},
     "warszawa": {
         "https://warszawainformator.pl/": "Warszawa Informator",
         "https://warszawa.in/": "Warszawa.IN",
@@ -42,6 +44,7 @@ FALLBACKS={
     }
 }
 
+AREA_SOURCES={'pl-jeruzal': {'https://www.kulturalnemrozy.pl/':'Gmina Mrozy','https://mrozy.pl/':'Gmina Mrozy'}}
 CULTURE=re.compile(r'koncert|festiwal|jarmark|wystaw|spektakl|teatr|kino|piknik|warsztat|spotkanie autorsk|mikołaj|sylwestr|kolęd|dożyn|jubileusz|uroczysto|święt|obchod|wernisa|recital|musical|concert|festival|exhibition|theatre|market|christmas|konzert|ausstellung|weihnacht|concierto|exposición|výstav|vánoč',re.I)
 EXCLUDE=re.compile(r'wypadek|zabój|kradzie|policja zatrzyma|areszt|oszustw|reklama|artykuł sponsorowan|promocja cenowa|pożar|tragicz|przetarg|nabór ofert|utrudnienia drogowe',re.I)
 def priority(row):
@@ -57,7 +60,10 @@ def event_row(x,key,origin,today):
     if not title or EXCLUDE.search(title) or not start or not end or end<start or end<today or start>today+dt.timedelta(days=14):return None
     if 'cancelled' in status or 'postponed' in status or 'rescheduled' in status:return None
     if not link.startswith('https://') or not same(link,origin):return None
-    return dict(city=key,title=title,start=start.isoformat(),end=end.isoformat(),kind='culture_event',source=urllib.parse.urlsplit(origin).hostname,municipal=True,url=link)
+    location=x.get('location') or {}
+    address=location.get('address',{}) if isinstance(location,dict) else {}
+    locality=address.get('addressLocality','') if isinstance(address,dict) else ''
+    return dict(city=key,title=title,start=start.isoformat(),end=end.isoformat(),kind='culture_event',source=urllib.parse.urlsplit(origin).hostname,municipal=True,url=link,venue_city=str(locality or ''))
 
 def same(a,b):
     return (urllib.parse.urlsplit(a).hostname or '').removeprefix('www.')==(urllib.parse.urlsplit(b).hostname or '').removeprefix('www.')
@@ -209,6 +215,17 @@ def scan_news(key,urls,today):
     return rows,dict(checked=checked,methods=sorted(methods),errors=errors[:8],sources=urls,events=len(rows),successful=list(dict.fromkeys(successful)))
 def local_news(key,urls,today):
     rows,diag=scan_news(key,urls,today)
+    if not any(r.get('kind')=='culture_event' for r in rows) and key in AREA_SOURCES:
+        area=AREA_SOURCES[key]
+        extra,other=scan_news(key,list(area),today)
+        extra=[r for r in extra if r.get('kind') in ('culture_event','culture_news')]
+        for r in extra:
+            label=r.get('venue_city') or next((v for u,v in area.items() if same(u,r['url'])),'Okolica')
+            r['title']=label+' – '+r['title'];r['area_scope']=True
+        rows.extend(extra)
+        diag['events']=len(rows);diag['checked']+=other['checked'];diag['fallback_sources']=list(area)
+        diag['methods']=sorted(set(diag['methods']+other['methods']))
+        diag['errors']=(diag['errors']+other['errors'])[:8]
     if any(r.get('kind')=='culture_event' for r in rows) or key not in FALLBACKS:return rows,diag
     alternatives=FALLBACKS[key]
     extra,other=scan_news(key,list(alternatives),today)
@@ -225,6 +242,32 @@ def local_news(key,urls,today):
     result=sorted(merged.values(),key=priority)[:35 if key=='warszawa' else 15]
     diag['events']=len(result)
     return result,diag
+def distance(a,b):
+    lat1,lat2=map(math.radians,(a['lat'],b['lat']))
+    dl=math.radians(b['lon']-a['lon'])
+    h=math.sin((lat2-lat1)/2)**2+math.cos(lat1)*math.cos(lat2)*math.sin(dl/2)**2
+    return 6371*2*math.asin(min(1,math.sqrt(h)))
+def nearby_events(base,today):
+    # Only borrow genuinely dated cultural events from a locality with known coordinates.
+    cities=base['cities']; own=collections.defaultdict(list)
+    for row in base['events']:
+        if row.get('kind')=='culture_event' and not row.get('area_scope') and not row.get('nearby'):
+            c=cities.get(row['city'],{})
+            if row.get('venue_city') and norm(row['venue_city'])==norm(c.get('name','')):
+                own[row['city']].append(row)
+    for key,c in cities.items():
+        if key in own or 'lat' not in c or 'lon' not in c:continue
+        if key in ('warszawa','krakow','pl-gdansk','pl-wroclaw','pl-poznan','pl-lodz'):continue
+        candidates=[]
+        for other,rows in own.items():
+            dest=cities[other]
+            if c.get('country')!=dest.get('country') or 'lat' not in dest or 'lon' not in dest:continue
+            km=distance(c,dest)
+            if km<=30:candidates.append((km,other,rows))
+        close=[x for x in candidates if x[0]<=15] or candidates
+        for km,other,rows in sorted(close)[:3]:
+            for row in rows[:5]:
+                base['events'].append(dict(row,city=key,nearby=True,distance_km=round(km,1),title=cities[other]['name']+' (ok. '+str(round(km))+' km) – '+row['title']))
 def catalog_sources(base):
     result={k:list(v) for k,v in SOURCES.items() if k in base['cities']}
     for filename,country in [('municipal-pl.json','PL'),('municipal-world.json',None)]:
@@ -240,7 +283,7 @@ def catalog_sources(base):
             if isinstance(url,str) and url.startswith('https://'):
                 result.setdefault(key,[])
                 if url not in result[key]:result[key].append(url)
-    for key in FALLBACKS:
+    for key in set(FALLBACKS)|set(AREA_SOURCES):
         if key in base['cities']:result.setdefault(key,[])
     return result
 def build():
@@ -270,14 +313,17 @@ def build():
         if not any(same(row.get('url',''),u) for u in sources[k]+list(FALLBACKS.get(k,{}))):continue
         if diagnostics[k]['events'] or (k,row.get('title')) in current:continue
         base['events'].append(row);current.add((k,row.get('title')))
+    nearby_events(base,today)
     retained=collections.Counter(x['city'] for x in base['events'])
-    for k,d in diagnostics.items():d['retained']=max(0,retained[k]-d['events'])
+    nearby_counts=collections.Counter(x['city'] for x in base['events'] if x.get('nearby'))
+    for k,d in diagnostics.items():d['retained']=max(0,retained[k]-d['events']-nearby_counts[k])
     counts=collections.Counter(base.get('cameras',{}).values())
     audit=[]
     for key,c in base['cities'].items():
         if not counts[key]:continue
         d=diagnostics.get(key,dict(checked=0,methods=[],errors=[],sources=[],events=0))
-        audit.append(dict(city=key,name=c['name'],country=c['country'],cameras=counts[key],status='ok' if d['events'] else 'cached' if d.get('retained') else 'no_source' if not (d['sources'] or d.get('fallback_sources')) else 'no_recent_items' if d['checked'] else 'unreachable',**d))
+        d['nearby_events']=nearby_counts[key]
+        audit.append(dict(city=key,name=c['name'],country=c['country'],cameras=counts[key],status='ok' if d['events'] else 'nearby' if d.get('nearby_events') else 'cached' if d.get('retained') else 'no_source' if not (d['sources'] or d.get('fallback_sources')) else 'no_recent_items' if d['checked'] else 'unreachable',**d))
     base['municipalAudit']=audit
     print('Coverage:',sum(x['status']=='ok' for x in audit),'/',len(audit),'localities;',sum(x['cameras'] for x in audit if x['status']=='ok'),'/',sum(x['cameras'] for x in audit),'cameras')
     print('Status:',dict(collections.Counter(x['status'] for x in audit)))
@@ -304,5 +350,9 @@ def test():
     ev=structured_news(sample,'opole','https://opole.pl/',dt.date(2026,12,1))
     assert len(ev)==1 and ev[0]['start']=='2026-12-07' and priority(ev[0])==0
     assert not structured_news(sample,'opole','https://opole.pl/',dt.date(2026,12,20))
+    assert 10<distance({'lat':52,'lon':21},{'lat':52.1,'lon':21})<12
+    fixture={'cities':{'a':{'name':'A','country':'PL','lat':52,'lon':21},'b':{'name':'B','country':'PL','lat':52.1,'lon':21}},'events':[dict(city='b',title='Koncert',kind='culture_event',venue_city='B',start='2026-12-07')]}
+    nearby_events(fixture,dt.date(2026,12,1))
+    assert len(fixture['events'])==2 and fixture['events'][1]['nearby'] and fixture['events'][1]['city']=='a'
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
