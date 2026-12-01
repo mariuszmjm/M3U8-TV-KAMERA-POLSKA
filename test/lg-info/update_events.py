@@ -8,8 +8,13 @@ from zoneinfo import ZoneInfo
 from enrich_places import expand,enrich,REG,norm
 HERE=Path(__file__).resolve().parent
 SOURCES={
-'warszawa':['https://um.warszawa.pl/aktualnosci','https://kultura.um.warszawa.pl/','https://warszawa19115.pl/-/ciekawe-wydarzenia-kulturalne-sportowe-pikniki'],
-'pl-malbork':['https://urzad.malbork.pl/rss/aktualnosci_pl.xml?all=true','https://urzad.malbork.pl/aktualnosci/','https://urzad.malbork.pl/kalendarz-wydarzen/'],
+'pl-plock':['https://nowy.plock.eu/'],
+'pl-szczecin':['https://wiadomosci.szczecin.eu/'],
+'pl-kolobrzeg':['https://www.i-kolobrzeg.pl/aktualnosci-lista.html'],
+'pl-rzeszow':['https://erzeszow.pl/'],
+'pl-sopot':['https://new.miasto.sopot.pl/'],
+'warszawa':['https://go2warsaw.pl/co-gdzie-kiedy/','https://um.warszawa.pl/aktualnosci','https://kultura.um.warszawa.pl/','https://warszawa19115.pl/-/ciekawe-wydarzenia-kulturalne-sportowe-pikniki'],
+'pl-malbork':['https://urzad.malbork.pl/','https://urzad.malbork.pl/rss/aktualnosci_pl.xml?all=true','https://urzad.malbork.pl/aktualnosci/','https://urzad.malbork.pl/kalendarz-wydarzen/'],
 'pl-gniew':['https://www.gniew.pl/446,aktualnosci'],
 'pl-gdansk':['https://www.gdansk.pl/subpages/rss/'+x+'_rss.xml' for x in ('wiadomosci','komunikaty','kultura','sport')],
 'opole':['https://www.opole.pl/rss-aktualnosci.xml'],
@@ -26,8 +31,8 @@ def fetch(url,origin):
     req=urllib.request.Request(url,headers={'User-Agent':'LG-local-info/4.0','Accept':'application/rss+xml, application/atom+xml, text/html, */*'})
     with urllib.request.urlopen(req,timeout=10) as r:
         if not same(r.geturl(),origin):raise ValueError('redirect outside source')
-        raw=r.read(2_000_001)
-        if len(raw)>2_000_000:raise ValueError('too large')
+        raw=r.read(8_000_001)
+        if len(raw)>8_000_000:raise ValueError('too large')
         return raw
 class FeedLinks(HTMLParser):
     def __init__(self):super().__init__();self.links=[];self.sections=[];self.ld=[];self.in_ld=False
@@ -82,7 +87,7 @@ class DatedCards(HTMLParser):
         if not self.cards:return
         c=self.cards[-1];t=' '.join(data.split())
         if self.capture and t:c['title']=(c['title']+' '+t).strip()
-        if re.fullmatch(r'\d{4}[.\/-]\d{2}[.\/-]\d{2}|\d{2}\s*[.\/-]\s*\d{2}\s*[.\/-]\s*\d{4}',t):c['date']=t
+        if len(t)<=40 and parse_date(t):c['date']=t
     def handle_endtag(self,tag):
         if tag not in self.stack:return
         i=len(self.stack)-1-self.stack[::-1].index(tag)
@@ -101,6 +106,12 @@ def dated_news(raw,key,origin,today):
     return out
 def parse_date(s):
     s=s.strip()
+    months={'stycznia':1,'lutego':2,'marca':3,'kwietnia':4,'maja':5,'czerwca':6,'lipca':7,'sierpnia':8,'września':9,'października':10,'listopada':11,'grudnia':12}
+    m=re.fullmatch(r'(\d{1,2})\s+([a-ząćęłńóśźż]+)\s+(\d{4})(?:\s*r\.?)?',s.lower())
+    if m and m[2] in months:
+        try:return dt.date(int(m[3]),months[m[2]],int(m[1]))
+        except ValueError:return None
+    s=re.sub(r'\s*([./-])\s*',r'\1',s)
     for fmt in ('%Y.%m.%d','%d.%m.%Y','%d-%m-%Y','%Y/%m/%d'):
         try:return dt.datetime.strptime(re.sub(r'\s+','',s),fmt).date()
         except ValueError:pass
@@ -126,7 +137,7 @@ def parse_feed(raw,key,origin,today):
         out.append(dict(city=key,title=title,published=date.isoformat(),kind='local_news',source='Urząd miasta/gminy',url=link,municipal=True))
     return out
 def local_news(key,urls,today):
-    out=[];errors=[];checked=0;methods=set()
+    out=[];errors=[];checked=0;methods=set();successful=[]
     for origin in urls:
         queue=[origin];seen=set()
         while queue and len(seen)<6:
@@ -139,14 +150,14 @@ def local_news(key,urls,today):
                     root=ET.fromstring(raw)
                     if root.tag.split('}')[-1] in ('rss','feed','RDF'):
                         rows=parse_feed(raw,key,origin,today);out.extend(rows)
-                        if rows:methods.add('RSS')
+                        if rows:methods.add('RSS');successful.append(u)
                         continue
                 except ET.ParseError:pass
                 parser=FeedLinks();parser.feed(raw.decode('utf-8','replace'))
                 rows=structured_news(parser,key,u,today);out.extend(rows)
                 cards=dated_news(raw,key,u,today);out.extend(cards)
-                if cards:methods.add('HTML dated cards')
-                if rows:methods.add('HTML JSON-LD')
+                if cards:methods.add('HTML dated cards');successful.append(u)
+                if rows:methods.add('HTML JSON-LD');successful.append(u)
                 for href in parser.links[:3]+parser.sections[:3]:
                     target=urllib.parse.urljoin(u,href)
                     if target.startswith('https://') and same(target,origin) and target not in seen and target not in queue:queue.append(target)
@@ -154,7 +165,7 @@ def local_news(key,urls,today):
     unique={r['title']:r for r in out}
     limit=35 if key in ('pl-gdansk','warszawa','krakow','pl-wroclaw','pl-poznan','pl-lodz') else 15
     rows=sorted(unique.values(),key=lambda x:x['published'],reverse=True)[:limit]
-    return rows,dict(checked=checked,methods=sorted(methods),errors=errors[:8],sources=urls,events=len(rows))
+    return rows,dict(checked=checked,methods=sorted(methods),errors=errors[:8],sources=urls,events=len(rows),successful=list(dict.fromkeys(successful)))
 def catalog_sources(base):
     result={k:list(v) for k,v in SOURCES.items() if k in base['cities']}
     for filename,country in [('municipal-pl.json','PL'),('municipal-world.json',None)]:
@@ -178,16 +189,34 @@ def build():
     try:enrich(base)
     except Exception as e:print('Tourism:',type(e).__name__)
     sources=catalog_sources(base)
+    oldpath=HERE/'data.json'
+    try:old=json.loads(oldpath.read_text(encoding='utf-8'))
+    except (OSError,ValueError):old={}
+    for entry in old.get('municipalAudit',[]):
+        k=entry.get('city')
+        if k not in sources:continue
+        known=[u for u in entry.get('successful',[]) if isinstance(u,str) and u.startswith('https://') and any(same(u,v) for v in sources[k])]
+        sources[k]=list(dict.fromkeys(known[:3]+sources[k]))
     with ThreadPoolExecutor(max_workers=12) as pool:
         batches=list(pool.map(lambda p:local_news(p[0],p[1],today),sources.items()))
     base['events']=[r for rows,diag in batches for r in rows]
     diagnostics=dict(zip(sources,(diag for rows,diag in batches)))
+    # Retain only still-current official items when a known source temporarily fails.
+    current={(x['city'],x['title']) for x in base['events']}
+    for row in old.get('events',[]):
+        k=row.get('city');day=parse_date(row.get('published',''))
+        if k not in sources or not row.get('municipal') or not day or not today-dt.timedelta(days=7)<=day<=today:continue
+        if not any(same(row.get('url',''),u) for u in sources[k]):continue
+        if diagnostics[k]['events'] or (k,row.get('title')) in current:continue
+        base['events'].append(row);current.add((k,row.get('title')))
+    retained=collections.Counter(x['city'] for x in base['events'])
+    for k,d in diagnostics.items():d['retained']=max(0,retained[k]-d['events'])
     counts=collections.Counter(base.get('cameras',{}).values())
     audit=[]
     for key,c in base['cities'].items():
         if not counts[key]:continue
         d=diagnostics.get(key,dict(checked=0,methods=[],errors=[],sources=[],events=0))
-        audit.append(dict(city=key,name=c['name'],country=c['country'],cameras=counts[key],status='ok' if d['events'] else 'no_source' if not d['sources'] else 'no_recent_items' if d['checked'] else 'unreachable',**d))
+        audit.append(dict(city=key,name=c['name'],country=c['country'],cameras=counts[key],status='ok' if d['events'] else 'cached' if d.get('retained') else 'no_source' if not d['sources'] else 'no_recent_items' if d['checked'] else 'unreachable',**d))
     base['municipalAudit']=audit
     print('Coverage:',sum(x['status']=='ok' for x in audit),'/',len(audit),'localities;',sum(x['cameras'] for x in audit if x['status']=='ok'),'/',sum(x['cameras'] for x in audit),'cameras')
     print('Status:',dict(collections.Counter(x['status'] for x in audit)))
@@ -206,5 +235,7 @@ def test():
     assert p.sections==['/aktualnosci']
     sample=b'<article><h2><a href="/news">Local headline</a></h2><time datetime="2026-11-30">30.11.2026</time></article>'
     assert len(dated_news(sample,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
+    assert parse_date('27 listopada 2026')==dt.date(2026,11,27)
+    assert parse_date('26 / 11 / 2026')==dt.date(2026,11,26)
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
