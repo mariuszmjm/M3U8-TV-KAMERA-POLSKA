@@ -24,6 +24,23 @@ SOURCES={
 'karpacz':['https://www.karpacz.pl/'],
 'zakopane':['https://www.zakopane.pl/strefa-miejska/aktualnosci'],
 }
+FALLBACKS={
+    "warszawa": {
+        "https://warszawainformator.pl/": "Warszawa Informator",
+        "https://warszawa.in/": "Warszawa.IN",
+        "https://warsawcity.info/": "WarsawCity.info"
+    },
+    "pl-gniew": {
+        "https://ckibp.gniew.pl/": "Centrum Kultury i Biblioteka Publiczna w Gniewie"
+    },
+    "pl-plock": {
+        "https://plockarta.eu/pl/aktualnosci": "PłocKArta",
+        "https://kwplock.pl/wiadomosci": "KW Płock"
+    },
+    "pl-sopot": {
+        "https://sopocki.pl/wiadomosci": "Sopocki.pl"
+    }
+}
 def same(a,b):
     return (urllib.parse.urlsplit(a).hostname or '').removeprefix('www.')==(urllib.parse.urlsplit(b).hostname or '').removeprefix('www.')
 def fetch(url,origin):
@@ -136,7 +153,7 @@ def parse_feed(raw,key,origin,today):
         if not title or not date or not link.startswith('https://') or not same(link,origin) or not today-dt.timedelta(days=7)<=date<=today:continue
         out.append(dict(city=key,title=title,published=date.isoformat(),kind='local_news',source='Urząd miasta/gminy',url=link,municipal=True))
     return out
-def local_news(key,urls,today):
+def scan_news(key,urls,today):
     out=[];errors=[];checked=0;methods=set();successful=[]
     for origin in urls:
         queue=[origin];seen=set()
@@ -166,6 +183,21 @@ def local_news(key,urls,today):
     limit=35 if key in ('pl-gdansk','warszawa','krakow','pl-wroclaw','pl-poznan','pl-lodz') else 15
     rows=sorted(unique.values(),key=lambda x:x['published'],reverse=True)[:limit]
     return rows,dict(checked=checked,methods=sorted(methods),errors=errors[:8],sources=urls,events=len(rows),successful=list(dict.fromkeys(successful)))
+def local_news(key,urls,today):
+    rows,diag=scan_news(key,urls,today)
+    if rows or key not in FALLBACKS:return rows,diag
+    alternatives=FALLBACKS[key]
+    extra,other=scan_news(key,list(alternatives),today)
+    for row in extra:
+        row['source']=next((label for url,label in alternatives.items() if same(row['url'],url)),'Lokalny portal')
+        row['source_type']='local_fallback'
+    diag['checked']+=other['checked']
+    diag['errors']=(diag['errors']+other['errors'])[:8]
+    diag['methods']=other['methods']
+    diag['successful']=other['successful']
+    diag['fallback_sources']=list(alternatives)
+    diag['events']=len(extra)
+    return extra,diag
 def catalog_sources(base):
     result={k:list(v) for k,v in SOURCES.items() if k in base['cities']}
     for filename,country in [('municipal-pl.json','PL'),('municipal-world.json',None)]:
@@ -181,6 +213,8 @@ def catalog_sources(base):
             if isinstance(url,str) and url.startswith('https://'):
                 result.setdefault(key,[])
                 if url not in result[key]:result[key].append(url)
+    for key in FALLBACKS:
+        if key in base['cities']:result.setdefault(key,[])
     return result
 def build():
     today=dt.datetime.now(ZoneInfo('Europe/Warsaw')).date()
@@ -206,7 +240,7 @@ def build():
     for row in old.get('events',[]):
         k=row.get('city');day=parse_date(row.get('published',''))
         if k not in sources or not row.get('municipal') or not day or not today-dt.timedelta(days=7)<=day<=today:continue
-        if not any(same(row.get('url',''),u) for u in sources[k]):continue
+        if not any(same(row.get('url',''),u) for u in sources[k]+list(FALLBACKS.get(k,{}))):continue
         if diagnostics[k]['events'] or (k,row.get('title')) in current:continue
         base['events'].append(row);current.add((k,row.get('title')))
     retained=collections.Counter(x['city'] for x in base['events'])
@@ -216,7 +250,7 @@ def build():
     for key,c in base['cities'].items():
         if not counts[key]:continue
         d=diagnostics.get(key,dict(checked=0,methods=[],errors=[],sources=[],events=0))
-        audit.append(dict(city=key,name=c['name'],country=c['country'],cameras=counts[key],status='ok' if d['events'] else 'cached' if d.get('retained') else 'no_source' if not d['sources'] else 'no_recent_items' if d['checked'] else 'unreachable',**d))
+        audit.append(dict(city=key,name=c['name'],country=c['country'],cameras=counts[key],status='ok' if d['events'] else 'cached' if d.get('retained') else 'no_source' if not (d['sources'] or d.get('fallback_sources')) else 'no_recent_items' if d['checked'] else 'unreachable',**d))
     base['municipalAudit']=audit
     print('Coverage:',sum(x['status']=='ok' for x in audit),'/',len(audit),'localities;',sum(x['cameras'] for x in audit if x['status']=='ok'),'/',sum(x['cameras'] for x in audit),'cameras')
     print('Status:',dict(collections.Counter(x['status'] for x in audit)))
@@ -237,5 +271,7 @@ def test():
     assert len(dated_news(sample,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
     assert parse_date('27 listopada 2026')==dt.date(2026,11,27)
     assert parse_date('26 / 11 / 2026')==dt.date(2026,11,26)
+    assert 'pl-gniew' in FALLBACKS
+    assert FALLBACKS['pl-gniew']['https://ckibp.gniew.pl/'].startswith('Centrum Kultury')
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
