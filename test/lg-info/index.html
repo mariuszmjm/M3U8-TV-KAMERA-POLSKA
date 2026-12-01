@@ -12,9 +12,9 @@
 .tickerText{flex:1;min-width:0;overflow-wrap:break-word;word-wrap:break-word}
 .tickerSource{font-size:.68em;opacity:.85;white-space:nowrap;max-width:16%;overflow:hidden;text-overflow:ellipsis;margin-left:12px}
 #stage.withTicker #name,#stage.withTicker #clock{bottom:var(--ticker-bottom,14%)}
-</style></head><body>
+#group,#cam{display:none}#camPicker{flex:1;min-width:180px;max-width:95vw;text-align:left}#groupPicker{max-width:95vw}#pickerModal[hidden]{display:none}#pickerModal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:3vh 4vw}#pickerPanel{background:#101820;border:2px solid #8294a5;border-radius:8px;width:90vw;max-width:1000px;padding:12px}#pickerList{height:65vh;overflow-y:auto;overscroll-behavior:contain;outline:none}#pickerList button{display:block;width:calc(100% - 6px);text-align:left;min-height:44px}#pickerList button.current{background:#38566c}#pickerList button:focus{outline:3px solid #ffcf45;outline-offset:-3px;background:#38566c}#pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}</style></head><body>
 <header><strong>Kamery LG – informacje 3.0</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
-<div class="bar"><select id="group" aria-label="Grupa kamer"></select><input id="search" type="search" placeholder="Szukaj miejscowości" aria-label="Szukaj kamery"><select id="cam" aria-label="Kamera"></select></div>
+<div class="bar"><select id="group" aria-label="Grupa kamer"></select><button id="groupPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Grupy kamer ▾</button><input id="search" type="search" placeholder="Szukaj miejscowości" aria-label="Szukaj kamery"><select id="cam" aria-label="Kamera"></select><button id="camPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz kamerę ▾</button></div>
 <div class="bar"><button id="play">Odtwórz</button><button id="prev">◀ Poprzednia</button><button id="next">Następna ▶</button><button id="fav">☆ Ulubiona</button><button id="full">Pełny ekran</button><button id="settingsButton">Ustawienia</button><button id="reload">Odśwież listę</button></div>
 <div id="settings" hidden><div class="bar"><button id="size">Pogoda: 12%</button><button id="opacity">Krycie: 100%</button><button id="position">Prawy górny</button><button id="toggle">Pogoda: wł.</button><button id="nameToggle">Nazwa: wł.</button><button id="clockToggle">Zegar: wył.</button></div>
 <div class="bar"><label for="rotation">Zmiana kamer:</label><select id="rotation"><option value="0">Wyłączona</option><option value="1">1 minuta</option><option value="5">5 minut</option><option value="10">10 minut</option><option value="15">15 minut</option><option value="30">30 minut</option></select><span class="small">Odtwarzanie: automatyczne</span></div><div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div></div>
@@ -22,7 +22,7 @@
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="name"></span><span id="clock" style="display:none"></span><span id="hint"></span><div id="ticker" hidden><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK lub Powrót – menu. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. Ulubione dostępne w menu. Kamera pozostaje bez zmian przy odświeżaniu listy.</div>
-<script async src="../lg-weather/weather.js?v=20261130"></script>
+<div id="pickerModal" hidden role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div><script async src="../lg-weather/weather.js?v=20261130"></script>
 <script>
 (function(root){
 'use strict';
@@ -137,7 +137,7 @@ function render(){
  if(!visible.length)option(cam,'','Brak kamer');else{cam.value=selected&&visible.some(function(x){return x.key===selected.key})?selected.key:old;if(cam.selectedIndex<0)cam.selectedIndex=0}
  $('play').disabled=!visible.length;$('prev').disabled=!visible.length;$('next').disabled=!visible.length;
  $('info').textContent='Widoczne: '+visible.length+' / '+items.length+' kamer • Aktualizacja listy co 5 min • pogoda dla rozpoznanych lokalizacji';
- updateFav()
+ updateFav();pickerLabels()
 }
 function applySettings(){
  weather.style.width=p.size+'%';weather.style.opacity=p.opacity/100;
@@ -194,7 +194,7 @@ function refresh(){
  return refreshTask
 }
 function armRotation(){
- clearTimeout(rotationTimer);if(p.rotation&&visible.length>1)rotationTimer=setTimeout(function(){step(1);armRotation()},p.rotation*60000)
+ clearTimeout(rotationTimer);if(!picker&&p.rotation&&visible.length>1)rotationTimer=setTimeout(function(){step(1);armRotation()},p.rotation*60000)
 }
 function supportsJs(item){return !!(item&&/\.m3u8(?:[?#]|$)/i.test(item.url)&&window.Hls&&Hls.isSupported())}
 function supraslStream(item){return !!(item&&/^https:\/\/panolive\.pl:8083\/cam\/suprasl[12]_hd\/playlist\.m3u8(?:[?#]|$)/i.test(item.url))}
@@ -218,7 +218,7 @@ function start(item,again,preferred){
  if(hls){hls.destroy();hls=null}v.pause();v.removeAttribute('src');v.load();
  engineMode=(preferred==='js'||(!preferred&&supraslStream(item)))&&supportsJs(item)?'js':'native';
  lastProgress=Date.now();lastTime=-1;progressSince=0;active=true;
- $('name').textContent=item.name;image();ticker.select();updateFav();cam.value=item.key;if(cam.selectedIndex<0&&visible.length)cam.selectedIndex=0;
+ $('name').textContent=item.name;image();ticker.select();updateFav();cam.value=item.key;if(cam.selectedIndex<0&&visible.length)cam.selectedIndex=0;pickerLabels();
  status('Łączenie: '+item.name+' – '+(engineMode==='native'?'HLS natywny':'HLS.js')+' (auto)');
  function play(){var result=v.play();if(result&&result.catch)result.catch(function(e){if(token===attempt&&e.name!=='AbortError'){if(e.name==='NotAllowedError'){status('Naciśnij Odtwórz, aby rozpocząć.');active=false}else retry(e.name||'brak obrazu')}})}
  if(engineMode==='js'){
@@ -251,8 +251,52 @@ function cycle(key,values){p[key]=values[(values.indexOf(p[key])+1)%values.lengt
 $('tickerToggle').onclick=function(){p.tickerEnabled=!p.tickerEnabled;save();applySettings();ticker.select()};$('tickerSize').onclick=function(){cycle('tickerSize',[4,6,8,10])};$('tickerOpacity').onclick=function(){cycle('tickerOpacity',[60,75,85,100])};$('tickerTime').onclick=function(){cycle('tickerTime',[10,20,30])};
 function full(on){if(on){stage.classList.add('full');ticker.updateSettings();stage.focus();hint('P+/P− lub ↑/↓ kamery • ←/→ rozmiar • żółty: pogoda • niebieski: informacje • OK: menu')}else{stage.classList.remove('full');ticker.updateSettings();$('hint').style.display='none';$('full').focus()}}
 $('full').onclick=function(){full(true)};
+
+var picker=null, pickerRows=[], pickerIndex=0, pickerTrigger=null;
+function pickerLabels(){
+ var a=group.options[group.selectedIndex],b=cam.options[cam.selectedIndex];
+ $('groupPicker').textContent=(a?a.textContent:'Grupy kamer')+' ▾';
+ $('camPicker').textContent=(b?b.textContent:'Wybierz kamerę')+' ▾';
+}
+function pickerFocus(i){
+ if(!pickerRows.length)return;
+ pickerIndex=Math.max(0,Math.min(pickerRows.length-1,i));
+ var el=pickerRows[pickerIndex].button, list=$('pickerList');
+ el.focus();
+ if(el.offsetTop<list.scrollTop+list.offsetTop)list.scrollTop=el.offsetTop-list.offsetTop;
+ else if(el.offsetTop+el.offsetHeight>list.scrollTop+list.offsetTop+list.clientHeight)list.scrollTop=el.offsetTop+el.offsetHeight-list.offsetTop-list.clientHeight;
+}
+function closePicker(confirm){
+ if(!picker)return;
+ var target=picker,row=pickerRows[pickerIndex],trigger=pickerTrigger;
+ picker=null;$('pickerModal').hidden=true;$('pickerList').textContent='';pickerRows=[];trigger.setAttribute('aria-expanded','false');
+ if(confirm&&row){var exists=Array.prototype.some.call(target.options,function(x){return x.value===row.value});if(exists){target.value=row.value;if(typeof target.onchange==='function')target.onchange();}}
+ pickerLabels();trigger.focus();armRotation();
+}
+function openPicker(target,trigger){
+ if(picker)return;
+ picker=target;pickerTrigger=trigger;clearTimeout(rotationTimer);pickerRows=[];pickerIndex=0;
+ var list=$('pickerList');list.textContent='';$('pickerTitle').textContent=target===group?'Wybierz grupę kamer':'Wybierz miejscowość lub kamerę';
+ Array.prototype.forEach.call(target.options,function(opt,i){
+  var b=document.createElement('button');b.type='button';b.textContent=opt.textContent;
+  if(opt.value===target.value){pickerIndex=i;b.className='current'}
+  b.onclick=function(){pickerIndex=i;closePicker(true)};list.appendChild(b);pickerRows.push({button:b,value:opt.value});
+ });
+ $('pickerModal').hidden=false;trigger.setAttribute('aria-expanded','true');if(pickerRows.length)pickerFocus(pickerIndex);else $('pickerCancel').focus();
+}
+$('groupPicker').onclick=function(){openPicker(group,this)};
+$('camPicker').onclick=function(){openPicker(cam,this)};
+$('pickerCancel').onclick=function(){closePicker(false)};
+
 document.addEventListener('keydown',function(e){
  var k=e.keyCode||e.which, key=e.key, code=e.code;
+ if(picker){
+  if(k===27||k===461||k===10009||key==='Backspace'||key==='GoBack'){e.preventDefault();e.stopImmediatePropagation();closePicker(false);return}
+  if(k===38||k===40||k===33||k===34||k===427||k===428||k===37||k===39){e.preventDefault();e.stopImmediatePropagation();pickerFocus(pickerIndex+(k===38||k===37?-1:k===33||k===427?-8:k===34||k===428?8:1));return}
+  if(k===13){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)closePicker(document.activeElement!==$('pickerCancel'));return}
+  if(k===9){e.preventDefault();e.stopImmediatePropagation();return}
+  return;
+ }
  if(stage.classList.contains('full')){
   var plus=k===427||k===33||key==='ChannelUp'||key==='PageUp'||code==='ChannelUp'||code==='PageUp';
   var minus=k===428||k===34||key==='ChannelDown'||key==='PageDown'||code==='ChannelDown'||code==='PageDown';
