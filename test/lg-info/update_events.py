@@ -63,6 +63,234 @@ FALLBACKS={
 
 AREA_SOURCES={'pl-jeruzal': {'https://kulturalnemrozy.pl/':'Gmina Mrozy','https://mrozy.pl/':'Gmina Mrozy','https://powiatminski.pl/wydarzenia-organizator-5.html':'Gmina Mrozy'}}
 # The county publishes a month-specific calendar; use both months when the window crosses a boundary.
+# Candidate official sources for small localities, labelled by area, not as the camera village.
+AREA_SOURCES.update({
+  "pl-sienna-czarna-gora": {
+    "https://stronie.pl/": "Gmina Stronie Śląskie"
+  },
+  "pl-kasina-wielka": {
+    "https://www.gmina.mszana.pl/": "Gmina Mszana Dolna"
+  },
+  "pl-pulawy-gorne": {
+    "https://www.rymanow.pl/": "Gmina Rymanów"
+  },
+  "pl-spytkowice-powiat-nowotarski": {
+    "https://www.spytkowice.pl/": "Gmina Spytkowice (nowotarska)"
+  },
+  "pl-szymbark-kaszuby": {
+    "https://gminastezyca.pl/": "Gmina Stężyca"
+  },
+  "pl-rzeczka": {
+    "https://walim.pl/": "Gmina Walim"
+  },
+  "pl-rybno-kolo-lomzy": {
+    "https://www.gminalomza.pl/": "Gmina Łomża"
+  },
+  "pl-szyndzielnia": {
+    "https://www.bielsko-biala.pl/": "Bielsko-Biała"
+  },
+  "pl-wiezyca": {
+    "https://gminastezyca.pl/": "Gmina Stężyca"
+  },
+  "pl-zieleniec": {
+    "https://duszniki.pl/": "Duszniki-Zdrój"
+  },
+  "pl-debowiec-powiat-cieszynski": {
+    "https://www.debowiec.cieszyn.pl/": "Gmina Dębowiec (cieszyński)"
+  },
+  "pl-arlamow": {
+    "https://www.ustrzyki-dolne.pl/": "Gmina Ustrzyki Dolne"
+  },
+  "pl-jaskowo-nad-jeziorem-nidzkim": {
+    "https://www.pisz.pl/": "Okolice Jeziora Nidzkiego – Pisz",
+    "https://www.ruciane-nida.pl/": "Okolice Jeziora Nidzkiego – Ruciane-Nida"
+  },
+  "pl-wilkasy": {
+    "https://ugg.pl/": "Gmina Giżycko"
+  },
+  "pl-jezioro-roznowskie": {
+    "https://gminagrodek.pl/": "Gmina Gródek nad Dunajcem",
+    "https://www.lososina.pl/": "Gmina Łososina Dolna"
+  },
+  "pl-wdzydze": {
+    "https://koscierzyna.pl/": "Gmina Kościerzyna"
+  },
+  "pl-jezioro-zegrzynskie": {
+    "https://www.kultura.serock.pl/": "Serock",
+    "https://www.nieporet.pl/": "Gmina Nieporęt"
+  },
+  "pl-polanczyk": {
+    "https://www.esolina.pl/": "Gmina Solina"
+  },
+  "pl-wolkowyja": {
+    "https://www.esolina.pl/": "Gmina Solina"
+  },
+  "pl-trzebiez": {
+    "https://www.police.pl/": "Gmina Police"
+  },
+  "pl-melsztyn": {
+    "https://www.zakliczyn.pl/": "Gmina Zakliczyn"
+  },
+  "pl-mikuszowice": {
+    "https://www.bielsko-biala.pl/": "Bielsko-Biała"
+  },
+  "pl-osiek-powiat-oswiecimski": {
+    "https://www.osiek.pl/": "Gmina Osiek (oświęcimska)"
+  },
+  "pl-emilcin": {
+    "https://opolelubelskie.pl/": "Gmina Opole Lubelskie"
+  },
+  "pl-jezioro-wigry-okolice-bryzgla": {
+    "https://gminanowinka.pl/": "Gmina Nowinka"
+  },
+  "pl-srebrna-gora-powiat-zabkowicki": {
+    "https://stoszowice.pl/": "Gmina Stoszowice"
+  },
+  "pl-kozubszczyzna": {
+    "https://www.konopnica.eu/": "Gmina Konopnica (lubelska)"
+  },
+  "pl-wisztyniec-trojstyk": {
+    "https://wizajny.pl/": "Okolice trójstyku – Wiżajny",
+    "https://dubeninki.pl/": "Okolice trójstyku – Dubeninki"
+  },
+  "pl-latoszyn": {
+    "https://ugdebica.pl/": "Gmina Dębica"
+  },
+  "pl-krusznik-nad-wigrami": {
+    "https://gminanowinka.pl/": "Gmina Nowinka"
+  },
+  "pl-czaszyn": {
+    "https://www.zagorz.pl/": "Gmina Zagórz"
+  },
+  "pl-popowo-kolo-grajewa": {
+    "https://gminagrajewo.pl/": "Gmina Grajewo"
+  },
+  "pl-zubry": {
+    "https://www.grodek.pl/": "Gmina Gródek (podlaska)"
+  },
+  "pl-kaplica": {
+    "https://somonino.pl/": "Gmina Somonino"
+  },
+  "pl-wola-piskulinska": {
+    "https://www.lacko.pl/": "Gmina Łącko"
+  },
+  "pl-nowe-chechlo": {
+    "https://www.swierklaniec.pl/": "Gmina Świerklaniec"
+  },
+  "pl-kazimierza-mala": {
+    "https://www.kazimierzawielka.pl/": "Gmina Kazimierza Wielka"
+  },
+  "pl-radlin-biertultowy": {
+    "https://www.radlin.pl/": "Radlin"
+  },
+  "pl-sobolow": {
+    "https://www.lapanow.pl/": "Gmina Łapanów"
+  },
+  "pl-strzebielino": {
+    "https://www.leczyce.pl/": "Gmina Łęczyce"
+  },
+  "pl-rozniszew": {
+    "https://magnuszew.pl/": "Gmina Magnuszew"
+  },
+  "pl-skroniow": {
+    "https://www.umjedrzejow.pl/": "Gmina Jędrzejów"
+  },
+  "pl-wolka-podlesna": {
+    "https://www.trzebownisko.pl/": "Gmina Trzebownisko"
+  },
+  "pl-gniewczyna-lancucka": {
+    "https://www.tryncza.eu/": "Gmina Tryńcza"
+  },
+  "pl-wiele": {
+    "https://www.karsin.pl/": "Gmina Karsin"
+  },
+  "pl-przyszowa": {
+    "https://nowa.lukowica.pl/": "Gmina Łukowica"
+  },
+  "pl-szyk": {
+    "https://www.jodlownik.pl/": "Gmina Jodłownik"
+  },
+  "pl-cieniawa": {
+    "https://www.gminagrybow.pl/": "Gmina Grybów"
+  },
+  "pl-zalasowa": {
+    "https://www.ryglice.pl/": "Gmina Ryglice"
+  },
+  "pl-witanowice": {
+    "https://tomice.pl/": "Gmina Tomice"
+  },
+  "pl-odporyszow": {
+    "https://www.zabno.pl/": "Gmina Żabno"
+  },
+  "pl-pasierbiec": {
+    "https://www.gminalimanowa.pl/": "Gmina Limanowa"
+  },
+  "pl-wysokie-kolo": {
+    "https://www.gniewoszow.pl/": "Gmina Gniewoszów"
+  },
+  "pl-debowiec-powiat-jasielski": {
+    "https://www.debowiec.pl/": "Gmina Dębowiec (jasielski)"
+  },
+  "pl-muczne": {
+    "https://www.lutowiska.pl/": "Gmina Lutowiska"
+  },
+  "pl-ustrzyki-gorne": {
+    "https://www.lutowiska.pl/": "Gmina Lutowiska"
+  },
+  "pl-dzwirzyno": {
+    "https://gmina.kolobrzeg.pl/aktualnosci-lista.html": "Gmina Kołobrzeg"
+  },
+  "pl-grzybowo": {
+    "https://gmina.kolobrzeg.pl/aktualnosci-lista.html": "Gmina Kołobrzeg"
+  },
+  "pl-lubiatowo": {
+    "https://www.choczewo.com.pl/": "Gmina Choczewo"
+  },
+  "pl-rowy": {
+    "https://www.ustka.ug.gov.pl/": "Gmina Ustka"
+  }
+})
+FALLBACKS.update({
+  "pl-kurzetnik": {
+    "https://kurzetnik.pl/": "Gmina Kurzętnik"
+  },
+  "pl-grodek-nad-dunajcem": {
+    "https://gminagrodek.pl/": "Gmina Gródek nad Dunajcem"
+  },
+  "pl-mikolajki": {
+    "https://mikolajki.eu/": "Miasto i Gmina Mikołajki",
+    "https://ckklobuk.pl/": "Centrum Kultury Kłobuk"
+  },
+  "pl-olsztyn": {
+    "https://ceik.eu/": "CEiIK Olsztyn",
+    "https://www.olsztyn.eu/": "Miasto Olsztyn"
+  },
+  "pl-osieczna": {
+    "https://www.osieczna.pl/": "Gmina Osieczna"
+  },
+  "pl-czarna-bieszczady": {
+    "https://www.czarna.pl/": "Gmina Czarna (Bieszczady)"
+  },
+  "pl-krynica-morska": {
+    "https://www.krynicamorska.pl/": "Miasto Krynica Morska"
+  },
+  "pl-olesno": {
+    "https://olesno.pl/": "Gmina Olesno"
+  },
+  "pl-slubice": {
+    "https://www.slubice.pl/": "Miasto Słubice"
+  },
+  "pl-tomaszow-lubelski": {
+    "https://www.tomaszow-lubelski.pl/": "Miasto Tomaszów Lubelski"
+  },
+  "pl-olesnica": {
+    "https://www.olesnica.pl/dla-mieszkanca/wydarzenia": "Kalendarz Oleśnicy",
+    "https://www.olesnica.pl/": "Miasto Oleśnica"
+  },
+  "pl-zlotoryja": {
+    "https://www.zlotoryja.pl/": "Miasto Złotoryja"
+  }
+})
 def area_urls(key,today):
     area=dict(AREA_SOURCES.get(key,{}))
     if key=='pl-jeruzal':
@@ -361,8 +589,8 @@ def local_news(key,urls,today):
         extra=[r for r in extra if r.get('kind') in ('culture_event','culture_news')]
         for r in extra:
             label=r.get('venue_city') or next((v for u,v in area.items() if same(u,r['url'])),'Okolica')
-            if norm(label)!=norm('Jeruzal'):
-                r['title']=label+' – '+r['title'];r['area_scope']=True
+            if key!='pl-jeruzal' or norm(label)!=norm('Jeruzal'):
+                r['title']=label+' – '+r['title'];r['area_scope']=True;r['area_name']=label
         rows.extend(extra)
         diag['events']=len(rows);diag['checked']+=other['checked'];diag['fallback_sources']=list(area)
         diag['methods']=sorted(set(diag['methods']+other['methods']))
@@ -469,10 +697,14 @@ def build():
     # Separate actual cultural events from recent announcements in coverage diagnostics.
     cultural=collections.Counter(r['city'] for r in base['events'] if r.get('kind')=='culture_event')
     news=collections.Counter(r['city'] for r in base['events'] if r.get('kind')!='culture_event')
+    area_counts=collections.Counter(r['city'] for r in base['events'] if r.get('area_scope'))
+    own_counts=collections.Counter(r['city'] for r in base['events'] if not r.get('area_scope') and not r.get('nearby'))
     for entry in audit:
         entry['dated_events']=cultural[entry['city']]
         entry['news_items']=news[entry['city']]
-        entry['coverage_detail']='dated_events' if entry['dated_events'] else 'news_only' if entry['news_items'] else entry['status']
+        entry['area_events']=area_counts[entry['city']]
+        entry['own_items']=own_counts[entry['city']]
+        entry['coverage_detail']='area_only' if entry['area_events'] and not entry['own_items'] else 'dated_events' if entry['dated_events'] else 'news_only' if entry['news_items'] else entry['status']
     base['municipalAudit']=audit
     print('Coverage:',sum(x['status']=='ok' for x in audit),'/',len(audit),'localities;',sum(x['cameras'] for x in audit if x['status']=='ok'),'/',sum(x['cameras'] for x in audit),'cameras')
     print('Status:',dict(collections.Counter(x['status'] for x in audit)))
@@ -515,5 +747,11 @@ def test():
     ev=explicit_calendar(sample,'pl-koszalin','https://kochamkoszalin.pl/wydarzenia',dt.date(2026,12,1))
     assert len(ev)==1 and ev[0]['title']=='Koncert swiateczny' and ev[0]['start']=='2026-12-05'
     assert not explicit_calendar(sample,'pl-koszalin','https://kochamkoszalin.pl/wydarzenia',dt.date(2026,12,20))
+    assert 'pl-spytkowice-powiat-nowotarski' in AREA_SOURCES
+    assert 'https://www.spytkowice.pl/' in AREA_SOURCES['pl-spytkowice-powiat-nowotarski']
+    assert 'https://gminanowinka.pl/' in AREA_SOURCES['pl-krusznik-nad-wigrami']
+    assert 'pl-czaszyn' in AREA_SOURCES
+    assert 'pl-mikolajki' in FALLBACKS
+    assert len(AREA_SOURCES)>=61
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
