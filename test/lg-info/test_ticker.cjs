@@ -3,12 +3,13 @@ assert.equal(T.cityFor(d,{name:'Widok na most Andrzeja w Głuchołazach',group:'
 assert.equal(T.cityFor(d,{name:'Supraśl - Widok na Pałac Buchholtzów',group:'Miasta'},null),'suprasl');
 assert.equal(T.cityFor(d,{name:'Praga',group:'Miasta'},null),'');
 const both=T.messages(d,'opole',{name:'Opole - Ratusz'},'2026-11-30');
-assert.ok(both.places.length>0&&both.events.length>0);
-assert.ok(both.places[0].text.includes('ratusz'));
+assert.ok(both.places.length>1);assert.equal(both.events.length,0);
+assert.ok(both.places.some(x=>x.text.includes('ratusz')));
 assert.equal(T.messages(d,'opole',{name:'Opole - Ratusz'},'2027-01-01').events.length,0);
 assert.ok(T.messages(d,'milowka',{name:'Milówka'},'2026-11-30').places.length);
 assert.deepEqual(T.messages(d,'',{name:'Nieznana'},'2026-11-30'),{places:[],events:[]});
 const ext={cities:{'pl-x':{name:'X',country:'PL',aliases:['X'],lat:52,lon:20,facts:[]}},cameras:{'Miasta\u001fTest':'pl-x'},locationKeys:{'abc':'pl-x'},events:[]};
 assert.equal(T.cityFor(ext,{name:'Test',group:'Miasta'},null),'pl-x');
-assert.ok(T.messages(ext,'pl-x',{name:'Test'},'2026-11-30').places[0].text.includes('Położenie'));
+assert.equal(T.messages(ext,'pl-x',{name:'Test'},'2026-11-30').places.length,0);
 console.log('Dual ticker tests OK');
+const news=JSON.parse(JSON.stringify(d));news.events=[{city:'opole',title:'Aktualność',published:'2026-11-30',municipal:true,source:'Urząd miasta/gminy'},{city:'opole',title:'Stare',published:'2026-11-01',municipal:true},{city:'krakow',title:'Inne miasto',published:'2026-11-30',municipal:true},{city:'opole',title:'Nieoficjalne',published:'2026-11-30'}];assert.equal(T.messages(news,'opole',{name:'Opole'},'2026-12-01').events.length,1);for(let i=0;i<100;i++){assert.notEqual(T.randomIndex(3,1),1);assert.ok(T.randomIndex(3,-1)<3)};
