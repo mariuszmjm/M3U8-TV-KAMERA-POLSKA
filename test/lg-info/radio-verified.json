@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "checked": "2026-12-01T19:29:03.368605+00:00",
+  "stations": [
+    {
+      "id": "fip",
+      "name": "FIP",
+      "genre": "FR • muzyka różnorodna",
+      "url": "https://icecast.radiofrance.fr/fip-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fip-jazz",
+      "name": "FIP Jazz",
+      "genre": "FR • jazz",
+      "url": "https://icecast.radiofrance.fr/fipjazz-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fip-groove",
+      "name": "FIP Groove",
+      "genre": "FR • soul, funk",
+      "url": "https://icecast.radiofrance.fr/fipgroove-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fip-world",
+      "name": "FIP Monde",
+      "genre": "FR • muzyka świata",
+      "url": "https://icecast.radiofrance.fr/fipworld-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fip-rock",
+      "name": "FIP Rock",
+      "genre": "FR • rock",
+      "url": "https://icecast.radiofrance.fr/fiprock-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fip-new",
+      "name": "FIP Nouveautés",
+      "genre": "FR • nowości",
+      "url": "https://icecast.radiofrance.fr/fipnouveautes-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    }
+  ],
+  "report": [
+    {
+      "id": "rns",
+      "name": "Radio Nowy Świat",
+      "status": "excluded",
+      "reason": "CORS missing on redirect"
+    },
+    {
+      "id": "swiss-pop",
+      "name": "Radio Swiss Pop",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "swiss-jazz",
+      "name": "Radio Swiss Jazz",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "swiss-classic",
+      "name": "Radio Swiss Classic",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "fip",
+      "name": "FIP",
+      "status": "ok"
+    },
+    {
+      "id": "fip-jazz",
+      "name": "FIP Jazz",
+      "status": "ok"
+    },
+    {
+      "id": "fip-groove",
+      "name": "FIP Groove",
+      "status": "ok"
+    },
+    {
+      "id": "fip-world",
+      "name": "FIP Monde",
+      "status": "ok"
+    },
+    {
+      "id": "fip-rock",
+      "name": "FIP Rock",
+      "status": "ok"
+    },
+    {
+      "id": "fip-new",
+      "name": "FIP Nouveautés",
+      "status": "ok"
+    },
+    {
+      "id": "dlf",
+      "name": "Deutschlandfunk",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "dlf-kultur",
+      "name": "Deutschlandfunk Kultur",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "dlf-nova",
+      "name": "Deutschlandfunk Nova",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "de-ndr1niedersachsen",
+      "name": "NDR 1 Niedersachsen",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-ndr1radiomv",
+      "name": "NDR 1 Radio MV",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-ndr903",
+      "name": "NDR 90,3",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-ndr1wellenord",
+      "name": "NDR 1 Welle Nord",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-ndr2",
+      "name": "NDR 2",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-ndrkultur-lq",
+      "name": "NDR Kultur",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-ndrinfo",
+      "name": "NDR Info",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-n-joy",
+      "name": "N-JOY",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-ndrblue",
+      "name": "NDR Blue",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-ndrschlager",
+      "name": "NDR Schlager",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "de-sr1_2",
+      "name": "SR 1",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "de-sr1lounge",
+      "name": "SR 1 Lounge",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "de-sr2_2",
+      "name": "SR kultur",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "de-sr2offbeat",
+      "name": "SR 2 Off-Beat",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "de-sr3_2",
+      "name": "SR 3 Saarlandwelle",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "de-sr3schlagerwelt",
+      "name": "SR 3 Schlagerwelt",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "de-sr3oldiewelt",
+      "name": "SR 3 Oldiewelt",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "de-antennesaar_2",
+      "name": "Antenne Saar",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "de-unserding_2",
+      "name": "UNSERDING",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "de-unserding-schwarz",
+      "name": "UNSERDING Schwarz",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "de-unserding-zukunft",
+      "name": "UNSERDING Zukunft",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "dlf-debatten",
+      "name": "Deutschlandfunk Dokumente & Debatten",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "cz-jazz",
+      "name": "ČRo Jazz",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    }
+  ]
+}
