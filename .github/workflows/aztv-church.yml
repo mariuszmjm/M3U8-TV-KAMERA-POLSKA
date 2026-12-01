@@ -1,0 +1,33 @@
+name: AZTV 4D - church availability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 6,8,11,16,17,18 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: aztv-church
+  cancel-in-progress: false
+jobs:
+  church:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/aztv_monitor.py test
+      - run: python scripts/aztv_monitor.py church
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f aztv-monitor/summary.md ]; then
+            cat aztv-monitor/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AZTV-church-snapshot
+          path: aztv-monitor/
+          retention-days: 7
