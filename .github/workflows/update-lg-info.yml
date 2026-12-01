@@ -11,6 +11,8 @@ on:
       - 'test/lg-info/index.html'
       - 'test/lg-info/test_ticker.cjs'
       - 'test/lg-info/content.json'
+      - 'test/lg-info/municipal-pl.json'
+      - 'test/lg-info/municipal-world.json'
       - '.github/workflows/update-lg-info.yml'
 permissions:
   contents: write
@@ -20,7 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: python3 test/lg-info/enrich_places.py
