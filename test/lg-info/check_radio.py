@@ -1,0 +1,104 @@
+"""Short non-recording probes of public MP3 streams for the LG Web Audio player."""
+import concurrent.futures, datetime, json, pathlib, re, urllib.request, urllib.parse
+HERE=pathlib.Path(__file__).resolve().parent
+ORIGIN="https://mariuszmjm.github.io"
+NDR="https://www.ndr.de/service/Die-Radio-Livestream-Links,livestreams101.html"
+SR="https://www.sr.de/sr/home/radio/radiolivestreams100.html"
+CANDIDATES=[]
+def add(id,name,genre,url,source):
+    CANDIDATES.append(dict(id=id,name=name,genre=genre,url=url,source=source))
+for id,name,genre in [
+    ("ndr1niedersachsen","NDR 1 Niedersachsen","Pop i lokalne audycje"),
+    ("ndr1radiomv","NDR 1 Radio MV","Przeboje i audycje"),
+    ("ndr903","NDR 90,3","Przeboje"),
+    ("ndr1wellenord","NDR 1 Welle Nord","Pop"),
+    ("ndr2","NDR 2","Pop i rock"),
+    ("ndrkultur-lq","NDR Kultur","Klasyka"),
+    ("ndrinfo","NDR Info","Informacje"),
+    ("n-joy","N-JOY","Pop i muzyka współczesna"),
+    ("ndrblue","NDR Blue","Jazz, muzyka alternatywna"),
+    ("ndrschlager","NDR Schlager","Przeboje niemieckie")]:
+    add("de-"+id,name,"DE • "+genre,"https://www.ndr.de/resources/metadaten/audio/m3u/"+id+".m3u",NDR)
+for id,name,genre in [
+    ("sr1_2","SR 1","Pop"),
+    ("sr1lounge","SR 1 Lounge","Relaks"),
+    ("sr2_2","SR kultur","Klasyka i kultura"),
+    ("sr2offbeat","SR 2 Off-Beat","Jazz"),
+    ("sr3_2","SR 3 Saarlandwelle","Przeboje"),
+    ("sr3schlagerwelt","SR 3 Schlagerwelt","Schlager"),
+    ("sr3oldiewelt","SR 3 Oldiewelt","Starsze przeboje"),
+    ("antennesaar_2","Antenne Saar","Informacje"),
+    ("unserding_2","UNSERDING","Pop"),
+    ("unserding-schwarz","UNSERDING Schwarz","Hip-hop"),
+    ("unserding-zukunft","UNSERDING Zukunft","Nowości")]:
+    add("de-"+id,name,"DE • "+genre,"https://streaming.sr.de/https/"+id+".m3u",SR)
+add("dlf-debatten","Deutschlandfunk Dokumente & Debatten","DE • publicystyka","https://st04.sslstream.dlf.de/dlf/04/128/mp3/stream.mp3?aggregator=web","https://www.deutschlandradio.de/dokumente-und-debatten-102.html")
+add("cz-jazz","ČRo Jazz","CZ • jazz","https://api.play.cz/radio/crojazz128.mp3.m3u","https://jazz.rozhlas.cz/about-us-5176836")
+# Existing catalogue is rechecked too, not silently trusted.
+def https(url):
+    p=urllib.parse.urlsplit(url)
+    return p.scheme=="https" and bool(p.hostname) and not p.username and not p.password
+def cors(response, origin):
+    return response.headers.get("Access-Control-Allow-Origin","").strip() in ("*",origin)
+class SafeRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, check): self.check=check
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if not https(newurl): raise ValueError("redirect not HTTPS")
+        if self.check and headers.get("Access-Control-Allow-Origin","").strip() not in ("*",req.get_header("Origin",ORIGIN)):
+            raise ValueError("CORS missing on redirect")
+        next_req=super().redirect_request(req,fp,code,msg,headers,newurl)
+        if self.check and urllib.parse.urlsplit(req.full_url).netloc!=urllib.parse.urlsplit(newurl).netloc:
+            next_req.add_header("Origin","null")
+        return next_req
+def get(url,check=True):
+    if not https(url): raise ValueError("not HTTPS")
+    headers={"User-Agent":"LG-Radio-Check/1.0","Accept":"*/*"}
+    if check: headers["Origin"]=ORIGIN
+    return urllib.request.build_opener(SafeRedirect(check)).open(urllib.request.Request(url,headers=headers),timeout=7)
+def frame_size(data,i):
+    if i+4>len(data):return 0
+    h=int.from_bytes(data[i:i+4],"big")
+    if h>>21!=0x7ff:return 0
+    version=(h>>19)&3;layer=(h>>17)&3;b=(h>>12)&15;s=(h>>10)&3
+    if version==1 or layer!=1 or b in (0,15) or s==3:return 0
+    rate=[44100,48000,32000][s]//(1 if version==3 else 2 if version==2 else 4)
+    bitrate=([0,32,40,48,56,64,80,96,112,128,160,192,224,256,320,0] if version==3 else [0,8,16,24,32,40,48,56,64,80,96,112,128,144,160,0])[b]
+    return (144000 if version==3 else 72000)*bitrate//rate+((h>>9)&1)
+def mp3(data):
+    for i in range(len(data)-8):
+        n=frame_size(data,i)
+        if n and frame_size(data,i+n) and frame_size(data,i+n+frame_size(data,i+n)):return True
+    return False
+def probe(row):
+    try:
+        url=row["url"]
+        if urllib.parse.urlsplit(url).path.lower().endswith(".m3u"):
+            with get(url,False) as r:
+                body=r.read(16385)
+            if len(body)>16384:raise ValueError("playlist too large")
+            url=next((x.strip() for x in body.decode("utf-8-sig","replace").splitlines() if https(x.strip())),"")
+            if not url:raise ValueError("no HTTPS stream in playlist")
+        with get(url) as r:
+            origin=r.headers.get("Access-Control-Allow-Origin","").strip()
+            if origin not in ("*",ORIGIN):raise ValueError("CORS missing")
+            if not 200<=r.status<300:raise ValueError("HTTP "+str(r.status))
+            content=r.headers.get_content_type()
+            if content not in ("audio/mpeg","audio/mp3","audio/x-mpeg","application/octet-stream"):raise ValueError("format "+content)
+            if not mp3(r.read(16384)):raise ValueError("no MPEG Layer III frames")
+        return dict(row,url=url),dict(id=row["id"],name=row["name"],status="ok")
+    except Exception as e:
+        return None,dict(id=row["id"],name=row["name"],status="excluded",reason=str(e)[:180])
+def main():
+    html=(HERE/"index.html").read_text(encoding="utf-8")
+    initial=json.loads(re.search(r'var freeRadioCatalog=(\[[\s\S]*?\]);',html).group(1))
+    candidates=initial+CANDIDATES
+    assert len({r["id"] for r in candidates})==len(candidates)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        results=list(pool.map(probe,candidates))
+    stations=[r for r,d in results if r]
+    report=[d for r,d in results]
+    stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
+    (HERE/"radio-verified.json").write_text(json.dumps(dict(version=1,checked=stamp,stations=stations,report=report),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    for d in report:print(d["status"],d["name"],d.get("reason",""))
+    print(f"Verified {len(stations)}/{len(candidates)}")
+if __name__=="__main__":main()
