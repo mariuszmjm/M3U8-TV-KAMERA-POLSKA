@@ -27,7 +27,9 @@
 #radioFreePicker{flex:1;min-width:180px;text-align:left;max-width:90vw}
 #radioCatalogSource[hidden]{display:none}
 #radioCatalogSource{font-size:15px}
-#group,#cam,#rotation{display:none}#camPicker{flex:1;min-width:180px;max-width:95vw;text-align:left}#groupPicker{max-width:95vw}#pickerModal[hidden]{display:none}#pickerModal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:3vh 4vw}#pickerPanel{background:#101820;border:2px solid #8294a5;border-radius:8px;width:90vw;max-width:1000px;padding:12px}#pickerList{height:65vh;overflow-y:auto;overscroll-behavior:contain;outline:none}#pickerList button{display:block;width:calc(100% - 6px);text-align:left;min-height:44px}#pickerList button.current{background:#38566c}#pickerList button:focus{outline:3px solid #ffcf45;outline-offset:-3px;background:#38566c}#pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}</style></head><body>
+#group,#cam,#rotation{display:none}#camPicker{flex:1;min-width:180px;max-width:95vw;text-align:left}#groupPicker{max-width:95vw}#pickerModal[hidden]{display:none!important}#pickerModal{display:none;position:relative;background:#101820;padding:8px 14px;z-index:5}
+#pickerPanel{background:#101820;border:2px solid #8294a5;border-radius:8px;width:100%;padding:10px}
+#pickerList{max-height:42vh;overflow-y:auto;outline:none}#pickerList button{display:block;width:calc(100% - 6px);text-align:left;min-height:44px}#pickerList button.current{background:#38566c}#pickerList button:focus{outline:3px solid #ffcf45;outline-offset:-3px;background:#38566c}#pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}</style></head><body>
 <header><strong>Kamery LG – informacje 3.0</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
 <div class="bar"><select id="group" aria-label="Grupa kamer"></select><button id="groupPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Grupy kamer ▾</button><input id="search" type="search" placeholder="Szukaj miejscowości" aria-label="Szukaj kamery"><select id="cam" aria-label="Kamera"></select><button id="camPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz kamerę ▾</button></div>
 <div class="bar"><button id="play">Odtwórz</button><button id="prev">◀ Poprzednia</button><button id="next">Następna ▶</button><button id="fav">☆ Ulubiona</button><button id="full">Pełny ekran</button><button id="settingsButton">Ustawienia</button><button id="reload">Odśwież listę</button></div>
@@ -35,10 +37,11 @@
 <div id="settings" hidden><div class="bar"><button id="size">Pogoda: 12%</button><button id="opacity">Krycie: 100%</button><button id="position">Prawy górny</button><button id="toggle">Pogoda: wł.</button><button id="nameToggle">Nazwa: wł.</button><button id="clockToggle">Zegar: wył.</button></div>
 <div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3/AAC" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio jest niezależne od zmiany kamer. Używaj legalnie udostępnionego strumienia audio; na LG jednoczesne odtwarzanie obrazu i radia wymaga testu. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
 </header>
+<div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <audio id="radioAudio" preload="none" style="display:none"></audio><div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK lub Powrót – menu. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. Ulubione dostępne w menu. Kamera pozostaje bez zmian przy odświeżaniu listy.</div>
-<div id="pickerModal" hidden role="dialog" aria-modal="true" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div><script async src="../lg-weather/weather.js?v=20261130"></script>
+<script async src="../lg-weather/weather.js?v=20261130"></script>
 <script>
 (function(root){
 'use strict';
@@ -260,6 +263,7 @@ function start(item,again,preferred){
  if(!item)return;active=false;clearTimeout(retryTimer);retryTimer=null;if(!again)retryCount=0;
  selected=item;p.last=item.key;save();attempt++;var token=attempt;
  if(hls){hls.destroy();hls=null}v.muted=true;v.defaultMuted=true;v.pause();v.removeAttribute('src');v.load();
+ radioAfterCamera();
  engineMode=(preferred==='js'||(!preferred&&supraslStream(item)))&&supportsJs(item)?'js':'native';
  lastProgress=Date.now();lastTime=-1;progressSince=0;active=true;
  cameraIdentity(item);image();ticker.select();updateFav();cam.value=item.key;if(cam.selectedIndex<0&&visible.length)cam.selectedIndex=0;pickerLabels();
@@ -270,7 +274,7 @@ function start(item,again,preferred){
  }else{v.src=item.url;play()}
  if(!again)armRotation()
 }
-v.onplaying=function(){if(!active||!selected)return;status('Odtwarzanie: '+selected.name+' – '+(engineMode==='native'?'natywne':'HLS.js')+' (auto)')};
+v.onplaying=function(){if(!active||!selected)return;radioAfterCamera();status('Odtwarzanie: '+selected.name+' – '+(engineMode==='native'?'natywne':'HLS.js')+' (auto)')};
 v.ontimeupdate=function(){if(active&&!v.paused&&v.readyState>=2&&v.currentTime!==lastTime){
  var now=Date.now();if(!progressSince||now-lastProgress>5000)progressSince=now;
  lastTime=v.currentTime;lastProgress=now;
@@ -295,7 +299,7 @@ $('rotation').onchange=function(){var seconds=Number(this.value);if([10,20,60,12
 function cycle(key,values){p[key]=values[(values.indexOf(p[key])+1)%values.length];save();applySettings();ticker.select()}
 $('tickerToggle').onclick=function(){p.tickerEnabled=!p.tickerEnabled;save();applySettings();ticker.select()};$('tickerSize').onclick=function(){cycle('tickerSize',[4,6,8,10])};$('tickerOpacity').onclick=function(){cycle('tickerOpacity',[60,75,85,100])};$('tickerTime').onclick=function(){cycle('tickerTime',[10,20,30])};
 // Radio is an independent, opt-in player. Never restart it on camera changes.
-var radio=$('radioAudio'),radioActive=false,radioRetry=null,radioAttempts=0,radioGeneration=0,radioStation='',radioStream='',radioEdit='',radioPreset='';
+var radio=$('radioAudio'),radioActive=false,radioRetry=null,radioAttempts=0,radioGeneration=0,radioStation='',radioStream='',radioEdit='',radioPreset='',radioRecoverTimer=null,radioRecoverTries=0,radioLastVideoSwitch=0,radioLastProgress=0,radioLastPosition=-1,radioPlayingSince=0;
  // Publicly documented direct listening URLs, not a retransmission service.
  var freeRadioCatalog=[
   {
@@ -454,25 +458,55 @@ $('radioDelete').onclick=function(){
  radioFill('');radioStatus('Usunięto: '+r.name+(radioActive?' • Gra: '+radioStation:''))
 };
 function radioStatus(text){$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive}
-function stopRadio(message){radioActive=false;radioGeneration++;clearTimeout(radioRetry);radioRetry=null;radio.pause();radio.removeAttribute('src');radio.load();radioStatus(message||'Radio wyłączone')}
+function stopRadio(message){radioActive=false;radioGeneration++;clearTimeout(radioRetry);radioRetry=null;clearTimeout(radioRecoverTimer);radioRecoverTimer=null;radio.pause();radio.removeAttribute('src');radio.load();radioStatus(message||'Radio wyłączone')}
 function playRadio(generation){
  if(!radioActive||generation!==radioGeneration)return;
  try{var result=radio.play();if(result&&result.catch)result.catch(function(e){
   if(generation!==radioGeneration||!radioActive||e.name==='AbortError')return;
-  if(e.name==='NotAllowedError'){stopRadio('LG zablokował automatyczne odtwarzanie. Naciśnij Włącz radio.');return}
+  if(e.name==='NotAllowedError'){radioStatus('LG zablokował wznowienie. Naciśnij Odtwórz wybraną stację.');return}
   retryRadio()
  })}catch(e){retryRadio()}
 }
 function retryRadio(){
  if(!radioActive||radioRetry!==null)return;
- if(radioAttempts>=3){stopRadio('Radio niedostępne – sprawdź adres i zgodność telewizora.');return}
+ if(radioAttempts>=3){radioStatus('Radio niedostępne – naciśnij Odtwórz wybraną stację, aby ponowić.');return}
  var generation=radioGeneration;radioAttempts++;radioStatus('Radio: ponawiam '+radioAttempts+'/3');
  radioRetry=setTimeout(function(){
   radioRetry=null;if(!radioActive||generation!==radioGeneration)return;
   radio.src=radioStream;radio.load();playRadio(generation)
  },[2000,5000,15000][radioAttempts-1])
 }
-radio.addEventListener('playing',function(){if(radioActive){clearTimeout(radioRetry);radioRetry=null;radioStatus('Gra: '+radioStation)}});
+function scheduleRadioRecovery(delay){
+ if(!radioActive||radioRecoverTimer!==null||radioRetry!==null||radioRecoverTries>=3)return;
+ var generation=radioGeneration;
+ radioRecoverTimer=setTimeout(function(){
+  radioRecoverTimer=null;if(!radioActive||generation!==radioGeneration||radioRetry!==null)return;
+  var stalled=Date.now()-radioLastProgress>5000;
+  if(!radio.paused&&!radio.ended&&!radio.error&&!stalled)return;
+  radioRecoverTries++;radioStatus('Wznawiam radio: '+radioStation);
+  if(radioRecoverTries===1&&!radio.error&&!radio.ended){playRadio(generation)}
+  else{radio.src=radioStream;radio.load();playRadio(generation)}
+ },delay||1000)
+}
+function radioAfterCamera(){
+ if(!radioActive)return;
+ radioLastVideoSwitch=Date.now();radioLastProgress=Date.now();
+ scheduleRadioRecovery(1200)
+}
+radio.addEventListener('playing',function(){if(radioActive){clearTimeout(radioRetry);radioRetry=null;radioPlayingSince=Date.now();radioLastProgress=Date.now();radioStatus('Gra: '+radioStation)}});
+radio.addEventListener('timeupdate',function(){
+ if(!radioActive||radio.currentTime===radioLastPosition)return;
+ radioLastPosition=radio.currentTime;radioLastProgress=Date.now();
+ if(radioPlayingSince&&Date.now()-radioPlayingSince>15000){radioAttempts=0;radioRecoverTries=0}
+});
+radio.addEventListener('pause',function(){if(radioActive){radioPlayingSince=0;scheduleRadioRecovery(1200)}});
+setInterval(function(){
+ if(!radioActive||radioRetry!==null)return;
+ if(radio.paused||radio.ended||radio.error||Date.now()-radioLastProgress>7000){
+  if(radioRecoverTries>=3){radioStatus('Radio przerwane – możliwy konflikt odtwarzaczy LG. Włącz ponownie ręcznie.');return}
+  scheduleRadioRecovery(1000)
+ }
+},3000);
 radio.addEventListener('error',retryRadio);radio.addEventListener('ended',retryRadio);
 $('radioStart').onclick=function(){
  var preset=presetById(radioPreset),row;
@@ -480,17 +514,17 @@ $('radioStart').onclick=function(){
  if(preset&&$('radioName').value.trim()===preset.name&&$('radioUrl').value.trim()===preset.url){row=preset}
  else row=radioSave();
  if(!row)return;
- if(radioActive&&radioStream===row.url&&!radio.paused){radioStation=row.name;radioStatus('Gra: '+radioStation);return}
+ if(radioActive&&radioStream===row.url&&!radio.paused&&!radio.error&&Date.now()-radioLastProgress<7000){radioStation=row.name;radioStatus('Gra: '+radioStation);return}
  if(radioActive)stopRadio();
  radioStation=row.name;radioStream=row.url;
- radioAttempts=0;radioActive=true;radioGeneration++;v.muted=true;v.defaultMuted=true;
+ radioAttempts=0;radioRecoverTries=0;radioPlayingSince=0;radioLastProgress=Date.now();radioLastPosition=-1;radioActive=true;radioGeneration++;v.muted=true;v.defaultMuted=true;
  radioStatus('Łączenie: '+radioStation);radio.src=radioStream;playRadio(radioGeneration)
 };
 $('radioStop').onclick=function(){stopRadio()};
 function full(on){if(on){stage.classList.add('full');ticker.updateSettings();stage.focus();hint('P+/P− lub ↑/↓ kamery • ←/→ rozmiar • żółty: pogoda • niebieski: informacje • OK: menu')}else{stage.classList.remove('full');ticker.updateSettings();$('hint').style.display='none';$('full').focus()}}
 $('full').onclick=function(){full(true)};
 
-var picker=null, pickerRows=[], pickerIndex=0, pickerTrigger=null;
+var picker=null, pickerRows=[], pickerIndex=0, pickerTrigger=null,pickerOpenedAt=0,pickerEnterHeld=false;
 function pickerLabels(){
  var a=group.options[group.selectedIndex],b=cam.options[cam.selectedIndex];
  $('groupPicker').textContent=(a?a.textContent:'Grupy kamer')+' ▾';
@@ -500,27 +534,31 @@ function pickerFocus(i){
  if(!pickerRows.length)return;
  pickerIndex=Math.max(0,Math.min(pickerRows.length-1,i));
  var el=pickerRows[pickerIndex].button, list=$('pickerList');
- el.focus();
- if(el.offsetTop<list.scrollTop+list.offsetTop)list.scrollTop=el.offsetTop-list.offsetTop;
- else if(el.offsetTop+el.offsetHeight>list.scrollTop+list.offsetTop+list.clientHeight)list.scrollTop=el.offsetTop+el.offsetHeight-list.offsetTop-list.clientHeight;
+ try{el.focus()}catch(e){}
+ var er=el.getBoundingClientRect(),lr=list.getBoundingClientRect();
+ if(er.top<lr.top)list.scrollTop-=lr.top-er.top;
+ else if(er.bottom>lr.bottom)list.scrollTop+=er.bottom-lr.bottom;
 }
 function closePicker(confirm){
  if(!picker)return;
  var target=picker,row=pickerRows[pickerIndex],trigger=pickerTrigger;
- picker=null;$('pickerModal').hidden=true;$('pickerList').textContent='';pickerRows=[];trigger.setAttribute('aria-expanded','false');
+ picker=null;pickerEnterHeld=false;$('pickerModal').style.display='none';$('pickerModal').hidden=true;$('pickerList').textContent='';pickerRows=[];trigger.setAttribute('aria-expanded','false');
  if(confirm&&row){var exists=Array.prototype.some.call(target.options,function(x){return x.value===row.value});if(exists){target.value=row.value;if(typeof target.onchange==='function')target.onchange();}}
  pickerLabels();trigger.focus();armRotation();
 }
 function openPicker(target,trigger){
- if(picker)return;
- picker=target;pickerTrigger=trigger;clearTimeout(rotationTimer);pickerRows=[];pickerIndex=0;
+ if(picker){if(picker===target){closePicker(false);return}closePicker(false)}
+ if(!target||!target.options||!target.options.length){status('Lista jeszcze niedostępna – odśwież listę.');return}
+ picker=target;pickerTrigger=trigger;pickerOpenedAt=Date.now();clearTimeout(rotationTimer);pickerRows=[];pickerIndex=0;
  var list=$('pickerList');list.textContent='';$('pickerTitle').textContent=target===group?'Wybierz grupę kamer':target===$('rotation')?'Czas automatycznej zmiany kamer':target===$('radioFreeList')?'Radia bezpłatne – wybierz stację':target===$('radioList')?'Moje stacje radiowe':'Wybierz miejscowość lub kamerę';
  Array.prototype.forEach.call(target.options,function(opt,i){
   var b=document.createElement('button');b.type='button';b.textContent=opt.textContent;
   if(opt.value===target.value){pickerIndex=i;b.className='current'}
   b.onclick=function(){pickerIndex=i;closePicker(true)};list.appendChild(b);pickerRows.push({button:b,value:opt.value});
  });
- $('pickerModal').hidden=false;trigger.setAttribute('aria-expanded','true');if(pickerRows.length)pickerFocus(pickerIndex);else $('pickerCancel').focus();
+ var panel=$('pickerModal');panel.hidden=false;panel.style.display='block';trigger.setAttribute('aria-expanded','true');
+ if(pickerRows.length)pickerFocus(pickerIndex);else $('pickerCancel').focus();
+ try{panel.scrollIntoView(true)}catch(e){}
 }
 $('groupPicker').onclick=function(){openPicker(group,this)};
 $('camPicker').onclick=function(){openPicker(cam,this)};
@@ -529,12 +567,17 @@ $('radioFreePicker').onclick=function(){openPicker($('radioFreeList'),this)};
 $('rotationPicker').onclick=function(){openPicker($('rotation'),this)};
 $('pickerCancel').onclick=function(){closePicker(false)};
 
+document.addEventListener('keyup',function(e){if((e.keyCode||e.which)===13||e.key==='Enter')pickerEnterHeld=false},true);
 document.addEventListener('keydown',function(e){
  var k=e.keyCode||e.which, key=e.key, code=e.code;
+ if(!picker&&!stage.classList.contains('full')&&(k===13||key==='Enter')){
+  var focused=document.activeElement, map={groupPicker:group,camPicker:cam,rotationPicker:$('rotation'),radioPicker:$('radioList'),radioFreePicker:$('radioFreeList')};
+  if(focused&&map[focused.id]){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&!pickerEnterHeld){pickerEnterHeld=true;openPicker(map[focused.id],focused)}return}
+ }
  if(picker){
   if(k===27||k===461||k===10009||key==='Backspace'||key==='GoBack'){e.preventDefault();e.stopImmediatePropagation();closePicker(false);return}
   if(k===38||k===40||k===33||k===34||k===427||k===428||k===37||k===39){e.preventDefault();e.stopImmediatePropagation();pickerFocus(pickerIndex+(k===38||k===37?-1:k===33||k===427?-8:k===34||k===428?8:1));return}
-  if(k===13){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)closePicker(document.activeElement!==$('pickerCancel'));return}
+  if(k===13||key==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&!pickerEnterHeld&&Date.now()-pickerOpenedAt>250){pickerEnterHeld=true;closePicker(document.activeElement!==$('pickerCancel'))}return}
   if(k===9){e.preventDefault();e.stopImmediatePropagation();return}
   return;
  }
