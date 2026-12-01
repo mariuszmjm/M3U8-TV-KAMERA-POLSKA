@@ -41,6 +41,24 @@ FALLBACKS={
         "https://sopocki.pl/wiadomosci": "Sopocki.pl"
     }
 }
+
+CULTURE=re.compile(r'koncert|festiwal|jarmark|wystaw|spektakl|teatr|kino|piknik|warsztat|spotkanie autorsk|mikołaj|sylwestr|kolęd|dożyn|jubileusz|uroczysto|święt|obchod|wernisa|recital|musical|concert|festival|exhibition|theatre|market|christmas|konzert|ausstellung|weihnacht|concierto|exposición|výstav|vánoč',re.I)
+EXCLUDE=re.compile(r'wypadek|zabój|kradzie|policja zatrzyma|areszt|oszustw|reklama|artykuł sponsorowan|promocja cenowa|pożar|tragicz|przetarg|nabór ofert|utrudnienia drogowe',re.I)
+def priority(row):
+    return 0 if row.get('kind')=='culture_event' else 1 if CULTURE.search(row.get('title','')) else 2
+def event_row(x,key,origin,today):
+    title=' '.join(html.unescape(str(x.get('name') or '')).split())[:220]
+    start=parse_date(str(x.get('startDate') or ''))
+    end=parse_date(str(x.get('endDate') or '')) or start
+    link=x.get('url') or ''
+    if not isinstance(link,str):return None
+    link=urllib.parse.urljoin(origin,link) if link else ''
+    status=str(x.get('eventStatus') or '').lower()
+    if not title or EXCLUDE.search(title) or not start or not end or end<start or end<today or start>today+dt.timedelta(days=14):return None
+    if 'cancelled' in status or 'postponed' in status or 'rescheduled' in status:return None
+    if not link.startswith('https://') or not same(link,origin):return None
+    return dict(city=key,title=title,start=start.isoformat(),end=end.isoformat(),kind='culture_event',source=urllib.parse.urlsplit(origin).hostname,municipal=True,url=link)
+
 def same(a,b):
     return (urllib.parse.urlsplit(a).hostname or '').removeprefix('www.')==(urllib.parse.urlsplit(b).hostname or '').removeprefix('www.')
 def fetch(url,origin):
@@ -72,6 +90,9 @@ def structured_news(parser,key,origin,today):
         elif isinstance(x,dict):
             types=x.get('@type',[])
             if isinstance(types,str):types=[types]
+            if any(t in ('MusicEvent','TheaterEvent','Festival','ExhibitionEvent','DanceEvent','LiteraryEvent','ComedyEvent','ScreeningEvent','VisualArtsEvent','EducationEvent') or (t=='Event' and CULTURE.search(str(x.get('name','')))) for t in types):
+                event=event_row(x,key,origin,today)
+                if event:out.append(event)
             if any(t in ('NewsArticle','Article','BlogPosting','ReportageNewsArticle') for t in types):
                 title=' '.join(html.unescape(str(x.get('headline') or x.get('name') or '')).split())[:220]
                 link=x.get('url') or x.get('mainEntityOfPage') or ''
@@ -179,13 +200,16 @@ def scan_news(key,urls,today):
                     target=urllib.parse.urljoin(u,href)
                     if target.startswith('https://') and same(target,origin) and target not in seen and target not in queue:queue.append(target)
             except Exception as e:errors.append(type(e).__name__+': '+str(e)[:100])
-    unique={r['title']:r for r in out}
+    unique={(r['title'],r.get('start','')):r for r in out if not EXCLUDE.search(r['title'])}
     limit=35 if key in ('pl-gdansk','warszawa','krakow','pl-wroclaw','pl-poznan','pl-lodz') else 15
-    rows=sorted(unique.values(),key=lambda x:x['published'],reverse=True)[:limit]
+    rows=sorted(unique.values(),key=lambda x:(priority(x),x.get('start','9999-12-31'),-dt.date.fromisoformat(x.get('published',today.isoformat())).toordinal()))[:limit]
+    for row in rows:
+        row['source']=urllib.parse.urlsplit(row['url']).hostname or row['source']
+        if row.get('kind')=='local_news' and priority(row)==1:row['kind']='culture_news'
     return rows,dict(checked=checked,methods=sorted(methods),errors=errors[:8],sources=urls,events=len(rows),successful=list(dict.fromkeys(successful)))
 def local_news(key,urls,today):
     rows,diag=scan_news(key,urls,today)
-    if rows or key not in FALLBACKS:return rows,diag
+    if any(r.get('kind')=='culture_event' for r in rows) or key not in FALLBACKS:return rows,diag
     alternatives=FALLBACKS[key]
     extra,other=scan_news(key,list(alternatives),today)
     for row in extra:
@@ -193,11 +217,14 @@ def local_news(key,urls,today):
         row['source_type']='local_fallback'
     diag['checked']+=other['checked']
     diag['errors']=(diag['errors']+other['errors'])[:8]
-    diag['methods']=other['methods']
-    diag['successful']=other['successful']
+    diag['methods']=sorted(set(diag['methods']+other['methods']))
+    diag['successful']=list(dict.fromkeys(diag['successful']+other['successful']))
     diag['fallback_sources']=list(alternatives)
-    diag['events']=len(extra)
-    return extra,diag
+    merged={}
+    for row in rows+extra:merged.setdefault((row['title'],row.get('start','')),row)
+    result=sorted(merged.values(),key=priority)[:35 if key=='warszawa' else 15]
+    diag['events']=len(result)
+    return result,diag
 def catalog_sources(base):
     result={k:list(v) for k,v in SOURCES.items() if k in base['cities']}
     for filename,country in [('municipal-pl.json','PL'),('municipal-world.json',None)]:
@@ -273,5 +300,9 @@ def test():
     assert parse_date('26 / 11 / 2026')==dt.date(2026,11,26)
     assert 'pl-gniew' in FALLBACKS
     assert FALLBACKS['pl-gniew']['https://ckibp.gniew.pl/'].startswith('Centrum Kultury')
+    sample=FeedLinks();sample.feed('<script type="application/ld+json">{"@type":"MusicEvent","name":"Koncert","startDate":"2026-12-07","url":"https://opole.pl/koncert"}</script>')
+    ev=structured_news(sample,'opole','https://opole.pl/',dt.date(2026,12,1))
+    assert len(ev)==1 and ev[0]['start']=='2026-12-07' and priority(ev[0])==0
+    assert not structured_news(sample,'opole','https://opole.pl/',dt.date(2026,12,20))
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
