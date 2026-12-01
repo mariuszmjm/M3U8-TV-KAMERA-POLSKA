@@ -16,7 +16,10 @@
 #cameraIdentity{display:flex;align-items:center;min-width:0;gap:10px;flex:1}
 #name,#clock{position:static;background:none;padding:0;border-radius:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #name{font-weight:bold;flex:0 1 auto;min-width:0}
-#cameraSource{border-left:1px solid #718a9f;padding-left:10px;color:#b9c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;font-size:.92em}
+#cameraSource{border-left:1px solid #718a9f;padding-left:10px;color:#b9c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0;font-size:.92em}
+#cameraRadio{border-left:1px solid #718a9f;padding-left:10px;color:#bce3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%;flex:0 1 auto;font-size:.92em}
+#weather{transition:opacity .32s ease,bottom .35s ease;will-change:opacity;opacity:0}
+#weather.weatherNoMotion{transition:none}
 #clock{margin-left:auto;flex:none;color:#b9c9d6}
 #radioStatus{color:#cad8e4;font-size:15px;overflow-wrap:anywhere}
 #radioName,#radioUrl{flex:1;min-width:180px;max-width:90vw}
@@ -38,7 +41,7 @@
 <div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio w trybie Web Audio (test LG): bez osobnego odtwarzacza sprzętowego, bezpośredni strumień MP3 z obsługą CORS. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
 </header>
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
-<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
+<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK lub Powrót – menu. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. Ulubione dostępne w menu. Kamera pozostaje bez zmian przy odświeżaniu listy.</div>
 <script async src="../lg-weather/weather.js?v=20261130"></script>
@@ -129,7 +132,7 @@ function getJson(url,ms){return deadline(fetch(url,{cache:'no-store'}).then(func
 function weatherApi(){return window.WeatherPilot||{find:function(){return null},setRegistry:function(){},get:function(){return Promise.reject(Error('Pogoda niedostępna'))}}}
 var sizes=[5,8,10,12,15,18,25,35,45],opacities=[20,40,60,80,100],positions=['Prawy górny','Lewy górny','Prawy dolny','Lewy dolny'];
 var items=[],visible=[],byKey=Object.create(null),selected=null,hls=null,attempt=0,refreshTask=null,retryTimer=null,rotationTimer=null,hintTimer=null,retryCount=0,lastProgress=Date.now(),lastTime=-1,active=false,engineMode='native',progressSince=0,retryEpoch=0;
-var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,rotationInterval:10,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20,radioName:'',radioUrl:'',radioStations:[],radioSelected:'',radioPreset:''};
+var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,rotationInterval:10,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20,radioName:'',radioUrl:'',radioStations:[],radioSelected:'',radioPreset:'',radioRejected:{}};
 function load(){
  var data={};try{var own=localStorage.getItem('lgCamerasInfoPilot');data=JSON.parse(own||localStorage.getItem('lgCamerasWeatherPilot')||'{}')||{};if(!own)data.last=''}catch(e){}
  var p={};Object.keys(defaults).forEach(function(k){p[k]=typeof data[k]===typeof defaults[k]?data[k]:defaults[k]});
@@ -180,22 +183,43 @@ function render(){
  updateFav();pickerLabels()
 }
 function applySettings(){
- weather.style.width=p.size+'%';weather.style.opacity=p.opacity/100;
+ weather.style.width=p.size+'%';weather.style.opacity=p.weather&&weatherShown?p.opacity/100:0;
  weather.style.top=p.position<2?'3%':'auto';weather.style.bottom=p.position>=2?'3%':'auto';weather.style.right=p.position%2===0?'2%':'auto';weather.style.left=p.position%2===1?'2%':'auto';ticker.repositionWeather(weather,p.position);
  cameraIdentity(selected);
  $('size').textContent='Pogoda: '+p.size+'%';$('opacity').textContent='Krycie: '+p.opacity+'%';$('position').textContent=positions[p.position];$('toggle').textContent='Pogoda: '+(p.weather?'wł.':'wył.');$('nameToggle').textContent='Nazwa: '+(p.name?'wł.':'wył.');$('clockToggle').textContent='Zegar: '+(p.clock?'wł.':'wył.');rotationLabels();
- if(!p.weather)weather.style.display='none';else if(selected&&(selected.logo||weatherApi().find(selected.name,selected.group))&&weather.complete&&weather.naturalWidth)weather.style.display='block';
+ if(!p.weather)hideWeather();
  ticker.updateSettings();$('tickerToggle').textContent='Informacje: '+(p.tickerEnabled?'wł.':'wył.');$('tickerSize').textContent='Paski: '+p.tickerSize+'%';$('tickerOpacity').textContent='Krycie paska: '+p.tickerOpacity+'%';$('tickerTime').textContent='Zmiana: '+p.tickerTime+' s';
 }
-var weatherRequest=0,weatherKey='',weatherBucket=-1,weatherCache={};
+var weatherRequest=0,weatherKey='',weatherBucket=-1,weatherCache={},weatherShown=false,weatherFadeTimer=null,weatherAsset=null;
+function hideWeather(){clearTimeout(weatherFadeTimer);weatherShown=false;weather.style.opacity=0;weatherFadeTimer=setTimeout(function(){if(!weatherShown)weather.style.display='none'},350)}
 function image(){
  var token=++weatherRequest, item=selected;
- if(!item||!p.weather){weather.style.display='none';return}
+ if(!item||!p.weather){hideWeather();return}
  var l=weatherApi().find(item.name,item.group),bucket=Math.floor(Date.now()/600000);
  function current(){return token===weatherRequest&&selected&&selected.key===item.key&&p.weather}
- function display(src){if(!current())return;if(weather.getAttribute('src')!==src){weather.style.display='none';weather.src=src}else if(weather.complete&&weather.naturalWidth)weather.style.display='block'}
- if(!l){weatherKey='';if(!item.logo){weather.removeAttribute('src');weather.style.display='none';return}display(item.logo+(item.logo.indexOf('?')<0?'?':'&')+'refresh='+Math.floor(Date.now()/600000));return}
- if(weatherKey!==l.id){weather.style.display='none';weather.removeAttribute('src')}
+ function display(src){
+  if(!current())return;
+  if(weatherAsset===src&&weather.complete&&weather.naturalWidth){
+   clearTimeout(weatherFadeTimer);weatherShown=true;weather.style.display='block';weather.style.opacity=p.opacity/100;return
+  }
+  var preload=new Image();
+  preload.onload=function(){
+   if(!current())return;
+   clearTimeout(weatherFadeTimer);weatherShown=false;weather.style.opacity=0;
+   weatherFadeTimer=setTimeout(function(){
+    if(!current())return;
+    weatherAsset=src;weather.style.display='block';weather.src=src;
+    // The image was decoded before replacing the old asset.
+    weatherShown=true;
+    setTimeout(function(){if(current()&&weatherAsset===src)weather.style.opacity=p.opacity/100},30)
+   },weather.getAttribute('src')&&weatherShownBefore?320:0)
+  };
+  preload.onerror=function(){if(current()&&weatherAsset!==src&&!weatherShown)hideWeather()};
+  var weatherShownBefore=weatherShown;
+  preload.src=src
+ }
+ if(!l){weatherKey='';if(!item.logo){hideWeather();return}display(item.logo+(item.logo.indexOf('?')<0?'?':'&')+'refresh='+Math.floor(Date.now()/600000));return}
+ if(weatherKey!==l.id&&weatherShown){hideWeather()}
  weatherKey=l.id;
  var cache=weatherCache[l.id];
  if(cache&&cache.bucket===bucket){display(cache.src);return}
@@ -221,7 +245,7 @@ function image(){
   })
  })
 }
-weather.onload=function(){weather.style.display=p.weather&&selected?'block':'none'};weather.onerror=function(){weather.style.display='none'};
+weather.onload=function(){if(p.weather&&selected&&weatherShown){weather.style.display='block';weather.style.opacity=p.opacity/100}};weather.onerror=function(){hideWeather()};
 function changeSize(delta){var i=sizes.indexOf(p.size);p.size=sizes[(i+delta+sizes.length)%sizes.length];save();applySettings();if(stage.classList.contains('full'))hint('Pogoda: '+p.size+'%')}
 function clock(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
 function refresh(){
@@ -416,10 +440,12 @@ function radioList(){
  list.value=radioById(radioEdit)?radioEdit:'';var row=radioById(radioEdit);
  $('radioPicker').textContent=(row?row.name:'Wybierz stację')+' ▾';$('radioDelete').disabled=!row;
 }
-function presetById(id){return freeRadioCatalog.find(function(r){return r.id===id})}
+var verifiedRadioCatalog=null;
+function availablePresets(){var list=verifiedRadioCatalog===null?freeRadioCatalog:verifiedRadioCatalog;return list.filter(function(r){return !p.radioRejected||!p.radioRejected[r.url]||Date.now()-p.radioRejected[r.url]>86400000})}
+function presetById(id){return availablePresets().find(function(r){return r.id===id})}
 function renderPresets(){
  var list=$('radioFreeList');list.textContent='';option(list,'','— Wybierz bezpłatne radio —');
- freeRadioCatalog.forEach(function(r){option(list,r.id,r.name+' — '+r.genre)});
+ availablePresets().slice().sort(function(a,b){return a.name.localeCompare(b.name,'pl')}).forEach(function(r){option(list,r.id,r.name+' — '+r.genre)});
  var r=presetById(radioPreset);list.value=r?r.id:'';
  $('radioFreePicker').textContent=(r?r.name:'Wybierz bezpłatne radio')+' ▾';
  $('radioCatalogSource').hidden=!r;if(r)$('radioCatalogSource').href=r.source;else $('radioCatalogSource').removeAttribute('href');
@@ -448,6 +474,18 @@ function radioSave(){
 }
 if(presetById(p.radioPreset))radioFillPreset(p.radioPreset);else radioFill(p.radioSelected||((p.radioStations[0]||{}).id||''));
 $('radioFreeList').onchange=function(){radioFillPreset(this.value)};
+function loadVerifiedRadio(){
+ getJson('radio-verified.json?v='+Math.floor(Date.now()/3600000),8000).then(function(d){
+  if(!d||d.version!==1||!Array.isArray(d.stations))return;
+  verifiedRadioCatalog=d.stations.filter(function(r){return r&&typeof r.id==='string'&&typeof r.name==='string'&&validRadio(r.url)&&validRadio(r.source)});
+  var old=radioPreset;
+  if(old&&presetById(old)){var r=presetById(old);if(!radioActive)radioFillPreset(old);else renderPresets()}
+  else if(old){radioFill('');radioStatus(radioActive?'Gra: '+radioStation:'Wybrana stacja nie przeszła weryfikacji')}
+  else renderPresets();
+  $('radioFreePicker').title='Zweryfikowanych stacji: '+availablePresets().length+' • '+String(d.checked||'')
+ }).catch(function(){})
+}
+loadVerifiedRadio();
 $('radioList').onchange=function(){radioFill(this.value)};
 $('radioNew').onclick=function(){radioFill('');$('radioName').focus()};
 $('radioSave').onclick=function(){var r=radioSave();if(r)radioStatus('Zapisano: '+r.name+(radioActive?' • Gra: '+radioStation:''))};
@@ -457,7 +495,7 @@ $('radioDelete').onclick=function(){
  if(p.radioUrl===r.url){p.radioUrl='';p.radioName=''}
  radioFill('');radioStatus('Usunięto: '+r.name+(radioActive?' • Gra: '+radioStation:''))
 };
-function radioStatus(text){$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive}
+function radioStatus(text){$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent}
 function loadRadioDecoder(){
  if(window['mpg123-decoder']&&window['mpg123-decoder'].MPEGDecoder)return Promise.resolve(window['mpg123-decoder'].MPEGDecoder);
  if(radioDecoderPromise)return radioDecoderPromise;
@@ -487,7 +525,9 @@ function stopRadio(message){
 function radioFailure(session,error){
  if(!currentRadio(session))return;
  var detail=error&&error.message||String(error||'nieznany błąd');
- stopRadio('Radio niedostępne: '+detail+' • obraz pozostaje aktywny')
+ var rejected=session.presetId&&/CORS|HTTP [45]\d\d|Wymagany bezpośredni strumień MP3/.test(detail);
+ if(rejected){if(!p.radioRejected||Array.isArray(p.radioRejected))p.radioRejected={};p.radioRejected[radioStream]=Date.now();save();if(radioPreset===session.presetId)radioFill('');else renderPresets()}
+ stopRadio('Radio niedostępne: '+detail+(rejected?' • ukryto w katalogu na 24 h':'')+' • obraz pozostaje aktywny')
 }
 function waitRadio(session,ms){
  return new Promise(function(resolve){
@@ -530,6 +570,7 @@ function startWebRadio(row){
  if(radioActive)stopRadio();
  var ctx;try{ctx=new AudioCtx()}catch(e){radioStatus('Web Audio niedostępne: '+e.message);return}
  var session={context:ctx,controller:new AbortController(),nodes:[],decoder:null,decoderReady:false,reader:null,stopped:false,next:0,lastPCM:Date.now(),playing:false,waitTimer:null,wake:null,timer:null};
+ session.presetId=radioPreset&&presetById(radioPreset)&&presetById(radioPreset).url===row.url?radioPreset:'';
  session.gain=ctx.createGain();session.gain.gain.value=.8;session.gain.connect(ctx.destination);
  radioSession=session;radioActive=true;radioGeneration++;radioStation=row.name;radioStream=row.url;v.muted=true;v.defaultMuted=true;
  radioStatus('Łączenie (Web Audio): '+radioStation);
