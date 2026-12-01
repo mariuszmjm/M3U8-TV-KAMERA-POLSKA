@@ -49,7 +49,7 @@
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
-<div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: grupy, zielony: kamery, żółty: pogoda, niebieski: radio. 0: radio wł./wył., 1/2: radio −/+, 3: automatyczna zmiana, 4: informacje, 5: nazwa kamery. Skróty zależą od pilota.</div>
+<div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. 0: radio wł./wył., 1: grupy, 2: kamery, 3: menu radia, 4: automatyczna zmiana, 5: czas zmiany, 6/7: radio −/+, 8: głośność radia, 9: nazwa kamery i źródło. Skróty zależą od pilota.</div>
 <script async src="../lg-weather/weather.js?v=20261130"></script>
 <script>
 (function(root){
@@ -632,7 +632,7 @@ function full(on){
  var panel=$('pickerModal');
  if(on){
   stage.classList.add('full');stage.appendChild(panel);ticker.updateSettings();stage.focus();
-  hint('P+/P−: kamery • czerwony: grupy • zielony: kamery • żółty: pogoda • niebieski: radio • OK: menu')
+  hint('Czerwony/zielony: kamera −/+ • żółty: pogoda • niebieski: info • 1: grupy • 2: kamery • 3: radio • OK: menu')
  }else{
   stage.classList.remove('full');stage.parentNode.insertBefore(panel,stage);ticker.updateSettings();$('hint').style.display='none';$('full').focus()
  }
@@ -744,15 +744,15 @@ function openRadioMenu(){
 }
 function openQuickMenu(){
  showMenu('Szybkie menu',[
-  {label:'Grupa kamer: '+(group.options[group.selectedIndex]||{}).textContent,action:function(){openPicker(group,stage,true)}},
-  {label:'Wybierz kamerę ('+visible.length+')',action:function(){openPicker(cam,stage,true)}},
-  {label:'Radio: '+(radioActive?radioStation:'wył.'),action:openRadioMenu},
-  {label:'Głośność radia: '+p.radioVolume+'%',action:function(){openVolumeMenu(stage)}},
-  {label:'Automatyczna zmiana kamer: '+(p.rotation?'wł.':'wył.'),action:function(){$('rotationToggle').click();hint($('rotationToggle').textContent)}},
-  {label:'Czas zmiany: '+p.rotationInterval+' s',action:function(){openPicker($('rotation'),stage,true)}},
+  {label:'[1] Grupa kamer: '+(group.options[group.selectedIndex]||{}).textContent,action:function(){openPicker(group,stage,true)}},
+  {label:'[2] Wybierz kamerę ('+visible.length+')',action:function(){openPicker(cam,stage,true)}},
+  {label:'[3] Radio: '+(radioActive?radioStation:'wył.'),action:openRadioMenu},
+  {label:'[8] Głośność radia: '+p.radioVolume+'%',action:function(){openVolumeMenu(stage)}},
+  {label:'[4] Automatyczna zmiana kamer: '+(p.rotation?'wł.':'wył.'),action:function(){$('rotationToggle').click();hint($('rotationToggle').textContent)}},
+  {label:'[5] Czas zmiany: '+p.rotationInterval+' s',action:function(){openPicker($('rotation'),stage,true)}},
   {label:'Pogoda: '+(p.weather?'wł.':'wył.'),action:function(){$('toggle').click();hint($('toggle').textContent)}},
   {label:'Turystyka i wydarzenia: '+(p.tickerEnabled?'wł.':'wył.'),action:function(){$('tickerToggle').click();hint($('tickerToggle').textContent)}},
-  {label:'Nazwa kamery i źródło: '+(p.name?'wł.':'wył.'),action:function(){$('nameToggle').click();hint($('nameToggle').textContent)}},
+  {label:'[9] Nazwa kamery i źródło: '+(p.name?'wł.':'wył.'),action:function(){$('nameToggle').click();hint($('nameToggle').textContent)}},
   {label:selected&&isFav(selected.key)?'Usuń kamerę z ulubionych':'Dodaj kamerę do ulubionych',disabled:!selected,action:function(){$('fav').click();hint($('fav').textContent)}},
   {label:'Wyjdź z pełnego ekranu',action:function(){full(false)}}
  ],stage)
@@ -783,18 +783,23 @@ document.addEventListener('keydown',function(e){
   var minus=k===428||k===34||key==='ChannelDown'||key==='PageDown'||code==='ChannelDown'||code==='PageDown';
   var color=k>=403&&k<=406?k:({ColorF0Red:403,ColorF1Green:404,ColorF2Yellow:405,ColorF3Blue:406,Red:403,Green:404,Yellow:405,Blue:406}[key]||0);
   if(color){consume();if(!e.repeat){
-   if(color===403)openPicker(group,stage,true);else if(color===404)openPicker(cam,stage,true);else if(color===405){$('toggle').click();hint(p.weather?'Pogoda włączona':'Pogoda wyłączona')}else if(color===406)openRadioMenu()
+   if(color===403)step(-1);else if(color===404)step(1);else if(color===405){$('toggle').click();hint(p.weather?'Pogoda włączona':'Pogoda wyłączona')}else if(color===406){$('tickerToggle').click();hint(p.tickerEnabled?'Informacje włączone':'Informacje wyłączone')}
   }return}
   if(plus||minus){consume();if(!e.repeat)step(plus?1:-1);return}
   if(enter){consume();if(!e.repeat&&!pickerEnterHeld){pickerEnterHeld=true;openQuickMenu()}return}
   if(back){consume();if(!e.repeat)full(false);return}
   if(k===38||k===40||k===37||k===39){consume();if(!e.repeat){if(k===38||k===40)step(k===40?1:-1);else changeSize(k===39?1:-1)}return}
-  var digit=/^[0-5]$/.test(key||'')?Number(key):k>=48&&k<=53?k-48:k>=96&&k<=101?k-96:-1;
+  var digit=/^[0-9]$/.test(key||'')?Number(key):k>=48&&k<=57?k-48:k>=96&&k<=105?k-96:-1;
   if(digit>=0){consume();if(!e.repeat){
-   if(digit===0)toggleRadio();else if(digit===1||digit===2)stepRadio(digit===1?-1:1);
-   else if(digit===3){$('rotationToggle').click();hint($('rotationToggle').textContent)}
-   else if(digit===4){$('tickerToggle').click();hint($('tickerToggle').textContent)}
-   else if(digit===5){$('nameToggle').click();hint($('nameToggle').textContent)}
+   if(digit===0)toggleRadio();
+   else if(digit===1)openPicker(group,stage,true);
+   else if(digit===2)openPicker(cam,stage,true);
+   else if(digit===3)openRadioMenu();
+   else if(digit===4){$('rotationToggle').click();hint($('rotationToggle').textContent)}
+   else if(digit===5)openPicker($('rotation'),stage,true);
+   else if(digit===6||digit===7)stepRadio(digit===6?-1:1);
+   else if(digit===8)openVolumeMenu(stage);
+   else if(digit===9){$('nameToggle').click();hint($('nameToggle').textContent)}
   }return}
  }else if((k===37||k===39||k===38||k===40)&&document.activeElement&&document.activeElement.tagName==='BUTTON'){
   var buttons=Array.prototype.filter.call(document.querySelectorAll('button, select, input'),function(x){return !x.disabled&&x.offsetWidth>0&&x.offsetHeight>0});var i=buttons.indexOf(document.activeElement);if(i>=0){e.preventDefault();buttons[(i+(k===37||k===38?-1:1)+buttons.length)%buttons.length].focus()}
