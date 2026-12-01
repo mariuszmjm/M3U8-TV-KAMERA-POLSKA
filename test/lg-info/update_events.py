@@ -105,14 +105,14 @@ def dated_news(raw,key,origin,today):
             out.append(dict(city=key,title=c['title'][:220],published=day.isoformat(),kind='local_news',source='Urząd miasta/gminy',url=url,municipal=True))
     return out
 def parse_date(s):
-    s=s.strip()
+    s=(s or '').strip()
     months={'stycznia':1,'lutego':2,'marca':3,'kwietnia':4,'maja':5,'czerwca':6,'lipca':7,'sierpnia':8,'września':9,'października':10,'listopada':11,'grudnia':12}
     m=re.fullmatch(r'(\d{1,2})\s+([a-ząćęłńóśźż]+)\s+(\d{4})(?:\s*r\.?)?',s.lower())
     if m and m[2] in months:
         try:return dt.date(int(m[3]),months[m[2]],int(m[1]))
         except ValueError:return None
     s=re.sub(r'\s*([./-])\s*',r'\1',s)
-    for fmt in ('%Y.%m.%d','%d.%m.%Y','%d-%m-%Y','%Y/%m/%d'):
+    for fmt in ('%Y.%m.%d','%d.%m.%Y','%d-%m-%Y','%Y/%m/%d','%d/%m/%Y'):
         try:return dt.datetime.strptime(re.sub(r'\s+','',s),fmt).date()
         except ValueError:pass
     try:return dt.datetime.fromisoformat(s.replace('Z','+00:00')).date()
