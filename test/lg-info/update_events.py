@@ -25,12 +25,22 @@ SOURCES={
 'zakopane':['https://www.zakopane.pl/strefa-miejska/aktualnosci'],
 }
 FALLBACKS={
+    "karpacz": {"https://www.karpacz.pl/kalendarz-imprez":"Kalendarz Karpacza","https://www.karpacz.pl/kalendarz-imprez?get=ical":"Kalendarz Karpacza iCal"},
+    "pl-wisla": {"https://kultura.wisla.pl/kalendarz-wydarzen/":"Wiślańskie Centrum Kultury","https://kultura.wisla.pl/":"Wiślańskie Centrum Kultury"},
+    "pl-lublin": {"https://zoom.lublin.pl/wydarzenia/":"Lubelski Informator Kulturalny ZOOM","https://zoom.lublin.pl/":"ZOOM"},
+    "pl-szczyrk": {"https://szczyrk.pl/wydarzenia-1":"Kalendarz Szczyrku","https://www.szczyrkowski.pl/atrakcje/eventy":"Szczyrk Mountain Resort"},
+    "pl-miedzyzdroje": {"https://mdkmiedzyzdroje.com/":"Międzynarodowy Dom Kultury"},
+    "pl-rzeszow": {"https://estrada.rzeszow.pl/":"Estrada Rzeszowska"},
+    "pl-koszalin": {"https://kochamkoszalin.pl/wydarzenia":"Kalendarz Karty Mieszkańca","https://www.halokoszalin.pl/kalendarz":"Halo Koszalin"},
+    "pl-wloclawek": {"https://www.wloclawek.pl/wydarzenia.html":"Kalendarz Włocławka","https://visit.wloclawek.eu/wydarzenia.html":"Visit Włocławek","https://ckbrowarb.pl/":"Centrum Kultury Browar B"},
+    "pl-szczecin": {"https://pikszczecin.pl/kalendarz-wydarzen/":"PIK Szczecin","https://www.kierunek.szczecin.pl/wydarzenia/":"Kierunek Szczecin"},
+    "pl-swinoujscie": {"https://mdk.swinoujscie.pl/":"Miejski Dom Kultury","https://mdk.swinoujscie.pl/component/djevents/events?cid=1":"Kalendarz MDK"},
     "pl-klodzko": {"https://kok-klodzko.pl/category/wydarzenia/":"Kłodzki Ośrodek Kultury","https://kok-klodzko.pl/category/wydarzenia/feed/":"Kłodzki Ośrodek Kultury","https://www.muzeum.klodzko.pl/n/":"Muzeum Ziemi Kłodzkiej","https://liczysieklodzko.pl/wydarzenia":"Liczy się Kłodzko"},
     "pl-barlinek": {"https://bok.barlinek.pl/":"Barlinecki Ośrodek Kultury","https://bok.barlinek.pl/feed/":"Barlinecki Ośrodek Kultury","https://barlinek24.pl/":"Barlinek24","https://liczysiebarlinek.pl/wydarzenia":"Liczy się Barlinek"},
     "opole": {"https://www.opole.pl/dla-mieszkanca/wydarzenia":"Kalendarz miasta Opole"},
     "suprasl": {"https://ckirsuprasl.com/":"Centrum Kultury i Rekreacji w Supraślu"},
     "glucholazy": {"https://ck-glucholazy.pl/":"Centrum Kultury w Głuchołazach"},
-    "zakopane": {"https://www.zakopane.pl/baza-wydarzen":"Kalendarz Zakopanego"},
+    "zakopane": {"https://www.zakopane.pl/baza-wydarzen":"Kalendarz Zakopanego","https://reporter.zakopane.pl/wydarzenie/":"Reporter Zakopane","https://www.zakopane.pl/totem/":"Informator miejski"},
     "pl-serock": {"https://serock.pl/wydarzenia-":"Kalendarz Serocka","https://www.kultura.serock.pl/537%2Ckalendarz-imprez":"Centrum Kultury i Czytelnictwa w Serocku","https://www.kultura.serock.pl/":"Centrum Kultury i Czytelnictwa w Serocku"},
     "pl-lowicz": {"https://liczysielowicz.pl/wydarzenia":"Liczy się Łowicz","https://lok.art.pl/":"Łowicki Ośrodek Kultury","https://lowiczon.pl/kalendarz/":"Łowicz ON"},
     "warszawa": {
@@ -46,6 +56,7 @@ FALLBACKS={
         "https://kwplock.pl/wiadomosci": "KW Płock"
     },
     "pl-sopot": {
+        "https://kalendarz.sopot.pl/event-type/kultura-i-sztuka/": "Kalendarz Sopotu",
         "https://sopocki.pl/wiadomosci": "Sopocki.pl"
     }
 }
@@ -250,6 +261,57 @@ def county_events(raw,key,origin,today):
         except Exception:continue
     return out
 
+def calendar_item(key,title,start,end,url,today):
+    title=' '.join(html.unescape(title).split())[:220]
+    if not title or not CULTURE.search(title) or EXCLUDE.search(title):return None
+    if not start or not end or end<start or end<today or start>today+dt.timedelta(days=14):return None
+    if re.search(r'odwołan|przeniesion|cancelled',title,re.I):return None
+    return dict(city=key,title=title,start=start.isoformat(),end=end.isoformat(),kind='culture_event',source=urllib.parse.urlsplit(url).hostname,municipal=True,url=url)
+
+def ical_events(raw,key,origin,today):
+    data=re.sub(r'\r?\n[ \t]','',raw.decode('utf-8-sig','replace'))
+    if not data.lstrip().startswith('BEGIN:VCALENDAR'):return []
+    out=[]
+    for block in re.findall(r'BEGIN:VEVENT\r?\n(.*?)\r?\nEND:VEVENT',data,re.S):
+        props={}
+        for line in block.splitlines():
+            if ':' not in line:continue
+            k,v=line.split(':',1);props[k.split(';',1)[0]]=(k,v)
+        def value(k):return props.get(k,('',''))[1]
+        def day(k):
+            m=re.match(r'^\d{8}',value(k))
+            try:return dt.datetime.strptime(m[0],'%Y%m%d').date() if m else None
+            except ValueError:return None
+        if value('STATUS').upper()=='CANCELLED' or value('RRULE'):continue
+        start=day('DTSTART');end=day('DTEND') or start
+        if day('DTEND') and 'VALUE=DATE' in props['DTEND'][0] and end>start:end-=dt.timedelta(days=1)
+        title=value('SUMMARY').replace(r'\,',',').replace(r'\;',';').replace(r'\n',' ')
+        url=urllib.parse.urljoin(origin,value('URL')) if value('URL') else origin
+        if not same(url,origin) or not url.startswith('https://'):url=origin
+        row=calendar_item(key,title,start,end,url,today)
+        if row:out.append(row)
+    return out
+
+def explicit_calendar(raw,key,origin,today):
+    host=(urllib.parse.urlsplit(origin).hostname or '').removeprefix('www.')
+    if host not in ('kochamkoszalin.pl','wloclawek.pl','visit.wloclawek.eu'):return []
+    if 'wydarzenia' not in urllib.parse.urlsplit(origin).path:return []
+    p=CalendarLinks();p.feed(raw.decode('utf-8','replace'));out=[]
+    for href,label in p.links:
+        url=urllib.parse.urljoin(origin,href)
+        if not same(url,origin) or url==origin or not url.startswith('https://'):continue
+        m=re.search(r'\s+od\s*:?\s*(\d{2}[.-]\d{2}[.-]\d{4})(?!\d)',label,re.I)
+        if not m:continue
+        title=label[:m.start()].strip()
+        if host=='kochamkoszalin.pl':
+            title=re.sub(r'^(?:Sty|Lut|Mar|Kwi|Maj|Cze|Lip|Sie|Wrz|Paź|Lis|Gru)\s*\d{1,2}\s*','',title,flags=re.I)
+        start=parse_date(m[1])
+        endmatch=re.search(r'\bdo\s*:?\s*(\d{2}[.-]\d{2}[.-]\d{4})(?!\d)',label[m.end():],re.I)
+        end=parse_date(endmatch[1]) if endmatch else start
+        row=calendar_item(key,title,start,end,url,today)
+        if row:out.append(row)
+    return out
+
 def scan_news(key,urls,today):
     out=[];errors=[];checked=0;methods=set();successful=[]
     for origin in urls:
@@ -260,6 +322,12 @@ def scan_news(key,urls,today):
             seen.add(u)
             try:
                 raw=fetch(u,origin);checked+=1
+                if raw.lstrip().startswith(b'BEGIN:VCALENDAR'):
+                    rows=ical_events(raw,key,u,today);out.extend(rows)
+                    if rows:methods.add('iCal');successful.append(u)
+                    continue
+                rows=explicit_calendar(raw,key,u,today);out.extend(rows)
+                if rows:methods.add('Explicit calendar dates');successful.append(u)
                 try:
                     root=ET.fromstring(raw)
                     if root.tag.split('}')[-1] in ('rss','feed','RDF'):
@@ -398,6 +466,13 @@ def build():
         d=diagnostics.get(key,dict(checked=0,methods=[],errors=[],sources=[],events=0))
         d['nearby_events']=nearby_counts[key]
         audit.append(dict(city=key,name=c['name'],country=c['country'],cameras=counts[key],status='ok' if d['events'] else 'nearby' if d.get('nearby_events') else 'cached' if d.get('retained') else 'no_source' if not (d['sources'] or d.get('fallback_sources')) else 'no_recent_items' if d['checked'] else 'unreachable',**d))
+    # Separate actual cultural events from recent announcements in coverage diagnostics.
+    cultural=collections.Counter(r['city'] for r in base['events'] if r.get('kind')=='culture_event')
+    news=collections.Counter(r['city'] for r in base['events'] if r.get('kind')!='culture_event')
+    for entry in audit:
+        entry['dated_events']=cultural[entry['city']]
+        entry['news_items']=news[entry['city']]
+        entry['coverage_detail']='dated_events' if entry['dated_events'] else 'news_only' if entry['news_items'] else entry['status']
     base['municipalAudit']=audit
     print('Coverage:',sum(x['status']=='ok' for x in audit),'/',len(audit),'localities;',sum(x['cameras'] for x in audit if x['status']=='ok'),'/',sum(x['cameras'] for x in audit),'cameras')
     print('Status:',dict(collections.Counter(x['status'] for x in audit)))
@@ -432,5 +507,13 @@ def test():
     assert title_event('12.12 MAMMA MIA – TRIBUTE TO ABBA',dt.date(2026,11,5),'https://kok-klodzko.pl/b','pl-klodzko',dt.date(2026,12,1))['start']=='2026-12-12'
     assert not title_event('5.12 Koncert',dt.date(2025,11,5),'https://kok-klodzko.pl/a','pl-klodzko',dt.date(2026,12,1))
     assert not title_event('5.11 Koncert',dt.date(2026,11,1),'https://kok-klodzko.pl/a','pl-klodzko',dt.date(2026,12,1))
+    ics=b'BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20261205\r\nDTEND;VALUE=DATE:20261206\r\nSUMMARY:Koncert swiateczny\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n'
+    ev=ical_events(ics,'karpacz','https://www.karpacz.pl/kalendarz-imprez?get=ical',dt.date(2026,12,1))
+    assert len(ev)==1 and ev[0]['start']==ev[0]['end']=='2026-12-05'
+    assert not ical_events(ics,'karpacz','https://www.karpacz.pl/kalendarz-imprez?get=ical',dt.date(2026,12,20))
+    sample=b'<a href="/wydarzenie/123">Gru 05 Koncert swiateczny od 05.12.2026 (17:00)do 05.12.2026</a>'
+    ev=explicit_calendar(sample,'pl-koszalin','https://kochamkoszalin.pl/wydarzenia',dt.date(2026,12,1))
+    assert len(ev)==1 and ev[0]['title']=='Koncert swiateczny' and ev[0]['start']=='2026-12-05'
+    assert not explicit_calendar(sample,'pl-koszalin','https://kochamkoszalin.pl/wydarzenia',dt.date(2026,12,20))
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
