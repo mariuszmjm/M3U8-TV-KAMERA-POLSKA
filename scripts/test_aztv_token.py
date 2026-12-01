@@ -284,12 +284,51 @@ def recovery_report(rows,results):
     return out,catalog_status
 
 
+
+CITY_SOURCES={
+ 'sesja_rabka':['https://rabka.aztv.pl/','https://rabka.pl/Kamera_online.html'],
+ 'live_bochnia':['https://bochnia.eu/turystyka/przewodnik-po-miescie/atrakcje/kamera-live-na-bochenski-rynek/','https://bochnia.aztv.pl/'],
+ 'live_limanowa':['https://www.sacz.in/kamera','https://limanowa.aztv.pl/'],
+ 'sesja_kroscienko':['https://kroscienko.pl/pl/931/0/kamery.html'],
+ 'sesja_nasielsk':[OFFICIAL],
+ 'sesja_czorsztyn':['https://czorsztyn.pl/pl/1081/0/kamery-widokowe.html']
+}
+HOSTS.update({urlsplit(u).hostname for urls in CITY_SOURCES.values() for u in urls})
+HOSTS.update({'www.rabka.pl','www.bochnia.eu','www.kroscienko.pl','sacz.in'})
+def city_report(rows):
+    out=[]
+    for group,name,old in rows:
+        key=urlsplit(old).path.split('/')[1]
+        if key not in CITY_SOURCES:continue
+        queue=list(CITY_SOURCES[key]);seen=set();found=set()
+        while queue and len(seen)<8:
+            source=queue.pop(0)
+            if source in seen:continue
+            seen.add(source)
+            r=read(source,limit=1024*1024)
+            body=r['body'];parser=Sources();parser.feed(body)
+            for raw in parser.urls:
+                try:
+                    u=urljoin(r['url'],raw);p=urlsplit(u)
+                    if allowed(u) and not p.query and not p.fragment and p.hostname.endswith('.aztv.pl') and p.hostname not in CDN and (p.path.endswith('.php') or p.path=='/') and u not in seen and u not in queue:queue.append(u)
+                except ValueError:continue
+            candidates=published_hls(body,source)
+            for u in candidates:
+                if u in found:continue
+                found.add(u)
+                h=read(u,ORIGIN);m=media_probe(h)
+                out.append({'camera':name,'source':source,'page_http':r['status'],'type':'unsigned_manifest','host':urlsplit(u).hostname,'hls':manifest_info(h['body'])[0],'media_ok':m['segment_sample_ok'],'cors':m['segment_cors'],'auth_markers':False})
+            out.append({'camera':name,'source':source,'page_http':r['status'],'type':'page','host':urlsplit(source).hostname,'hls':'','media_ok':False,'cors':False,'auth_markers':bool(re.search(r'\b(?:schash|scendtime)\b',body,re.I))})
+    return out
+
+
 def run():
     OUT.mkdir(exist_ok=True)
     rows=playlist((ROOT/'Kamery-pogodowe.m3u8').read_text(encoding='utf-8-sig'))
     with ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(probe,rows))
     official_status,pages=public_pages()
     dns=dns_report();recovery,catalog_status=recovery_report(rows,results)
+    cities=city_report(rows);write_csv(OUT/'miasta.csv',cities)
     write_csv(OUT/'dns.csv',dns);write_csv(OUT/'odzyskiwanie.csv',recovery);write_csv(OUT/'katalogi.csv',catalog_status)
     write_csv(OUT/'kamery.csv',results);write_csv(OUT/'nasielsk-strony.csv',pages)
     failed=[x for x in results if x['hls']!='tak' or not x['segment_sample_ok']]
@@ -324,6 +363,10 @@ def run():
     lines.append('- Koscioly: %d; probka multimedialna %d; bez probki %d. Brak transmisji poza nabozenstwem nie oznacza awarii.'%(sum(x['group'].casefold()=='kościoły' for x in results),sum(x['group'].casefold()=='kościoły' and x['segment_sample_ok'] for x in results),sum(x['group'].casefold()=='kościoły' and not x['segment_sample_ok'] for x in results)))
     lines.append('- Dostepne strony zrodlowe: %d; potencjalnie okresowe transmisje: %d'%(sum('200' in x['page_http'].split(',') for x in recovery),sum(x['status']=='scheduled_stream_possible' for x in recovery)))
     lines.append('- Probka segmentu nie rozroznia planszy informacyjnej od obrazu na zywo. Nie usuwac wpisow na podstawie pojedynczego testu.')
+    lines+=['','## Etap 4C: kamery miejskie','']
+    for name in sorted({x['camera'] for x in cities}):
+        rr=[x for x in cities if x['camera']==name]
+        lines.append('- %s: strony HTTP 200 %d; publiczne manifesty %d; probki multimedialne %d; strony z markerami autoryzacji %d'%(name,sum(x['type']=='page' and x['page_http']=='200' for x in rr),sum(x['hls']=='tak' for x in rr),sum(x['media_ok'] for x in rr),sum(x['auth_markers'] for x in rr)))
     lines+=['','## Wnioski i ograniczenia','','HTTP 200 i #EXTM3U potwierdzają dostępność manifestu, nie odtwarzanie segmentów. Brak CORS może wpływać na HLS.js; nie rozstrzyga działania Native. HTTP 401/403 nie dowodzi sam w sobie tokenizacji. Statyczny HTML nie ujawnia danych generowanych wyłącznie w JavaScript. Test pobiera maksymalnie 4096 bajtow wybranego segmentu i nie zapisuje obrazu. Nie potwierdza ciaglego odtwarzania ani zgodnosci z telewizorem. Nie modyfikuje parametrow autoryzacji ani playlisty.']
     (OUT/'podsumowanie.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print('\n'.join(lines))
@@ -347,6 +390,8 @@ def test():
     assert not catalog_links('<a href="https://limanowa.aztv.pl.example.org/live.php">x</a>',CATALOGS[1])
     assert OFFICIAL_FALLBACK['aztv_parafiastarawies']=='https://parafiastarawies.aztv.pl/'
     assert allowed(OFFICIAL_FALLBACK['aztv_parafiastarawies'])
+    assert len(CITY_SOURCES)==6
+    assert all(allowed(u) for urls in CITY_SOURCES.values() for u in urls)
     print('AZTV parser tests OK')
 
 if __name__=='__main__':test() if '--test' in sys.argv else run()
