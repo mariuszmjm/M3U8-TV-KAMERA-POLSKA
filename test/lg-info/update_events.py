@@ -8,12 +8,12 @@ from zoneinfo import ZoneInfo
 from enrich_places import expand,enrich,REG,norm
 HERE=Path(__file__).resolve().parent
 SOURCES={
-'pl-plock':['https://nowy.plock.eu/'],
+'pl-plock':['https://nowy.plock.eu/feed/','https://nowy.plock.eu/'],
 'pl-szczecin':['https://wiadomosci.szczecin.eu/'],
-'pl-kolobrzeg':['https://www.i-kolobrzeg.pl/aktualnosci-lista.html'],
+'pl-kolobrzeg':['https://www.i-kolobrzeg.pl/aktualnosci.xml','https://www.i-kolobrzeg.pl/aktualnosci-lista.html'],
 'pl-rzeszow':['https://erzeszow.pl/'],
-'pl-sopot':['https://new.miasto.sopot.pl/'],
-'warszawa':['https://go2warsaw.pl/co-gdzie-kiedy/','https://um.warszawa.pl/aktualnosci','https://kultura.um.warszawa.pl/','https://warszawa19115.pl/-/ciekawe-wydarzenia-kulturalne-sportowe-pikniki'],
+'pl-sopot':['https://www.sopot.pl/','https://new.miasto.sopot.pl/'],
+'warszawa':['https://go2warsaw.pl/events/','https://cam.warszawa.pl/wydarzenia-w-warszawie/','https://go2warsaw.pl/co-gdzie-kiedy/','https://um.warszawa.pl/aktualnosci','https://kultura.um.warszawa.pl/','https://warszawa19115.pl/-/ciekawe-wydarzenia-kulturalne-sportowe-pikniki'],
 'pl-malbork':['https://urzad.malbork.pl/','https://urzad.malbork.pl/rss/aktualnosci_pl.xml?all=true','https://urzad.malbork.pl/aktualnosci/','https://urzad.malbork.pl/kalendarz-wydarzen/'],
 'pl-gniew':['https://www.gniew.pl/446,aktualnosci'],
 'pl-gdansk':['https://www.gdansk.pl/subpages/rss/'+x+'_rss.xml' for x in ('wiadomosci','komunikaty','kultura','sport')],
@@ -75,7 +75,7 @@ class DatedCards(HTMLParser):
         super().__init__(convert_charrefs=True);self.stack=[];self.cards=[];self.capture=None
     def handle_starttag(self,tag,attrs):
         a=dict(attrs);cls=a.get('class','').lower()
-        if tag=='article' or (tag in ('li','div','section') and re.search(r'(?:^|[\s_-])(news-item|news-box|article-item|actuality-item|newsitem|news_item|list-item|article-card)(?:$|[\s_-])',cls)):
+        if tag=='article' or (tag in ('li','div','section') and re.search(r'(?:^|[\s_-])(news-item|news-box|article-item|actuality-item|newsitem|news_item|list-item|article-card|post-item|post-card|post|news-card|aktualnosc|aktualnosc-item)(?:$|[\s_-])',cls)):
             self.cards.append(dict(depth=len(self.stack),title='',link='',date='',parts=[]))
         if tag not in ('img','br','hr','input','meta','link','source','wbr','area','embed','param','col','base'):self.stack.append(tag)
         if not self.cards:return
