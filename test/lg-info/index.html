@@ -32,18 +32,24 @@
 #radioCatalogSource{font-size:15px}
 #group,#cam,#rotation{display:none}#camPicker{flex:1;min-width:180px;max-width:95vw;text-align:left}#groupPicker{max-width:95vw}#pickerModal[hidden]{display:none!important}#pickerModal{display:none;position:relative;background:#101820;padding:8px 14px;z-index:5}
 #pickerPanel{background:#101820;border:2px solid #8294a5;border-radius:8px;width:100%;padding:10px}
-#pickerList{max-height:42vh;overflow-y:auto;outline:none}#pickerList button{display:block;width:calc(100% - 6px);text-align:left;min-height:44px}#pickerList button.current{background:#38566c}#pickerList button:focus{outline:3px solid #ffcf45;outline-offset:-3px;background:#38566c}#pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}</style></head><body>
+#pickerList{max-height:42vh;overflow-y:auto;outline:none}#pickerList button{display:block;width:calc(100% - 6px);text-align:left;min-height:44px}#pickerList button.current{background:#38566c}#pickerList button:focus{outline:3px solid #ffcf45;outline-offset:-3px;background:#38566c}#stage.full #pickerModal{position:absolute;top:3%;right:3%;left:auto;width:45%;min-width:330px;max-width:760px;z-index:20;padding:0;background:transparent;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+#stage.full #pickerPanel{background:rgba(16,24,32,.96);padding:10px}
+#stage.full #pickerList{max-height:62vh}
+#stage.full #pickerList button{font-size:clamp(16px,1.5vw,25px);min-height:44px}
+#stage.full #pickerTitle{font-size:clamp(18px,1.8vw,30px)}
+#hint{z-index:4}
+#pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}</style></head><body>
 <header><strong>Kamery LG – informacje 3.0</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
 <div class="bar"><select id="group" aria-label="Grupa kamer"></select><button id="groupPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Grupy kamer ▾</button><input id="search" type="search" placeholder="Szukaj miejscowości" aria-label="Szukaj kamery"><select id="cam" aria-label="Kamera"></select><button id="camPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz kamerę ▾</button></div>
 <div class="bar"><button id="play">Odtwórz</button><button id="prev">◀ Poprzednia</button><button id="next">Następna ▶</button><button id="fav">☆ Ulubiona</button><button id="full">Pełny ekran</button><button id="settingsButton">Ustawienia</button><button id="reload">Odśwież listę</button></div>
 <div class="bar"><button id="rotationToggle" type="button" aria-pressed="false">Zmiana kamer: wył.</button><select id="rotation" aria-label="Czas automatycznej zmiany kamer"><option value="10">10 sekund</option><option value="20">20 sekund</option><option value="60">1 minuta</option><option value="120">2 minuty</option><option value="300">5 minut</option></select><button id="rotationPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Co 10 sekund ▾</button></div>
 <div id="settings" hidden><div class="bar"><button id="size">Pogoda: 12%</button><button id="opacity">Krycie: 100%</button><button id="position">Prawy górny</button><button id="toggle">Pogoda: wł.</button><button id="nameToggle">Nazwa: wł.</button><button id="clockToggle">Zegar: wył.</button></div>
-<div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio w trybie Web Audio (test LG): bez osobnego odtwarzacza sprzętowego, bezpośredni strumień MP3 z obsługą CORS. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
+<div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><button id="radioVolume" type="button">Głośność radia: 80%</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio w trybie Web Audio (test LG): bez osobnego odtwarzacza sprzętowego, bezpośredni strumień MP3 z obsługą CORS. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
 </header>
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
-<div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK lub Powrót – menu. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. Ulubione dostępne w menu. Kamera pozostaje bez zmian przy odświeżaniu listy.</div>
+<div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: grupy, zielony: kamery, żółty: pogoda, niebieski: radio. 0: radio wł./wył., 1/2: radio −/+, 3: automatyczna zmiana, 4: informacje, 5: nazwa kamery. Skróty zależą od pilota.</div>
 <script async src="../lg-weather/weather.js?v=20261130"></script>
 <script>
 (function(root){
@@ -132,13 +138,14 @@ function getJson(url,ms){return deadline(fetch(url,{cache:'no-store'}).then(func
 function weatherApi(){return window.WeatherPilot||{find:function(){return null},setRegistry:function(){},get:function(){return Promise.reject(Error('Pogoda niedostępna'))}}}
 var sizes=[5,8,10,12,15,18,25,35,45],opacities=[20,40,60,80,100],positions=['Prawy górny','Lewy górny','Prawy dolny','Lewy dolny'];
 var items=[],visible=[],byKey=Object.create(null),selected=null,hls=null,attempt=0,refreshTask=null,retryTimer=null,rotationTimer=null,hintTimer=null,retryCount=0,lastProgress=Date.now(),lastTime=-1,active=false,engineMode='native',progressSince=0,retryEpoch=0;
-var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,rotationInterval:10,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20,radioName:'',radioUrl:'',radioStations:[],radioSelected:'',radioPreset:'',radioRejected:{}};
+var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,rotationInterval:10,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20,radioName:'',radioUrl:'',radioStations:[],radioSelected:'',radioPreset:'',radioRejected:{},radioVolume:80};
 function load(){
  var data={};try{var own=localStorage.getItem('lgCamerasInfoPilot');data=JSON.parse(own||localStorage.getItem('lgCamerasWeatherPilot')||'{}')||{};if(!own)data.last=''}catch(e){}
  var p={};Object.keys(defaults).forEach(function(k){p[k]=typeof data[k]===typeof defaults[k]?data[k]:defaults[k]});
  if(sizes.indexOf(p.size)<0)p.size=12;if(opacities.indexOf(p.opacity)<0)p.opacity=100;if([0,1,2,3].indexOf(p.position)<0)p.position=0;if(data.rotationUnit!=='seconds')p.rotation=p.rotation*60;if([0,10,20,60,120,300].indexOf(p.rotation)<0)p.rotation=0;p.rotationUnit='seconds';
  if([10,20,60,120,300].indexOf(p.rotationInterval)<0)p.rotationInterval=10;
  if(p.rotation>0)p.rotationInterval=p.rotation;
+ if(!isFinite(p.radioVolume))p.radioVolume=80;p.radioVolume=Math.max(0,Math.min(100,Math.round(p.radioVolume/10)*10));
  if(!Array.isArray(p.favorites))p.favorites=[];return p
 }
 var p=load();var ticker=new CameraTicker({seed:{"version":1,"cities":{"warszawa":{"name":"Warszawa","country":"PL","aliases":["Warszawa"],"facts":[{"text":"Stare Miasto w Warszawie odbudowano po zniszczeniach II wojny światowej; w 1980 r. wpisano je na listę UNESCO.","source":"UNESCO"}],"objects":[{"match":["Pałac Kultury","PKiN"],"text":"Pałac Kultury i Nauki otwarto w 1955 r. Taras widokowy znajduje się na 30. piętrze.","source":"PKiN"},{"match":["Plac Zamkowy"],"text":"Na Placu Zamkowym stoją Zamek Królewski i kolumna Zygmunta III Wazy.","source":"Informacja turystyczna"}]},"opole":{"name":"Opole","country":"PL","aliases":["Opole"],"facts":[{"text":"Opole jest znane jako stolica polskiej piosenki; od 1963 r. odbywa się tu Krajowy Festiwal Polskiej Piosenki.","source":"Informacja turystyczna"}],"objects":[{"match":["Ratusz","Aleja Gwiazd"],"text":"Na opolskim Rynku znajduje się ratusz i Aleja Gwiazd Polskiej Piosenki.","source":"Informacja turystyczna"},{"match":["Piastowska"],"text":"Wieża Piastowska jest pozostałością zamku książąt opolskich.","source":"Informacja turystyczna"}]},"suprasl":{"name":"Supraśl","country":"PL","aliases":["Supraśl"],"facts":[{"text":"Supraśl to uzdrowisko w Puszczy Knyszyńskiej, znane z klasztoru prawosławnego i Muzeum Ikon.","source":"Informacja turystyczna"}],"objects":[{"match":["Pałac Buchholtzów"],"text":"Pałac Buchholtzów jest zabytkową rezydencją fabrykancką z przełomu XIX i XX wieku.","source":"Informacja turystyczna"}]},"glucholazy":{"name":"Głuchołazy","country":"PL","aliases":["Głuchołazy"],"facts":[{"text":"Głuchołazy leżą u podnóża Gór Opawskich, nad Białą Głuchołaską, niedaleko granicy czeskiej.","source":"Informacja turystyczna"}],"objects":[{"match":["most Andrzeja"],"text":"Kamera pokazuje okolice mostu Andrzeja w Głuchołazach, nad Białą Głuchołaską.","source":"Opis kamery"}]},"karpacz":{"name":"Karpacz","country":"PL","aliases":["Karpacz"],"facts":[{"text":"Karpacz leży u podnóża Śnieżki, najwyższego szczytu Karkonoszy.","source":"Informacja turystyczna"}],"objects":[{"match":["Wang"],"text":"Świątynia Wang to średniowieczny drewniany kościół przeniesiony w XIX wieku z Norwegii.","source":"Informacja turystyczna"},{"match":["Biały Jar"],"text":"Biały Jar to rejon Karpacza, z którego prowadzą szlaki w Karkonosze.","source":"Informacja turystyczna"}]},"zakopane":{"name":"Zakopane","country":"PL","aliases":["Zakopane"],"facts":[{"text":"Zakopane jest ważnym ośrodkiem kultury podhalańskiej, turystyki górskiej i sportów zimowych.","source":"Informacja turystyczna"}],"objects":[{"match":["Wielka Krokiew"],"text":"Wielka Krokiew im. Stanisława Marusarza to jedna z najbardziej znanych skoczni narciarskich w Polsce.","source":"Informacja turystyczna"},{"match":["Gubałówka"],"text":"Gubałówka jest popularnym punktem widokowym na Tatry i Zakopane.","source":"Informacja turystyczna"}]},"zator":{"name":"Zator","country":"PL","aliases":["Zator"],"facts":[{"text":"Zator jest znany z hodowli karpia i atrakcji turystycznych Doliny Karpia.","source":"Informacja turystyczna"}],"objects":[{"match":["Rynek"],"text":"Rynek Zatora przypomina o wielowiekowej historii miasta i dawnego księstwa zatorskiego.","source":"Informacja turystyczna"}]},"milowka":{"name":"Milówka","country":"PL","aliases":["Milówka"],"facts":[{"text":"Milówka leży w Beskidzie Żywieckim nad Sołą; miejscowość jest związana z zespołem Golec uOrkiestra.","source":"Informacja turystyczna"}],"objects":[]},"krakow":{"name":"Kraków","country":"PL","aliases":["Kraków"],"facts":[{"text":"Historyczne centrum Krakowa znalazło się na pierwszej liście światowego dziedzictwa UNESCO w 1978 r.","source":"UNESCO"}],"objects":[{"match":["Wawel"],"text":"Wawel jest historyczną siedzibą polskich monarchów i miejscem koronacji oraz pochówku królów.","source":"Informacja turystyczna"},{"match":["Rynek Główny"],"text":"Rynek Główny wytyczono podczas lokacji Krakowa w 1257 r.; w jego centrum stoją Sukiennice.","source":"Informacja turystyczna"}]},"praga":{"name":"Praga","country":"CZ","aliases":["Praga","Praha","Prague"],"facts":[{"text":"Praga leży nad Wełtawą. Jej historyczne centrum jest wpisane na listę światowego dziedzictwa UNESCO.","source":"UNESCO"}],"objects":[]}},"events":[{"city":"opole","title":"Jarmark bożonarodzeniowy na Rynku","start":"2026-11-27","end":"2026-12-23","time":"","venue":"Rynek","source":"Miasto Opole","url":"https://www.opole.pl/dla-mieszkanca/wydarzenia"},{"city":"krakow","title":"Operowy Jarmark Świąteczny","start":"2026-12-05","end":"2026-12-06","time":"10:00–19:30","venue":"Opera Krakowska, Lubicz 48","source":"Opera Krakowska","url":"https://opera.krakow.pl/spektakle/operowy-jarmark-swiateczny-2026"}],"fetched":null},getJson:getJson,stage:stage,element:$('ticker'),cameraRow:$('cameraRow'),cameraIdentity:$('cameraIdentity'),clock:$('clock'),placeRow:$('placeRow'),eventRow:$('eventRow'),placeText:$('placeText'),placeSource:$('placeSource'),eventText:$('eventText'),eventSource:$('eventSource'),settings:p,selected:function(){return selected},location:function(item){return weatherApi().find(item.name,item.group)}});function save(){try{localStorage.setItem('lgCamerasInfoPilot',JSON.stringify(p))}catch(e){}}
@@ -495,7 +502,7 @@ $('radioDelete').onclick=function(){
  if(p.radioUrl===r.url){p.radioUrl='';p.radioName=''}
  radioFill('');radioStatus('Usunięto: '+r.name+(radioActive?' • Gra: '+radioStation:''))
 };
-function radioStatus(text){$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent}
+function radioStatus(text){$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent;if(stage.classList.contains('full')&&/^Radio niedostępne|^Web Audio niedostępne|^Ta przeglądarka/.test(text))hint(text)}
 function loadRadioDecoder(){
  if(window['mpg123-decoder']&&window['mpg123-decoder'].MPEGDecoder)return Promise.resolve(window['mpg123-decoder'].MPEGDecoder);
  if(radioDecoderPromise)return radioDecoderPromise;
@@ -571,7 +578,7 @@ function startWebRadio(row){
  var ctx;try{ctx=new AudioCtx()}catch(e){radioStatus('Web Audio niedostępne: '+e.message);return}
  var session={context:ctx,controller:new AbortController(),nodes:[],decoder:null,decoderReady:false,reader:null,stopped:false,next:0,lastPCM:Date.now(),playing:false,waitTimer:null,wake:null,timer:null};
  session.presetId=radioPreset&&presetById(radioPreset)&&presetById(radioPreset).url===row.url?radioPreset:'';
- session.gain=ctx.createGain();session.gain.gain.value=.8;session.gain.connect(ctx.destination);
+ session.gain=ctx.createGain();session.gain.gain.value=p.radioVolume/100;session.gain.connect(ctx.destination);
  radioSession=session;radioActive=true;radioGeneration++;radioStation=row.name;radioStream=row.url;v.muted=true;v.defaultMuted=true;
  radioStatus('Łączenie (Web Audio): '+radioStation);
  // Unlock the AudioContext directly in the user's button event.
@@ -610,10 +617,29 @@ $('radioStart').onclick=function(){
 $('radioStop').onclick=function(){stopRadio()};
 document.addEventListener('visibilitychange',function(){if(document.hidden&&radioActive)stopRadio('Radio zatrzymane po ukryciu strony – włącz ponownie.')});
 window.addEventListener('pagehide',function(){if(radioActive)stopRadio()});
-function full(on){if(on){stage.classList.add('full');ticker.updateSettings();stage.focus();hint('P+/P− lub ↑/↓ kamery • ←/→ rozmiar • żółty: pogoda • niebieski: informacje • OK: menu')}else{stage.classList.remove('full');ticker.updateSettings();$('hint').style.display='none';$('full').focus()}}
+function setRadioVolume(value){
+ p.radioVolume=Math.max(0,Math.min(100,Math.round(Number(value)/10)*10));save();
+ if(radioActive&&radioSession&&radioSession.gain){
+  var g=radioSession.gain.gain,c=radioSession.context;
+  try{g.setTargetAtTime(p.radioVolume/100,c.currentTime,.05)}catch(e){g.value=p.radioVolume/100}
+ }
+ $('radioVolume').textContent='Głośność radia: '+p.radioVolume+'%';
+}
+$('radioVolume').textContent='Głośność radia: '+p.radioVolume+'%';
+$('radioVolume').onclick=function(){openVolumeMenu(this)};
+function full(on){
+ if(picker)closePicker(false);
+ var panel=$('pickerModal');
+ if(on){
+  stage.classList.add('full');stage.appendChild(panel);ticker.updateSettings();stage.focus();
+  hint('P+/P−: kamery • czerwony: grupy • zielony: kamery • żółty: pogoda • niebieski: radio • OK: menu')
+ }else{
+  stage.classList.remove('full');stage.parentNode.insertBefore(panel,stage);ticker.updateSettings();$('hint').style.display='none';$('full').focus()
+ }
+}
 $('full').onclick=function(){full(true)};
 
-var picker=null, pickerRows=[], pickerIndex=0, pickerTrigger=null,pickerOpenedAt=0,pickerEnterHeld=false;
+var picker=null,pickerRows=[],pickerIndex=0,pickerTrigger=null,pickerOpenedAt=0,pickerEnterHeld=false;
 function pickerLabels(){
  var a=group.options[group.selectedIndex],b=cam.options[cam.selectedIndex];
  $('groupPicker').textContent=(a?a.textContent:'Grupy kamer')+' ▾';
@@ -622,7 +648,7 @@ function pickerLabels(){
 function pickerFocus(i){
  if(!pickerRows.length)return;
  pickerIndex=Math.max(0,Math.min(pickerRows.length-1,i));
- var el=pickerRows[pickerIndex].button, list=$('pickerList');
+ var el=pickerRows[pickerIndex].button,list=$('pickerList');
  try{el.focus()}catch(e){}
  var er=el.getBoundingClientRect(),lr=list.getBoundingClientRect();
  if(er.top<lr.top)list.scrollTop-=lr.top-er.top;
@@ -630,59 +656,151 @@ function pickerFocus(i){
 }
 function closePicker(confirm){
  if(!picker)return;
- var target=picker,row=pickerRows[pickerIndex],trigger=pickerTrigger;
- picker=null;pickerEnterHeld=false;$('pickerModal').style.display='none';$('pickerModal').hidden=true;$('pickerList').textContent='';pickerRows=[];trigger.setAttribute('aria-expanded','false');
- if(confirm&&row){var exists=Array.prototype.some.call(target.options,function(x){return x.value===row.value});if(exists){target.value=row.value;if(typeof target.onchange==='function')target.onchange();}}
- pickerLabels();trigger.focus();armRotation();
+ var row=pickerRows[pickerIndex],trigger=pickerTrigger;
+ picker=null;pickerRows=[];pickerTrigger=null;
+ $('pickerModal').style.display='none';$('pickerModal').hidden=true;$('pickerList').textContent='';
+ if(trigger&&trigger!==stage)trigger.setAttribute('aria-expanded','false');
+ pickerLabels();
+ if(stage.classList.contains('full'))stage.focus();else if(trigger)trigger.focus();
+ armRotation();
+ // Run directly inside the user's click / key event, keeping AudioContext activation.
+ if(confirm&&row&&row.action)row.action();
 }
-function openPicker(target,trigger){
- if(picker){if(picker===target){closePicker(false);return}closePicker(false)}
- if(!target||!target.options||!target.options.length){status('Lista jeszcze niedostępna – odśwież listę.');return}
- picker=target;pickerTrigger=trigger;pickerOpenedAt=Date.now();clearTimeout(rotationTimer);pickerRows=[];pickerIndex=0;
- var list=$('pickerList');list.textContent='';$('pickerTitle').textContent=target===group?'Wybierz grupę kamer':target===$('rotation')?'Czas automatycznej zmiany kamer':target===$('radioFreeList')?'Radia bezpłatne – wybierz stację':target===$('radioList')?'Moje stacje radiowe':'Wybierz miejscowość lub kamerę';
- Array.prototype.forEach.call(target.options,function(opt,i){
-  var b=document.createElement('button');b.type='button';b.textContent=opt.textContent;
-  if(opt.value===target.value){pickerIndex=i;b.className='current'}
-  b.onclick=function(){pickerIndex=i;closePicker(true)};list.appendChild(b);pickerRows.push({button:b,value:opt.value});
+function showMenu(title,entries,trigger){
+ if(picker)closePicker(false);
+ picker={title:title};pickerTrigger=trigger||stage;pickerOpenedAt=Date.now();
+ clearTimeout(rotationTimer);pickerRows=[];pickerIndex=0;
+ var list=$('pickerList');list.textContent='';$('pickerTitle').textContent=title;
+ entries.forEach(function(entry){
+  var b=document.createElement('button'),i=pickerRows.length;b.type='button';b.textContent=entry.label;b.disabled=!!entry.disabled;
+  if(entry.disabled){list.appendChild(b);return}
+  if(entry.current){pickerIndex=i;b.className='current'}
+  b.onclick=function(){pickerIndex=i;closePicker(true)};list.appendChild(b);pickerRows.push({button:b,action:entry.action});
  });
- var panel=$('pickerModal');panel.hidden=false;panel.style.display='block';trigger.setAttribute('aria-expanded','true');
+ var panel=$('pickerModal');panel.hidden=false;panel.style.display='block';
+ if(pickerTrigger!==stage)pickerTrigger.setAttribute('aria-expanded','true');
  if(pickerRows.length)pickerFocus(pickerIndex);else $('pickerCancel').focus();
- try{panel.scrollIntoView(true)}catch(e){}
+ if(!stage.classList.contains('full'))try{panel.scrollIntoView(true)}catch(e){}
 }
-$('groupPicker').onclick=function(){openPicker(group,this)};
-$('camPicker').onclick=function(){openPicker(cam,this)};
-$('radioPicker').onclick=function(){openPicker($('radioList'),this)};
-$('radioFreePicker').onclick=function(){openPicker($('radioFreeList'),this)};
-$('rotationPicker').onclick=function(){openPicker($('rotation'),this)};
+function openPicker(target,trigger,quick){
+ if(!target||!target.options||!target.options.length){status('Lista jeszcze niedostępna – odśwież listę.');return}
+ var title=target===group?'Wybierz grupę kamer':target===$('rotation')?'Czas automatycznej zmiany kamer':target===$('radioFreeList')?'Radia bezpłatne – wybierz stację':target===$('radioList')?'Moje stacje radiowe':'Wybierz kamerę';
+ var entries=[];
+ Array.prototype.forEach.call(target.options,function(opt){
+  var value=opt.value;
+  if(quick&&!value&&(target===$('radioList')||target===$('radioFreeList')))return;
+  entries.push({label:opt.textContent,current:value===target.value,disabled:target===cam&&!value,action:function(){
+   var exists=Array.prototype.some.call(target.options,function(x){return x.value===value});if(!exists){hint('Lista uległa zmianie – wybierz ponownie');return}
+   target.value=value;
+   if(quick&&target===group){
+    search.value='';render();armRotation();
+    if(visible.length&&!visible.some(function(x){return selected&&x.key===selected.key}))start(visible[0],false);
+    if(visible.length)openPicker(cam,stage,true);else hint('Brak kamer w grupie');
+   }else if(quick&&(target===$('radioList')||target===$('radioFreeList'))){
+    var row=target===$('radioFreeList')?presetById(value):radioById(value);
+    if(!row){hint('Stacja niedostępna');return}
+    if(target===$('radioFreeList'))radioFillPreset(value);else radioFill(value);
+    startWebRadio(row);hint('Radio: '+row.name);
+   }else if(typeof target.onchange==='function')target.onchange();
+  }})
+ });
+ if(!entries.length)entries.push({label:'Brak dostępnych pozycji',disabled:true});
+ showMenu(title,entries,trigger)
+}
+function radioCandidates(){
+ var rows=availablePresets().map(function(r){return {row:r,preset:true}}).concat(p.radioStations.map(function(r){return {row:r,preset:false}})),seen=Object.create(null);
+ return rows.filter(function(x){if(seen[x.row.url])return false;seen[x.row.url]=true;return true})
+}
+function playRadioChoice(choice){
+ if(!choice)return;
+ if(choice.preset)radioFillPreset(choice.row.id);else radioFill(choice.row.id);
+ startWebRadio(choice.row);hint('Radio: '+choice.row.name)
+}
+function stepRadio(delta){
+ var rows=radioCandidates();if(!rows.length){hint('Brak dostępnych stacji');return}
+ var i=rows.findIndex(function(x){return x.row.url===radioStream});if(i<0)i=rows.findIndex(function(x){return x.row.id===(radioPreset||radioEdit)});
+ i=i<0?(delta>0?0:rows.length-1):(i+delta+rows.length)%rows.length;
+ playRadioChoice(rows[i])
+}
+function toggleRadio(){
+ if(radioActive){stopRadio();hint('Radio wyłączone');return}
+ var r=radioPreset?presetById(radioPreset):radioById(radioEdit);
+ if(r){playRadioChoice({row:r,preset:!!radioPreset});return}
+ openRadioMenu()
+}
+function openVolumeMenu(trigger){
+ var entries=[];for(var i=0;i<=100;i+=10)(function(n){entries.push({label:n+'%',current:p.radioVolume===n,action:function(){setRadioVolume(n);hint('Głośność radia: '+n+'%')}})})(i);
+ showMenu('Głośność radia',entries,trigger||stage)
+}
+function openRadioMenu(){
+ showMenu(radioActive?'Radio • '+radioStation:'Radio internetowe',[
+  {label:'Radia bezpłatne ('+availablePresets().length+')',action:function(){openPicker($('radioFreeList'),stage,true)}},
+  {label:'Moje stacje ('+p.radioStations.length+')',action:function(){openPicker($('radioList'),stage,true)}},
+  {label:'Poprzednia stacja',action:function(){stepRadio(-1)}},
+  {label:'Następna stacja',action:function(){stepRadio(1)}},
+  {label:'Głośność: '+p.radioVolume+'%',action:function(){openVolumeMenu(stage)}},
+  {label:radioActive?'Wyłącz radio':'Włącz ostatnie radio',action:function(){toggleRadio()}}
+ ],stage)
+}
+function openQuickMenu(){
+ showMenu('Szybkie menu',[
+  {label:'Grupa kamer: '+(group.options[group.selectedIndex]||{}).textContent,action:function(){openPicker(group,stage,true)}},
+  {label:'Wybierz kamerę ('+visible.length+')',action:function(){openPicker(cam,stage,true)}},
+  {label:'Radio: '+(radioActive?radioStation:'wył.'),action:openRadioMenu},
+  {label:'Głośność radia: '+p.radioVolume+'%',action:function(){openVolumeMenu(stage)}},
+  {label:'Automatyczna zmiana kamer: '+(p.rotation?'wł.':'wył.'),action:function(){$('rotationToggle').click();hint($('rotationToggle').textContent)}},
+  {label:'Czas zmiany: '+p.rotationInterval+' s',action:function(){openPicker($('rotation'),stage,true)}},
+  {label:'Pogoda: '+(p.weather?'wł.':'wył.'),action:function(){$('toggle').click();hint($('toggle').textContent)}},
+  {label:'Turystyka i wydarzenia: '+(p.tickerEnabled?'wł.':'wył.'),action:function(){$('tickerToggle').click();hint($('tickerToggle').textContent)}},
+  {label:'Nazwa kamery i źródło: '+(p.name?'wł.':'wył.'),action:function(){$('nameToggle').click();hint($('nameToggle').textContent)}},
+  {label:selected&&isFav(selected.key)?'Usuń kamerę z ulubionych':'Dodaj kamerę do ulubionych',disabled:!selected,action:function(){$('fav').click();hint($('fav').textContent)}},
+  {label:'Wyjdź z pełnego ekranu',action:function(){full(false)}}
+ ],stage)
+}
+$('groupPicker').onclick=function(){openPicker(group,this,false)};
+$('camPicker').onclick=function(){openPicker(cam,this,false)};
+$('radioPicker').onclick=function(){openPicker($('radioList'),this,false)};
+$('radioFreePicker').onclick=function(){openPicker($('radioFreeList'),this,false)};
+$('rotationPicker').onclick=function(){openPicker($('rotation'),this,false)};
 $('pickerCancel').onclick=function(){closePicker(false)};
-
 document.addEventListener('keyup',function(e){if((e.keyCode||e.which)===13||e.key==='Enter')pickerEnterHeld=false},true);
 document.addEventListener('keydown',function(e){
- var k=e.keyCode||e.which, key=e.key, code=e.code;
- if(!picker&&!stage.classList.contains('full')&&(k===13||key==='Enter')){
-  var focused=document.activeElement, map={groupPicker:group,camPicker:cam,rotationPicker:$('rotation'),radioPicker:$('radioList'),radioFreePicker:$('radioFreeList')};
-  if(focused&&map[focused.id]){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&!pickerEnterHeld){pickerEnterHeld=true;openPicker(map[focused.id],focused)}return}
+ var k=e.keyCode||e.which,key=e.key,code=e.code,enter=k===13||key==='Enter',back=k===27||k===461||k===10009||key==='Backspace'||key==='GoBack'||key==='BrowserBack';
+ function consume(){e.preventDefault();e.stopImmediatePropagation()}
+ if(!picker&&!stage.classList.contains('full')&&enter){
+  var focused=document.activeElement,map={groupPicker:group,camPicker:cam,rotationPicker:$('rotation'),radioPicker:$('radioList'),radioFreePicker:$('radioFreeList')};
+  if(focused&&map[focused.id]){consume();if(!e.repeat&&!pickerEnterHeld){pickerEnterHeld=true;openPicker(map[focused.id],focused,false)}return}
  }
  if(picker){
-  if(k===27||k===461||k===10009||key==='Backspace'||key==='GoBack'){e.preventDefault();e.stopImmediatePropagation();closePicker(false);return}
-  if(k===38||k===40||k===33||k===34||k===427||k===428||k===37||k===39){e.preventDefault();e.stopImmediatePropagation();pickerFocus(pickerIndex+(k===38||k===37?-1:k===33||k===427?-8:k===34||k===428?8:1));return}
-  if(k===13||key==='Enter'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&!pickerEnterHeld&&Date.now()-pickerOpenedAt>250){pickerEnterHeld=true;closePicker(document.activeElement!==$('pickerCancel'))}return}
-  if(k===9){e.preventDefault();e.stopImmediatePropagation();return}
-  return;
+  if(back){consume();closePicker(false);return}
+  if(k===38||k===40||k===33||k===34||k===427||k===428||k===37||k===39){consume();pickerFocus(pickerIndex+(k===38||k===37?-1:k===33||k===427?-8:k===34||k===428?8:1));return}
+  if(enter){consume();if(!e.repeat&&!pickerEnterHeld&&Date.now()-pickerOpenedAt>200){pickerEnterHeld=true;closePicker(document.activeElement!==$('pickerCancel'))}return}
+  if(k===9){consume();return}
+  return
  }
  if(stage.classList.contains('full')){
   var plus=k===427||k===33||key==='ChannelUp'||key==='PageUp'||code==='ChannelUp'||code==='PageUp';
   var minus=k===428||k===34||key==='ChannelDown'||key==='PageDown'||code==='ChannelDown'||code==='PageDown';
   var color=k>=403&&k<=406?k:({ColorF0Red:403,ColorF1Green:404,ColorF2Yellow:405,ColorF3Blue:406,Red:403,Green:404,Yellow:405,Blue:406}[key]||0);
-  if(color){e.preventDefault();e.stopPropagation();if(!e.repeat){
-   if(color===403)step(-1);else if(color===404)step(1);else if(color===405){$('toggle').click();hint(p.weather?'Pogoda włączona':'Pogoda wyłączona')}else if(color===406){$('tickerToggle').click();hint(p.tickerEnabled?'Informacje włączone':'Informacje wyłączone')}
+  if(color){consume();if(!e.repeat){
+   if(color===403)openPicker(group,stage,true);else if(color===404)openPicker(cam,stage,true);else if(color===405){$('toggle').click();hint(p.weather?'Pogoda włączona':'Pogoda wyłączona')}else if(color===406)openRadioMenu()
   }return}
-  if(plus||minus){e.preventDefault();e.stopPropagation();if(!e.repeat)step(plus?1:-1);return}
-  if(k===38||k===40||k===37||k===39||k===13||k===27||k===461||k===10009){e.preventDefault();if(k===38||k===40)step(k===40?1:-1);else if(k===37||k===39)changeSize(k===39?1:-1);else full(false)}
+  if(plus||minus){consume();if(!e.repeat)step(plus?1:-1);return}
+  if(enter){consume();if(!e.repeat&&!pickerEnterHeld){pickerEnterHeld=true;openQuickMenu()}return}
+  if(back){consume();if(!e.repeat)full(false);return}
+  if(k===38||k===40||k===37||k===39){consume();if(!e.repeat){if(k===38||k===40)step(k===40?1:-1);else changeSize(k===39?1:-1)}return}
+  var digit=/^[0-5]$/.test(key||'')?Number(key):k>=48&&k<=53?k-48:k>=96&&k<=101?k-96:-1;
+  if(digit>=0){consume();if(!e.repeat){
+   if(digit===0)toggleRadio();else if(digit===1||digit===2)stepRadio(digit===1?-1:1);
+   else if(digit===3){$('rotationToggle').click();hint($('rotationToggle').textContent)}
+   else if(digit===4){$('tickerToggle').click();hint($('tickerToggle').textContent)}
+   else if(digit===5){$('nameToggle').click();hint($('nameToggle').textContent)}
+  }return}
  }else if((k===37||k===39||k===38||k===40)&&document.activeElement&&document.activeElement.tagName==='BUTTON'){
   var buttons=Array.prototype.filter.call(document.querySelectorAll('button, select, input'),function(x){return !x.disabled&&x.offsetWidth>0&&x.offsetHeight>0});var i=buttons.indexOf(document.activeElement);if(i>=0){e.preventDefault();buttons[(i+(k===37||k===38?-1:1)+buttons.length)%buttons.length].focus()}
  }
 },true);
+
 var registryVersion='',registryBusy=false;
 function loadRegistry(){
  if(registryBusy)return;registryBusy=true;
