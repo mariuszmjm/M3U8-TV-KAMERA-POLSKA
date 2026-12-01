@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-01T19:29:03.368605+00:00",
+  "checked": "2026-12-01T19:54:14.654558+00:00",
   "stations": [
     {
       "id": "fip",
@@ -43,6 +43,307 @@
       "genre": "FR • nowości",
       "url": "https://icecast.radiofrance.fr/fipnouveautes-midfi.mp3?id=openapi",
       "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fipreggae",
+      "name": "FIP Reggae",
+      "genre": "FR • Reggae",
+      "url": "https://icecast.radiofrance.fr/fipreggae-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fipelectro",
+      "name": "FIP Electro",
+      "genre": "FR • Elektronika",
+      "url": "https://icecast.radiofrance.fr/fipelectro-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fipmetal",
+      "name": "FIP Metal",
+      "genre": "FR • Metal",
+      "url": "https://icecast.radiofrance.fr/fipmetal-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fippop",
+      "name": "FIP Pop",
+      "genre": "FR • Pop",
+      "url": "https://icecast.radiofrance.fr/fippop-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fipcultes",
+      "name": "FIP Cultes",
+      "genre": "FR • Kultowe przeboje",
+      "url": "https://icecast.radiofrance.fr/fipcultes-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fipsacrefrancais",
+      "name": "FIP Sacré français",
+      "genre": "FR • Francuskie przeboje",
+      "url": "https://icecast.radiofrance.fr/fipsacrefrancais-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fiphiphop",
+      "name": "FIP Hip-Hop",
+      "genre": "FR • Hip-hop",
+      "url": "https://icecast.radiofrance.fr/fiphiphop-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusique",
+      "name": "France Musique",
+      "genre": "FR • Klasyka",
+      "url": "https://icecast.radiofrance.fr/francemusique-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiqueeasyclassique",
+      "name": "France Musique Classique Easy",
+      "genre": "FR • Lekka klasyka",
+      "url": "https://icecast.radiofrance.fr/francemusiqueeasyclassique-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiqueclassiqueplus",
+      "name": "France Musique Classique Plus",
+      "genre": "FR • Klasyka",
+      "url": "https://icecast.radiofrance.fr/francemusiqueclassiqueplus-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiquebaroque",
+      "name": "France Musique Baroque",
+      "genre": "FR • Barok",
+      "url": "https://icecast.radiofrance.fr/francemusiquebaroque-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiquelacontemporaine",
+      "name": "France Musique La Contemporaine",
+      "genre": "FR • Muzyka współczesna",
+      "url": "https://icecast.radiofrance.fr/francemusiquelacontemporaine-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiquelajazz",
+      "name": "France Musique La Jazz",
+      "genre": "FR • Jazz",
+      "url": "https://icecast.radiofrance.fr/francemusiquelajazz-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiquelabo",
+      "name": "France Musique Musique de Films",
+      "genre": "FR • Muzyka filmowa",
+      "url": "https://icecast.radiofrance.fr/francemusiquelabo-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiqueocoramonde",
+      "name": "France Musique Ocora",
+      "genre": "FR • Muzyka świata",
+      "url": "https://icecast.radiofrance.fr/francemusiqueocoramonde-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiqueopera",
+      "name": "France Musique Opéra",
+      "genre": "FR • Opera",
+      "url": "https://icecast.radiofrance.fr/francemusiqueopera-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiquepianozen",
+      "name": "France Musique Piano Zen",
+      "genre": "FR • Fortepian relaksacyjny",
+      "url": "https://icecast.radiofrance.fr/francemusiquepianozen-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-francemusiqueconcertsradiofrance",
+      "name": "France Musique Concerts",
+      "genre": "FR • Koncerty",
+      "url": "https://icecast.radiofrance.fr/francemusiqueconcertsradiofrance-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-mouv",
+      "name": "Mouv’",
+      "genre": "FR • Hip-hop i R&B",
+      "url": "https://icecast.radiofrance.fr/mouv-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-franceinter",
+      "name": "France Inter",
+      "genre": "FR • Muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/franceinter-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-franceinfo",
+      "name": "France Info",
+      "genre": "FR • Informacje",
+      "url": "https://icecast.radiofrance.fr/franceinfo-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-franceculture",
+      "name": "France Culture",
+      "genre": "FR • Kultura",
+      "url": "https://icecast.radiofrance.fr/franceculture-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fb1071",
+      "name": "ici Paris",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fb1071-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbazur",
+      "name": "ici Azur",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbazur-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbgironde",
+      "name": "ici Gironde",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbgironde-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbprovence",
+      "name": "ici Provence",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbprovence-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbtoulouse",
+      "name": "ici Occitanie",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbtoulouse-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbpaysbasque",
+      "name": "ici Pays Basque",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbpaysbasque-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbpaysdesavoie",
+      "name": "ici Pays de Savoie",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbpaysdesavoie-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbbreizizel",
+      "name": "ici Breizh Izel",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbbreizizel-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbherault",
+      "name": "ici Hérault",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbherault-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbloireocean",
+      "name": "ici Loire Océan",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbloireocean-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fblarochelle",
+      "name": "ici La Rochelle",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fblarochelle-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbbassenormandie",
+      "name": "ici Normandie (Caen)",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbbassenormandie-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbdromeardeche",
+      "name": "ici Drôme Ardèche",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbdromeardeche-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbalsace",
+      "name": "ici Alsace",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbalsace-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbnord",
+      "name": "ici Nord",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbnord-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "fr-fbroussillon",
+      "name": "ici Roussillon",
+      "genre": "FR • regionalna, muzyka i audycje",
+      "url": "https://icecast.radiofrance.fr/fbroussillon-midfi.mp3?id=openapi",
+      "source": "https://developers.radiofrance.fr/doc/en/tutorial-by-example/list-locals-and-webradios"
+    },
+    {
+      "id": "us-jazz24",
+      "name": "Jazz24",
+      "genre": "US • jazz",
+      "url": "https://knkx-live-a.edge.audiocdn.com/6285_128k",
+      "source": "https://www.jazz24.org/streaming-links/"
+    },
+    {
+      "id": "us-wrti-jazz",
+      "name": "WRTI Jazz",
+      "genre": "US • jazz",
+      "url": "https://wrti-live.streamguys1.com/jazz-mp3",
+      "source": "https://www.wrti.org/frequently-asked-questions"
+    },
+    {
+      "id": "us-wrti-classical",
+      "name": "WRTI Classical",
+      "genre": "US • klasyka",
+      "url": "https://wrti-live.streamguys1.com/classical-mp3",
+      "source": "https://www.wrti.org/frequently-asked-questions"
+    },
+    {
+      "id": "lc-relaxing-jazz",
+      "name": "RelaxingJazz.com",
+      "genre": "LC • smooth jazz",
+      "url": "https://443-1.autopo.st/171/stream/3/",
+      "source": "https://relaxingjazz.com/"
+    },
+    {
+      "id": "us-rp-main",
+      "name": "Radio Paradise",
+      "genre": "US • muzyka różnorodna",
+      "url": "https://stream.radioparadise.com/mp3-128",
+      "source": "https://www8.radioparadise.com/rp3.php?file=links&name=Listen"
     }
   ],
   "report": [
@@ -255,6 +556,257 @@
       "name": "ČRo Jazz",
       "status": "excluded",
       "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "fr-fipreggae",
+      "name": "FIP Reggae",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fipelectro",
+      "name": "FIP Electro",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fipmetal",
+      "name": "FIP Metal",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fippop",
+      "name": "FIP Pop",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fipcultes",
+      "name": "FIP Cultes",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fipsacrefrancais",
+      "name": "FIP Sacré français",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fiphiphop",
+      "name": "FIP Hip-Hop",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusique",
+      "name": "France Musique",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiqueeasyclassique",
+      "name": "France Musique Classique Easy",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiqueclassiqueplus",
+      "name": "France Musique Classique Plus",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiquebaroque",
+      "name": "France Musique Baroque",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiquelacontemporaine",
+      "name": "France Musique La Contemporaine",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiquelajazz",
+      "name": "France Musique La Jazz",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiquelabo",
+      "name": "France Musique Musique de Films",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiqueocoramonde",
+      "name": "France Musique Ocora",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiqueopera",
+      "name": "France Musique Opéra",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiquepianozen",
+      "name": "France Musique Piano Zen",
+      "status": "ok"
+    },
+    {
+      "id": "fr-francemusiqueconcertsradiofrance",
+      "name": "France Musique Concerts",
+      "status": "ok"
+    },
+    {
+      "id": "fr-mouv",
+      "name": "Mouv’",
+      "status": "ok"
+    },
+    {
+      "id": "fr-mouvdancehall",
+      "name": "Mouv’ Dancehall",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "fr-mouvrapfr",
+      "name": "Mouv’ Rap français",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "fr-mouvrapus",
+      "name": "Mouv’ Rap US",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "fr-mouvrnb",
+      "name": "Mouv’ RnB & Soul",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "fr-mouvsansblabla",
+      "name": "Mouv’ Sans Blabla",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "fr-franceinter",
+      "name": "France Inter",
+      "status": "ok"
+    },
+    {
+      "id": "fr-franceinfo",
+      "name": "France Info",
+      "status": "ok"
+    },
+    {
+      "id": "fr-franceculture",
+      "name": "France Culture",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fb1071",
+      "name": "ici Paris",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbazur",
+      "name": "ici Azur",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbgironde",
+      "name": "ici Gironde",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbprovence",
+      "name": "ici Provence",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbtoulouse",
+      "name": "ici Occitanie",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbpaysbasque",
+      "name": "ici Pays Basque",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbpaysdesavoie",
+      "name": "ici Pays de Savoie",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbbreizizel",
+      "name": "ici Breizh Izel",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbherault",
+      "name": "ici Hérault",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbloireocean",
+      "name": "ici Loire Océan",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fblarochelle",
+      "name": "ici La Rochelle",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbbassenormandie",
+      "name": "ici Normandie (Caen)",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbdromeardeche",
+      "name": "ici Drôme Ardèche",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbalsace",
+      "name": "ici Alsace",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbnord",
+      "name": "ici Nord",
+      "status": "ok"
+    },
+    {
+      "id": "fr-fbroussillon",
+      "name": "ici Roussillon",
+      "status": "ok"
+    },
+    {
+      "id": "us-jazz24",
+      "name": "Jazz24",
+      "status": "ok"
+    },
+    {
+      "id": "us-wrti-jazz",
+      "name": "WRTI Jazz",
+      "status": "ok"
+    },
+    {
+      "id": "us-wrti-classical",
+      "name": "WRTI Classical",
+      "status": "ok"
+    },
+    {
+      "id": "lc-relaxing-jazz",
+      "name": "RelaxingJazz.com",
+      "status": "ok"
+    },
+    {
+      "id": "us-wfmu",
+      "name": "WFMU",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "us-rp-main",
+      "name": "Radio Paradise",
+      "status": "ok"
     }
   ]
 }
