@@ -218,11 +218,73 @@ def write_csv(path,rows):
         for row in rows:
             w.writerow({k:("'"+v if isinstance(v,str) and v.startswith(('=','+','-','@','\t','\r')) else v) for k,v in row.items()})
 
+
+CATALOGS=['https://aztv.pl/transmisje-internetowe-na-zywo-realizacja-transmisji-online-koscioly-i-obiekty-sakralne/','https://aztv.pl/kamery-widokowe/']
+# Match official catalog links to existing stream identifiers, not guessed URLs.
+PLAYER_NAMES={'live_limanowa':'limanowa','aztv_bazylikalimanowa':'bazylikalimanowa','aztv_pasierbiec':'pasierbiec','aztv_tarnow':'tarnow','aztv_bogucice':'bogucice','aztv_biegonice':'biegonice','aztv_parafiajazowsko':'parafiajazowsko','aztv_parafia-kazimierzamala':'parafia-kazimierzamala','aztv_nowohuckie':'nowohuckie','aztv_parafiaczyzyny':'parafiaczyzyny','aztv_mbnpkrynica':'mbnpkrynica','aztv_lubomierz':'lubomierz','aztv_parafialacko':'parafialacko','aztv_parafiaproszowice':'parafiaproszowice','aztv_parafiaprzyszowa':'parafiaprzyszowa','aztv_skalbmierz':'skalbmierz','aztv_parafiaswiebodzin':'parafiaswiebodzin','aztv_parafiaszyk':'parafiaszyk','aztv_tylicz':'tylicz','aztv_kalwariawielewska':'kalwariawielewska','aztv_parafiawloszczowa':'parafiawloszczowa','aztv_parafiajadwiga':'parafiajadwiga','aztv_wolapiskulina':'wolapiskulina'}
+HOSTS.update({'aztv.pl','www.aztv.pl','czorsztyn.pl','www.czorsztyn.pl'}|{x+'.aztv.pl' for x in PLAYER_NAMES.values()})
+def dns_report():
+    out=[]
+    for host in sorted(CDN):
+        try:
+            addresses=sorted({x[4][0] for x in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)})
+            out.append({'host':host,'dns':'ok','addresses':','.join(addresses)})
+        except OSError as e:out.append({'host':host,'dns':network_reason(e),'addresses':''})
+    return out
+
+def catalog_links(body,base):
+    parser=Sources();parser.feed(body)
+    out={}
+    for src in parser.urls:
+        try:
+            u=urljoin(base,src);p=urlsplit(u)
+            if allowed(u) and not p.query and not p.fragment and p.hostname in {x+'.aztv.pl' for x in PLAYER_NAMES.values()}:
+                out.setdefault(p.hostname,[])
+                if u not in out[p.hostname]:out[p.hostname].append(u)
+        except ValueError:continue
+    return out
+
+def recovery_report(rows,results):
+    links={};catalog_status=[]
+    for catalog in CATALOGS:
+        r=read(catalog,limit=1024*1024)
+        catalog_status.append({'source':catalog,'http':r['status']})
+        for host,urls in catalog_links(r['body'],catalog).items():
+            links.setdefault(host,[]).extend(u for u in urls if u not in links.get(host,[]))
+    def inspect(pair):
+        row,old=pair
+        group,name,url=row
+        key=urlsplit(url).path.split('/')[1] if '/' in urlsplit(url).path else ''
+        host=PLAYER_NAMES.get(key,'')
+        sources=links.get(host+'.aztv.pl',[])[:2] if host else []
+        if key=='sesja_nasielsk':sources=[OFFICIAL]+['https://nasielsk.aztv.pl/sesja_nasielsk%d.php'%i for i in range(1,6)]
+        if key=='sesja_czorsztyn':sources=['https://czorsztyn.pl/pl/1081/0/kamery-widokowe.html']
+        found=[];statuses=[];signed=False
+        for source in sources:
+            r=read(source,limit=512*1024);statuses.append(r['status'])
+            signed=signed or bool(re.search(r'\b(?:schash|scendtime)\b',r['body'],re.I))
+            for u in published_hls(r['body'],source):
+                if u not in found:found.append(u)
+        proposals=[]
+        for u in found[:3]:
+            r=read(u,ORIGIN);m=media_probe(r)
+            # Do not publish opaque stream paths or any URL with query parameters.
+            p=urlsplit(u);safe_path=bool(re.fullmatch(r'/(?:aztv_|live_|sesja_)[a-z0-9_-]+/(?:aztv_|live_|sesja_)[a-z0-9_-]+\.stream(?:_dcs)?/playlist\.m3u8',p.path))
+            if m['segment_sample_ok'] and safe_path and not urlsplit(r['url']).query:
+                proposals.append(u)
+        return {'camera':name,'old_host':old['host'],'old_reason':old['reason'],'official_pages':' | '.join(sources),'page_http':','.join(statuses),'auth_markers_present':signed,'unsigned_candidates':len(found),'verified_unsigned_alternatives':len(proposals),'proposed_urls':' | '.join(proposals),'status':'candidate_review_required' if proposals else 'official_player_only' if sources else 'no_confirmed_source'}
+    failures=[(row,old) for row,old in zip(rows,results) if old['hls']!='tak' or not old['segment_sample_ok']]
+    with ThreadPoolExecutor(max_workers=3) as pool:out=list(pool.map(inspect,failures))
+    return out,catalog_status
+
+
 def run():
     OUT.mkdir(exist_ok=True)
     rows=playlist((ROOT/'Kamery-pogodowe.m3u8').read_text(encoding='utf-8-sig'))
     with ThreadPoolExecutor(max_workers=4) as pool:results=list(pool.map(probe,rows))
     official_status,pages=public_pages()
+    dns=dns_report();recovery,catalog_status=recovery_report(rows,results)
+    write_csv(OUT/'dns.csv',dns);write_csv(OUT/'odzyskiwanie.csv',recovery);write_csv(OUT/'katalogi.csv',catalog_status)
     write_csv(OUT/'kamery.csv',results);write_csv(OUT/'nasielsk-strony.csv',pages)
     failed=[x for x in results if x['hls']!='tak' or not x['segment_sample_ok']]
     write_csv(OUT/'niedostepne.csv',failed)
@@ -247,6 +309,11 @@ def run():
     lines+=['','## Niedostepne wpisy','']
     for x in failed:
         lines.append('- '+x['camera']+' | '+x['host']+' | '+x['reason']+' | HTTP '+x['http']+' | segment '+x['segment_http'])
+    lines+=['','## Etap 4: oficjalne zrodla i DNS','']
+    for d in dns:lines.append('- '+d['host']+': '+d['dns']+' '+d['addresses'])
+    for c in catalog_status:lines.append('- Katalog: HTTP '+c['http']+' '+c['source'])
+    lines.append('- Wpisy z oficjalnym zrodlem: %d/%d; wpisy z kandydatem do recznej weryfikacji: %d'%(sum(bool(x['official_pages']) for x in recovery),len(recovery),sum(bool(x['verified_unsigned_alternatives']) for x in recovery)))
+    for x in recovery:lines.append('- '+x['camera']+' | '+x['status']+' | HTTP '+x['page_http']+' | kandydaci '+str(x['verified_unsigned_alternatives']))
     lines+=['','## Wnioski i ograniczenia','','HTTP 200 i #EXTM3U potwierdzają dostępność manifestu, nie odtwarzanie segmentów. Brak CORS może wpływać na HLS.js; nie rozstrzyga działania Native. HTTP 401/403 nie dowodzi sam w sobie tokenizacji. Statyczny HTML nie ujawnia danych generowanych wyłącznie w JavaScript. Test pobiera maksymalnie 4096 bajtow wybranego segmentu i nie zapisuje obrazu. Nie potwierdza ciaglego odtwarzania ani zgodnosci z telewizorem. Nie modyfikuje parametrow autoryzacji ani playlisty.']
     (OUT/'podsumowanie.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print('\n'.join(lines))
@@ -266,6 +333,8 @@ def test():
     assert classify({'status':'403','body':''},{'seconds_remaining':-1})=='access_denied_expired_marker'
     assert classify({'status':'404','body':''},{'seconds_remaining':''})=='not_found_or_removed_unconfirmed'
     assert classify({'status':'200','body':'<html>'},{'seconds_remaining':''})=='http_200_not_hls'
+    assert catalog_links('<a href="https://limanowa.aztv.pl/live.php">x</a>',CATALOGS[1])=={'limanowa.aztv.pl':['https://limanowa.aztv.pl/live.php']}
+    assert not catalog_links('<a href="https://limanowa.aztv.pl.example.org/live.php">x</a>',CATALOGS[1])
     print('AZTV parser tests OK')
 
 if __name__=='__main__':test() if '--test' in sys.argv else run()
