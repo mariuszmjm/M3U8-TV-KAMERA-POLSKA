@@ -291,6 +291,87 @@ FALLBACKS.update({
     "https://www.zlotoryja.pl/": "Miasto Złotoryja"
   }
 })
+FALLBACKS.update({
+  "pl-ustron": {
+    "https://kartamieszkanca.ustron.pl/pl/wydarzenia": "Karta Mieszkańca Ustroń"
+  },
+  "pl-zawoja": {
+    "https://ug.zawoja.pl/wydarzenia/": "Gmina Zawoja",
+    "https://www.zawoja.pl/kalendarz-imprez/": "Kalendarz Zawoi"
+  },
+  "pl-boleslawiec": {
+    "https://www.bok.boleslawiec.pl/": "Bolesławiecki Ośrodek Kultury",
+    "https://wboleslawcu.pl/kalendarz-wydarzen/": "W Bolesławcu"
+  },
+  "pl-lanckorona": {
+    "https://samorzad.gov.pl/web/gmina-lanckorona": "Gmina Lanckorona"
+  },
+  "pl-rumia": {
+    "https://www.mdk.rumia.pl/kalendarz-wydarzen": "MDK Rumia",
+    "https://rumia.eu/Kalendarz-wydarzen": "Kalendarz Rumi"
+  },
+  "pl-starachowice": {
+    "https://e-starachowice.pl/wydarzenie/": "E-Starachowice"
+  },
+  "pl-stary-sacz": {
+    "https://www.starysacz.um.gov.pl/wydarzenia": "Kalendarz Starego Sącza",
+    "https://www.starysacz.um.gov.pl/": "Gmina Stary Sącz"
+  },
+  "pl-lubawka": {
+    "https://lubawka.eu/wydarzenia/": "Gmina Lubawka",
+    "https://kierunekkultura.pl/": "MGOK Lubawka"
+  },
+  "pl-mragowo": {
+    "https://www.mck.mragowo.pl/": "Centrum Kultury i Turystyki"
+  },
+  "pl-bytom": {
+    "https://bck.systembiletowy.pl/": "Repertuar Bytomskiego Centrum Kultury"
+  },
+  "pl-zagorz": {
+    "https://mgokis.zagorz.pl/": "MGOKiS Zagórz"
+  },
+  "pl-brzeg": {
+    "https://kalendarz.brzeg.pl/wydarzenia/": "Kalendarz Brzegu"
+  },
+  "pl-bedzin": {
+    "https://cyfrowybedzin.pl/wydarzenia": "Będzińska Karta Mieszkańca",
+    "https://ok.bedzin.pl/wydarzenia.html": "Ośrodek Kultury w Będzinie"
+  },
+  "pl-gniezno": {
+    "https://mok.gniezno.pl/": "MOK Gniezno"
+  },
+  "pl-zamosc": {
+    "https://poloniazamosc.pl/wydarzenia": "Polonia Zamość",
+    "https://tuzamosc.pl/wydarzenie/": "Tu Zamość"
+  },
+  "pl-kutno": {
+    "https://kdk.net.pl/events/miesiac/": "Kutnowski Dom Kultury",
+    "https://kdk.net.pl/aktualnosci/": "Kutnowski Dom Kultury"
+  },
+  "pl-legnica": {
+    "https://portal.legnica.eu/kalendarz-wydarzen/": "Kalendarz Legnicy",
+    "https://www.lck.art.pl/": "Legnickie Centrum Kultury"
+  },
+  "pl-lubin": {
+    "https://cdt.lubin.pl/wydarzenia/": "Centrum Działań Twórczych"
+  },
+  "pl-olawa": {
+    "https://kultura.olawa.pl/centrum/": "Centrum Sztuki Oława"
+  },
+  "pl-oswiecim": {
+    "https://ock.org.pl/": "Oświęcimskie Centrum Kultury"
+  },
+  "pl-stargard": {
+    "https://sck.stargard.pl/kalendarz-wydarzen/": "Stargardzkie Centrum Kultury"
+  },
+  "pl-reda": {
+    "https://fabrykakultury.pl/repertuar/": "Fabryka Kultury Reda"
+  }
+})
+AREA_SOURCES.update({
+    'pl-zwardon': {'https://rajcza.pl/':'Gmina Rajcza'},
+    'pl-swinna-poreba': {'https://samorzad.gov.pl/web/gmina-mucharz':'Gmina Mucharz'}
+})
 def area_urls(key,today):
     area=dict(AREA_SOURCES.get(key,{}))
     if key=='pl-jeruzal':
@@ -317,12 +398,27 @@ def event_row(x,key,origin,today):
     locality=address.get('addressLocality','') if isinstance(address,dict) else ''
     return dict(city=key,title=title,start=start.isoformat(),end=end.isoformat(),kind='culture_event',source=urllib.parse.urlsplit(origin).hostname,municipal=True,url=link,venue_city=str(locality or ''))
 
+def normalized_host(url):
+    return (urllib.parse.urlsplit(url).hostname or '').encode('idna').decode('ascii').lower().removeprefix('www.')
 def same(a,b):
-    return (urllib.parse.urlsplit(a).hostname or '').removeprefix('www.')==(urllib.parse.urlsplit(b).hostname or '').removeprefix('www.')
+    if normalized_host(a)!=normalized_host(b):return False
+    # Government platform hosts multiple distinct municipalities.
+    if normalized_host(a)=='samorzad.gov.pl':
+        def scope(u):return tuple(urllib.parse.urlsplit(u).path.strip('/').split('/')[:2])
+        return scope(a)==scope(b)
+    return True
+def ascii_url(url):
+    p=urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((p.scheme,p.netloc.encode('idna').decode('ascii'),urllib.parse.quote(p.path,safe="/%:@!$&'()*+,;=-._~"),urllib.parse.quote(p.query,safe="%=&/?+:,;@-._~"),''))
+class SourceRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self,origin):self.origin=origin
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if not newurl.startswith('https://') or not same(newurl,self.origin):raise ValueError('redirect outside source')
+        return super().redirect_request(req,fp,code,msg,headers,ascii_url(newurl))
 def fetch(url,origin):
     if not same(url,origin) or not url.startswith('https://'):raise ValueError('outside source')
-    req=urllib.request.Request(url,headers={'User-Agent':'LG-local-info/4.0','Accept':'application/rss+xml, application/atom+xml, text/html, */*'})
-    with urllib.request.urlopen(req,timeout=10) as r:
+    req=urllib.request.Request(ascii_url(url),headers={'User-Agent':'LG-local-info/4.0','Accept':'application/rss+xml, application/atom+xml, text/html, */*'})
+    with urllib.request.build_opener(SourceRedirect(origin)).open(req,timeout=10) as r:
         if not same(r.geturl(),origin):raise ValueError('redirect outside source')
         raw=r.read(8_000_001)
         if len(raw)>8_000_000:raise ValueError('too large')
@@ -522,7 +618,7 @@ def ical_events(raw,key,origin,today):
 
 def explicit_calendar(raw,key,origin,today):
     host=(urllib.parse.urlsplit(origin).hostname or '').removeprefix('www.')
-    if host not in ('kochamkoszalin.pl','wloclawek.pl','visit.wloclawek.eu'):return []
+    if host not in ('kochamkoszalin.pl','wloclawek.pl','visit.wloclawek.eu','cyfrowybedzin.pl'):return []
     if 'wydarzenia' not in urllib.parse.urlsplit(origin).path:return []
     p=CalendarLinks();p.feed(raw.decode('utf-8','replace'));out=[]
     for href,label in p.links:
@@ -531,7 +627,7 @@ def explicit_calendar(raw,key,origin,today):
         m=re.search(r'\s+od\s*:?\s*(\d{2}[.-]\d{2}[.-]\d{4})(?!\d)',label,re.I)
         if not m:continue
         title=label[:m.start()].strip()
-        if host=='kochamkoszalin.pl':
+        if host in ('kochamkoszalin.pl','cyfrowybedzin.pl'):
             title=re.sub(r'^(?:Sty|Lut|Mar|Kwi|Maj|Cze|Lip|Sie|Wrz|Paź|Lis|Gru)\s*\d{1,2}\s*','',title,flags=re.I)
         start=parse_date(m[1])
         endmatch=re.search(r'\bdo\s*:?\s*(\d{2}[.-]\d{2}[.-]\d{4})(?!\d)',label[m.end():],re.I)
@@ -606,7 +702,7 @@ def local_news(key,urls,today):
     diag['errors']=(diag['errors']+other['errors'])[:8]
     diag['methods']=sorted(set(diag['methods']+other['methods']))
     diag['successful']=list(dict.fromkeys(diag['successful']+other['successful']))
-    diag['fallback_sources']=list(alternatives)
+    diag['fallback_sources']=list(dict.fromkeys(diag.get('fallback_sources',[])+list(alternatives)))
     merged={}
     for row in rows+extra:merged.setdefault((row['title'],row.get('start','')),row)
     result=sorted(merged.values(),key=priority)[:35 if key=='warszawa' else 15]
@@ -753,5 +849,11 @@ def test():
     assert 'pl-czaszyn' in AREA_SOURCES
     assert 'pl-mikolajki' in FALLBACKS
     assert len(AREA_SOURCES)>=61
+    assert same('https://www.bolesławiec.pl/','https://www.'+'bolesławiec.pl'.encode('idna').decode('ascii')+'/')
+    assert ascii_url('https://bolesławiec.pl/aktualności').isascii()
+    assert same('https://samorzad.gov.pl/web/gmina-mucharz','https://samorzad.gov.pl/web/gmina-mucharz/aktualnosci')
+    assert not same('https://samorzad.gov.pl/web/gmina-mucharz','https://samorzad.gov.pl/web/gmina-lanckorona')
+    sample=b'<a href="/wydarzenia/123">Gru 05 Koncert swiateczny od 05.12.2026do 05.12.2026</a>'
+    assert len(explicit_calendar(sample,'pl-bedzin','https://cyfrowybedzin.pl/wydarzenia',dt.date(2026,12,1)))==1
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
