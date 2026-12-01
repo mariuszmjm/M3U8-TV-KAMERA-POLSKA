@@ -223,6 +223,11 @@ CATALOGS=['https://aztv.pl/transmisje-internetowe-na-zywo-realizacja-transmisji-
 # Match official catalog links to existing stream identifiers, not guessed URLs.
 PLAYER_NAMES={'live_limanowa':'limanowa','aztv_bazylikalimanowa':'bazylikalimanowa','aztv_pasierbiec':'pasierbiec','aztv_tarnow':'tarnow','aztv_bogucice':'bogucice','aztv_biegonice':'biegonice','aztv_parafiajazowsko':'parafiajazowsko','aztv_parafia-kazimierzamala':'parafia-kazimierzamala','aztv_nowohuckie':'nowohuckie','aztv_parafiaczyzyny':'parafiaczyzyny','aztv_mbnpkrynica':'mbnpkrynica','aztv_lubomierz':'lubomierz','aztv_parafialacko':'parafialacko','aztv_parafiaproszowice':'parafiaproszowice','aztv_parafiaprzyszowa':'parafiaprzyszowa','aztv_skalbmierz':'skalbmierz','aztv_parafiaswiebodzin':'parafiaswiebodzin','aztv_parafiaszyk':'parafiaszyk','aztv_tylicz':'tylicz','aztv_kalwariawielewska':'kalwariawielewska','aztv_parafiawloszczowa':'parafiawloszczowa','aztv_parafiajadwiga':'parafiajadwiga','aztv_wolapiskulina':'wolapiskulina'}
 HOSTS.update({'aztv.pl','www.aztv.pl','czorsztyn.pl','www.czorsztyn.pl'}|{x+'.aztv.pl' for x in PLAYER_NAMES.values()})
+# Official catalog snapshot: verified links listed on AZTV's public church and view-camera catalogs.
+# Fallback to public player homepages only; no guessed stream URLs or signatures.
+PLAYER_NAMES['aztv_parafiastarawies']='parafiastarawies'
+HOSTS.add('parafiastarawies.aztv.pl')
+OFFICIAL_FALLBACK={key:'https://'+host+'.aztv.pl/' for key,host in PLAYER_NAMES.items()}
 def dns_report():
     out=[]
     for host in sorted(CDN):
@@ -257,6 +262,7 @@ def recovery_report(rows,results):
         key=urlsplit(url).path.split('/')[1] if '/' in urlsplit(url).path else ''
         host=PLAYER_NAMES.get(key,'')
         sources=links.get(host+'.aztv.pl',[])[:2] if host else []
+        if not sources and key in OFFICIAL_FALLBACK:sources=[OFFICIAL_FALLBACK[key]]
         if key=='sesja_nasielsk':sources=[OFFICIAL]+['https://nasielsk.aztv.pl/sesja_nasielsk%d.php'%i for i in range(1,6)]
         if key=='sesja_czorsztyn':sources=['https://czorsztyn.pl/pl/1081/0/kamery-widokowe.html']
         found=[];statuses=[];signed=False
@@ -272,7 +278,7 @@ def recovery_report(rows,results):
             p=urlsplit(u);safe_path=bool(re.fullmatch(r'/(?:aztv_|live_|sesja_)[a-z0-9_-]+/(?:aztv_|live_|sesja_)[a-z0-9_-]+\.stream(?:_dcs)?/playlist\.m3u8',p.path))
             if m['segment_sample_ok'] and safe_path and not urlsplit(r['url']).query:
                 proposals.append(u)
-        return {'camera':name,'old_host':old['host'],'old_reason':old['reason'],'official_pages':' | '.join(sources),'page_http':','.join(statuses),'auth_markers_present':signed,'unsigned_candidates':len(found),'verified_unsigned_alternatives':len(proposals),'proposed_urls':' | '.join(proposals),'status':'candidate_review_required' if proposals else 'official_player_only' if sources else 'no_confirmed_source'}
+        return {'camera':name,'category':group,'schedule_sensitive':group.casefold()=='kościoły','old_host':old['host'],'old_reason':old['reason'],'official_pages':' | '.join(sources),'page_http':','.join(statuses),'auth_markers_present':signed,'unsigned_candidates':len(found),'verified_unsigned_alternatives':len(proposals),'proposed_urls':' | '.join(proposals),'status':'candidate_review_required' if proposals else 'scheduled_stream_possible' if group.casefold()=='kościoły' and any(v=='200' for v in statuses) else 'official_player_only' if any(v=='200' for v in statuses) else 'source_unreachable' if sources else 'no_confirmed_source'}
     failures=[(row,old) for row,old in zip(rows,results) if old['hls']!='tak' or not old['segment_sample_ok']]
     with ThreadPoolExecutor(max_workers=3) as pool:out=list(pool.map(inspect,failures))
     return out,catalog_status
@@ -314,6 +320,10 @@ def run():
     for c in catalog_status:lines.append('- Katalog: HTTP '+c['http']+' '+c['source'])
     lines.append('- Wpisy z oficjalnym zrodlem: %d/%d; wpisy z kandydatem do recznej weryfikacji: %d'%(sum(bool(x['official_pages']) for x in recovery),len(recovery),sum(bool(x['verified_unsigned_alternatives']) for x in recovery)))
     for x in recovery:lines.append('- '+x['camera']+' | '+x['status']+' | HTTP '+x['page_http']+' | kandydaci '+str(x['verified_unsigned_alternatives']))
+    lines+=['','## Etap 4B: transmisje okresowe','']
+    lines.append('- Koscioly: %d; probka multimedialna %d; bez probki %d. Brak transmisji poza nabozenstwem nie oznacza awarii.'%(sum(x['group'].casefold()=='kościoły' for x in results),sum(x['group'].casefold()=='kościoły' and x['segment_sample_ok'] for x in results),sum(x['group'].casefold()=='kościoły' and not x['segment_sample_ok'] for x in results)))
+    lines.append('- Dostepne strony zrodlowe: %d; potencjalnie okresowe transmisje: %d'%(sum('200' in x['page_http'].split(',') for x in recovery),sum(x['status']=='scheduled_stream_possible' for x in recovery)))
+    lines.append('- Probka segmentu nie rozroznia planszy informacyjnej od obrazu na zywo. Nie usuwac wpisow na podstawie pojedynczego testu.')
     lines+=['','## Wnioski i ograniczenia','','HTTP 200 i #EXTM3U potwierdzają dostępność manifestu, nie odtwarzanie segmentów. Brak CORS może wpływać na HLS.js; nie rozstrzyga działania Native. HTTP 401/403 nie dowodzi sam w sobie tokenizacji. Statyczny HTML nie ujawnia danych generowanych wyłącznie w JavaScript. Test pobiera maksymalnie 4096 bajtow wybranego segmentu i nie zapisuje obrazu. Nie potwierdza ciaglego odtwarzania ani zgodnosci z telewizorem. Nie modyfikuje parametrow autoryzacji ani playlisty.']
     (OUT/'podsumowanie.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print('\n'.join(lines))
@@ -335,6 +345,8 @@ def test():
     assert classify({'status':'200','body':'<html>'},{'seconds_remaining':''})=='http_200_not_hls'
     assert catalog_links('<a href="https://limanowa.aztv.pl/live.php">x</a>',CATALOGS[1])=={'limanowa.aztv.pl':['https://limanowa.aztv.pl/live.php']}
     assert not catalog_links('<a href="https://limanowa.aztv.pl.example.org/live.php">x</a>',CATALOGS[1])
+    assert OFFICIAL_FALLBACK['aztv_parafiastarawies']=='https://parafiastarawies.aztv.pl/'
+    assert allowed(OFFICIAL_FALLBACK['aztv_parafiastarawies'])
     print('AZTV parser tests OK')
 
 if __name__=='__main__':test() if '--test' in sys.argv else run()
