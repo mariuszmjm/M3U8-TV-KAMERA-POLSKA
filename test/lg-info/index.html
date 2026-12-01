@@ -56,8 +56,10 @@ function messages(data,key,item,today){
  return {places:places,events:events};
 }
 function randomIndex(n,previous){if(n<2)return 0;var r=Math.floor(Math.random()*(n-(previous>=0?1:0)));return previous>=0&&r>=previous?r+1:r}
+function pickMessage(rows,last){var prev=rows.findIndex(function(r){return r.text===last});return randomIndex(rows.length,prev)}
 function CameraTicker(o){
- var self=this,data=o.seed||null,items={places:[],events:[]},pi=0,ei=0,timer=null,key='',lastLoad=0,busy=false,hasCamera=false;
+ var self=this,data=o.seed||null,items={places:[],events:[]},pi=0,ei=0,timer=null,key='',lastLoad=0,busy=false,hasCamera=false,history=Object.create(null);
+ function pick(){var h=history[key]||{};pi=pickMessage(items.places,h.place);ei=pickMessage(items.events,h.event);history[key]={place:items.places[pi]&&items.places[pi].text,event:items.events[ei]&&items.events[ei].text}}
  function hide(){o.element.hidden=true;o.stage.classList.remove('withTicker');var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom='3%'}
  function render(){
   if(!hasCamera||!o.settings.tickerEnabled){hide();return}
@@ -69,9 +71,9 @@ function CameraTicker(o){
   var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom=off+'px';
  }
  function arm(){clearInterval(timer);if(!key||!o.settings.tickerEnabled)return;timer=setInterval(function(){
-  var item=o.selected();if(data&&item)items=messages(data,key,item,localDay());pi=randomIndex(items.places.length,items.places.length?pi%items.places.length:-1);ei++;render()
+  var item=o.selected();if(data&&item)items=messages(data,key,item,localDay());pick();render()
  },Math.max(10,Number(o.settings.tickerTime)||20)*1000)}
- self.select=function(){var item=o.selected(),loc=item&&o.location(item);hasCamera=!!item&&item.group!=='TV'&&item.group!=='Telewizja Polska';key=cityFor(data,item,loc);items=data&&item?messages(data,key,item,localDay()):{places:[],events:[]};pi=randomIndex(items.places.length,-1);ei=0;render();arm()};
+ self.select=function(){var item=o.selected(),loc=item&&o.location(item);hasCamera=!!item&&item.group!=='TV'&&item.group!=='Telewizja Polska';key=cityFor(data,item,loc);items=data&&item?messages(data,key,item,localDay()):{places:[],events:[]};pick();render();arm()};
  self.updateSettings=function(){
   var size=Number(o.settings.tickerSize)||6,alpha=(Number(o.settings.tickerOpacity)||85)/100;
   o.placeRow.style.minHeight=o.eventRow.style.minHeight=Math.max(32,Math.round(o.stage.clientHeight*size/100))+'px';
@@ -85,7 +87,7 @@ function CameraTicker(o){
  window.addEventListener('resize',self.updateSettings);
 }
 root.CameraTicker=CameraTicker;
-if(typeof module!=='undefined')module.exports={norm:norm,cityFor:cityFor,messages:messages,randomIndex:randomIndex};
+if(typeof module!=='undefined')module.exports={norm:norm,cityFor:cityFor,messages:messages,randomIndex:randomIndex,pickMessage:pickMessage};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
