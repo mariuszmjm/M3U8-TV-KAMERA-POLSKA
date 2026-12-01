@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-01T19:54:14.654558+00:00",
+  "checked": "2026-12-01T20:05:46.875077+00:00",
   "stations": [
     {
       "id": "fip",
@@ -344,6 +344,20 @@
       "genre": "US • muzyka różnorodna",
       "url": "https://stream.radioparadise.com/mp3-128",
       "source": "https://www8.radioparadise.com/rp3.php?file=links&name=Listen"
+    },
+    {
+      "id": "pl-zlote",
+      "name": "Radio Złote Przeboje",
+      "genre": "PL • Przeboje",
+      "url": "https://radiostream.pl/tuba8940-1.mp3",
+      "source": "https://zloteprzeboje.pl/"
+    },
+    {
+      "id": "pl-polnexus",
+      "name": "PolNexus Radio",
+      "genre": "PL • Polska muzyka",
+      "url": "https://polnexus.pl/listen.mp3",
+      "source": "https://polnexus.pl/"
     }
   ],
   "report": [
@@ -806,6 +820,52 @@
     {
       "id": "us-rp-main",
       "name": "Radio Paradise",
+      "status": "ok"
+    },
+    {
+      "id": "pl-party-main",
+      "name": "RadioParty",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "pl-party-house",
+      "name": "RadioParty House",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "pl-party-trance",
+      "name": "RadioParty Trance",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "pl-party-vtrance",
+      "name": "RadioParty Vocal Trance",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "pl-party-dj",
+      "name": "RadioParty DJ Mixes",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "pl-party-energy",
+      "name": "RadioParty Energy 2000",
+      "status": "excluded",
+      "reason": "no HTTPS stream in playlist"
+    },
+    {
+      "id": "pl-zlote",
+      "name": "Radio Złote Przeboje",
+      "status": "ok"
+    },
+    {
+      "id": "pl-polnexus",
+      "name": "PolNexus Radio",
       "status": "ok"
     }
   ]
