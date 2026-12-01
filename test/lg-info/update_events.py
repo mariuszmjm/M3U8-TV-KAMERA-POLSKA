@@ -1,86 +1,86 @@
-import csv, datetime as dt, html, io, json, re, sys, unicodedata, urllib.request
+"""Municipal-only local news, with conservative source and date checks."""
+import datetime as dt, json, re, sys, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from enrich_places import expand,enrich,REG
 HERE=Path(__file__).resolve().parent
-URL='https://www.gov.pl/web/kultura/odkryj-kulture'
-def norm(s):
-    return ''.join(c for c in unicodedata.normalize('NFKD',s.lower().replace('ł','l')) if not unicodedata.combining(c)).strip()
-def date(s):
-    for fmt in ('%d.%m.%Y','%Y-%m-%d'):
-        try:return dt.datetime.strptime(s.strip(),fmt).date()
-        except ValueError:pass
-    return None
-def clean(s,maxlen=180):
-    return ' '.join(html.unescape(re.sub(r'<[^>]+>',' ',s or '')).split())[:maxlen]
-def parse_page(page):
-    # The public government registry embeds a JSON object with sourceType FILE and a semicolon CSV string.
-    for source in (page,html.unescape(page)):
-        for m in re.finditer(r'\{\s*"sourceType"\s*:\s*"FILE"\s*,\s*"data"\s*:',source):
-            try:
-                obj,_=json.JSONDecoder().raw_decode(source[m.start():])
-                data=obj.get('data','').lstrip('\ufeff')
-                if 'Nazwa wydarzenia' in data and 'Miejscowość' in data:
-                    return list(csv.DictReader(io.StringIO(data),delimiter=';'))
-            except (ValueError,TypeError):continue
-    raise ValueError('Nie znaleziono osadzonej tabeli CSV')
-def event_rows(rows,cities,today):
-    matches={}
-    for k,c in cities.items():
-        if c['country']=='PL':
-            for a in c['aliases']:matches.setdefault(norm(a),set()).add(k)
-    mapping={a:next(iter(keys)) for a,keys in matches.items() if len(keys)==1}
-    out=[]
-    for r in rows:
-        k=mapping.get(norm(r.get('Miejscowość','') or ''))
-        start=date(r.get('Data / od','') or '')
-        endraw=(r.get('Data do','') or '').strip()
-        end=date(endraw) if endraw else start
-        title=clean(r.get('Nazwa wydarzenia'))
-        if not k or not title or not start or not end or end<start or end<today or start>today+dt.timedelta(days=14):continue
-        urlmatch=re.search(r'https://[^\s|{}<>"]+',r.get('www','') or '')
-        out.append(dict(city=k,title=title,start=start.isoformat(),end=end.isoformat(),time=clean(r.get('Godzina'),35),venue=clean(r.get('Organizator'),80),source='MKiDN',url=urlmatch.group() if urlmatch else URL))
+SOURCES={
+'opole':['https://www.opole.pl/rss-aktualnosci.xml'],
+'krakow':['https://www.krakow.pl/feeds/rss/komunikaty/26'],
+'suprasl':['https://suprasl.pl/index-php/'],
+'glucholazy':['https://glucholazy.pl/1192/aktualnosci.html'],
+'karpacz':['https://www.karpacz.pl/'],
+'zakopane':['https://www.zakopane.pl/strefa-miejska/aktualnosci'],
+}
+def same(a,b):
+    return (urllib.parse.urlsplit(a).hostname or '').removeprefix('www.')==(urllib.parse.urlsplit(b).hostname or '').removeprefix('www.')
+def fetch(url,origin):
+    if not same(url,origin) or not url.startswith('https://'):raise ValueError('outside source')
+    req=urllib.request.Request(url,headers={'User-Agent':'LG-local-info/4.0','Accept':'application/rss+xml, application/atom+xml, text/html, */*'})
+    with urllib.request.urlopen(req,timeout=10) as r:
+        if not same(r.geturl(),origin):raise ValueError('redirect outside source')
+        raw=r.read(2_000_001)
+        if len(raw)>2_000_000:raise ValueError('too large')
+        return raw
+class FeedLinks(HTMLParser):
+    def __init__(self):super().__init__();self.links=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='link' and a.get('type') in ('application/rss+xml','application/atom+xml') and a.get('href'):self.links.append(a['href'])
+def parse_date(s):
+    try:return dt.datetime.fromisoformat(s.replace('Z','+00:00')).date()
+    except (ValueError,TypeError):
+        try:return parsedate_to_datetime(s).date()
+        except (ValueError,TypeError,OverflowError):return None
+def parse_feed(raw,key,origin,today):
+    root=ET.fromstring(raw);out=[]
+    for item in root.iter():
+        if item.tag.split('}')[-1] not in ('item','entry'):continue
+        fields={x.tag.split('}')[-1]:x for x in item}
+        def val(*names):
+            for n in names:
+                if n in fields:return ''.join(fields[n].itertext()).strip()
+            return ''
+        title=' '.join(val('title').split())[:220]
+        link=val('link')
+        if not link and 'link' in fields:link=fields['link'].get('href','')
+        date=parse_date(val('pubDate','published','updated','date'))
+        if not title or not date or not link.startswith('https://') or not same(link,origin) or not today-dt.timedelta(days=7)<=date<=today:continue
+        out.append(dict(city=key,title=title,published=date.isoformat(),kind='local_news',source='Urząd miasta/gminy',url=link,municipal=True))
     return out
+def local_news(key,urls,today):
+    out=[]
+    for origin in urls:
+        try:
+            raw=fetch(origin,origin)
+            try:out.extend(parse_feed(raw,key,origin,today));continue
+            except ET.ParseError:pass
+            parser=FeedLinks();parser.feed(raw.decode('utf-8','replace'))
+            for link in parser.links[:2]:
+                u=urllib.parse.urljoin(origin,link)
+                if same(u,origin):out.extend(parse_feed(fetch(u,origin),key,origin,today))
+        except Exception as e:print(key,type(e).__name__)
+    unique={r['title']:r for r in out}
+    return sorted(unique.values(),key=lambda x:x['published'],reverse=True)[:15]
 def build():
     today=dt.datetime.now(ZoneInfo('Europe/Warsaw')).date()
     base=json.loads((HERE/'content.json').read_text(encoding='utf-8'))
     if REG.exists():expand(base,json.loads(REG.read_text(encoding='utf-8')))
     try:enrich(base)
-    except Exception as e:print('Opis miejsc: zachowano dane bazowe',str(e)[:150])
-    path=HERE/'data.json'
-    old=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-    try:
-        req=urllib.request.Request(URL,headers={'User-Agent':'LG-info-pilot/1.0'})
-        with urllib.request.urlopen(req,timeout=25) as r:
-            raw=r.read(15_000_001)
-            if len(raw)>15_000_000:raise ValueError('page too large')
-        rows=parse_page(raw.decode('utf-8','replace'))
-        if not rows:raise ValueError('empty source')
-        events=event_rows(rows,base['cities'],today)
-        fetched=dt.datetime.now(dt.timezone.utc).isoformat()
-        print('MKiDN:',len(rows),'rows;',len(events),'events for camera localities')
-    except Exception as e:
-        print('Source unavailable; keep dated last results:',type(e).__name__,str(e)[:150])
-        events=[x for x in old.get('events',[]) if x.get('source')=='MKiDN' and x.get('city') in base['cities']]
-        fetched=old.get('fetched')
-    allrows=base['events']+events
-    seen=set();out=[]
-    for e in sorted(allrows,key=lambda e:(e['start'],e['city'],e['title'])):
-        if e['end']<today.isoformat() or e['start']>(today+dt.timedelta(days=14)).isoformat():continue
-        key=(e['city'],norm(e['title']),e['start'])
-        if key in seen:continue
-        seen.add(key);out.append(e)
-    # Limit payload while preserving entries for every city.
-    limited=[]
-    for city in base['cities']:
-        limited.extend([e for e in out if e['city']==city][:30])
-    base['events']=limited;base['fetched']=fetched
-    tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(base,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');tmp.replace(path)
+    except Exception as e:print('Tourism:',type(e).__name__)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        batches=list(pool.map(lambda p:local_news(p[0],p[1],today),[(k,v) for k,v in SOURCES.items() if k in base['cities']]))
+    base['events']=[r for batch in batches for r in batch]
+    base['fetched']=dt.datetime.now(dt.timezone.utc).isoformat()
+    path=HERE/'data.json';tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(base,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');tmp.replace(path)
+    print('Municipal news:',len(base['events']),'configured municipalities:',len(SOURCES))
 def test():
-    csvdata='Nazwa wydarzenia;Data / od;Data do;Godzina;Miejscowość;Organizator;www\nKoncert;05.12.2026;;17:00;Opole;Test;\nStare;01.11.2026;;10:00;Opole;Test;\n'
-    rows=parse_page('<script type="application/json">'+json.dumps({'sourceType':'FILE','data':csvdata},ensure_ascii=False)+'</script>')
-    e=event_rows(rows,{'opole':{'country':'PL','aliases':['Opole']}},dt.date(2026,11,30))
-    assert len(e)==1 and e[0]['title']=='Koncert' and e[0]['end']=='2026-12-05'
-    print('Event parser tests OK')
-if __name__=='__main__':
-    test() if '--test' in sys.argv else build()
+    raw=b'<rss><channel><item><title>Test</title><link>https://www.opole.pl/news</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate></item><item><title>Other</title><link>https://example.com/news</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>'
+    assert len(parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
+    assert not parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,20))
+    print('Municipal feed tests OK')
+if __name__=='__main__':test() if '--test' in sys.argv else build()
