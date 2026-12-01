@@ -183,7 +183,17 @@ def parse_date(s):
 def title_event(title,published,url,key,today):
     # A leading D.M in a cultural programme is an event date, not the posting date.
     if not published or not today-dt.timedelta(days=120)<=published<=today:return None
-    m=re.match(r'^\s*(\d{1,2})[.](\d{1,2})(?:[.](\d{4}))?[.]?\s+(.+)
+    m=re.match(r'^\s*(\d{1,2})[.](\d{1,2})(?:[.](\d{4}))?[.]?\s+(.+)$',title)
+    if not m or not CULTURE.search(m[4]) or EXCLUDE.search(title):return None
+    year=int(m[3]) if m[3] else published.year
+    if not m[3] and published.month>=11 and int(m[2])<=2:year+=1
+    try:start=dt.date(year,int(m[2]),int(m[1]))
+    except ValueError:return None
+    if not today<=start<=today+dt.timedelta(days=14):return None
+    if start<published:return None
+    return dict(city=key,title=m[4],start=start.isoformat(),end=start.isoformat(),published=published.isoformat(),kind='culture_event',source=urllib.parse.urlsplit(url).hostname,municipal=True,url=url)
+
+def parse_feed(raw,key,origin,today):
     root=ET.fromstring(raw);out=[]
     for item in root.iter():
         if item.tag.split('}')[-1] not in ('item','entry'):continue
@@ -422,208 +432,5 @@ def test():
     assert title_event('12.12 MAMMA MIA – TRIBUTE TO ABBA',dt.date(2026,11,5),'https://kok-klodzko.pl/b','pl-klodzko',dt.date(2026,12,1))['start']=='2026-12-12'
     assert not title_event('5.12 Koncert',dt.date(2025,11,5),'https://kok-klodzko.pl/a','pl-klodzko',dt.date(2026,12,1))
     assert not title_event('5.11 Koncert',dt.date(2026,11,1),'https://kok-klodzko.pl/a','pl-klodzko',dt.date(2026,12,1))
-    print('Municipal feed tests OK')
-if __name__=='__main__':test() if '--test' in sys.argv else build()
-,title)
-    if not m or not CULTURE.search(m[4]) or EXCLUDE.search(title):return None
-    year=int(m[3]) if m[3] else published.year
-    if not m[3] and published.month>=11 and int(m[2])<=2:year+=1
-    try:start=dt.date(year,int(m[2]),int(m[1]))
-    except ValueError:return None
-    if not today<=start<=today+dt.timedelta(days=14):return None
-    if start<published:return None
-    return dict(city=key,title=m[4],start=start.isoformat(),end=start.isoformat(),published=published.isoformat(),kind='culture_event',source=urllib.parse.urlsplit(url).hostname,municipal=True,url=url)
-
-def parse_feed(raw,key,origin,today):
-    root=ET.fromstring(raw);out=[]
-    for item in root.iter():
-        if item.tag.split('}')[-1] not in ('item','entry'):continue
-        fields={x.tag.split('}')[-1]:x for x in item}
-        def val(*names):
-            for n in names:
-                if n in fields:return ''.join(fields[n].itertext()).strip()
-            return ''
-        title=' '.join(val('title').split())[:220]
-        link=val('link')
-        if not link and 'link' in fields:link=fields['link'].get('href','')
-        link=urllib.parse.urljoin(origin,link) if link else ''
-        date=parse_date(val('pubDate','published','updated','date'))
-        if not title or not date or not link.startswith('https://') or not same(link,origin) or not today-dt.timedelta(days=7)<=date<=today:continue
-        out.append(dict(city=key,title=title,published=date.isoformat(),kind='local_news',source='Urząd miasta/gminy',url=link,municipal=True))
-    return out
-def scan_news(key,urls,today):
-    out=[];errors=[];checked=0;methods=set();successful=[]
-    for origin in urls:
-        queue=[origin];seen=set()
-        while queue and len(seen)<6:
-            u=queue.pop(0)
-            if u in seen or not same(u,origin):continue
-            seen.add(u)
-            try:
-                raw=fetch(u,origin);checked+=1
-                try:
-                    root=ET.fromstring(raw)
-                    if root.tag.split('}')[-1] in ('rss','feed','RDF'):
-                        rows=parse_feed(raw,key,origin,today);out.extend(rows)
-                        if rows:methods.add('RSS');successful.append(u)
-                        continue
-                except ET.ParseError:pass
-                parser=FeedLinks();parser.feed(raw.decode('utf-8','replace'))
-                rows=structured_news(parser,key,u,today);out.extend(rows)
-                cards=dated_news(raw,key,u,today);out.extend(cards)
-                if cards:methods.add('HTML dated cards');successful.append(u)
-                if rows:methods.add('HTML JSON-LD');successful.append(u)
-                for href in parser.links[:3]+parser.sections[:3]:
-                    target=urllib.parse.urljoin(u,href)
-                    if target.startswith('https://') and same(target,origin) and target not in seen and target not in queue:queue.append(target)
-            except Exception as e:errors.append(type(e).__name__+': '+str(e)[:100])
-    unique={(r['title'],r.get('start','')):r for r in out if not EXCLUDE.search(r['title'])}
-    limit=35 if key in ('pl-gdansk','warszawa','krakow','pl-wroclaw','pl-poznan','pl-lodz') else 15
-    rows=sorted(unique.values(),key=lambda x:(priority(x),x.get('start','9999-12-31'),-dt.date.fromisoformat(x.get('published',today.isoformat())).toordinal()))[:limit]
-    for row in rows:
-        row['source']=urllib.parse.urlsplit(row['url']).hostname or row['source']
-        if row.get('kind')=='local_news' and priority(row)==1:row['kind']='culture_news'
-    return rows,dict(checked=checked,methods=sorted(methods),errors=errors[:8],sources=urls,events=len(rows),successful=list(dict.fromkeys(successful)))
-def local_news(key,urls,today):
-    rows,diag=scan_news(key,urls,today)
-    if not any(r.get('kind')=='culture_event' for r in rows) and key in AREA_SOURCES:
-        area=AREA_SOURCES[key]
-        extra,other=scan_news(key,list(area),today)
-        extra=[r for r in extra if r.get('kind') in ('culture_event','culture_news')]
-        for r in extra:
-            label=r.get('venue_city') or next((v for u,v in area.items() if same(u,r['url'])),'Okolica')
-            r['title']=label+' – '+r['title'];r['area_scope']=True
-        rows.extend(extra)
-        diag['events']=len(rows);diag['checked']+=other['checked'];diag['fallback_sources']=list(area)
-        diag['methods']=sorted(set(diag['methods']+other['methods']))
-        diag['errors']=(diag['errors']+other['errors'])[:8]
-    if any(r.get('kind')=='culture_event' for r in rows) or key not in FALLBACKS:return rows,diag
-    alternatives=FALLBACKS[key]
-    extra,other=scan_news(key,list(alternatives),today)
-    for row in extra:
-        row['source']=next((label for url,label in alternatives.items() if same(row['url'],url)),'Lokalny portal')
-        row['source_type']='local_fallback'
-    diag['checked']+=other['checked']
-    diag['errors']=(diag['errors']+other['errors'])[:8]
-    diag['methods']=sorted(set(diag['methods']+other['methods']))
-    diag['successful']=list(dict.fromkeys(diag['successful']+other['successful']))
-    diag['fallback_sources']=list(alternatives)
-    merged={}
-    for row in rows+extra:merged.setdefault((row['title'],row.get('start','')),row)
-    result=sorted(merged.values(),key=priority)[:35 if key=='warszawa' else 15]
-    diag['events']=len(result)
-    return result,diag
-def distance(a,b):
-    lat1,lat2=map(math.radians,(a['lat'],b['lat']))
-    dl=math.radians(b['lon']-a['lon'])
-    h=math.sin((lat2-lat1)/2)**2+math.cos(lat1)*math.cos(lat2)*math.sin(dl/2)**2
-    return 6371*2*math.asin(min(1,math.sqrt(h)))
-def nearby_events(base,today):
-    # Only borrow genuinely dated cultural events from a locality with known coordinates.
-    cities=base['cities']; own=collections.defaultdict(list)
-    for row in base['events']:
-        if row.get('kind')=='culture_event' and not row.get('area_scope') and not row.get('nearby'):
-            c=cities.get(row['city'],{})
-            if row.get('venue_city') and norm(row['venue_city'])==norm(c.get('name','')):
-                own[row['city']].append(row)
-    for key,c in cities.items():
-        if key in own or 'lat' not in c or 'lon' not in c:continue
-        if key in ('warszawa','krakow','pl-gdansk','pl-wroclaw','pl-poznan','pl-lodz'):continue
-        candidates=[]
-        for other,rows in own.items():
-            dest=cities[other]
-            if c.get('country')!=dest.get('country') or 'lat' not in dest or 'lon' not in dest:continue
-            km=distance(c,dest)
-            if km<=30:candidates.append((km,other,rows))
-        close=[x for x in candidates if x[0]<=15] or candidates
-        for km,other,rows in sorted(close)[:3]:
-            for row in rows[:5]:
-                base['events'].append(dict(row,city=key,nearby=True,distance_km=round(km,1),title=cities[other]['name']+' (ok. '+str(round(km))+' km) – '+row['title']))
-def catalog_sources(base):
-    result={k:list(v) for k,v in SOURCES.items() if k in base['cities']}
-    for filename,country in [('municipal-pl.json','PL'),('municipal-world.json',None)]:
-        path=HERE/filename
-        if not path.exists():continue
-        catalog=json.loads(path.read_text(encoding='utf-8'))
-        normalized={norm(k):v for k,v in catalog.items()}
-        for key,city in base['cities'].items():
-            cc=city.get('country','')
-            if (country and cc!=country) or (not country and cc=='PL'):continue
-            label=norm(city['name'] if country else cc+'|'+city['name'])
-            url=normalized.get(label)
-            if isinstance(url,str) and url.startswith('https://'):
-                result.setdefault(key,[])
-                if url not in result[key]:result[key].append(url)
-    for key in set(FALLBACKS)|set(AREA_SOURCES):
-        if key in base['cities']:result.setdefault(key,[])
-    return result
-def build():
-    today=dt.datetime.now(ZoneInfo('Europe/Warsaw')).date()
-    base=json.loads((HERE/'content.json').read_text(encoding='utf-8'))
-    if REG.exists():expand(base,json.loads(REG.read_text(encoding='utf-8')))
-    try:enrich(base)
-    except Exception as e:print('Tourism:',type(e).__name__)
-    sources=catalog_sources(base)
-    oldpath=HERE/'data.json'
-    try:old=json.loads(oldpath.read_text(encoding='utf-8'))
-    except (OSError,ValueError):old={}
-    for entry in old.get('municipalAudit',[]):
-        k=entry.get('city')
-        if k not in sources:continue
-        known=[u for u in entry.get('successful',[]) if isinstance(u,str) and u.startswith('https://') and any(same(u,v) for v in sources[k])]
-        sources[k]=list(dict.fromkeys(known[:3]+sources[k]))
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        batches=list(pool.map(lambda p:local_news(p[0],p[1],today),sources.items()))
-    base['events']=[r for rows,diag in batches for r in rows]
-    diagnostics=dict(zip(sources,(diag for rows,diag in batches)))
-    # Retain only still-current official items when a known source temporarily fails.
-    current={(x['city'],x['title']) for x in base['events']}
-    for row in old.get('events',[]):
-        k=row.get('city');day=parse_date(row.get('published',''))
-        if k not in sources or not row.get('municipal') or not day or not today-dt.timedelta(days=7)<=day<=today:continue
-        if not any(same(row.get('url',''),u) for u in sources[k]+list(FALLBACKS.get(k,{}))):continue
-        if diagnostics[k]['events'] or (k,row.get('title')) in current:continue
-        base['events'].append(row);current.add((k,row.get('title')))
-    nearby_events(base,today)
-    retained=collections.Counter(x['city'] for x in base['events'])
-    nearby_counts=collections.Counter(x['city'] for x in base['events'] if x.get('nearby'))
-    for k,d in diagnostics.items():d['retained']=max(0,retained[k]-d['events']-nearby_counts[k])
-    counts=collections.Counter(base.get('cameras',{}).values())
-    audit=[]
-    for key,c in base['cities'].items():
-        if not counts[key]:continue
-        d=diagnostics.get(key,dict(checked=0,methods=[],errors=[],sources=[],events=0))
-        d['nearby_events']=nearby_counts[key]
-        audit.append(dict(city=key,name=c['name'],country=c['country'],cameras=counts[key],status='ok' if d['events'] else 'nearby' if d.get('nearby_events') else 'cached' if d.get('retained') else 'no_source' if not (d['sources'] or d.get('fallback_sources')) else 'no_recent_items' if d['checked'] else 'unreachable',**d))
-    base['municipalAudit']=audit
-    print('Coverage:',sum(x['status']=='ok' for x in audit),'/',len(audit),'localities;',sum(x['cameras'] for x in audit if x['status']=='ok'),'/',sum(x['cameras'] for x in audit),'cameras')
-    print('Status:',dict(collections.Counter(x['status'] for x in audit)))
-    base['fetched']=dt.datetime.now(dt.timezone.utc).isoformat()
-    path=HERE/'data.json';tmp=path.with_suffix('.tmp')
-    tmp.write_text(json.dumps(base,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');tmp.replace(path)
-    print('Municipal news:',len(base['events']),'configured municipalities:',len(sources))
-def test():
-    raw=b'<rss><channel><item><title>Test</title><link>https://www.opole.pl/news</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate></item><item><title>Other</title><link>https://example.com/news</link><pubDate>Mon, 30 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>'
-    assert len(parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
-    assert not parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,20))
-    assert 'opole' in catalog_sources({'cities':{'opole':{'name':'Opole','country':'PL'}}})
-    assert len(catalog_sources({'cities':{'pl-gdansk':{'name':'Gdańsk','country':'PL'}}})['pl-gdansk'])>=4
-    p=FeedLinks();p.feed('<script type="application/ld+json">{"@type":"NewsArticle","headline":"Test HTML","url":"https://opole.pl/a","datePublished":"2026-11-30"}</script><a href="/aktualnosci">News</a>')
-    assert len(structured_news(p,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
-    assert p.sections==['/aktualnosci']
-    sample=b'<article><h2><a href="/news">Local headline</a></h2><time datetime="2026-11-30">30.11.2026</time></article>'
-    assert len(dated_news(sample,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
-    assert parse_date('27 listopada 2026')==dt.date(2026,11,27)
-    assert parse_date('26 / 11 / 2026')==dt.date(2026,11,26)
-    assert 'pl-gniew' in FALLBACKS
-    assert FALLBACKS['pl-gniew']['https://ckibp.gniew.pl/'].startswith('Centrum Kultury')
-    sample=FeedLinks();sample.feed('<script type="application/ld+json">{"@type":"MusicEvent","name":"Koncert","startDate":"2026-12-07","url":"https://opole.pl/koncert"}</script>')
-    ev=structured_news(sample,'opole','https://opole.pl/',dt.date(2026,12,1))
-    assert len(ev)==1 and ev[0]['start']=='2026-12-07' and priority(ev[0])==0
-    assert not structured_news(sample,'opole','https://opole.pl/',dt.date(2026,12,20))
-    assert 10<distance({'lat':52,'lon':21},{'lat':52.1,'lon':21})<12
-    fixture={'cities':{'a':{'name':'A','country':'PL','lat':52,'lon':21},'b':{'name':'B','country':'PL','lat':52.1,'lon':21}},'events':[dict(city='b',title='Koncert',kind='culture_event',venue_city='B',start='2026-12-07')]}
-    nearby_events(fixture,dt.date(2026,12,1))
-    assert len(fixture['events'])==2 and fixture['events'][1]['nearby'] and fixture['events'][1]['city']=='a'
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
