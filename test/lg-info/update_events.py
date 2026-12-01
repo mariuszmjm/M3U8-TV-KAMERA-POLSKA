@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from enrich_places import expand,enrich,REG,norm
 HERE=Path(__file__).resolve().parent
 SOURCES={
+'pl-gdansk':['https://www.gdansk.pl/subpages/rss/'+x+'_rss.xml' for x in ('wiadomosci','komunikaty','kultura','sport')],
 'opole':['https://www.opole.pl/rss-aktualnosci.xml'],
 'krakow':['https://www.krakow.pl/feeds/rss/komunikaty/26'],
 'suprasl':['https://suprasl.pl/index-php/'],
@@ -47,6 +48,7 @@ def parse_feed(raw,key,origin,today):
         title=' '.join(val('title').split())[:220]
         link=val('link')
         if not link and 'link' in fields:link=fields['link'].get('href','')
+        link=urllib.parse.urljoin(origin,link) if link else ''
         date=parse_date(val('pubDate','published','updated','date'))
         if not title or not date or not link.startswith('https://') or not same(link,origin) or not today-dt.timedelta(days=7)<=date<=today:continue
         out.append(dict(city=key,title=title,published=date.isoformat(),kind='local_news',source='Urząd miasta/gminy',url=link,municipal=True))
@@ -64,7 +66,7 @@ def local_news(key,urls,today):
                 if same(u,origin):out.extend(parse_feed(fetch(u,origin),key,origin,today))
         except Exception as e:print(key,type(e).__name__)
     unique={r['title']:r for r in out}
-    return sorted(unique.values(),key=lambda x:x['published'],reverse=True)[:15]
+    return sorted(unique.values(),key=lambda x:x['published'],reverse=True)[:35] if key in ('pl-gdansk','warszawa','krakow','pl-wroclaw','pl-poznan','pl-lodz') else sorted(unique.values(),key=lambda x:x['published'],reverse=True)[:15]
 def catalog_sources(base):
     result={k:list(v) for k,v in SOURCES.items() if k in base['cities']}
     for filename,country in [('municipal-pl.json','PL'),('municipal-world.json',None)]:
@@ -100,5 +102,6 @@ def test():
     assert len(parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
     assert not parse_feed(raw,'opole','https://opole.pl/',dt.date(2026,12,20))
     assert 'opole' in catalog_sources({'cities':{'opole':{'name':'Opole','country':'PL'}}})
+    assert len(catalog_sources({'cities':{'pl-gdansk':{'name':'Gdańsk','country':'PL'}}})['pl-gdansk'])>=4
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
