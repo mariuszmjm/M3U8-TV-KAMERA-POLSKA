@@ -8,6 +8,9 @@ from zoneinfo import ZoneInfo
 from enrich_places import expand,enrich,REG,norm
 HERE=Path(__file__).resolve().parent
 SOURCES={
+'warszawa':['https://um.warszawa.pl/aktualnosci','https://kultura.um.warszawa.pl/','https://warszawa19115.pl/-/ciekawe-wydarzenia-kulturalne-sportowe-pikniki'],
+'pl-malbork':['https://urzad.malbork.pl/rss/aktualnosci_pl.xml?all=true','https://urzad.malbork.pl/aktualnosci/','https://urzad.malbork.pl/kalendarz-wydarzen/'],
+'pl-gniew':['https://www.gniew.pl/446,aktualnosci'],
 'pl-gdansk':['https://www.gdansk.pl/subpages/rss/'+x+'_rss.xml' for x in ('wiadomosci','komunikaty','kultura','sport')],
 'opole':['https://www.opole.pl/rss-aktualnosci.xml'],
 'krakow':['https://www.krakow.pl/feeds/rss/komunikaty/26'],
@@ -61,7 +64,46 @@ def structured_news(parser,key,origin,today):
         try:walk(json.loads(raw))
         except (ValueError,TypeError,RecursionError):continue
     return out
+class DatedCards(HTMLParser):
+    """Use only heading, link and explicit date inside the same article/list card."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True);self.stack=[];self.cards=[];self.capture=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs);cls=a.get('class','').lower()
+        if tag=='article' or (tag in ('li','div','section') and re.search(r'(?:^|[\s_-])(news-item|news-box|article-item|actuality-item|newsitem|news_item|list-item|article-card)(?:$|[\s_-])',cls)):
+            self.cards.append(dict(depth=len(self.stack),title='',link='',date='',parts=[]))
+        if tag not in ('img','br','hr','input','meta','link','source','wbr','area','embed','param','col','base'):self.stack.append(tag)
+        if not self.cards:return
+        c=self.cards[-1]
+        if tag in ('h2','h3','h4'):self.capture=len(self.stack)
+        if tag=='a' and (self.capture or not c['link']):c['link']=a.get('href','')
+        if tag=='time' and a.get('datetime'):c['date']=a['datetime']
+    def handle_data(self,data):
+        if not self.cards:return
+        c=self.cards[-1];t=' '.join(data.split())
+        if self.capture and t:c['title']=(c['title']+' '+t).strip()
+        if re.fullmatch(r'\d{4}[.\/-]\d{2}[.\/-]\d{2}|\d{2}\s*[.\/-]\s*\d{2}\s*[.\/-]\s*\d{4}',t):c['date']=t
+    def handle_endtag(self,tag):
+        if tag not in self.stack:return
+        i=len(self.stack)-1-self.stack[::-1].index(tag)
+        self.stack=self.stack[:i]
+        if self.capture and len(self.stack)<self.capture:self.capture=None
+        while self.cards and len(self.stack)<=self.cards[-1]['depth']:
+            c=self.cards.pop()
+            if c['title'] and c['link'] and c['date']:self.results.append(c)
+    results=None
+def dated_news(raw,key,origin,today):
+    p=DatedCards();p.results=[];p.feed(raw.decode('utf-8','replace'));out=[]
+    for c in p.results:
+        url=urllib.parse.urljoin(origin,c['link']);day=parse_date(c['date'])
+        if day and today-dt.timedelta(days=7)<=day<=today and same(url,origin) and url.startswith('https://'):
+            out.append(dict(city=key,title=c['title'][:220],published=day.isoformat(),kind='local_news',source='Urząd miasta/gminy',url=url,municipal=True))
+    return out
 def parse_date(s):
+    s=s.strip()
+    for fmt in ('%Y.%m.%d','%d.%m.%Y','%d-%m-%Y','%Y/%m/%d'):
+        try:return dt.datetime.strptime(re.sub(r'\s+','',s),fmt).date()
+        except ValueError:pass
     try:return dt.datetime.fromisoformat(s.replace('Z','+00:00')).date()
     except (ValueError,TypeError):
         try:return parsedate_to_datetime(s).date()
@@ -102,6 +144,8 @@ def local_news(key,urls,today):
                 except ET.ParseError:pass
                 parser=FeedLinks();parser.feed(raw.decode('utf-8','replace'))
                 rows=structured_news(parser,key,u,today);out.extend(rows)
+                cards=dated_news(raw,key,u,today);out.extend(cards)
+                if cards:methods.add('HTML dated cards')
                 if rows:methods.add('HTML JSON-LD')
                 for href in parser.links[:3]+parser.sections[:3]:
                     target=urllib.parse.urljoin(u,href)
@@ -160,5 +204,7 @@ def test():
     p=FeedLinks();p.feed('<script type="application/ld+json">{"@type":"NewsArticle","headline":"Test HTML","url":"https://opole.pl/a","datePublished":"2026-11-30"}</script><a href="/aktualnosci">News</a>')
     assert len(structured_news(p,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
     assert p.sections==['/aktualnosci']
+    sample=b'<article><h2><a href="/news">Local headline</a></h2><time datetime="2026-11-30">30.11.2026</time></article>'
+    assert len(dated_news(sample,'opole','https://opole.pl/',dt.date(2026,12,1)))==1
     print('Municipal feed tests OK')
 if __name__=='__main__':test() if '--test' in sys.argv else build()
