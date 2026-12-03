@@ -1,5 +1,5 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LG – test MP3 JavaScript</title><style>body{background:#101820;color:white;font:22px Arial;margin:20px}button,select{font:inherit;margin:5px;padding:12px}button:focus,select:focus{outline:4px solid orange}video{width:100%;height:55vh;background:black}pre{white-space:pre-wrap;font:18px monospace}</style></head><body><h2>Test LG: MP3 bez WASM – v3</h2><video id="v" muted autoplay playsinline></video><div><button id="prev">Kamera −</button><button id="next">Kamera +</button><span id="camera"></span></div><div><select id="station"></select><button id="go">Włącz radio</button><button id="stop">Wyłącz radio</button></div><pre id="status">Ładowanie bibliotek…</pre><a style="color:white" href="../lg-info/">Powrót do głównego odtwarzacza</a>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script><script src="https://github.com/audiocogs/aurora.js/releases/download/v0.4.4/aurora.js"></script><script src="https://github.com/audiocogs/mp3.js/releases/download/v0.1.0/mp3.js"></script>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LG – test MP3 JavaScript</title><style>body{background:#101820;color:white;font:22px Arial;margin:20px}button,select{font:inherit;margin:5px;padding:12px}button:focus,select:focus{outline:4px solid orange}video{width:100%;height:55vh;background:black}pre{white-space:pre-wrap;font:18px monospace}</style></head><body><h2>Test LG: MP3 bez WASM – v4 (Web Audio)</h2><video id="v" muted autoplay playsinline></video><div><button id="prev">Kamera −</button><button id="next">Kamera +</button><span id="camera"></span></div><div><select id="station"></select><button id="go">Włącz radio</button><button id="stop">Wyłącz radio</button></div><pre id="status">Ładowanie bibliotek…</pre><a style="color:white" href="../lg-info/">Powrót do głównego odtwarzacza</a>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)},v=$('v'),idx=0,session=null,stations=[],cams=[
@@ -7,7 +7,7 @@ var $=function(id){return document.getElementById(id)},v=$('v'),idx=0,session=nu
 ['Świnoujście – latarnia','https://ls-proxy-local.lantech.com.pl/hls/swinoujscie1/index.m3u8'],
 ['Międzyzdroje','https://streaming.airmax.pl/apiconnect2_alejagwiazd/index.m3u8'],
 ['Szczecin – Dźwigozaury','https://ls-proxy-local.lantech.com.pl/hls/dzwigozaury/index.m3u8']];
-function status(t){$('status').textContent=t+'\nWeb Audio: '+(window.AudioContext||window.webkitAudioContext?'OK':'brak')+' | AV: '+(window.AV?'OK':'brak')+' | Fetch: '+(window.fetch?'OK':'brak')+' | WASM nie jest wymagany';}
+function status(t){$('status').textContent=t+'\nWeb Audio: '+(window.AudioContext||window.webkitAudioContext?'OK':'brak')+' | Dekoder: decodeAudioData'+' | Fetch: '+(window.fetch?'OK':'brak')+' | WASM nie jest wymagany';}
 var hls=null,camToken=0,camError='',camLast=0,camProgress=0;
 function cam(d){idx=(idx+d+cams.length)%cams.length;var token=++camToken;camError='';camProgress=0;camLast=0;if(hls){hls.destroy();hls=null}v.muted=true;v.pause();v.removeAttribute('src');v.load();$('camera').textContent=cams[idx][0];
  function play(){try{var p=v.play();if(p&&p.catch)p.catch(function(e){if(token===camToken)camError=e.message||e.name})}catch(e){camError=e.message}}
@@ -18,10 +18,8 @@ function cameraState(){return v.videoWidth&&camProgress&&Date.now()-camProgress<
 $('prev').onclick=function(){cam(-1)};$('next').onclick=function(){cam(1)};document.addEventListener('keydown',function(e){if(e.keyCode===38||e.keyCode===40||e.keyCode===33||e.keyCode===34){e.preventDefault();cam(e.keyCode===38||e.keyCode===33?-1:1)}});
 function add(name,url){stations.push({name:name,url:url});var o=document.createElement('option');o.value=stations.length-1;o.textContent=name;$('station').appendChild(o)}
 add('FIP','https://icecast.radiofrance.fr/fip-midfi.mp3?id=openapi');add('FIP Jazz','https://icecast.radiofrance.fr/fipjazz-midfi.mp3?id=openapi');
-function stop(msg){var s=session;session=null;if(s){clearTimeout(s.wait);clearInterval(s.timer);if(s.reader)try{s.reader.cancel()}catch(e){}if(s.asset)try{s.asset.destroy()}catch(e){}try{s.ctx.close()}catch(e){}}status(msg||'Radio wyłączone')}
+function stop(msg){var s=session;session=null;if(s){clearTimeout(s.wait);clearInterval(s.timer);if(s.reader)try{s.reader.cancel()}catch(e){}try{s.ctx.close()}catch(e){}}status(msg||'Radio wyłączone')}
 function fail(s,e){if(session===s)stop('Błąd: '+(e&&e.message||e))}
-function flush(s){if(!s.total||!s.format)return;var c=s.format.channelsPerFrame,r=s.format.sampleRate,n=Math.floor(s.total/c);if(!n||c<1||c>2)throw Error('Nieobsługiwany format PCM');var b=s.ctx.createBuffer(c,n,r),offset=0;for(var j=0;j<s.parts.length;j++){var a=s.parts[j];for(var k=0;k<a.length;k++){var pos=offset+k;if(pos<n*c)b.getChannelData(pos%c)[Math.floor(pos/c)]=a[k]}offset+=a.length} s.parts=[];s.total=0;var node=s.ctx.createBufferSource();node.buffer=b;node.connect(s.gain);if(s.next<s.ctx.currentTime+.03){s.next=s.ctx.currentTime+.6;s.gaps++}node.start(s.next);s.next+=b.duration;s.seconds+=b.duration;}
-// Synchronize to an independent Layer III frame.
 function header(b,i){
  if(i+6>b.length||b[i]!==255||(b[i+1]&224)!==224)return null;
  var ver=(b[i+1]>>3)&3,layer=(b[i+1]>>1)&3,br=(b[i+2]>>4)&15,sr=(b[i+2]>>2)&3;
@@ -33,28 +31,48 @@ function header(b,i){
  var mono=(b[i+3]>>6)===3;var payload=side+(ver===3?(mono?17:32):(mono?9:17));if(payload>=i+len)return null;
  return {len:len,rate:rate,ver:ver,payload:payload,begin:ver===3?(b[side]<<1)|(b[side+1]>>7):b[side]};
 }
-function feed(s,data){
- if(!s.synced){
-  var old=s.pending||new Uint8Array(0),b=new Uint8Array(old.length+data.length);b.set(old);b.set(data,old.length);
-  for(var i=0;i+4096<b.length;i++){
-   var h=header(b,i);if(!h)continue;
-   var pos=i,parts=[],total=0,target=null;
-   for(var k=0;k<16;k++){
-    var f=header(b,pos);if(!f||f.rate!==h.rate||f.ver!==h.ver||pos+f.len>b.length)break;
-    var n=header(b,pos+f.len);if(!n||n.rate!==h.rate||n.ver!==h.ver)break;
-    if(total>=511){target=f;break}
-    var part=b.subarray(f.payload,pos+f.len);parts.push(part);total+=part.length;pos+=f.len;
-   }
-   if(!target)continue;
-   var all=new Uint8Array(total),off=0;for(var k=0;k<parts.length;k++){all.set(parts[k],off);off+=parts[k].length}
-   s.reservoir=new Uint8Array(all.subarray(total-511));s.skipped+=pos;s.synced=true;s.pending=null;data=b.subarray(pos);break;
-  }
-  if(!s.synced){var keep=Math.min(8192,b.length);s.skipped+=b.length-keep;s.pending=new Uint8Array(b.subarray(b.length-keep));return}
+function extract(s,data){
+ var old=s.pending||new Uint8Array(0),b=new Uint8Array(old.length+data.length);b.set(old);b.set(data,old.length);
+ var i=0;
+ while(i+8<b.length){
+  var h=header(b,i);if(!h){i++;s.skipped++;continue}
+  if(i+h.len+8>b.length)break;
+  var n=header(b,i+h.len);if(!n||n.rate!==h.rate||n.ver!==h.ver){i++;s.skipped++;continue}
+  var frame=new Uint8Array(b.subarray(i,i+h.len));s.frames.push({bytes:frame,duration:(h.ver===3?1152:576)/h.rate});i+=h.len;
  }
- for(var j=0;j<data.length;j+=16384){s.source.emit('data',new AV.Buffer(data.subarray(j,j+16384)));if(session!==s)return}
+ s.pending=new Uint8Array(b.subarray(i));
 }
-function read(s){if(session!==s)return;if(s.next-s.ctx.currentTime>3){s.wait=setTimeout(function(){read(s)},150);return} s.reader.read().then(function(x){if(session!==s)return;if(x.done)throw Error('Koniec transmisji');if(x.value&&x.value.length){s.bytes+=x.value.length;feed(s,x.value);if(session!==s)return }read(s)}).catch(function(e){fail(s,e)})}
-$('go').onclick=function(){stop();var C=window.AudioContext||window.webkitAudioContext;if(!C||!window.AV||!AV.Asset||!AV.EventEmitter||!window.fetch){status('Brak wymaganej funkcji lub biblioteki');return}var s={ctx:new C(),parts:[],total:0,next:0,seconds:0,bytes:0,gaps:0,skipped:0,synced:false,started:Date.now()};session=s;s.gain=s.ctx.createGain();s.gain.gain.value=.5;s.gain.connect(s.ctx.destination);try{if(s.ctx.resume)s.ctx.resume()}catch(e){}var station=stations[Number($('station').value)];status('Łączenie: '+station.name);s.source=new AV.EventEmitter();s.source.start=function(){};s.source.pause=function(){};s.asset=new AV.Asset(s.source);s.asset.on('format',function(f){s.format=f});s.asset.on('decodeStart',function(){var d=s.asset.decoder,ms=d&&d.mp3_stream;if(!ms||!s.reservoir){fail(s,'Nie można zainicjalizować rezerwuaru MP3');return}ms.main_data.set(s.reservoir);ms.md_len=s.reservoir.length;});s.asset.on('error',function(e){fail(s,e)});s.asset.on('data',function(a){if(session!==s)return;s.parts.push(new Float32Array(a));s.total+=a.length;if(s.format&&s.total>=s.format.sampleRate*s.format.channelsPerFrame*.25)try{flush(s)}catch(e){fail(s,e)}});s.asset.start();s.timer=setInterval(function(){if(session!==s)return;if(Date.now()-s.started>300000){stop('Koniec 5-minutowego testu');return}if(!s.seconds&&Date.now()-s.started>25000){fail(s,s.synced?'Brak zdekodowanego PCM':'Nie znaleziono ciągu prawidłowych ramek MP3; pominięto '+s.skipped+' bajtów');return}status(station.name+' | PCM: '+s.seconds.toFixed(1)+' s | pobrano: '+Math.round(s.bytes/1024)+' KB | synchronizacja: '+(s.synced?'OK':'szukanie')+' | pominięto: '+s.skipped+' B | przerwy bufora: '+Math.max(0,s.gaps-1)+' | AudioContext: '+s.ctx.state+' | obraz: '+cameraState());},1000);fetch(station.url,{mode:'cors',credentials:'omit',cache:'no-store'}).then(function(r){if(session!==s){if(r.body&&r.body.cancel)r.body.cancel();return}if(!r.ok)throw Error('HTTP '+r.status);if(!r.body||!r.body.getReader)throw Error('Brak Fetch ReadableStream');s.reader=r.body.getReader();read(s)}).catch(function(e){fail(s,e)})};
-$('stop').onclick=function(){stop()};window.addEventListener('pagehide',function(){stop()});cam(0);status(window.AV?'Gotowy do testu':'Nie załadowano Aurora.js');$('go').focus();
+function decode(s){
+ if(session!==s)return;
+ if(s.frames.length<100||s.next-s.ctx.currentTime>4){s.wait=setTimeout(function(){read(s)},150);return}
+ var group=s.frames.splice(0,100),prefix=s.overlap||[],all=prefix.concat(group),len=0,skip=0,duration=0;
+ all.forEach(function(f){len+=f.bytes.length});prefix.forEach(function(f){skip+=f.duration});group.forEach(function(f){duration+=f.duration});
+ var buf=new Uint8Array(len),off=0;all.forEach(function(f){buf.set(f.bytes,off);off+=f.bytes.length});
+ s.overlap=group.slice(-12);s.blocks++;
+ try{s.ctx.decodeAudioData(buf.buffer,function(audio){
+  if(session!==s)return;
+  var offset=Math.min(skip,Math.max(0,audio.duration-.05)),length=Math.min(duration,audio.duration-offset);
+  if(length<=0){fail(s,'Dekoder zwrócił pusty blok');return}
+  var node=s.ctx.createBufferSource();node.buffer=audio;node.connect(s.gain);
+  if(s.next<s.ctx.currentTime+.05){s.next=s.ctx.currentTime+.5;s.gaps++}
+  node.start(s.next,offset,length);s.next+=length;s.seconds+=length;read(s);
+ },function(e){fail(s,'decodeAudioData odrzucił blok '+s.blocks+' ('+len+' B): '+(e&&e.message||'błąd dekodowania'))})}catch(e){fail(s,e)}
+}
+function read(s){
+ if(session!==s)return;
+ if(s.next-s.ctx.currentTime>4){s.wait=setTimeout(function(){read(s)},150);return}
+ if(s.frames.length>=100){decode(s);return}
+ s.reader.read().then(function(x){if(session!==s)return;if(x.done)throw Error('Koniec transmisji');if(x.value&&x.value.length){s.bytes+=x.value.length;extract(s,x.value)}read(s)}).catch(function(e){fail(s,e)})
+}
+$('go').onclick=function(){
+ stop();var C=window.AudioContext||window.webkitAudioContext;if(!C||!window.fetch){status('Brak Web Audio lub Fetch');return}
+ var s={ctx:new C(),frames:[],next:0,seconds:0,bytes:0,gaps:0,blocks:0,skipped:0,started:Date.now()};session=s;
+ if(!s.ctx.decodeAudioData){fail(s,'Brak decodeAudioData');return}
+ s.gain=s.ctx.createGain();s.gain.gain.value=.5;s.gain.connect(s.ctx.destination);try{if(s.ctx.resume)s.ctx.resume()}catch(e){}
+ var station=stations[Number($('station').value)];status('Łączenie: '+station.name);
+ s.timer=setInterval(function(){if(session!==s)return;if(Date.now()-s.started>300000){stop('Koniec 5-minutowego testu');return}if(!s.seconds&&Date.now()-s.started>30000){fail(s,'Brak PCM; bloki '+s.blocks+', bajty '+s.bytes);return}status(station.name+' | PCM: '+s.seconds.toFixed(1)+' s | pobrano: '+Math.round(s.bytes/1024)+' KB | bloki: '+s.blocks+' | ramki w kolejce: '+s.frames.length+' | pominięto: '+s.skipped+' B | przerwy: '+Math.max(0,s.gaps-1)+' | AudioContext: '+s.ctx.state+' | obraz: '+cameraState())},1000);
+ fetch(station.url,{mode:'cors',credentials:'omit',cache:'no-store'}).then(function(r){if(session!==s){if(r.body&&r.body.cancel)r.body.cancel();return}if(!r.ok)throw Error('HTTP '+r.status);if(!r.body||!r.body.getReader)throw Error('Brak Fetch ReadableStream');s.reader=r.body.getReader();read(s)}).catch(function(e){fail(s,e)})
+};
+$('stop').onclick=function(){stop()};window.addEventListener('pagehide',function(){stop()});cam(0);status('Gotowy do testu V4');$('go').focus();
 })();
 </script></body></html>
