@@ -6,9 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 APP = ROOT / "app"
 ART = ROOT / "store-assets"
-URL = "https://mariuszmjm.github.io/M3U8-TV-KAMERA-POLSKA/test/lg-info/"
+URL = "https://mariuszmjm.github.io/M3U8-TV-KAMERA-POLSKA/test/lg-info/?app=webos"
 ID = "io.github.mariuszmjm.app.smarttvinfo"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 BG = (14, 37, 51)
 TEAL = (46, 184, 176)
 WHITE = (237, 247, 248)
