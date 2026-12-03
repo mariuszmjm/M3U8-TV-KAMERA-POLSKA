@@ -21,6 +21,11 @@
 #weather{transition:opacity .32s ease,bottom .35s ease;will-change:opacity;opacity:0}
 #weather.weatherNoMotion{transition:none}
 #clock{margin-left:auto;flex:none;color:#b9c9d6}
+#radioImportPanel{border:1px solid #476070;border-radius:8px;margin:8px 0;padding:10px}
+#radioImportPanel[hidden]{display:none}
+#radioImportPanel textarea{width:100%;min-height:80px;box-sizing:border-box;font:inherit;background:#182532;color:#e5edf5;border:1px solid #476070;border-radius:5px;padding:8px}
+#radioImportPanel input[type=file]{max-width:100%}
+#radioImportReport{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
 #radioStatus{color:#cad8e4;font-size:15px;overflow-wrap:anywhere}
 #radioName,#radioUrl{flex:1;min-width:180px;max-width:90vw}
 #radioUrl{font-size:16px}
@@ -44,7 +49,7 @@
 <div class="bar"><button id="play">Odtwórz</button><button id="prev">◀ Poprzednia</button><button id="next">Następna ▶</button><button id="fav">☆ Ulubiona</button><button id="full">Pełny ekran</button><button id="settingsButton">Ustawienia</button><button id="reload">Odśwież listę</button></div>
 <div class="bar"><button id="rotationToggle" type="button" aria-pressed="false">Zmiana kamer: wył.</button><select id="rotation" aria-label="Czas automatycznej zmiany kamer"><option value="10">10 sekund</option><option value="20">20 sekund</option><option value="60">1 minuta</option><option value="120">2 minuty</option><option value="300">5 minut</option></select><button id="rotationPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Co 10 sekund ▾</button><button id="shuffleToggle" type="button" aria-pressed="false">Losowo: wył.</button></div>
 <div id="settings" hidden><div class="bar"><button id="size">Pogoda: 12%</button><button id="opacity">Krycie: 100%</button><button id="position">Prawy górny</button><button id="toggle">Pogoda: wł.</button><button id="nameToggle">Nazwa: wł.</button><button id="clockToggle">Zegar: wył.</button></div>
-<div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><button id="radioVolume" type="button">Głośność radia: 80%</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio w trybie Web Audio (test LG): bez osobnego odtwarzacza sprzętowego, bezpośredni strumień MP3 z obsługą CORS. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
+<div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><button id="radioImportToggle" type="button" aria-expanded="false">Import stacji JSON</button><button id="radioBackup" type="button">Kopia własnych stacji</button><a href="../radio-finder/" target="_blank" rel="noopener noreferrer">Radio Finder</a></div><div id="radioImportPanel" hidden><div class="small">Wybierz plik z Radio Finder lub wklej JSON. Import wyłącznie do Moich stacji; istniejące pozycje nie są nadpisywane. Maks. 200 stacji łącznie. Zapis dotyczy tej przeglądarki.</div><div class="bar"><input id="radioImportFile" type="file" accept=".json,application/json" aria-label="Plik JSON stacji radiowych"></div><textarea id="radioImportText" aria-label="Wklej JSON stacji" placeholder="Opcjonalnie wklej zawartość pliku JSON"></textarea><div class="bar"><label><input id="radioImportUnverified" type="checkbox"> Uwzględnij także stacje bez oznaczenia potwierdzonego MP3/CORS (np. własna kopia zapasowa)</label></div><div class="bar"><button id="radioImportPreview" type="button">Sprawdź listę</button><button id="radioImportApply" type="button" disabled>Dodaj nowe stacje</button><button id="radioImportClose" type="button">Anuluj / zamknij</button></div><div id="radioImportReport" role="status" aria-live="polite"></div><div class="small">Oznaczenie zgodności pochodzi z pliku i nie gwarantuje działania na telewizorze. Import nie łączy się ze stacjami i nie uruchamia radia.</div></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><button id="radioVolume" type="button">Głośność radia: 80%</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio w trybie Web Audio (test LG): bez osobnego odtwarzacza sprzętowego, bezpośredni strumień MP3 z obsługą CORS. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
 </header>
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
@@ -607,6 +612,98 @@ $('radioDelete').onclick=function(){
  if(p.radioUrl===r.url){p.radioUrl='';p.radioName=''}
  radioFill('');radioStatus('Usunięto: '+r.name+(radioActive?' • Gra: '+radioStation:''))
 };
+
+var RADIO_IMPORT_LIMIT=524288,radioImportPending=null,radioImportRead=0;
+function importPublicUrl(value){
+ if(typeof value!=='string'||value.length>2048||/[\u0000-\u001f\u007f]/.test(value))return null;
+ var u=validRadio(value);if(!u)return null;
+ var h=u.hostname.toLowerCase().replace(/\.$/,'');
+ if(h.indexOf('.')<0||/^[\d.]+$/.test(h)||h.indexOf(':')>=0||/\.(local|internal|localhost|test|invalid|lan|home|onion|example)$/.test(h))return null;
+ if(u.port&&['443','8443','8000','8001','8080','8010','9000'].indexOf(u.port)<0)return null;
+ u.hash='';return u
+}
+function importFingerprint(rows){return JSON.stringify(rows)}
+function planRadioImport(raw,existing,includeUnverified){
+ if(typeof raw!=='string'||raw.length>RADIO_IMPORT_LIMIT)throw Error('Plik przekracza limit 512 KB.');
+ var data;try{data=JSON.parse(raw.replace(/^\uFEFF/,''))}catch(e){throw Error('Niepoprawny JSON.')}
+ if(!data||data.version!==1||!Array.isArray(data.stations))throw Error('Wymagany JSON: version: 1 oraz tablica stations.');
+ if(data.stations.length>1000)throw Error('Plik ma ponad 1000 wpisów; podziel go na mniejsze części.');
+ var urls=Object.create(null),out=[],counts={total:data.stations.length,duplicate:0,invalid:0,unverified:0,overflow:0,acceptedUnverified:0};
+ existing.forEach(function(r){var u=validRadio(r.url);if(u){u.hash='';urls[u.href]=true}});
+ var space=Math.max(0,200-existing.length);
+ data.stations.forEach(function(r){
+  if(!r||typeof r!=='object'||Array.isArray(r)||typeof r.name!=='string'){counts.invalid++;return}
+  var u=importPublicUrl(r.url),name=r.name.replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,80);
+  if(!u||!name){counts.invalid++;return}
+  if(urls[u.href]){counts.duplicate++;return}
+  if(r.verified!==true&&!includeUnverified){counts.unverified++;return}
+  if(out.length>=space){counts.overflow++;return}
+  urls[u.href]=true;if(r.verified!==true)counts.acceptedUnverified++;
+  out.push({name:name,url:u.href});
+ });
+ return {rows:out,counts:counts}
+}
+function mergeRadioImport(existing,rows,stamp){
+ var used=Object.create(null),n=0;
+ existing.forEach(function(r){used[r.id]=true});
+ return existing.concat(rows.map(function(r){
+  var id;do{id='rimp'+stamp.toString(36)+'-'+(++n).toString(36)}while(used[id]);
+  used[id]=true;return {id:id,name:r.name,url:r.url}
+ }))
+}
+function radioImportReport(text){$('radioImportReport').textContent=text}
+function invalidateRadioImport(){radioImportPending=null;$('radioImportApply').disabled=true}
+function previewRadioImport(){
+ invalidateRadioImport();
+ try{
+  var raw=$('radioImportText').value,allow=$('radioImportUnverified').checked;
+  var plan=planRadioImport(raw,p.radioStations,allow),c=plan.counts;
+  radioImportPending={raw:raw,allow:allow,base:importFingerprint(p.radioStations),plan:plan};
+  radioImportReport('W pliku: '+c.total+' | Nowe do dodania: '+plan.rows.length+' | Duplikaty: '+c.duplicate+' | Nieprawidłowe: '+c.invalid+' | Bez potwierdzenia (pominięte): '+c.unverified+' | Ponad limit: '+c.overflow+'\nBez potwierdzenia wśród nowych: '+c.acceptedUnverified+'\nPo zapisie: '+(p.radioStations.length+plan.rows.length)+'/200 stacji.'+(plan.rows.length?'\nPrzykłady: '+plan.rows.slice(0,8).map(function(r){return r.name}).join(', '):''));
+  $('radioImportApply').disabled=!plan.rows.length
+ }catch(e){radioImportReport(e.message)}
+}
+function applyRadioImport(){
+ var pending=radioImportPending;if(!pending||!pending.plan.rows.length)return;
+ if(pending.raw!==$('radioImportText').value||pending.allow!==$('radioImportUnverified').checked||pending.base!==importFingerprint(p.radioStations)){
+  invalidateRadioImport();radioImportReport('Lista lub dane uległy zmianie. Ponownie wybierz Sprawdź listę.');return
+ }
+ var next=mergeRadioImport(p.radioStations,pending.plan.rows,Date.now());
+ try{
+  var state=Object.assign({},p,{radioStations:next});
+  localStorage.setItem('lgCamerasInfoPilot',JSON.stringify(state))
+ }catch(e){radioImportReport('Nie udało się zapisać ustawień przeglądarki. Niczego nie zmieniono.');return}
+ p.radioStations=next;invalidateRadioImport();radioList();
+ radioImportReport('Dodano '+pending.plan.rows.length+' nowych stacji. Łącznie '+next.length+'/200. Dotychczasowe stacje i odtwarzanie bez zmian.')
+}
+function closeRadioImport(){
+ radioImportRead++;invalidateRadioImport();$('radioImportPanel').hidden=true;$('radioImportToggle').setAttribute('aria-expanded','false');
+ $('radioImportFile').value='';$('radioImportText').value='';$('radioImportUnverified').checked=false;radioImportReport('')
+}
+$('radioImportToggle').onclick=function(){
+ if(!$('radioImportPanel').hidden){closeRadioImport();return}
+ $('radioImportPanel').hidden=false;this.setAttribute('aria-expanded','true')
+};
+$('radioImportClose').onclick=closeRadioImport;
+$('radioImportText').oninput=function(){radioImportRead++;invalidateRadioImport();radioImportReport('Wybierz Sprawdź listę.')};
+$('radioImportUnverified').onchange=function(){invalidateRadioImport();radioImportReport('Wybierz ponownie Sprawdź listę.')};
+$('radioImportFile').onchange=function(){
+ var token=++radioImportRead;invalidateRadioImport();$('radioImportText').value='';
+ var file=this.files&&this.files[0];if(!file)return;
+ if(file.size>RADIO_IMPORT_LIMIT){radioImportReport('Plik przekracza 512 KB.');return}
+ var reader=new FileReader();reader.onload=function(){if(token!==radioImportRead)return;$('radioImportText').value=String(reader.result||'');previewRadioImport()};
+ reader.onerror=function(){if(token===radioImportRead)radioImportReport('Nie można odczytać pliku. Możesz wkleić JSON.')};
+ try{reader.readAsText(file,'UTF-8')}catch(e){radioImportReport('Odczyt pliku niedostępny w tej przeglądarce. Wklej JSON.')}
+};
+$('radioImportPreview').onclick=previewRadioImport;$('radioImportApply').onclick=applyRadioImport;
+$('radioBackup').onclick=function(){
+ try{
+  var data=JSON.stringify({version:1,kind:'lg-info-backup',exported:new Date().toISOString(),stations:p.radioStations.map(function(r){return {name:r.name,url:r.url}})},null,2);
+  var url=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='lg-info-moje-stacje.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},2000);
+  radioStatus('Przygotowano kopię '+p.radioStations.length+' własnych stacji.')
+ }catch(e){radioStatus('Nie można pobrać kopii w tej przeglądarce. Użyj przeglądarki obsługującej pobieranie plików.')}
+};
+
 function radioStatus(text){$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent;if(stage.classList.contains('full')&&/^Radio niedostępne|^Web Audio niedostępne|^Ta przeglądarka/.test(text))hint(text)}
 function loadRadioDecoder(){
  if(window['mpg123-decoder']&&window['mpg123-decoder'].MPEGDecoder)return Promise.resolve(window['mpg123-decoder'].MPEGDecoder);
