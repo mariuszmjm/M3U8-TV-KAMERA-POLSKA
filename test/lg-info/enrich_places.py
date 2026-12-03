@@ -97,6 +97,45 @@ def enrich(base,limit=60):
         time.sleep(1)
     tmp=CACHE.with_suffix('.tmp');tmp.write_text(json.dumps(cache,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8');tmp.replace(CACHE)
     print('Wikipedia checked:',done,'of',len(todo))
+    county_enrich(base)
+
+def county_enrich(base):
+    # County assignments were spatially joined to the registry; never infer a county from a place name.
+    file=HERE/'county-locations.json'
+    if not file.exists():return
+    mapping=json.loads(file.read_text(encoding='utf-8')).get('locations',{})
+    links={}
+    for ident,key in base.get('locationKeys',{}).items():
+        if ident in mapping:links.setdefault(key,set()).add(mapping[ident])
+    groups={}
+    for key,cs in links.items():
+        if len(cs)!=1:continue
+        county=next(iter(cs))
+        c=base['cities'][key]
+        if c.get('country')!='PL':continue
+        c['county']=county
+        groups.setdefault(county,[]).append(key)
+    # Reuse geographically verified local facts from other towns in the same county.
+    for county,keys in groups.items():
+        for key in keys:
+            c=base['cities'][key]
+            if len(c.get('facts',[]))+len(c.get('objects',[]))>=4:continue
+            rows=[]
+            for other in keys:
+                if other==key:continue
+                q=base['cities'][other]
+                if norm(q['name'])==norm(c['name']):continue
+                for f in q.get('facts',[])+q.get('objects',[]):
+                    txt=f.get('text','')
+                    if not re.search(r'zabyt|zamek|pałac|muze|history|histori|kośció|katedr|park|turyst|uzdrow|szlak|rynek|UNESCO|architektur|twierdz|most|wież|klasztor|ratusz|atrakc',txt,re.I):continue
+                    if f.get('source')=='Opis kamery':continue
+                    row=dict(f,text=county.capitalize()+' – '+q['name']+': '+txt)
+                    if row not in rows:rows.append(row)
+                    if len(rows)>=5:break
+                if len(rows)>=5:break
+            c['countyFacts']=rows
+    print('County tourism:',sum(bool(c.get('countyFacts')) for c in base['cities'].values()),'locations; counties:',len(groups))
+
 def test():
     assert norm('Głuchołazy')=='glucholazy'
     c={'lat':50.3,'lon':17.3}
