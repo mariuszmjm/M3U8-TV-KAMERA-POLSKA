@@ -291,7 +291,9 @@ CITY_SOURCES={
  'live_limanowa':['https://www.sacz.in/kamera','https://limanowa.aztv.pl/'],
  'sesja_kroscienko':['https://kroscienko.pl/pl/931/0/kamery.html'],
  'sesja_nasielsk':[OFFICIAL],
- 'sesja_czorsztyn':['https://czorsztyn.pl/pl/1081/0/kamery-widokowe.html']
+ 'sesja_czorsztyn':['https://czorsztyn.pl/pl/1081/0/kamery-widokowe.html'],
+ 'sesja_laskowa':['https://laskowa.aztv.pl/'],
+ 'sesja_jaslo':['https://um.jaslo.pl/pl/kamera/']
 }
 HOSTS.update({urlsplit(u).hostname for urls in CITY_SOURCES.values() for u in urls})
 HOSTS.update({'www.rabka.pl','www.bochnia.eu','www.kroscienko.pl','sacz.in'})
@@ -390,7 +392,7 @@ def test():
     assert not catalog_links('<a href="https://limanowa.aztv.pl.example.org/live.php">x</a>',CATALOGS[1])
     assert OFFICIAL_FALLBACK['aztv_parafiastarawies']=='https://parafiastarawies.aztv.pl/'
     assert allowed(OFFICIAL_FALLBACK['aztv_parafiastarawies'])
-    assert len(CITY_SOURCES)==6
+    assert len(CITY_SOURCES)==8
     assert all(allowed(u) for urls in CITY_SOURCES.values() for u in urls)
     print('AZTV parser tests OK')
 
