@@ -551,8 +551,6 @@ https://kamery.grodzisk.pl/memfs/9b5b850c-27b1-4ba9-9e2c-8c1d8f5b58af.m3u8
 https://stream4.stimotion.pl/live/jeruzal2.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/w/warszawa-pl.svg" group-title="Miasta",WARSZAWA - Osiedle Leśne IV
 https://cam.ol4.pl/cam720/index.m3u8
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/w/warszawa-pl.svg" group-title="Miasta",WARSZAWA - Odolany
-https://s153.ipcamlive.com/streams/99skfy4azze72ubio/stream.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/w/warszawa-pl.svg" group-title="Miasta",WARSZAWA - widok na Pałac Kultury i Nauki
 https://hoktastream2.webcamera.pl/warszawa_cam_d0fc4d/warszawa_cam_d0fc4d.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/w/warszawa-pl.svg" group-title="Miasta",WIDOK NA PLAC ZAMKOWY W WARSZAWIE
@@ -691,7 +689,7 @@ https://streaming.airmax.pl/ilawaum/index.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca", Puck - Zatoka Pucka
 https://ls.tkchopin.pl:9043/live/puck_wieza_kosciola_zatokapucka_obrotowa.stream/playlist.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Termy Uniejów
-https://kamery.kol-net.pl:5443/HIKVISION/streams/va1O3NovRl1W1669376597373.m3u8?token=undefined&subscriberId=undefined&subscriberCode=undefined
+https://kamery.kol-net.pl:5443/HIKVISION/streams/va1O3NovRl1W1669376597373.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Widok na Twierdzę - Srebrna Góra
 https://stream4.stimotion.pl/live/srebrna2.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Holiday Park - Zator
