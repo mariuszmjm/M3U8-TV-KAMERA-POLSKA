@@ -1,0 +1,53 @@
+name: Smart TV Info - build webOS IPK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'webos-app/generate.py'
+      - '.github/workflows/build-webos-app.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install official webOS CLI
+        run: |
+          npm install -g @webos-tools/cli@3.2.6
+          ares -V
+          ares-config --profile tv
+      - name: Generate app and validate assets
+        run: |
+          python3 webos-app/generate.py
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          app = Path('webos-app/app')
+          meta = json.loads((app/'appinfo.json').read_text())
+          assert meta['type'] == 'web'
+          assert meta['id'] == 'io.github.mariuszmjm.app.smarttvinfo'
+          assert (app/meta['main']).is_file()
+          for key, size in [('icon',(80,80)),('largeIcon',(130,130)),('splashBackground',(1920,1080))]:
+              png = (app/meta[key]).read_bytes()
+              assert png[:8] == b'\x89PNG\r\n\x1a\n'
+              assert struct.unpack('>II',png[16:24]) == size
+          PY
+      - name: Build and inspect IPK
+        run: |
+          mkdir -p dist
+          ares-package --no-minify -o dist webos-app/app
+          test -s dist/io.github.mariuszmjm.app.smarttvinfo_0.1.0_all.ipk
+          ares-package --info dist/io.github.mariuszmjm.app.smarttvinfo_0.1.0_all.ipk
+          cd dist
+          sha256sum *.ipk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Smart-TV-Info-webOS-IPK
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
