@@ -206,7 +206,7 @@ function image(){
  var l=weatherApi().find(item.name,item.group),bucket=Math.floor(Date.now()/600000);
  function current(){return token===weatherRequest&&selected&&selected.key===item.key&&p.weather}
  function display(src){
-  if(!current())return;
+  if(!current()||typeof src!=='string'||src.indexOf('data:image/svg+xml;charset=utf-8,')!==0)return;
   if(weatherAsset===src&&weather.complete&&weather.naturalWidth){
    clearTimeout(weatherFadeTimer);weatherShown=true;weather.style.display='block';weather.style.opacity=p.opacity/100;return
   }
@@ -226,7 +226,9 @@ function image(){
   var weatherShownBefore=weatherShown;
   preload.src=src
  }
- if(!l){weatherKey='';if(!item.logo){hideWeather();return}display(item.logo+(item.logo.indexOf('?')<0?'?':'&')+'refresh='+Math.floor(Date.now()/600000));return}
+ // tvg-logo remains in the playlist for offline location matching only.
+ // Do not display external weather graphics, even while the location registry is loading.
+ if(!l){weatherKey='';hideWeather();return}
  if(weatherKey!==l.id&&weatherShown){hideWeather()}
  weatherKey=l.id;
  var cache=weatherCache[l.id];
@@ -831,12 +833,12 @@ document.addEventListener('keydown',function(e){
  }
 },true);
 
-var registryVersion='',registryBusy=false;
+var registryVersion=null,registryBusy=false;
 function loadRegistry(){
  if(registryBusy)return;registryBusy=true;
  if(!window.WeatherPilot){registryBusy=false;return}
  getJson('../lg-weather/cards/locations.json?v='+Math.floor(Date.now()/300000),8000).then(function(data){
-  if(data&&data.version===1&&data.signature!==registryVersion){weatherApi().setRegistry(data);registryVersion=data.signature;if(selected){image();ticker.select()}}
+  if(data&&data.version===1&&data.locations&&data.cameras&&(registryVersion===null||data.signature!==registryVersion)){weatherApi().setRegistry(data);registryVersion=data.signature||'';if(selected){image();ticker.select()}}
  }).catch(function(){}).then(function(){registryBusy=false})
 }
 applySettings();ticker.load();clock();loadRegistry();setTimeout(loadRegistry,3000);setTimeout(loadRegistry,10000);setInterval(loadRegistry,300000);setInterval(clock,15000);setInterval(image,600000);setInterval(refresh,300000);
