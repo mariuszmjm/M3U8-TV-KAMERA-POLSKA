@@ -19,6 +19,14 @@ WORLDCAM_RE = re.compile(
 )
 
 
+# Public page slugs can differ from HLS stream identifiers.
+PUBLIC_PAGE_SLUGS = {"zgierzlive2": "zgierz"}
+
+
+def public_page_url(camera_id):
+    return "https://worldcam.live/pl/webcam/" + PUBLIC_PAGE_SLUGS.get(camera_id, camera_id)
+
+
 def camera_name_from_extinf(line):
     """
     Pobiera nazwę kamery z linii #EXTINF.
@@ -34,9 +42,7 @@ def test_hls(url, camera_id):
     Sprawdza, czy obecny adres M3U8 nadal działa.
     """
 
-    page_url = (
-        f"https://worldcam.live/pl/webcam/{camera_id}"
-    )
+    page_url = public_page_url(camera_id)
 
     try:
 
@@ -121,9 +127,7 @@ async def get_fresh_worldcam_url(
     camera_id
 ):
 
-    page_url = (
-        f"https://worldcam.live/pl/webcam/{camera_id}"
-    )
+    page_url = public_page_url(camera_id)
 
     page = await browser.new_page()
 
