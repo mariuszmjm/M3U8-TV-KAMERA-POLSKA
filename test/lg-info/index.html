@@ -50,7 +50,7 @@
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. 0: radio wł./wył., 1: grupy, 2: kamery, 3: menu radia, 4: automatyczna zmiana, 5: czas zmiany, 6/7: radio −/+, 8: głośność radia, 9: nazwa kamery i źródło. Skróty zależą od pilota.</div>
-<script async src="../lg-weather/weather.js?v=20261130"></script>
+<script async src="../lg-weather/weather.js?v=20261203"></script>
 <script>
 (function(root){
 'use strict';
@@ -79,6 +79,7 @@ function messages(data,key,item,today){
  var c=data.cities[key], n=norm(item.name), places=[], events=[];
  var special=(c.objects||[]).filter(function(o){return o.match.some(function(m){return n.indexOf(norm(m))>=0})});
  (c.objects||[]).concat(c.facts||[]).forEach(function(f){if(f.text&&f.source!=='Opis kamery'&&!places.some(function(p){return p.text===f.text}))places.push({text:f.text,source:f.source})});
+ if(places.length<4)(c.countyFacts||[]).slice(0,5).forEach(function(f){if(f.text&&!places.some(function(p){return p.text===f.text}))places.push({text:f.text,source:f.source})});
  var next=new Date(today+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+14);var limit=isNaN(next.getTime())?today:next.toISOString().slice(0,10);
  var eligible=(data.events||[]).filter(function(e){if(e.city!==key||e.municipal!==true)return false;if(e.kind==='culture_event')return e.start&&e.start<=limit&&(e.end||e.start)>=today;var day=new Date(today+'T12:00:00Z');day.setUTCDate(day.getUTCDate()-7);return e.published&&e.published>=day.toISOString().slice(0,10)&&e.published<=today});
  var cultural=eligible.filter(function(e){return e.kind==='culture_event'}), announcements=eligible.filter(function(e){return e.kind==='culture_news'});
@@ -231,7 +232,7 @@ function image(){
  var cache=weatherCache[l.id];
  if(cache&&cache.bucket===bucket){display(cache.src);return}
  var staticUrl='../lg-weather/cards/'+l.id+'.svg?refresh='+bucket+'&v=3', oldSvg=null;
- function asImage(svg){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+ function asImage(svg){var api=weatherApi();if(api.addMap)svg=api.addMap(svg,l);return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
  function staleImage(svg){return asImage(svg.replace(/Open-Meteo • prognoza: min ↓ \/ max ↑/,'Open-Meteo • DANE NIEAKTUALNE'))}
  function timed(task,ms){return new Promise(function(resolve,reject){var t=setTimeout(function(){reject(Error('timeout'))},ms);task.then(function(v){clearTimeout(t);resolve(v)},function(e){clearTimeout(t);reject(e)})})}
  // Prefer a recent generated card. Compare UTC timestamps independently of TV timezone.
