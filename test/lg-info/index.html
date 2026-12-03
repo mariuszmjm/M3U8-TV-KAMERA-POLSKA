@@ -840,7 +840,8 @@ $('radioBackup').onclick=function(){
  }catch(e){radioStatus('Nie można pobrać kopii w tej przeglądarce. Użyj przeglądarki obsługującej pobieranie plików.')}
 };
 
-function radioStatus(text){updateAudioLabel();$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent;if(stage.classList.contains('full')&&/^Radio niedostępne|^Web Audio niedostępne|^Ta przeglądarka/.test(text))hint(text)}
+var radioLastStatus='Radio wyłączone';
+function radioStatus(text){radioLastStatus=text;updateAudioLabel();$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent;if(stage.classList.contains('full')&&/^(Radio niedostępne|Web Audio niedostępne|Ta przeglądarka|Łączenie \(Web Audio\)|Gra \(Web Audio\))/.test(text))hint(text)}
 function loadRadioDecoder(){
  if(window['mpg123-decoder']&&window['mpg123-decoder'].MPEGDecoder)return Promise.resolve(window['mpg123-decoder'].MPEGDecoder);
  if(radioDecoderPromise)return radioDecoderPromise;
@@ -925,14 +926,15 @@ function startWebRadio(row){
  var resume;try{resume=ctx.resume()}catch(e){radioFailure(session,e);return}
  session.timer=setInterval(function(){
   if(!currentRadio(session))return;
-  if(Date.now()-session.lastPCM>(session.playing?18000:25000))radioFailure(session,Error('Brak danych MP3 lub zablokowany dźwięk'))
+  if(Date.now()-session.lastPCM>(session.playing?18000:25000))radioFailure(session,Error('Brak danych MP3 lub zablokowany dźwięk • AudioContext: '+(ctx.state||'nieznany')+' • '+radioLastStatus))
  },3000);
- Promise.resolve(resume).then(function(){return loadRadioDecoder()}).then(function(Decoder){
+ Promise.resolve(resume).then(function(){if(!currentRadio(session))return;radioStatus('Łączenie (Web Audio): '+radioStation+' • dekoder MP3');return loadRadioDecoder()}).then(function(Decoder){
   if(!currentRadio(session))return;
   var decoder=new Decoder();session.decoder=decoder;
   return decoder.ready.then(function(){
    session.decoderReady=true;
    if(!currentRadio(session)){try{decoder.free()}catch(e){}return}
+   radioStatus('Łączenie (Web Audio): '+radioStation+' • strumień MP3');
    return fetch(row.url,{mode:'cors',credentials:'omit',cache:'no-store',signal:session.controller.signal}).catch(function(){throw Error('Strumień niedostępny lub nadawca nie zezwala na CORS')})
   })
  }).then(function(response){
@@ -941,7 +943,7 @@ function startWebRadio(row){
   var type=(response.headers.get('content-type')||'').toLowerCase();
   if(/aac|ogg|html|json|mpegurl|scpls|mp4/.test(type))throw Error('Wymagany bezpośredni strumień MP3');
   if(!response.body||!response.body.getReader)throw Error('Przeglądarka nie obsługuje strumieniowego pobierania');
-  session.reader=response.body.getReader();return readRadio(session)
+  session.reader=response.body.getReader();radioStatus('Łączenie (Web Audio): '+radioStation+' • oczekiwanie na dźwięk');return readRadio(session)
  }).catch(function(e){radioFailure(session,e)})
 }
 function audioModeName(){
@@ -1093,7 +1095,7 @@ function openPicker(target,trigger,quick){
     var row=target===$('radioFreeList')?presetById(value):radioById(value);
     if(!row){hint('Stacja niedostępna');return}
     if(target===$('radioFreeList'))radioFillPreset(value);else radioFill(value);
-    startWebRadio(row);hint('Radio: '+row.name);
+    startWebRadio(row);
    }else if(typeof target.onchange==='function')target.onchange();
   }})
  });
@@ -1107,7 +1109,7 @@ function radioCandidates(){
 function playRadioChoice(choice){
  if(!choice)return;
  if(choice.preset)radioFillPreset(choice.row.id);else radioFill(choice.row.id);
- startWebRadio(choice.row);hint('Radio: '+choice.row.name)
+ startWebRadio(choice.row)
 }
 function stepRadio(delta){
  var rows=radioCandidates();if(!rows.length){hint('Brak dostępnych stacji');return}
@@ -1132,7 +1134,10 @@ function openVolumeMenu(trigger){
  showMenu('Głośność radia',entries,trigger||stage)
 }
 function openRadioMenu(){
+ var ctx=radioSession&&radioSession.context,detail=radioLastStatus;
+ if(ctx)detail+=' • Audio: '+(ctx.state||'nieznany');
  showMenu(radioActive?'Radio • '+radioStation:'Radio internetowe',[
+  {label:'Status: '+detail,disabled:true},
   {label:'Radia bezpłatne ('+availablePresets().length+')',action:function(){openPicker($('radioFreeList'),stage,true)}},
   {label:'Moje stacje ('+p.radioStations.length+')',action:function(){openPicker($('radioList'),stage,true)}},
   {label:'Poprzednia stacja',action:function(){stepRadio(-1)}},
