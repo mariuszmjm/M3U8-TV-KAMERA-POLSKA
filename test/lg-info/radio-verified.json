@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-01T20:05:46.875077+00:00",
+  "checked": "2026-12-03T08:58:18.620924+00:00",
   "stations": [
     {
       "id": "fip",
@@ -358,6 +358,174 @@
       "genre": "PL • Polska muzyka",
       "url": "https://polnexus.pl/listen.mp3",
       "source": "https://polnexus.pl/"
+    },
+    {
+      "id": "trust-d1ae3084ff494c4d",
+      "name": "Nightline radio [https://www.nightline-radio.de]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.nightline-radio.de/stream/1/",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-9594072bce68a6b9",
+      "name": "TheRadioCC [https://theradio.cc]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://listen.theradio.cc",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-8e83fc0e8564ab04",
+      "name": "Radio Brennpunkt [https://radiobrennpunkt.org]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://radio-brennpunkt.radiocult.fm/stream",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-f75f5276c0871cdd",
+      "name": "MDK Space Radio [https://radio.mdkband.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://radio.mdkband.com/stream.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-3baaf46a56e5a935",
+      "name": "CCradio ellak [https://ccradio.ellak.gr]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://ccradio.ellak.gr/listen/gfoss_ccradio/radio.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-bff3ee5ee3834a6d",
+      "name": "Radio Sidewinder [https://www.radiosidewinder.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://radiosidewinder.out.airtime.pro:8000/radiosidewinder_a",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-0f7403c2a33565dc",
+      "name": "Juice Radio Italia [https://juiceradioitalia.it]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://halo.streamerr.co/listen/juiceradioitalia/128.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-1722b90fe261eb0a",
+      "name": "Web Radio DNOR [https://webradiodnor.altervista.org]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://sr11.inmystream.it/proxy/wrdnor?mp=/stream/;type=mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-6b0cef4841fabec0",
+      "name": "Radio Fusion [https://radiofusion.it]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://www.shoutcastitalia.com/proxy/fusion?mp=/stream",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-70b2bbe424745909",
+      "name": "Radio RRS971 [https://www.radiorrs971.online]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://qdrrs971.radioca.st/stream",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-ea8a26449d6cc85f",
+      "name": "Radio Scream Italia [https://www.radioscreamitalia.it]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://screaming.radioscreamitalia.it/stream",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-a50a3899297e2b5b",
+      "name": "Radio Savona Web [https://radiosavonaweb.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://radiosavonaweb.radioca.st/stream",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-2f7f3fc79b6a4467",
+      "name": "Radio Grad [https://www.radiograd.it]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://sr11.inmystream.it/proxy/radiorossa?mp=/stream",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-aa303070540a7459",
+      "name": "#OO Radio [https://ryno.cc]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.ryno.cc/oo",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-c9c373fafb56d0b1",
+      "name": "Radio Atlantide Capo Vaticano [https://www.radiocapovaticano.it]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://eu1.reliastream.com/proxy/racvracv?mp=/stream",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-e05bf2cb005d1bb1",
+      "name": "USMA Radio [https://www.usmaradio.org]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://usmaradio.out.airtime.pro:8000/usmaradio_a",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-a891d6db17a297a9",
+      "name": "CCRadio.es Canal 1 Musica de ambiente general [https://www.ccradio.es]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://radioserver02.ccradio.es/radio/8000/radio.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-9e7265f83daad8b0",
+      "name": "CCRadio.es Canal 2 Musica para ambientes dinámicos [https://www.ccradio.es]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://radioserver02.ccradio.es/radio/8010/radio.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-2f21ccd67b811f78",
+      "name": "CCRadio.es Canal 3 Musica para ambientes relajados [https://www.ccradio.es]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://radioserver02.ccradio.es/radio/8020/radio.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-ce20514b03522dbb",
+      "name": "Radio La Cafetera [https://www.radiocable.com https://www.radiolacafetera.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://radio.radiobot.org/listen/radiocable/radio.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-a4ff1166b7f0f6a2",
+      "name": "Libre Fm [https://www.librefm.es]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.zeno.fm/xxbzsmea51zuv",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-8fb2214f7d1cd3b0",
+      "name": "FriBit Radio [https://fribitradio.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://s2.audioroadie.com/skillrisbackup123938",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-3c57c7458778f414",
+      "name": "Radio Dogmazic [https://dogmazic.net]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://radio.dogmazic.net:8001/stream.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-794fef8ae09a3a7b",
+      "name": "Radio END80 Public Domain Radio [https://public-domain-radio-end80.mdn.live]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.zeno.fm/siph273feaovv",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     }
   ],
   "report": [
@@ -867,6 +1035,456 @@
       "id": "pl-polnexus",
       "name": "PolNexus Radio",
       "status": "ok"
+    },
+    {
+      "id": "trust-c6918fa1481debc4",
+      "name": "TrustFm Radio 1 - Creative Commons Broadcast - Genre: Ambient [https://www.trustfm.net/radio]",
+      "status": "excluded",
+      "reason": "redirect not public HTTPS"
+    },
+    {
+      "id": "trust-44b70bd04f470e95",
+      "name": "TrustFm Radio 2 - Creative Commons Broadcast - Genre: Electronic [https://www.trustfm.net/radio]",
+      "status": "excluded",
+      "reason": "redirect not public HTTPS"
+    },
+    {
+      "id": "trust-e27d22a2b1a97f58",
+      "name": "TrustFm Radio 3 - Creative Commons Broadcast - Genre: Happy [https://www.trustfm.net/radio]",
+      "status": "excluded",
+      "reason": "CORS missing on redirect"
+    },
+    {
+      "id": "trust-ec2170c5d7d2bbe4",
+      "name": "TrustFm Radio 4 - Creative Commons Broadcast - Genre: Dance [https://www.trustfm.net/radio]",
+      "status": "excluded",
+      "reason": "redirect not public HTTPS"
+    },
+    {
+      "id": "trust-0cfbc6587f926c83",
+      "name": "NOS Radio 01 Ambient Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-6916f5764076e4e5",
+      "name": "NOS Radio 02 NewAge Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-b6ba2b21c0cb92eb",
+      "name": "NOS Radio 03 Jazz Channel Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-1a9b19280d192d98",
+      "name": "NOS Radio 04 Blues Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-8e7c8b35db997447",
+      "name": "NOS Radio 05 Modern Classical Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-202f28ac741b3a89",
+      "name": "NOS Radio 06 Electronica Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-ddc18a8be191ca2c",
+      "name": "NOS Radio 07 Epic Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-21b14fa91164a75e",
+      "name": "NOS Radio 08 Reggae & Dub Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-ee45310760ed6bb4",
+      "name": "NOS Radio 09 Experimental Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-a429e2c2600e3c32",
+      "name": "NOS Radio 10 Relaxing Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-e0cd8cb754f5fbee",
+      "name": "NOS Radio 11 Chorinho & Companhia Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-31d176ec64b7f142",
+      "name": "NOS Radio 12 World Music Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-480399cf78312554",
+      "name": "NOS Radio 13 Lounge Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-1c28915583b0fad2",
+      "name": "NOS Radio 14 Fitness & Workout Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-ef1f833b5624d536",
+      "name": "NOS Radio 15 Chiptune Channel [https://radionos.com.br]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-d1ae3084ff494c4d",
+      "name": "Nightline radio [https://www.nightline-radio.de]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-ae8baa7e0008b873",
+      "name": "Spacetravel radio [https://www.spacetravelradio.de]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-6f7ec4d4e98e3476",
+      "name": "Power Radio 4u [https://www.powerradio4u.de]",
+      "status": "excluded",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "id": "trust-9594072bce68a6b9",
+      "name": "TheRadioCC [https://theradio.cc]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-8e83fc0e8564ab04",
+      "name": "Radio Brennpunkt [https://radiobrennpunkt.org]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-f75f5276c0871cdd",
+      "name": "MDK Space Radio [https://radio.mdkband.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-3baaf46a56e5a935",
+      "name": "CCradio ellak [https://ccradio.ellak.gr]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-bff3ee5ee3834a6d",
+      "name": "Radio Sidewinder [https://www.radiosidewinder.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-0f7403c2a33565dc",
+      "name": "Juice Radio Italia [https://juiceradioitalia.it]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-1722b90fe261eb0a",
+      "name": "Web Radio DNOR [https://webradiodnor.altervista.org]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-bce1bc0f82abcd65",
+      "name": "Radio Mood Italia [https://www.mooditaliaradio.it]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-6b0cef4841fabec0",
+      "name": "Radio Fusion [https://radiofusion.it]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-6006c9090ccf1b84",
+      "name": "Radio Ruvo Web [https://radioruvoweb.it]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-70b2bbe424745909",
+      "name": "Radio RRS971 [https://www.radiorrs971.online]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-ea8a26449d6cc85f",
+      "name": "Radio Scream Italia [https://www.radioscreamitalia.it]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-13b6f2bb39a3f26d",
+      "name": "NewWebRadio [https://www.nwradio.it]",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
+      "id": "trust-f3bc4f40dcb450df",
+      "name": "Border Radio [https://border-radio.it]",
+      "status": "excluded",
+      "reason": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "id": "trust-a50a3899297e2b5b",
+      "name": "Radio Savona Web [https://radiosavonaweb.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-abddfc44090645c4",
+      "name": "Radio Riders [https://radioriders.it]",
+      "status": "excluded",
+      "reason": "format audio/aac"
+    },
+    {
+      "id": "trust-2f7f3fc79b6a4467",
+      "name": "Radio Grad [https://www.radiograd.it]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-04ec58a088696853",
+      "name": "Dance Electro Hug [https://dance.electrohug.net]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-65c54267f941fcb9",
+      "name": "Pop Electro Hug [https://pop.electrohug.net]",
+      "status": "excluded",
+      "reason": "format audio/aacp"
+    },
+    {
+      "id": "trust-aa303070540a7459",
+      "name": "#OO Radio [https://ryno.cc]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-7e510a8675ea0407",
+      "name": "Radio Raggio [https://www.radioraggio.it]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-c9c373fafb56d0b1",
+      "name": "Radio Atlantide Capo Vaticano [https://www.radiocapovaticano.it]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-e05bf2cb005d1bb1",
+      "name": "USMA Radio [https://www.usmaradio.org]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-a891d6db17a297a9",
+      "name": "CCRadio.es Canal 1 Musica de ambiente general [https://www.ccradio.es]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-9e7265f83daad8b0",
+      "name": "CCRadio.es Canal 2 Musica para ambientes dinámicos [https://www.ccradio.es]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-2f21ccd67b811f78",
+      "name": "CCRadio.es Canal 3 Musica para ambientes relajados [https://www.ccradio.es]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-ce20514b03522dbb",
+      "name": "Radio La Cafetera [https://www.radiocable.com https://www.radiolacafetera.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-a4ff1166b7f0f6a2",
+      "name": "Libre Fm [https://www.librefm.es]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-8fb2214f7d1cd3b0",
+      "name": "FriBit Radio [https://fribitradio.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-9965a620cafd6752",
+      "name": "Radio Tuiter [https://radio.tuiter.rocks]",
+      "status": "excluded",
+      "reason": "<urlopen error [Errno 101] Network is unreachable>"
+    },
+    {
+      "id": "trust-fbbfc3bd051ea4ea",
+      "name": "iPlay GAL iradio [https://retrincos.gal/iradio/terra/live]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-d22394be857d1179",
+      "name": "SONS iradio [https://retrincos.gal/iradio/sons/live]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-354d9e9817e19441",
+      "name": "Nadal iradio [https://retrincos.gal/iradio/nadal/live]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-46a522ed1bf007e3",
+      "name": "Radio EL-Stacja [https://www.el-stacja.pl]",
+      "status": "excluded",
+      "reason": "format application/ogg"
+    },
+    {
+      "id": "trust-7d06a75df79f0a8e",
+      "name": "Streamsafe Radio [https://streamsafe.cc]",
+      "status": "excluded",
+      "reason": "format application/ogg"
+    },
+    {
+      "id": "trust-3c57c7458778f414",
+      "name": "Radio Dogmazic [https://dogmazic.net]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-794fef8ae09a3a7b",
+      "name": "Radio END80 Public Domain Radio [https://public-domain-radio-end80.mdn.live]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-d9f7dc3522ee25cb",
+      "name": "Public Domain 24/7 Classical Radio [https://www.247classicalradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-679ce29687259e9b",
+      "name": "Public Domain Classical Radio International [https://www.247classicalradio.com/classical-radio-inter",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-31754a33986d3630",
+      "name": "Jazz Radio International [https://www.247onlineradio.com/jazz-radio-international]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-b6896b55b9a01201",
+      "name": "24/7 Blues Radio [https://www.247bluesradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-a0a35bc12101eb24",
+      "name": "24/7 Bossa Nova Radio [https://www.247bossanovaradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-8bd78649ebc2c3a3",
+      "name": "24/7 Cafe Radio [https://www.247caferadio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-c1af19031b4a0fb5",
+      "name": "24/7 Cool Radio [https://www.247coolradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-0482f49e8fe4127d",
+      "name": "24/7 Country Walks Radio [https://www.247natureradio.com/24-7-country-walks-radio]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-279ce48078598f9b",
+      "name": "24/7 EDM Radio [https://247edmradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-9fc498a2cf52eaf6",
+      "name": "24/7 Jazz Radio [https://www.247jazzradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-3385808d675d5a50",
+      "name": "24/7 Kent Radio [https://kent.247onlineradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-ad155400b0e9d179",
+      "name": "24/7 LoFi Radio [https://www.247lofiradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-ab043f026a0c5b22",
+      "name": "24/7 London Radio [https://www.247londonradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-220f04f8b03cc548",
+      "name": "24/7 Online Radio [https://www.247onlineradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-625a8fe132ffcf47",
+      "name": "24/7 Nature Radio [https://www.247natureradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-373283b147108938",
+      "name": "24/7 Radio Space [https://www.247onlineradio.com/24-7-online-radio-group-stations/24-7-radio-space]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-99517750542de65b",
+      "name": "24/7 Relaxation Radio [https://www.247relaxationradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-f66eb9bb7753108f",
+      "name": "24/7 Restaurant Radio [https://www.247restaurantradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-12e7186d2a01f7d4",
+      "name": "24/7 Seawaves Radio [https://www.247natureradio.com/24-7-seawaves-radio]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-c0258884a2c88faa",
+      "name": "24/7 Sevenoaks Radio [https://sevenoaks.247onlineradio.com]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
     }
   ]
 }
