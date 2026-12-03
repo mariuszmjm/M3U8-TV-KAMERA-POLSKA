@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - '.github/workflows/aztv-browser.yml'
+      - 'scripts/aztv_monitor.py'
+      - 'scripts/test_aztv_token.py'
 permissions:
   contents: read
 concurrency:
