@@ -61,28 +61,43 @@ def browser_test():
                         if h:counts[(h,t,'','failed')]+=1
                 page.on('response',response)
                 page.on('requestfailed',failure)
-                status='unknown';videos=0;ready=0
+                status='unknown';videos=0;ready=0;advancing=0
                 try:
                     r=page.goto(source,wait_until='domcontentloaded',timeout=20000)
                     status=str(r.status) if r else 'no_response'
                     page.wait_for_timeout(6000)
                     # Normal public playback only. No login, custom credentials, or bypass.
+                    # Measure video clock twice without changing the provider's player.
+                    sample=[]
                     for frame in page.frames[:12]:
                         try:
-                            info=frame.locator('video').evaluate_all("(vs)=>vs.map(v=>({ready:v.readyState}))")
+                            info=frame.locator('video').evaluate_all("(vs)=>vs.map(v=>({ready:v.readyState,t:v.currentTime,paused:v.paused}))")
+                            sample.append((frame,info))
                             videos+=len(info);ready+=sum(v['ready']>=2 for v in info)
+                        except Exception:pass
+                    page.wait_for_timeout(2500)
+                    for frame,before in sample:
+                        try:
+                            after=frame.locator('video').evaluate_all("(vs)=>vs.map(v=>({ready:v.readyState,t:v.currentTime,paused:v.paused}))")
+                            advancing+=sum(b['ready']>=2 and not b['paused'] and b['t']-a['t']>=0.5 for a,b in zip(before,after))
                         except Exception:pass
                 except Exception as e:status=type(e).__name__
                 for (host,kind,http,outcome),n in counts.items():
-                    records.append({'camera_key':key,'source':source,'page_http':status,'video_elements':videos,'video_ready':ready,'request_host':host,'kind':kind,'http':http,'outcome':outcome,'count':n})
-                if not counts:records.append({'camera_key':key,'source':source,'page_http':status,'video_elements':videos,'video_ready':ready,'request_host':'','kind':'none','http':'','outcome':'no_media_observed','count':0})
+                    records.append({'camera_key':key,'source':source,'page_http':status,'video_elements':videos,'video_ready':ready,'video_advancing':advancing,'request_host':host,'kind':kind,'http':http,'outcome':outcome,'count':n})
+                if not counts:records.append({'camera_key':key,'source':source,'page_http':status,'video_elements':videos,'video_ready':ready,'video_advancing':advancing,'request_host':'','kind':'none','http':'','outcome':'no_media_observed','count':0})
                 context.close()
         browser.close()
     base.write_csv(OUT/'city-browser.csv',records)
     lines=['# AZTV public browser observation','No raw media URLs, query values, cookies, or response bodies are retained.','Autoplay or interaction requirements can limit results.']
     for k in base.CITY_SOURCES:
         rr=[r for r in records if r['camera_key']==k]
-        lines.append(f"- {k}: HLS responses {sum(r['count'] for r in rr if r['kind']=='hls' and r['outcome']=='response')}; failed HLS requests {sum(r['count'] for r in rr if r['kind']=='hls' and r['outcome']=='failed')}; video ready observed {any(r['video_ready'] for r in rr)}")
+        lines.append(f"- {k}: HLS responses {sum(r['count'] for r in rr if r['kind']=='hls' and r['outcome']=='response')}; failed HLS requests {sum(r['count'] for r in rr if r['kind']=='hls' and r['outcome']=='failed')}; video ready observed {any(r['video_ready'] for r in rr)}; advancing video clock {any(r['video_advancing'] for r in rr)}")
+        for (host,kind,http,outcome),n in sorted(Counter({key:sum(r['count'] for r in rr if (r['request_host'],r['kind'],r['http'],r['outcome'])==key) for key in {(r['request_host'],r['kind'],r['http'],r['outcome']) for r in rr if r['request_host']}}).items()):
+            lines.append(f"  - {host} | {kind} | {http or 'no HTTP response'} | {outcome} | {n}")
+        for source in base.CITY_SOURCES[k]:
+            page_rows=[r for r in rr if r['source']==source]
+            if page_rows:
+                lines.append(f"  - Public page: {source} | HTTP {page_rows[0]['page_http']} | advancing {any(r['video_advancing'] for r in page_rows)}")
     (OUT/'summary.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print('\n'.join(lines))
 
@@ -94,7 +109,7 @@ if __name__=='__main__':
     if mode=='test':
         assert event_type('https://cdn01.aztv.pl/a.m3u8?x=secret')=='hls'
         assert public_host('https://cdn01.aztv.pl/a?x=secret')=='cdn01.aztv.pl'
-        assert len(base.CITY_SOURCES)==6
+        assert len(base.CITY_SOURCES)==8
         print('Monitor tests OK')
     elif mode=='church':churches()
     else:browser_test()
