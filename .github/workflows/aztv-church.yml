@@ -1,33 +1,73 @@
-name: AZTV 4D - church availability
+name: AZTV - availability history
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/aztv-church.yml'
+      - 'scripts/aztv_history.py'
   schedule:
-    - cron: '7 6,8,11,16,17,18 * * *'
+    - cron: '30 4,5 * * *'
+    - cron: '0 6,7,8,9,10,11,14,15,16,17,18,19,21,22 * * *'
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: aztv-church
+  group: aztv-history
   cancel-in-progress: false
 jobs:
-  church:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python scripts/aztv_monitor.py test
-      - run: python scripts/aztv_monitor.py church
-      - name: Summary
-        if: always()
+      - name: Select Warsaw local time
+        id: slot
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ -f aztv-monitor/summary.md ]; then
-            cat aztv-monitor/summary.md >> "$GITHUB_STEP_SUMMARY"
-          fi
+          python - <<'PY'
+          import datetime as dt, os
+          from zoneinfo import ZoneInfo
+          event=os.environ["EVENT"]
+          minute=30 if os.environ.get("SCHEDULE","").startswith("30 ") else 0
+          current=dt.datetime.now(dt.timezone.utc)
+          nominal=current.replace(minute=minute,second=0,microsecond=0)
+          if nominal>current:nominal-=dt.timedelta(hours=1)
+          local=nominal.astimezone(ZoneInfo("Europe/Warsaw"))
+          slots={"06:30","08:00","10:00","12:00","16:00","18:00","20:00","23:00"}
+          enabled=event!="schedule" or local.strftime("%H:%M") in slots
+          print("Local slot:",local.isoformat(),"enabled:",enabled)
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("enabled="+str(enabled).lower()+"\n")
+          PY
+      - name: Test report logic
+        if: steps.slot.outputs.enabled == 'true'
+        run: python scripts/aztv_history.py --test
+      - name: Check existing AZTV streams
+        if: steps.slot.outputs.enabled == 'true'
+        run: python scripts/aztv_history.py
+      - name: Summary
+        if: steps.slot.outputs.enabled == 'true' && success()
+        run: cat aztv-history/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: steps.slot.outputs.enabled == 'true' && success()
         with:
-          name: AZTV-church-snapshot
-          path: aztv-monitor/
-          retention-days: 7
+          name: AZTV-history
+          path: aztv-history/
+          retention-days: 14
+      - name: Save diagnostic history only
+        if: steps.slot.outputs.enabled == 'true' && success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aztv-history/
+          git diff --cached --quiet && exit 0
+          git commit -m "AZTV: availability snapshot"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 3
+          done
+          exit 1
