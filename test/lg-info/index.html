@@ -68,6 +68,8 @@
 @media(max-width:850px){.helpColumns{gap:7px}.helpSection{flex-basis:200px;padding:8px}.helpLine{padding:3px 0}.helpHeader{margin-bottom:8px;padding-bottom:8px}.helpModes{margin-top:8px}}
 @media(max-height:650px){#remoteHelpPanel{padding:10px;font-size:clamp(12px,1.2vw,17px)}.helpLine{padding:3px 0}.helpHeader{margin-bottom:8px;padding-bottom:8px}.helpSection{padding:8px}.helpModes{margin-top:8px}.helpFooter{margin-top:8px}}
 
+/* Keep the non-interactive video surface from taking browser focus in full-screen mode. */
+#stage.full>video{pointer-events:none}
 #hint{z-index:4}
 #pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}</style></head><body>
 <header><strong>Kamery LG – informacje 3.0</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
@@ -79,7 +81,7 @@
 </header>
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><div id="cameraFade" aria-hidden="true"></div><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
-<div id="remoteHelp" hidden role="dialog" aria-modal="true" aria-labelledby="remoteHelpTitle"><div id="remoteHelpPanel" tabindex="-1"><div class="helpHeader"><div><div class="helpBrand">SMART TV INFO • LG-INFO</div><h2 id="remoteHelpTitle">Instrukcja pilota</h2><div class="helpSubtitle">Skróty na pełnym ekranie • w menu strzałki wybierają pozycję, OK zatwierdza.</div></div><button id="remoteHelpClose" type="button">Zamknij (0)</button></div><div class="helpColumns"><section class="helpSection"><h3>Kamery i odtwarzanie</h3><div class="helpLine"><span class="helpKey">1</span><span>Wybór grupy kamer</span></div><div class="helpLine"><span class="helpKey">2</span><span>Wybór kamery</span></div><div class="helpLine"><span class="helpKey">4</span><span>Automatyczna zmiana wł./wył.</span></div><div class="helpLine"><span class="helpKey">5</span><span>Czas zmiany: 10 s – 5 min</span></div><div class="helpLine"><span class="helpKey">9</span><span>Losowanie dostępnych kamer</span></div><div class="helpLine"><span class="helpKey">P+ / P−</span><span>Następna / poprzednia kamera</span></div><div class="helpLine"><span class="helpKey">↑ / ↓</span><span>Poprzednia / następna kamera</span></div><div class="helpLine"><span class="helpKey red">Czerwony</span><span>Poprzednia kamera</span></div><div class="helpLine"><span class="helpKey green">Zielony</span><span>Następna kamera</span></div></section><section class="helpSection"><h3>Dźwięk i radio</h3><div class="helpLine"><span class="helpKey">3</span><span>Menu stacji radiowych</span></div><div class="helpLine"><span class="helpKey">6</span><span>Poprzednia stacja radia</span></div><div class="helpLine"><span class="helpKey">7</span><span>Następna stacja radia</span></div><div class="helpLine"><span class="helpKey">8</span><span>Źródło dźwięku: radio, kamera, cisza</span></div><div class="helpLine"><span class="helpKey">VOL +/−</span><span>Głośność telewizora</span></div></section><section class="helpSection"><h3>Informacje i obsługa</h3><div class="helpLine"><span class="helpKey yellow">Żółty</span><span>Pogoda wł./wył.</span></div><div class="helpLine"><span class="helpKey blue">Niebieski</span><span>Turystyka i wydarzenia wł./wył.</span></div><div class="helpLine"><span class="helpKey">← / →</span><span>Zmniejsz / zwiększ pogodę</span></div><div class="helpLine"><span class="helpKey">OK</span><span>Szybkie menu / zatwierdzenie</span></div><div class="helpLine"><span class="helpKey">BACK</span><span>Zamknij menu / wyjdź z pełnego ekranu</span></div><div class="helpLine"><span class="helpKey">0</span><span>Instrukcja obsługi</span></div></section></div><div class="helpModes"><div class="helpMode"><b>Radio</b>Radio gra niezależnie od obrazu. Kamera wyciszona.</div><div class="helpMode"><b>Kamera</b>Dźwięk transmisji, jeśli nadawca go udostępnia.</div><div class="helpMode"><b>Cisza</b>Radio i kamera bez dźwięku.</div></div><div class="helpFooter"><span>0 / OK / BACK – zamknij • ↑ ↓ – przewijanie instrukcji</span><span>Automatyczna zmiana wstrzymana na czas pomocy.</span></div></div></div>
+<div id="remoteHelp" hidden role="dialog" aria-modal="true" aria-labelledby="remoteHelpTitle"><div id="remoteHelpPanel" tabindex="-1"><div class="helpHeader"><div><div class="helpBrand">SMART TV INFO • LG-INFO</div><h2 id="remoteHelpTitle">Instrukcja pilota</h2><div class="helpSubtitle">Skróty na pełnym ekranie • w menu strzałki wybierają pozycję, OK zatwierdza. Magic Remote: jeśli widoczny jest kursor, naciśnij strzałkę, aby przełączyć tryb pilota.</div></div><button id="remoteHelpClose" type="button">Zamknij (0)</button></div><div class="helpColumns"><section class="helpSection"><h3>Kamery i odtwarzanie</h3><div class="helpLine"><span class="helpKey">1</span><span>Wybór grupy kamer</span></div><div class="helpLine"><span class="helpKey">2</span><span>Wybór kamery</span></div><div class="helpLine"><span class="helpKey">4</span><span>Automatyczna zmiana wł./wył.</span></div><div class="helpLine"><span class="helpKey">5</span><span>Czas zmiany: 10 s – 5 min</span></div><div class="helpLine"><span class="helpKey">9</span><span>Losowanie dostępnych kamer</span></div><div class="helpLine"><span class="helpKey">P+ / P−</span><span>Następna / poprzednia kamera</span></div><div class="helpLine"><span class="helpKey">↑ / ↓</span><span>Poprzednia / następna kamera</span></div><div class="helpLine"><span class="helpKey red">Czerwony</span><span>Poprzednia kamera</span></div><div class="helpLine"><span class="helpKey green">Zielony</span><span>Następna kamera</span></div></section><section class="helpSection"><h3>Dźwięk i radio</h3><div class="helpLine"><span class="helpKey">3</span><span>Menu stacji radiowych</span></div><div class="helpLine"><span class="helpKey">6</span><span>Poprzednia stacja radia</span></div><div class="helpLine"><span class="helpKey">7</span><span>Następna stacja radia</span></div><div class="helpLine"><span class="helpKey">8</span><span>Źródło dźwięku: radio, kamera, cisza</span></div><div class="helpLine"><span class="helpKey">VOL +/−</span><span>Głośność telewizora</span></div></section><section class="helpSection"><h3>Informacje i obsługa</h3><div class="helpLine"><span class="helpKey yellow">Żółty</span><span>Pogoda wł./wył.</span></div><div class="helpLine"><span class="helpKey blue">Niebieski</span><span>Turystyka i wydarzenia wł./wył.</span></div><div class="helpLine"><span class="helpKey">← / →</span><span>Zmniejsz / zwiększ pogodę</span></div><div class="helpLine"><span class="helpKey">OK</span><span>Szybkie menu / zatwierdzenie</span></div><div class="helpLine"><span class="helpKey">BACK</span><span>Zamknij menu / wyjdź z pełnego ekranu</span></div><div class="helpLine"><span class="helpKey">0</span><span>Instrukcja obsługi</span></div></section></div><div class="helpModes"><div class="helpMode"><b>Radio</b>Radio gra niezależnie od obrazu. Kamera wyciszona.</div><div class="helpMode"><b>Kamera</b>Dźwięk transmisji, jeśli nadawca go udostępnia.</div><div class="helpMode"><b>Cisza</b>Radio i kamera bez dźwięku.</div></div><div class="helpFooter"><span>0 / OK / BACK – zamknij • ↑ ↓ – przewijanie instrukcji</span><span>Automatyczna zmiana wstrzymana na czas pomocy.</span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. 0: instrukcja, 1: grupy, 2: kamery, 3: menu radia, 4: automatyczna zmiana, 5: czas zmiany, 6/7: radio −/+, 8: źródło dźwięku, 9: losowanie dostępnych kamer wł./wył. (nazwa kamery i źródło w menu OK). Skróty zależą od pilota.</div>
 <script async src="../lg-weather/weather.js?v=20261203"></script>
@@ -987,17 +989,23 @@ function setRadioVolume(value){
 $('radioVolume').textContent='Wzmocnienie radia: '+p.radioVolume+'%';
 $('radioVolume').onclick=function(){openVolumeMenu(this)};
 $('audioMode').onclick=function(){openAudioMenu(this)};updateAudioLabel();
+function focusCameraStage(){
+ if(!stage.classList.contains('full')||picker)return;
+ try{stage.focus({preventScroll:true})}catch(e){try{stage.focus()}catch(x){}}
+}
 function full(on){
  if(picker)closePicker(false);
  var panel=$('pickerModal');
  if(on){
-  stage.classList.add('full');stage.appendChild($('remoteHelp'));stage.appendChild(panel);ticker.updateSettings();stage.focus();
+  stage.classList.add('full');stage.setAttribute('tabindex','0');stage.appendChild($('remoteHelp'));stage.appendChild(panel);ticker.updateSettings();focusCameraStage();
   hint('Czerwony/zielony: kamera −/+ • żółty: pogoda • niebieski: info • 1: grupy • 2: kamery • 3: stacje • 8: dźwięk • 0: pomoc • OK: menu')
  }else{
-  stage.classList.remove('full');stage.parentNode.insertBefore($('remoteHelp'),stage);stage.parentNode.insertBefore(panel,stage);ticker.updateSettings();$('hint').style.display='none';$('full').focus()
+  stage.classList.remove('full');stage.setAttribute('tabindex','-1');stage.parentNode.insertBefore($('remoteHelp'),stage);stage.parentNode.insertBefore(panel,stage);ticker.updateSettings();$('hint').style.display='none';$('full').focus()
  }
 }
 $('full').onclick=function(){full(true)};
+stage.addEventListener('click',function(e){if(!picker&&stage.classList.contains('full')&&(e.target===stage||e.target===v))focusCameraStage()});
+window.addEventListener('focus',focusCameraStage);
 
 var picker=null,pickerRows=[],pickerIndex=0,pickerTrigger=null,pickerOpenedAt=0,pickerEnterHeld=false;
 function pickerLabels(){
@@ -1022,7 +1030,7 @@ function closePicker(confirm){
  $('pickerModal').style.display='none';$('pickerModal').hidden=true;$('pickerList').textContent='';
  if(trigger&&trigger!==stage)trigger.setAttribute('aria-expanded','false');
  pickerLabels();
- if(stage.classList.contains('full'))stage.focus();else if(trigger)trigger.focus();
+ if(stage.classList.contains('full'))focusCameraStage();else if(trigger)trigger.focus();
  armRotation();
  // Run directly inside the user's click / key event, keeping AudioContext activation.
  if(confirm&&row&&row.action)row.action();
@@ -1043,7 +1051,7 @@ function closeRemoteHelp(){
  var trigger=pickerTrigger;picker=null;pickerTrigger=null;
  $('remoteHelp').hidden=true;
  if(trigger&&trigger!==stage)trigger.setAttribute('aria-expanded','false');
- if(stage.classList.contains('full'))stage.focus();else if(trigger)trigger.focus();
+ if(stage.classList.contains('full'))focusCameraStage();else if(trigger)trigger.focus();
  armRotation()
 }
 $('helpButton').onclick=function(){openRemoteHelp(this)};
@@ -1154,9 +1162,16 @@ $('radioPicker').onclick=function(){openPicker($('radioList'),this,false)};
 $('radioFreePicker').onclick=function(){openPicker($('radioFreeList'),this,false)};
 $('rotationPicker').onclick=function(){openPicker($('rotation'),this,false)};
 $('pickerCancel').onclick=function(){closePicker(false)};
-document.addEventListener('keyup',function(e){if((e.keyCode||e.which)===13||e.key==='Enter')pickerEnterHeld=false},true);
-document.addEventListener('keydown',function(e){
- var k=e.keyCode||e.which,key=e.key,code=e.code,enter=k===13||key==='Enter',back=k===27||k===461||k===10009||key==='Backspace'||key==='GoBack'||key==='BrowserBack';
+// Match modern DOM key/code names and legacy webOS numeric codes.
+function remoteKeyCode(e){
+ var names={ArrowLeft:37,Left:37,ArrowUp:38,Up:38,ArrowRight:39,Right:39,ArrowDown:40,Down:40,Enter:13,NumpadEnter:13,PageUp:33,PageDown:34,ChannelUp:427,ChannelDown:428};
+ var candidates=[e.key,e.code,e.keyIdentifier];
+ for(var i=0;i<candidates.length;i++)if(Object.prototype.hasOwnProperty.call(names,candidates[i]))return names[candidates[i]];
+ return Number(e.keyCode||e.which||0)
+}
+window.addEventListener('keyup',function(e){if(remoteKeyCode(e)===13)pickerEnterHeld=false},true);
+window.addEventListener('keydown',function(e){
+ var k=remoteKeyCode(e),key=e.key,code=e.code,enter=k===13||key==='Enter',back=k===27||k===461||k===10009||key==='Backspace'||key==='GoBack'||key==='BrowserBack';
  function consume(){e.preventDefault();e.stopImmediatePropagation()}
  if(!picker&&!stage.classList.contains('full')&&enter){
   var focused=document.activeElement,map={groupPicker:group,camPicker:cam,rotationPicker:$('rotation'),radioPicker:$('radioList'),radioFreePicker:$('radioFreeList')};
@@ -1186,7 +1201,7 @@ document.addEventListener('keydown',function(e){
   if(plus||minus){consume();if(!e.repeat)step(plus?1:-1);return}
   if(enter){consume();if(!e.repeat&&!pickerEnterHeld){pickerEnterHeld=true;openQuickMenu()}return}
   if(back){consume();if(!e.repeat)full(false);return}
-  if(k===38||k===40||k===37||k===39){consume();if(!e.repeat){if(k===38||k===40)step(k===40?1:-1);else changeSize(k===39?1:-1)}return}
+  if(k===38||k===40||k===37||k===39){consume();if(!e.repeat){focusCameraStage();if(k===38||k===40){step(k===40?1:-1);if(selected)hint((k===40?'▼ ':'▲ ')+selected.name)}else changeSize(k===39?1:-1)}return}
   var digit=/^[0-9]$/.test(key||'')?Number(key):k>=48&&k<=57?k-48:k>=96&&k<=105?k-96:-1;
   if(digit>=0){consume();if(!e.repeat){
    if(digit===0)openRemoteHelp(stage);
