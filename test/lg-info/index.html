@@ -532,6 +532,7 @@ function retry(reason){
 function start(item,again,preferred,randomCandidate,alternate){
  if(!item)return;clearShuffleProbe();if(!again||randomCandidate)cancelRotation(!!randomCandidate);if(randomCandidate&&shuffleEnabled())fadeCamera(true);else fadeCamera(false);active=false;clearTimeout(retryTimer);retryTimer=null;if(!again)retryCount=0;
  selected=item;p.last=item.key;save();attempt++;var token=attempt;
+ if(radioActive&&radioSession){radioSession.cameraChange=Date.now();radioSession.recoveryCount=0;}
  if(hls){hls.destroy();hls=null}v.muted=true;v.defaultMuted=true;v.pause();v.removeAttribute('src');v.load();
  radioAfterCamera();
  engineMode=(preferred==='js'||(!preferred&&supraslStream(item)))&&supportsJs(item)?'js':'native';
@@ -548,7 +549,7 @@ function start(item,again,preferred,randomCandidate,alternate){
  }else{v.src=item.url;play()}
  if(!again||randomCandidate||!rotationTimer)armRotation()
 }
-v.onplaying=function(){if(!active||!selected)return;radioAfterCamera();status('Odtwarzanie: '+selected.name+' – '+(engineMode==='native'?'natywne':'HLS.js')+' (auto)')};
+v.onplaying=function(){if(!active||!selected)return;radioAfterCamera();recoverRadioAfterCamera();status('Odtwarzanie: '+selected.name+' – '+(engineMode==='native'?'natywne':'HLS.js')+' (auto)')};
 v.ontimeupdate=function(){if(active&&!v.paused&&v.readyState>=2&&v.currentTime!==lastTime){
  var now=Date.now();if(!progressSince||now-lastProgress>5000)progressSince=now;
  if(lastTime>=0&&v.currentTime>lastTime)delete shuffleUnavailable[selected.key];
@@ -841,7 +842,7 @@ $('radioBackup').onclick=function(){
 };
 
 var radioLastStatus='Radio wyłączone';
-function radioStatus(text){radioLastStatus=text;updateAudioLabel();$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent;if(stage.classList.contains('full')&&/^(Radio niedostępne|Web Audio niedostępne|Ta przeglądarka|Łączenie \(Web Audio\)|Gra \(Web Audio\)|Łączenie \(HTML5\)|Gra \(HTML5\))/.test(text))hint(text)}
+function radioStatus(text){radioLastStatus=text;updateAudioLabel();$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent;if(stage.classList.contains('full')&&/^(Radio niedostępne|Web Audio niedostępne|Ta przeglądarka|Łączenie \(Web Audio\)|Gra \(Web Audio\)|Łączenie \(HTML5\)|Gra \(HTML5\)|Wznawianie radia|Radio wstrzymane)/.test(text))hint(text)}
 function loadRadioDecoder(){
  if(window['mpg123-decoder']&&window['mpg123-decoder'].MPEGDecoder)return Promise.resolve(window['mpg123-decoder'].MPEGDecoder);
  if(radioDecoderPromise)return radioDecoderPromise;
@@ -857,7 +858,7 @@ function loadRadioDecoder(){
 }
 function currentRadio(session){return radioActive&&radioSession===session&&!session.stopped}
 function closeRadioSession(session){
- if(!session||session.stopped)return;session.stopped=true;
+ if(!session||session.stopped)return;session.stopped=true;clearTimeout(session.recoveryTimer);
  if(session.native){clearTimeout(session.timer);var a=session.native;a.onplaying=a.onerror=a.onended=a.onpause=null;try{a.pause();a.removeAttribute('src');a.load()}catch(e){}return}
  clearTimeout(session.timer);clearTimeout(session.waitTimer);if(session.wake)session.wake();
  if(session.controller)session.controller.abort();
@@ -912,6 +913,22 @@ function readRadio(session){
   return readRadio(session)
  })
 }
+function recoverRadioAfterCamera(){
+ var session=radioSession;if(!session||!currentRadio(session))return;
+ if(session.context&&session.context.state==='suspended'){try{var q=session.context.resume();if(q&&q.catch)q.catch(function(){})}catch(e){}}
+ if(session.native&&session.native.paused)queueNativeRecovery(session);
+}
+function queueNativeRecovery(session){
+ if(!currentRadio(session)||session.recoveryTimer)return;
+ if((session.recoveryCount||0)>=3){radioStatus('Radio wstrzymane przez webOS • wybierz stację ponownie');return}
+ session.recoveryTimer=setTimeout(function(){
+  session.recoveryTimer=null;if(!currentRadio(session)||!session.native.paused)return;
+  session.recoveryCount=(session.recoveryCount||0)+1;
+  radioStatus('Wznawianie radia po zmianie kamery: '+radioStation);
+  try{var q=session.native.play();if(q&&q.catch)q.catch(function(){queueNativeRecovery(session)})}catch(e){queueNativeRecovery(session)}
+  if(session.native.paused)queueNativeRecovery(session);
+ },700);
+}
 function startNativeRadio(row,reason){
  if(radioActive)stopRadio(undefined,true);
  var a=document.createElement('audio');
@@ -919,7 +936,7 @@ function startNativeRadio(row,reason){
  radioSession=session;radioActive=true;radioGeneration++;radioStation=row.name;radioStream=row.url;radioAfterCamera();
  a.preload='none';a.volume=p.radioVolume/100;
  a.onplaying=function(){if(!currentRadio(session))return;clearTimeout(session.timer);session.playing=true;radioStatus('Gra (HTML5): '+radioStation+' • '+reason)};
- a.onpause=function(){if(!currentRadio(session)||!session.playing)return;session.playing=false;radioFailure(session,Error('HTML5: radio zatrzymane przez odtwarzacz/system; '+reason))};
+ a.onpause=function(){if(!currentRadio(session)||!session.playing)return;session.playing=false;radioStatus('Radio wstrzymane przez webOS • wznawianie');queueNativeRecovery(session)};
  a.onerror=function(){if(currentRadio(session))radioFailure(session,Error('HTML5: błąd audio '+(a.error?a.error.code:'?')+'; '+reason))};
  a.onended=function(){if(currentRadio(session))radioFailure(session,Error('Nadawca zakończył połączenie'))};
  radioStatus('Łączenie (HTML5): '+radioStation+' • '+reason);
