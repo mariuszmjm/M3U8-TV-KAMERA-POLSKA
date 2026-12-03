@@ -51,7 +51,7 @@
 <div class="bar"><button id="play">Odtwórz</button><button id="prev">◀ Poprzednia</button><button id="next">Następna ▶</button><button id="fav">☆ Ulubiona</button><button id="full">Pełny ekran</button><button id="settingsButton">Ustawienia</button><button id="reload">Odśwież listę</button></div>
 <div class="bar"><button id="rotationToggle" type="button" aria-pressed="false">Zmiana kamer: wył.</button><select id="rotation" aria-label="Czas automatycznej zmiany kamer"><option value="10">10 sekund</option><option value="20">20 sekund</option><option value="60">1 minuta</option><option value="120">2 minuty</option><option value="300">5 minut</option></select><button id="rotationPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Co 10 sekund ▾</button><button id="shuffleToggle" type="button" aria-pressed="false">Losowo: wył.</button></div>
 <div id="settings" hidden><div class="bar"><button id="size">Pogoda: 12%</button><button id="opacity">Krycie: 100%</button><button id="position">Prawy górny</button><button id="toggle">Pogoda: wł.</button><button id="nameToggle">Nazwa: wł.</button><button id="clockToggle">Zegar: wył.</button></div>
-<div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><button id="radioImportToggle" type="button" aria-expanded="false">Import stacji JSON</button><button id="radioBackup" type="button">Kopia własnych stacji</button><a href="../radio-finder/" target="_blank" rel="noopener noreferrer">Radio Finder</a></div><div id="radioImportPanel" hidden><div class="small">Wybierz plik z Radio Finder lub wklej JSON. Import wyłącznie do Moich stacji; istniejące pozycje nie są nadpisywane. Maks. 200 stacji łącznie. Zapis dotyczy tej przeglądarki.</div><div class="bar"><input id="radioImportFile" type="file" accept=".json,application/json" aria-label="Plik JSON stacji radiowych"></div><textarea id="radioImportText" aria-label="Wklej JSON stacji" placeholder="Opcjonalnie wklej zawartość pliku JSON"></textarea><div class="bar"><label><input id="radioImportUnverified" type="checkbox"> Uwzględnij także stacje bez oznaczenia potwierdzonego MP3/CORS (np. własna kopia zapasowa)</label></div><div class="bar"><button id="radioImportPreview" type="button">Sprawdź listę</button><button id="radioImportApply" type="button" disabled>Dodaj nowe stacje</button><button id="radioImportClose" type="button">Anuluj / zamknij</button></div><div id="radioImportReport" role="status" aria-live="polite"></div><div class="small">Oznaczenie zgodności pochodzi z pliku i nie gwarantuje działania na telewizorze. Import nie łączy się ze stacjami i nie uruchamia radia.</div></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><button id="radioVolume" type="button">Głośność radia: 80%</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio w trybie Web Audio (test LG): bez osobnego odtwarzacza sprzętowego, bezpośredni strumień MP3 z obsługą CORS. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
+<div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><button id="radioImportToggle" type="button" aria-expanded="false">Import stacji JSON</button><button id="radioBackup" type="button">Kopia własnych stacji</button><a href="../radio-finder/" target="_blank" rel="noopener noreferrer">Radio Finder</a></div><div id="radioImportPanel" hidden><div class="small">Wybierz plik z Radio Finder lub wklej JSON. Import wyłącznie do Moich stacji; istniejące pozycje nie są nadpisywane. Maks. 200 stacji łącznie. Zapis dotyczy tej przeglądarki.</div><div class="bar"><input id="radioImportFile" type="file" accept=".json,application/json" aria-label="Plik JSON stacji radiowych"></div><textarea id="radioImportText" aria-label="Wklej JSON stacji" placeholder="Opcjonalnie wklej zawartość pliku JSON"></textarea><div class="bar"><label><input id="radioImportUnverified" type="checkbox"> Uwzględnij także stacje bez oznaczenia potwierdzonego MP3/CORS (np. własna kopia zapasowa)</label></div><div class="bar"><button id="radioImportPreview" type="button">Sprawdź listę</button><button id="radioImportApply" type="button" disabled>Dodaj nowe stacje</button><button id="radioImportClose" type="button">Anuluj / zamknij</button></div><div id="radioImportReport" role="status" aria-live="polite"></div><div class="small">Oznaczenie zgodności pochodzi z pliku i nie gwarantuje działania na telewizorze. Import nie łączy się ze stacjami i nie uruchamia radia.</div></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><button id="audioMode" type="button">Dźwięk: kamera ▾ (8)</button><button id="radioVolume" type="button">Wzmocnienie radia: 80%</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio w trybie Web Audio (test LG): bez osobnego odtwarzacza sprzętowego, bezpośredni strumień MP3 z obsługą CORS. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
 </header>
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><div id="cameraFade" aria-hidden="true"></div><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
@@ -188,7 +188,7 @@ function getJson(url,ms){return deadline(fetch(url,{cache:'no-store'}).then(func
 function weatherApi(){return window.WeatherPilot||{find:function(){return null},setRegistry:function(){},get:function(){return Promise.reject(Error('Pogoda niedostępna'))}}}
 var sizes=[5,8,10,12,15,18,25,35,45],opacities=[20,40,60,80,100],positions=['Prawy górny','Lewy górny','Prawy dolny','Lewy dolny'];
 var items=[],visible=[],byKey=Object.create(null),selected=null,hls=null,attempt=0,refreshTask=null,retryTimer=null,rotationTimer=null,hintTimer=null,retryCount=0,lastProgress=Date.now(),lastTime=-1,active=false,engineMode='native',progressSince=0,retryEpoch=0;
-var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,rotationInterval:10,shuffle:false,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20,radioName:'',radioUrl:'',radioStations:[],radioSelected:'',radioPreset:'',radioRejected:{},radioVolume:80};
+var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,rotationInterval:10,shuffle:false,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20,radioName:'',radioUrl:'',radioStations:[],radioSelected:'',radioPreset:'',radioRejected:{},radioVolume:80,cameraSound:true};
 function load(){
  var data={};try{var own=localStorage.getItem('lgCamerasInfoPilot');data=JSON.parse(own||localStorage.getItem('lgCamerasWeatherPilot')||'{}')||{};if(!own)data.last=''}catch(e){}
  var p={};Object.keys(defaults).forEach(function(k){p[k]=typeof data[k]===typeof defaults[k]?data[k]:defaults[k]});
@@ -512,7 +512,10 @@ function start(item,again,preferred,randomCandidate,alternate){
  if(randomCandidate&&shuffleEnabled())beginShuffleProbe(token,alternate);
  cameraIdentity(item);image();ticker.select();updateFav();cam.value=item.key;if(cam.selectedIndex<0&&visible.length)cam.selectedIndex=0;pickerLabels();
  status('Łączenie: '+item.name+' – '+(engineMode==='native'?'HLS natywny':'HLS.js')+' (auto)');
- function play(){var result=v.play();if(result&&result.catch)result.catch(function(e){if(token===attempt&&e.name!=='AbortError'){if(e.name==='NotAllowedError'){status('Naciśnij Odtwórz, aby rozpocząć.');clearShuffleProbe();active=false;if(shuffleEnabled())scheduleShuffle(p.rotation*1000);else armRotation()}else retry(e.name||'brak obrazu')}})}
+ function play(){var result=v.play();if(result&&result.catch)result.catch(function(e){if(token===attempt&&e.name!=='AbortError'){if(e.name==='NotAllowedError'){
+  if(!radioActive&&!v.muted){cameraAudioUnlocked=false;radioAfterCamera();hint('Dźwięk zablokowany przez przeglądarkę • 8: włącz kamerę');play();return}
+  status('Naciśnij Odtwórz, aby rozpocząć.');clearShuffleProbe();active=false;if(shuffleEnabled())scheduleShuffle(p.rotation*1000);else armRotation()
+ }else retry(e.name||'brak obrazu')}})}
  if(engineMode==='js'){
   var engine=new Hls();hls=engine;engine.on(Hls.Events.MEDIA_ATTACHED,function(){if(token===attempt)engine.loadSource(item.url)});engine.on(Hls.Events.MANIFEST_PARSED,function(){if(token===attempt)play()});engine.on(Hls.Events.ERROR,function(e,d){if(token===attempt&&d.fatal)retry(d.details||d.type)});engine.attachMedia(v)
  }else{v.src=item.url;play()}
@@ -546,7 +549,7 @@ $('rotation').onchange=function(){var seconds=Number(this.value);if([10,20,60,12
 function cycle(key,values){p[key]=values[(values.indexOf(p[key])+1)%values.length];save();applySettings();ticker.select()}
 $('tickerToggle').onclick=function(){p.tickerEnabled=!p.tickerEnabled;save();applySettings();ticker.select()};$('tickerSize').onclick=function(){cycle('tickerSize',[4,6,8,10])};$('tickerOpacity').onclick=function(){cycle('tickerOpacity',[60,75,85,100])};$('tickerTime').onclick=function(){cycle('tickerTime',[10,20,30])};
 // Radio is an independent, opt-in player. Never restart it on camera changes.
-var radioActive=false,radioGeneration=0,radioStation='',radioStream='',radioEdit='',radioPreset='',radioSession=null,radioDecoderPromise=null;
+var radioActive=false,radioGeneration=0,radioStation='',radioStream='',radioEdit='',radioPreset='',radioSession=null,radioDecoderPromise=null,cameraAudioUnlocked=false;
  // Publicly documented direct listening URLs, not a retransmission service.
  var freeRadioCatalog=[
   {
@@ -810,7 +813,7 @@ $('radioBackup').onclick=function(){
  }catch(e){radioStatus('Nie można pobrać kopii w tej przeglądarce. Użyj przeglądarki obsługującej pobieranie plików.')}
 };
 
-function radioStatus(text){$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent;if(stage.classList.contains('full')&&/^Radio niedostępne|^Web Audio niedostępne|^Ta przeglądarka/.test(text))hint(text)}
+function radioStatus(text){updateAudioLabel();$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent;if(stage.classList.contains('full')&&/^Radio niedostępne|^Web Audio niedostępne|^Ta przeglądarka/.test(text))hint(text)}
 function loadRadioDecoder(){
  if(window['mpg123-decoder']&&window['mpg123-decoder'].MPEGDecoder)return Promise.resolve(window['mpg123-decoder'].MPEGDecoder);
  if(radioDecoderPromise)return radioDecoderPromise;
@@ -834,8 +837,10 @@ function closeRadioSession(session){
  if(session.decoder&&session.decoderReady)try{session.decoder.free()}catch(e){}
  try{var closing=session.context.close();if(closing&&closing.catch)closing.catch(function(){})}catch(e){}
 }
-function stopRadio(message){
- radioActive=false;radioGeneration++;var session=radioSession;radioSession=null;closeRadioSession(session);radioStatus(message||'Radio wyłączone')
+function stopRadio(message,keepMuted){
+ radioActive=false;radioGeneration++;var session=radioSession;radioSession=null;closeRadioSession(session);
+ if(!keepMuted)radioAfterCamera();
+ radioStatus(message||('Radio wyłączone • '+(p.cameraSound?'dźwięk kamery':'cisza')))
 }
 function radioFailure(session,error){
  if(!currentRadio(session))return;
@@ -882,12 +887,12 @@ function startWebRadio(row){
  var AudioCtx=window.AudioContext||window.webkitAudioContext;
  if(!AudioCtx||!window.WebAssembly||!window.fetch||!window.AbortController){radioStatus('Ta przeglądarka nie obsługuje programowego radia MP3.');return}
  if(radioActive&&radioStream===row.url&&radioSession&&radioSession.playing&&Date.now()-radioSession.lastPCM<10000){radioStatus('Gra (Web Audio): '+radioStation);return}
- if(radioActive)stopRadio();
- var ctx;try{ctx=new AudioCtx()}catch(e){radioStatus('Web Audio niedostępne: '+e.message);return}
+ if(radioActive)stopRadio(undefined,true);
+ var ctx;try{ctx=new AudioCtx()}catch(e){radioAfterCamera();radioStatus('Web Audio niedostępne: '+e.message);return}
  var session={context:ctx,controller:new AbortController(),nodes:[],decoder:null,decoderReady:false,reader:null,stopped:false,next:0,lastPCM:Date.now(),playing:false,waitTimer:null,wake:null,timer:null};
  session.presetId=radioPreset&&presetById(radioPreset)&&presetById(radioPreset).url===row.url?radioPreset:'';
  session.gain=ctx.createGain();session.gain.gain.value=p.radioVolume/100;session.gain.connect(ctx.destination);
- radioSession=session;radioActive=true;radioGeneration++;radioStation=row.name;radioStream=row.url;v.muted=true;v.defaultMuted=true;
+ radioSession=session;radioActive=true;radioGeneration++;radioStation=row.name;radioStream=row.url;cameraAudioUnlocked=true;p.cameraSound=true;save();radioAfterCamera();
  radioStatus('Łączenie (Web Audio): '+radioStation);
  // Unlock the AudioContext directly in the user's button event.
  var resume;try{resume=ctx.resume()}catch(e){radioFailure(session,e);return}
@@ -912,9 +917,30 @@ function startWebRadio(row){
   session.reader=response.body.getReader();return readRadio(session)
  }).catch(function(e){radioFailure(session,e)})
 }
+function audioModeName(){
+ return radioActive?'radio':!p.cameraSound?'cisza':cameraAudioUnlocked?'kamera':'kamera (włącz klawiszem 8)'
+}
+function updateAudioLabel(){
+ var b=$('audioMode');if(b)b.textContent='Dźwięk: '+audioModeName()+' ▾ (8)'
+}
 function radioAfterCamera(){
- // Do not call audio.play(), load(), or resume() when switching the video.
- // Web Audio PCM is scheduled independently; video keeps the media decoder.
+ // One video element; do not touch the independently scheduled Web Audio radio.
+ var mute=!!radioActive||!p.cameraSound||!cameraAudioUnlocked;
+ if(v.defaultMuted!==mute)v.defaultMuted=mute;
+ if(v.muted!==mute)v.muted=mute;
+ updateAudioLabel()
+}
+function selectCameraAudio(on){
+ p.cameraSound=!!on;if(on)cameraAudioUnlocked=true;save();
+ if(radioActive)stopRadio();else radioAfterCamera();
+ // The explicit OK/click event can unlock native audio without recreating the stream.
+ if(on&&active&&v.paused){
+  var token=attempt;
+  function recover(){if(token!==attempt||radioActive||!p.cameraSound)return;cameraAudioUnlocked=false;radioAfterCamera();try{var q=v.play();if(q&&q.catch)q.catch(function(){})}catch(e){}hint('Przeglądarka zablokowała dźwięk. Spróbuj ponownie klawiszem 8.')}
+  try{var r=v.play();if(r&&r.catch)r.catch(recover)}catch(e){recover()}
+ }
+ var label=on?'Dźwięk kamery (jeśli transmisja go zawiera)':'Całkowita cisza';
+ radioStatus(label);hint(label)
 }
 $('radioStart').onclick=function(){
  var preset=presetById(radioPreset),row;
@@ -922,25 +948,26 @@ $('radioStart').onclick=function(){
  else row=radioSave();
  if(row)startWebRadio(row)
 };
-$('radioStop').onclick=function(){stopRadio()};
-document.addEventListener('visibilitychange',function(){if(document.hidden&&radioActive)stopRadio('Radio zatrzymane po ukryciu strony – włącz ponownie.')});
-window.addEventListener('pagehide',function(){if(radioActive)stopRadio()});
+$('radioStop').onclick=function(){selectCameraAudio(true)};
+document.addEventListener('visibilitychange',function(){if(document.hidden&&radioActive)stopRadio('Radio zatrzymane po ukryciu strony – włącz ponownie.',true)});
+window.addEventListener('pagehide',function(){if(radioActive)stopRadio(undefined,true)});
 function setRadioVolume(value){
  p.radioVolume=Math.max(0,Math.min(100,Math.round(Number(value)/10)*10));save();
  if(radioActive&&radioSession&&radioSession.gain){
   var g=radioSession.gain.gain,c=radioSession.context;
   try{g.setTargetAtTime(p.radioVolume/100,c.currentTime,.05)}catch(e){g.value=p.radioVolume/100}
  }
- $('radioVolume').textContent='Głośność radia: '+p.radioVolume+'%';
+ $('radioVolume').textContent='Wzmocnienie radia: '+p.radioVolume+'%';
 }
-$('radioVolume').textContent='Głośność radia: '+p.radioVolume+'%';
+$('radioVolume').textContent='Wzmocnienie radia: '+p.radioVolume+'%';
 $('radioVolume').onclick=function(){openVolumeMenu(this)};
+$('audioMode').onclick=function(){openAudioMenu(this)};updateAudioLabel();
 function full(on){
  if(picker)closePicker(false);
  var panel=$('pickerModal');
  if(on){
   stage.classList.add('full');stage.appendChild(panel);ticker.updateSettings();stage.focus();
-  hint('Czerwony/zielony: kamera −/+ • żółty: pogoda • niebieski: info • 1: grupy • 2: kamery • 3: radio • OK: menu')
+  hint('Czerwony/zielony: kamera −/+ • żółty: pogoda • niebieski: info • 1: grupy • 2: kamery • 3: stacje • 8: dźwięk • OK: menu')
  }else{
   stage.classList.remove('full');stage.parentNode.insertBefore(panel,stage);ticker.updateSettings();$('hint').style.display='none';$('full').focus()
  }
@@ -1030,11 +1057,17 @@ function stepRadio(delta){
  i=i<0?(delta>0?0:rows.length-1):(i+delta+rows.length)%rows.length;
  playRadioChoice(rows[i])
 }
-function toggleRadio(){
- if(radioActive){stopRadio();hint('Radio wyłączone');return}
+function playLastRadio(){
  var r=radioPreset?presetById(radioPreset):radioById(radioEdit);
  if(r){playRadioChoice({row:r,preset:!!radioPreset});return}
  openRadioMenu()
+}
+function openAudioMenu(trigger){
+ showMenu('Dźwięk • '+audioModeName(),[
+  {label:'Radio internetowe – włącz ostatnie / wybierz stację',current:radioActive,action:function(){if(radioActive)hint('Radio: '+radioStation);else playLastRadio()}},
+  {label:'Dźwięk kamery – radio wyłączone',current:!radioActive&&p.cameraSound,action:function(){selectCameraAudio(true)}},
+  {label:'Cisza – wyłącz radio i dźwięk kamery',current:!radioActive&&!p.cameraSound,action:function(){selectCameraAudio(false)}}
+ ],trigger||stage)
 }
 function openVolumeMenu(trigger){
  var entries=[];for(var i=0;i<=100;i+=10)(function(n){entries.push({label:n+'%',current:p.radioVolume===n,action:function(){setRadioVolume(n);hint('Głośność radia: '+n+'%')}})})(i);
@@ -1046,8 +1079,7 @@ function openRadioMenu(){
   {label:'Moje stacje ('+p.radioStations.length+')',action:function(){openPicker($('radioList'),stage,true)}},
   {label:'Poprzednia stacja',action:function(){stepRadio(-1)}},
   {label:'Następna stacja',action:function(){stepRadio(1)}},
-  {label:'Głośność: '+p.radioVolume+'%',action:function(){openVolumeMenu(stage)}},
-  {label:radioActive?'Wyłącz radio':'Włącz ostatnie radio',action:function(){toggleRadio()}}
+  {label:'[8] Wybierz źródło dźwięku',action:function(){openAudioMenu(stage)}}
  ],stage)
 }
 function toggleShuffleFromRemote(){$('shuffleToggle').click();hint(p.shuffle?'Losowo: sprawdzam dostępność • '+p.rotationInterval+' s':'Kolejność zgodna z listą')}
@@ -1056,7 +1088,7 @@ function openQuickMenu(){
   {label:'[1] Grupa kamer: '+(group.options[group.selectedIndex]||{}).textContent,action:function(){openPicker(group,stage,true)}},
   {label:'[2] Wybierz kamerę ('+visible.length+')',action:function(){openPicker(cam,stage,true)}},
   {label:'[3] Radio: '+(radioActive?radioStation:'wył.'),action:openRadioMenu},
-  {label:'[8] Głośność radia: '+p.radioVolume+'%',action:function(){openVolumeMenu(stage)}},
+  {label:'[8] Dźwięk: '+audioModeName(),action:function(){openAudioMenu(stage)}},
   {label:'[4] Automatyczna zmiana kamer: '+(p.rotation?'wł.':'wył.'),action:function(){$('rotationToggle').click();hint($('rotationToggle').textContent)}},
   {label:'[5] Czas zmiany: '+p.rotationInterval+' s',action:function(){openPicker($('rotation'),stage,true)}},
   {label:'[9] Kolejność losowa: '+(p.shuffle?'wł.':'wył.'),action:toggleShuffleFromRemote},
@@ -1101,14 +1133,14 @@ document.addEventListener('keydown',function(e){
   if(k===38||k===40||k===37||k===39){consume();if(!e.repeat){if(k===38||k===40)step(k===40?1:-1);else changeSize(k===39?1:-1)}return}
   var digit=/^[0-9]$/.test(key||'')?Number(key):k>=48&&k<=57?k-48:k>=96&&k<=105?k-96:-1;
   if(digit>=0){consume();if(!e.repeat){
-   if(digit===0)toggleRadio();
+   if(digit===0)hint('Dźwięk: klawisz 8');
    else if(digit===1)openPicker(group,stage,true);
    else if(digit===2)openPicker(cam,stage,true);
    else if(digit===3)openRadioMenu();
    else if(digit===4){$('rotationToggle').click();hint($('rotationToggle').textContent)}
    else if(digit===5)openPicker($('rotation'),stage,true);
    else if(digit===6||digit===7)stepRadio(digit===6?-1:1);
-   else if(digit===8)openVolumeMenu(stage);
+   else if(digit===8)openAudioMenu(stage);
    else if(digit===9)toggleShuffleFromRemote();
   }return}
  }else if((k===37||k===39||k===38||k===40)&&document.activeElement&&document.activeElement.tagName==='BUTTON'){
