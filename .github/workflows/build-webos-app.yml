@@ -30,6 +30,8 @@ jobs:
           app = Path('webos-app/app')
           meta = json.loads((app/'appinfo.json').read_text())
           assert meta['type'] == 'web'
+          assert meta['version'] == '0.1.1'
+          assert '?app=webos' in (app/meta['main']).read_text()
           assert meta['id'] == 'io.github.mariuszmjm.app.smarttvinfo'
           assert (app/meta['main']).is_file()
           for key, size in [('icon',(80,80)),('largeIcon',(130,130)),('splashBackground',(1920,1080))]:
@@ -41,8 +43,8 @@ jobs:
         run: |
           mkdir -p dist
           ares-package --no-minify -o dist webos-app/app
-          test -s dist/io.github.mariuszmjm.app.smarttvinfo_0.1.0_all.ipk
-          ares-package --info dist/io.github.mariuszmjm.app.smarttvinfo_0.1.0_all.ipk
+          test -s dist/io.github.mariuszmjm.app.smarttvinfo_0.1.1_all.ipk
+          ares-package --info dist/io.github.mariuszmjm.app.smarttvinfo_0.1.1_all.ipk
           cd dist
           sha256sum *.ipk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
