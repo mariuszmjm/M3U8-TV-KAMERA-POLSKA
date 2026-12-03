@@ -858,7 +858,7 @@ function loadRadioDecoder(){
 function currentRadio(session){return radioActive&&radioSession===session&&!session.stopped}
 function closeRadioSession(session){
  if(!session||session.stopped)return;session.stopped=true;
- if(session.native){clearTimeout(session.timer);var a=session.native;a.onplaying=a.onerror=a.onended=null;try{a.pause();a.removeAttribute('src');a.load()}catch(e){}return}
+ if(session.native){clearTimeout(session.timer);var a=session.native;a.onplaying=a.onerror=a.onended=a.onpause=null;try{a.pause();a.removeAttribute('src');a.load()}catch(e){}return}
  clearTimeout(session.timer);clearTimeout(session.waitTimer);if(session.wake)session.wake();
  if(session.controller)session.controller.abort();
  if(session.reader)try{var cancel=session.reader.cancel();if(cancel&&cancel.catch)cancel.catch(function(){})}catch(e){}
@@ -918,7 +918,8 @@ function startNativeRadio(row,reason){
  var session={native:a,playing:false,stopped:false,lastPCM:Date.now()};
  radioSession=session;radioActive=true;radioGeneration++;radioStation=row.name;radioStream=row.url;radioAfterCamera();
  a.preload='none';a.volume=p.radioVolume/100;
- a.onplaying=function(){if(!currentRadio(session))return;clearTimeout(session.timer);session.playing=true;radioStatus('Gra (HTML5): '+radioStation)};
+ a.onplaying=function(){if(!currentRadio(session))return;clearTimeout(session.timer);session.playing=true;radioStatus('Gra (HTML5): '+radioStation+' • '+reason)};
+ a.onpause=function(){if(!currentRadio(session)||!session.playing)return;session.playing=false;radioFailure(session,Error('HTML5: radio zatrzymane przez odtwarzacz/system; '+reason))};
  a.onerror=function(){if(currentRadio(session))radioFailure(session,Error('HTML5: błąd audio '+(a.error?a.error.code:'?')+'; '+reason))};
  a.onended=function(){if(currentRadio(session))radioFailure(session,Error('Nadawca zakończył połączenie'))};
  radioStatus('Łączenie (HTML5): '+radioStation+' • '+reason);
@@ -927,12 +928,12 @@ function startNativeRadio(row,reason){
 }
 function startWebRadio(row){
  var AudioCtx=window.AudioContext||window.webkitAudioContext;
- var missing=[];if(!AudioCtx)missing.push('AudioContext');if(!window.WebAssembly)missing.push('WebAssembly');if(!window.fetch)missing.push('Fetch');if(!window.AbortController)missing.push('AbortController');
+ var missing=[];if(!AudioCtx)missing.push('AudioContext');if(!window.WebAssembly)missing.push('WebAssembly');if(!window.fetch)missing.push('Fetch');// AbortController is optional on older webOS; cancel the reader when stopping.
  if(missing.length){startNativeRadio(row,'brak '+missing.join(', '));return}
  if(radioActive&&radioStream===row.url&&radioSession&&radioSession.playing&&Date.now()-radioSession.lastPCM<10000){radioStatus('Gra (Web Audio): '+radioStation);return}
  if(radioActive)stopRadio(undefined,true);
  var ctx;try{ctx=new AudioCtx()}catch(e){radioAfterCamera();radioStatus('Web Audio niedostępne: '+e.message);return}
- var session={context:ctx,controller:new AbortController(),nodes:[],decoder:null,decoderReady:false,reader:null,stopped:false,next:0,lastPCM:Date.now(),playing:false,waitTimer:null,wake:null,timer:null};
+ var session={context:ctx,controller:window.AbortController?new window.AbortController():null,nodes:[],decoder:null,decoderReady:false,reader:null,stopped:false,next:0,lastPCM:Date.now(),playing:false,waitTimer:null,wake:null,timer:null};
  session.presetId=radioPreset&&presetById(radioPreset)&&presetById(radioPreset).url===row.url?radioPreset:'';
  session.gain=ctx.createGain();session.gain.gain.value=p.radioVolume/100;session.gain.connect(ctx.destination);
  radioSession=session;radioActive=true;radioGeneration++;radioStation=row.name;radioStream=row.url;cameraAudioUnlocked=true;p.cameraSound=true;save();radioAfterCamera();
@@ -950,7 +951,7 @@ function startWebRadio(row){
    session.decoderReady=true;
    if(!currentRadio(session)){try{decoder.free()}catch(e){}return}
    radioStatus('Łączenie (Web Audio): '+radioStation+' • strumień MP3');
-   return fetch(row.url,{mode:'cors',credentials:'omit',cache:'no-store',signal:session.controller.signal}).catch(function(){throw Error('Strumień niedostępny lub nadawca nie zezwala na CORS')})
+   return fetch(row.url,{mode:'cors',credentials:'omit',cache:'no-store',signal:session.controller?session.controller.signal:undefined}).catch(function(){throw Error('Strumień niedostępny lub nadawca nie zezwala na CORS')})
   })
  }).then(function(response){
   if(!currentRadio(session))return;
@@ -1151,6 +1152,7 @@ function openVolumeMenu(trigger){
 }
 function openRadioMenu(){
  var ctx=radioSession&&radioSession.context,detail=radioLastStatus;
+ detail+=' • API: AudioContext '+(window.AudioContext||window.webkitAudioContext?'OK':'brak')+', WASM '+(window.WebAssembly?'OK':'brak')+', Fetch '+(window.fetch?'OK':'brak')+', Abort '+(window.AbortController?'OK':'brak');
  if(ctx)detail+=' • Audio: '+(ctx.state||'nieznany');
  showMenu(radioActive?'Radio • '+radioStation:'Radio internetowe',[
   {label:'Status: '+detail,disabled:true},
