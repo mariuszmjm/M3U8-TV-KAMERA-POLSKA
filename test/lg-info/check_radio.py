@@ -1,5 +1,5 @@
 """Short non-recording probes of public MP3 streams for the LG Web Audio player."""
-import concurrent.futures, datetime, json, pathlib, re, urllib.request, urllib.parse
+import concurrent.futures, datetime, json, pathlib, re, urllib.request, urllib.parse, hashlib, ipaddress, socket
 HERE=pathlib.Path(__file__).resolve().parent
 ORIGIN="https://mariuszmjm.github.io"
 NDR="https://www.ndr.de/service/Die-Radio-Livestream-Links,livestreams101.html"
@@ -55,7 +55,7 @@ def cors(response, origin):
 class SafeRedirect(urllib.request.HTTPRedirectHandler):
     def __init__(self, check): self.check=check
     def redirect_request(self,req,fp,code,msg,headers,newurl):
-        if not https(newurl): raise ValueError("redirect not HTTPS")
+        if not public_url(newurl): raise ValueError("redirect not public HTTPS")
         if self.check and headers.get("Access-Control-Allow-Origin","").strip() not in ("*",req.get_header("Origin",ORIGIN)):
             raise ValueError("CORS missing on redirect")
         next_req=super().redirect_request(req,fp,code,msg,headers,newurl)
@@ -63,10 +63,51 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
             next_req.add_header("Origin","null")
         return next_req
 def get(url,check=True):
-    if not https(url): raise ValueError("not HTTPS")
+    if not public_url(url): raise ValueError("not public HTTPS")
     headers={"User-Agent":"LG-Radio-Check/1.0","Accept":"*/*"}
     if check: headers["Origin"]=ORIGIN
     return urllib.request.build_opener(SafeRedirect(check)).open(urllib.request.Request(url,headers=headers),timeout=7)
+
+TRUST_PAGE="https://www.trustfm.net/ebooks/CCRadio.php"
+TRUST_M3U="https://www.trustfm.net/ebooks/Downloads/cc-radio-TrustFm.m3u"
+TRUST_CACHE=HERE/"trustfm-candidates.json"
+def public_url(url):
+    try:
+        p=urllib.parse.urlsplit(url)
+        if not https(url) or p.port not in (None,443,8000,8001,8002,8080,8443):return False
+        if not p.hostname or p.hostname.lower().endswith((".local",".internal",".localhost")):return False
+        return all(ipaddress.ip_address(a[4][0]).is_global for a in socket.getaddrinfo(p.hostname,p.port or 443,type=socket.SOCK_STREAM))
+    except Exception:return False
+def parse_trust_m3u(body):
+    rows=[];name="";seen=set()
+    for line in body.splitlines():
+        line=line.strip()
+        if line.startswith("#EXTINF:"):
+            name=line.split(",",1)[-1].strip()[:100] if "," in line else ""
+        elif line and not line.startswith("#"):
+            if name and https(line) and line not in seen and not re.search(r'\.(m3u8|pls)(?:[?#]|$)',line,re.I):
+                seen.add(line)
+                rows.append(dict(id="trust-"+hashlib.sha256(line.encode()).hexdigest()[:16],name=name,genre="CC/PD • katalog TrustFM",url=line,source=TRUST_PAGE))
+            name=""
+    return rows[:120]
+def trust_candidates():
+    try:
+        with get(TRUST_M3U,False) as r:raw=r.read(524289)
+        if len(raw)>524288:raise ValueError("TrustFM playlist too large")
+        body=raw.decode("utf-8-sig","replace")
+        if not body.lstrip().startswith("#EXTM3U"):raise ValueError("not M3U")
+        rows=parse_trust_m3u(body)
+        if not rows:raise ValueError("no HTTPS entries")
+        TRUST_CACHE.write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        print("TrustFM HTTPS candidates:",len(rows))
+        return rows
+    except Exception as e:
+        print("TrustFM source unavailable:",str(e)[:160])
+        if TRUST_CACHE.exists():
+            try:return json.loads(TRUST_CACHE.read_text(encoding="utf-8"))[:120]
+            except Exception:pass
+        return []
+
 def frame_size(data,i):
     if i+4>len(data):return 0
     h=int.from_bytes(data[i:i+4],"big")
@@ -103,11 +144,15 @@ def probe(row):
 def main():
     html=(HERE/"index.html").read_text(encoding="utf-8")
     initial=json.loads(re.search(r'var freeRadioCatalog=(\[[\s\S]*?\]);',html).group(1))
-    candidates=initial+CANDIDATES
+    candidates=initial+CANDIDATES+trust_candidates()
+    seen=set();candidates=[r for r in candidates if not (r['url'] in seen or seen.add(r['url']))]
     assert len({r["id"] for r in candidates})==len(candidates)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
         results=list(pool.map(probe,candidates))
-    stations=[r for r,d in results if r]
+    stations=[];seen=set()
+    for r,d in results:
+        if r and r["url"] not in seen:stations.append(r);seen.add(r["url"])
+    if not stations:raise RuntimeError("No compatible streams; preserving previous published catalogue")
     report=[d for r,d in results]
     stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
     (HERE/"radio-verified.json").write_text(json.dumps(dict(version=1,checked=stamp,stations=stations,report=report),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
