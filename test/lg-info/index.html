@@ -18,7 +18,9 @@
 #name{font-weight:bold;flex:0 1 auto;min-width:0}
 #cameraSource{border-left:1px solid #718a9f;padding-left:10px;color:#b9c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0;font-size:.92em}
 #cameraRadio{border-left:1px solid #718a9f;padding-left:10px;color:#bce3ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%;flex:0 1 auto;font-size:.92em}
-#weather{transition:opacity .32s ease,bottom .35s ease;will-change:opacity;opacity:0}
+#cameraFade{position:absolute;inset:0;top:0;right:0;bottom:0;left:0;background:#000;opacity:0;pointer-events:none;z-index:1;transition:opacity .32s ease}
+#cameraFade.cover{opacity:1}
+#weather{z-index:2;transition:opacity .32s ease,bottom .35s ease;will-change:opacity;opacity:0}
 #weather.weatherNoMotion{transition:none}
 #clock{margin-left:auto;flex:none;color:#b9c9d6}
 #radioImportPanel{border:1px solid #476070;border-radius:8px;margin:8px 0;padding:10px}
@@ -52,7 +54,7 @@
 <div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><button id="radioImportToggle" type="button" aria-expanded="false">Import stacji JSON</button><button id="radioBackup" type="button">Kopia własnych stacji</button><a href="../radio-finder/" target="_blank" rel="noopener noreferrer">Radio Finder</a></div><div id="radioImportPanel" hidden><div class="small">Wybierz plik z Radio Finder lub wklej JSON. Import wyłącznie do Moich stacji; istniejące pozycje nie są nadpisywane. Maks. 200 stacji łącznie. Zapis dotyczy tej przeglądarki.</div><div class="bar"><input id="radioImportFile" type="file" accept=".json,application/json" aria-label="Plik JSON stacji radiowych"></div><textarea id="radioImportText" aria-label="Wklej JSON stacji" placeholder="Opcjonalnie wklej zawartość pliku JSON"></textarea><div class="bar"><label><input id="radioImportUnverified" type="checkbox"> Uwzględnij także stacje bez oznaczenia potwierdzonego MP3/CORS (np. własna kopia zapasowa)</label></div><div class="bar"><button id="radioImportPreview" type="button">Sprawdź listę</button><button id="radioImportApply" type="button" disabled>Dodaj nowe stacje</button><button id="radioImportClose" type="button">Anuluj / zamknij</button></div><div id="radioImportReport" role="status" aria-live="polite"></div><div class="small">Oznaczenie zgodności pochodzi z pliku i nie gwarantuje działania na telewizorze. Import nie łączy się ze stacjami i nie uruchamia radia.</div></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><button id="radioVolume" type="button">Głośność radia: 80%</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio w trybie Web Audio (test LG): bez osobnego odtwarzacza sprzętowego, bezpośredni strumień MP3 z obsługą CORS. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
 </header>
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
-<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
+<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><div id="cameraFade" aria-hidden="true"></div><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. 0: radio wł./wył., 1: grupy, 2: kamery, 3: menu radia, 4: automatyczna zmiana, 5: czas zmiany, 6/7: radio −/+, 8: głośność radia, 9: losowanie dostępnych kamer wł./wył. (nazwa kamery i źródło w menu OK). Skróty zależą od pilota.</div>
 <script async src="../lg-weather/weather.js?v=20261203"></script>
@@ -79,16 +81,58 @@ function cityFor(data,item,location){
 }
 function localDay(){var d=new Date();try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}}
 function dateLabel(s){return s.slice(8,10)+'.'+s.slice(5,7)}
+// County labels originate in the spatially matched registry. Coordinates guard
+// against the same county name in different voivodeships; never borrow on distance alone.
+function sameCounty(a,b){
+ if(!a||!b||a.country!=='PL'||b.country!=='PL'||!a.county||a.county!==b.county)return false;
+ if(![a.lat,a.lon,b.lat,b.lon].every(function(x){return typeof x==='number'&&isFinite(x)}))return false;
+ var dy=(a.lat-b.lat)*111.2,dx=(a.lon-b.lon)*111.2*Math.cos((a.lat+b.lat)*Math.PI/360);
+ return Math.sqrt(dx*dx+dy*dy)<=85
+}
 function messages(data,key,item,today){
  if(!key||!data.cities[key])return {places:[],events:[]};
- var c=data.cities[key], n=norm(item.name), places=[], events=[];
- var special=(c.objects||[]).filter(function(o){return o.match.some(function(m){return n.indexOf(norm(m))>=0})});
- (c.objects||[]).concat(c.facts||[]).forEach(function(f){if(f.text&&f.source!=='Opis kamery'&&!places.some(function(p){return p.text===f.text}))places.push({text:f.text,source:f.source})});
- if(places.length<4)(c.countyFacts||[]).slice(0,5).forEach(function(f){if(f.text&&!places.some(function(p){return p.text===f.text}))places.push({text:f.text,source:f.source})});
- var next=new Date(today+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+14);var limit=isNaN(next.getTime())?today:next.toISOString().slice(0,10);
- var eligible=(data.events||[]).filter(function(e){if(e.city!==key||e.municipal!==true)return false;if(e.kind==='culture_event')return e.start&&e.start<=limit&&(e.end||e.start)>=today;var day=new Date(today+'T12:00:00Z');day.setUTCDate(day.getUTCDate()-7);return e.published&&e.published>=day.toISOString().slice(0,10)&&e.published<=today});
- var cultural=eligible.filter(function(e){return e.kind==='culture_event'}), announcements=eligible.filter(function(e){return e.kind==='culture_news'});
- (cultural.length?cultural:announcements.length?announcements:eligible).forEach(function(e){var label=e.kind==='culture_event'?dateLabel(e.start)+(e.end&&e.end!==e.start?'–'+dateLabel(e.end):''):dateLabel(e.published);events.push({text:label+' – '+e.title,source:e.source})});
+ var c=data.cities[key],places=[],events=[],countyKeys=[];
+ function addPlace(f,text){if(text&&f.source!=='Opis kamery'&&!places.some(function(p){return p.text===text}))places.push({text:text,source:f.source})}
+ (c.objects||[]).concat(c.facts||[]).forEach(function(f){addPlace(f,f.text)});
+ if(c.country==='PL'&&c.county)countyKeys=Object.keys(data.cities).filter(function(k){return k!==key&&sameCounty(c,data.cities[k])&&norm(c.name)!==norm(data.cities[k].name)});
+ var countySet=Object.create(null);countyKeys.forEach(function(k){countySet[k]=true});
+ // Rebuild county facts from original local facts, not inherited countyFacts.
+ // Keep local information, supplement sparse locations with at most five regional facts.
+ if(places.length<4){
+  var count=0;
+  countyKeys.forEach(function(k){var q=data.cities[k];(q.facts||[]).concat(q.objects||[]).forEach(function(f){
+   if(count>=5||!f.text||f.source==='Opis kamery'||!/zabyt|zamek|pałac|muze|history|histori|kośció|katedr|park|turyst|uzdrow|szlak|rynek|UNESCO|architektur|twierdz|most|wież|klasztor|ratusz|atrakc/i.test(f.text))return;
+   var before=places.length;addPlace(f,c.county.charAt(0).toUpperCase()+c.county.slice(1)+' – '+q.name+': '+f.text);if(places.length>before)count++;
+  })})
+ }
+ var next=new Date(today+'T12:00:00Z'),prev=new Date(today+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+14);prev.setUTCDate(prev.getUTCDate()-7);
+ var limit=isNaN(next.getTime())?today:next.toISOString().slice(0,10),since=isNaN(prev.getTime())?today:prev.toISOString().slice(0,10);
+ var own=[],regional=[];
+ (data.events||[]).forEach(function(e){
+  if(e.municipal!==true||!e.title)return;
+  if(e.kind==='culture_event'){if(!e.start||e.start>limit||(e.end||e.start)<today)return}
+  else if(!e.published||e.published<since||e.published>today)return;
+  // Old nearby copies can cross county borders. Use original records only in Poland.
+  if(e.city===key&&(!e.nearby||c.country!=='PL'))own.push(e);
+  else if(countySet[e.city]&&!e.nearby&&!e.area_scope&&(e.kind==='culture_event'||e.kind==='culture_news')){
+   // If the source explicitly states a venue, it must belong to this donor locality.
+   var q=data.cities[e.city];
+   if(e.venue_city&&norm(e.venue_city)!==norm(q.name)&&!(q.aliases||[]).some(function(a){return norm(a)===norm(e.venue_city)}))return;
+   regional.push(e)
+  }
+ });
+ function type(a,k){return a.filter(function(e){return e.kind===k})}
+ var localDated=type(own,'culture_event'),countyDated=type(regional,'culture_event'),localNews=type(own,'culture_news'),countyNews=type(regional,'culture_news');
+ // Local dated culture first; then county dated culture (with any local announcements).
+ // Only if there are no dated events, fall back to cultural announcements and local news.
+ var chosen=localDated.length?localDated:countyDated.length?countyDated.concat(localNews):localNews.length?localNews:countyNews.length?countyNews:own;
+ var seen=Object.create(null);
+ chosen.forEach(function(e){
+  var id=(e.url||e.title)+'|'+(e.start||e.published);if(seen[id])return;seen[id]=true;
+  var label=e.kind==='culture_event'?dateLabel(e.start)+(e.end&&e.end!==e.start?'–'+dateLabel(e.end):''):dateLabel(e.published);
+  var prefix=e.city===key?'':c.county.charAt(0).toUpperCase()+c.county.slice(1)+' – '+data.cities[e.city].name+': ';
+  events.push({text:label+' – '+prefix+e.title,source:e.source,county:e.city!==key})
+ });
  return {places:places,events:events};
 }
 function randomIndex(n,previous){if(n<2)return 0;var r=Math.floor(Math.random()*(n-(previous>=0?1:0)));return previous>=0&&r>=previous?r+1:r}
@@ -281,9 +325,9 @@ function rotationLabels(){
  $('shuffleToggle').textContent='Losowo: '+(p.shuffle?'wł.':'wył.');$('shuffleToggle').setAttribute('aria-pressed',p.shuffle?'true':'false');
 }
 // Shuffle only the current filtered group; track stable camera keys, never stream URLs.
-var shuffleBag=[],shuffleSignature='';
+var shuffleBag=[],shuffleSignature='',shuffleRecent=[],shufflePrepared=null,shuffleWarmTimer=null,shuffleWarmController=null,shuffleSwitchTimer=null;
 var shuffleUnavailable=Object.create(null),shuffleProbe=null,shuffleProbeTimer=null,rotationDue=0;
-var SHUFFLE_COOLDOWN=30*60*1000,SHUFFLE_START_LIMIT=10000;
+var SHUFFLE_COOLDOWN=30*60*1000,SHUFFLE_START_LIMIT=10000,SHUFFLE_GAP=20,SHUFFLE_FADE=320;
 function clearShuffleProbe(){clearTimeout(shuffleProbeTimer);shuffleProbeTimer=null;shuffleProbe=null}
 function shuffleEnabled(){return !!(p.shuffle&&p.rotation)}
 function shuffleEligible(item,now){
@@ -291,12 +335,67 @@ function shuffleEligible(item,now){
  if(until&&until<=now){delete shuffleUnavailable[item.key];until=0}
  return !until
 }
-function cancelRotation(){clearTimeout(rotationTimer);rotationTimer=null;rotationDue=0}
+function fadeCamera(on){var el=$('cameraFade');if(el)el.classList.toggle('cover',!!on)}
+function cancelWarm(){
+ clearTimeout(shuffleWarmTimer);shuffleWarmTimer=null;
+ if(shuffleWarmController){try{shuffleWarmController.abort()}catch(e){}shuffleWarmController=null}
+ shufflePrepared=null
+}
+function cancelRotation(keepFade){
+ clearTimeout(rotationTimer);rotationTimer=null;rotationDue=0;
+ clearTimeout(shuffleSwitchTimer);shuffleSwitchTimer=null;cancelWarm();
+ if(!keepFade)fadeCamera(false)
+}
+function rememberShuffle(key){
+ if(!key||shuffleRecent[shuffleRecent.length-1]===key)return;
+ shuffleRecent.push(key);if(shuffleRecent.length>SHUFFLE_GAP)shuffleRecent.shift()
+}
+function shufflePool(keys,current){
+ var all=keys.filter(function(k){return k!==current});
+ if(!all.length)return [];
+ var fresh=all.filter(function(k){return shuffleRecent.indexOf(k)<0});
+ if(fresh.length)return fresh;
+ // Small groups cannot guarantee a 20-camera separation. Prefer the least recently seen.
+ var oldest=Infinity;
+ all.forEach(function(k){oldest=Math.min(oldest,shuffleRecent.lastIndexOf(k))});
+ return all.filter(function(k){return shuffleRecent.lastIndexOf(k)===oldest})
+}
+function chooseShuffle(){
+ var now=Date.now(),current=selected&&selected.key;
+ var candidates=visible.filter(function(x){return shuffleEligible(x,now)});
+ var pool=shufflePool(candidates.map(function(x){return x.key}),active?current:null);
+ if(!pool.length)return null;
+ var key=nextShuffled(candidates.map(function(x){return x.key}),active?current:null,group.value+'\u001f'+search.value.trim(),pool);
+ return candidates.find(function(x){return x.key===key})||null
+}
+function preparedValid(item){
+ if(!item||!shuffleEnabled())return false;
+ var cur=selected&&selected.key,keys=visible.filter(function(x){return shuffleEligible(x,Date.now())});
+ return keys.some(function(x){return x.key===item.key&&x.url===item.url})&&shufflePool(keys.map(function(x){return x.key}),active?cur:null).indexOf(item.key)>=0
+}
+function prepareShuffle(){
+ shuffleWarmTimer=null;if(picker||!shuffleEnabled()||!active||!rotationDue)return;
+ var item=chooseShuffle();if(!item)return;
+ shufflePrepared=item;
+ // Warm only a public HTTPS HLS manifest. Never start a second video/decoder
+ // on LG: its hardware video plane and radio must stay untouched.
+ if(typeof AbortController==='undefined'||!/^https:\/\/[^/@]+(?:\/|$)/i.test(item.url)||!/\.m3u8(?:[?#]|$)/i.test(item.url))return;
+ var u;try{u=new URL(item.url);if(u.username||u.password||u.hostname.indexOf('.')<0||/^[\d.]+$/.test(u.hostname)||/\.(local|internal|localhost|lan|home)$/i.test(u.hostname))return}catch(e){return}
+ var ctrl=new AbortController();shuffleWarmController=ctrl;
+ var timeout=setTimeout(function(){ctrl.abort()},2400);
+ try{
+  fetch(item.url,{method:'GET',mode:'cors',credentials:'omit',cache:'default',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal}).then(function(r){
+   if(!r.ok||!r.body||!r.body.getReader){ctrl.abort();return}
+   var reader=r.body.getReader();return reader.read().then(function(){return reader.cancel()}).catch(function(){})
+  }).catch(function(){}).then(function(){clearTimeout(timeout);if(shuffleWarmController===ctrl)shuffleWarmController=null})
+ }catch(e){clearTimeout(timeout);if(shuffleWarmController===ctrl)shuffleWarmController=null}
+}
 function scheduleRotation(delay){
  cancelRotation();
  if(picker||!p.rotation||visible.length<2)return;
  rotationDue=Date.now()+delay;
- rotationTimer=setTimeout(function(){rotationTimer=null;rotationDue=0;autoStep()},delay)
+ rotationTimer=setTimeout(function(){rotationTimer=null;rotationDue=0;autoStep()},delay);
+ if(shuffleEnabled()&&active&&delay>=5000)shuffleWarmTimer=setTimeout(prepareShuffle,Math.max(0,delay-3500))
 }
 function scheduleShuffle(delay){if(shuffleEnabled())scheduleRotation(delay)}
 function shuffleFailure(reason){
@@ -329,47 +428,54 @@ function observeShuffleProgress(time){
  if(trial.firstTime===null||time<trial.firstTime){trial.firstTime=time;return}
  if(time-trial.firstTime<0.25)return;
  trial.confirmed=true;clearTimeout(shuffleProbeTimer);shuffleProbeTimer=null;
- delete shuffleUnavailable[selected.key];armRotation()
+ delete shuffleUnavailable[selected.key];rememberShuffle(selected.key);fadeCamera(false);armRotation()
 }
 function resetShuffle(){shuffleBag=[];shuffleSignature=''}
-function nextShuffled(keys,current,scope){
+function nextShuffled(keys,current,scope,pool){
  var signature=JSON.stringify([scope,keys.slice().sort()]);
  if(shuffleSignature!==signature){shuffleBag=[];shuffleSignature=signature}
- if(keys.length<2)return keys[0]||null;
- // Remove any camera the viewer just selected manually.
+ pool=pool||keys.filter(function(k){return k!==current});
+ if(!pool.length)return null;
  shuffleBag=shuffleBag.filter(function(key){return key!==current&&keys.indexOf(key)>=0});
- if(!shuffleBag.length){
-  shuffleBag=keys.filter(function(key){return key!==current});
-  for(var i=shuffleBag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=shuffleBag[i];shuffleBag[i]=shuffleBag[j];shuffleBag[j]=tmp}
+ function take(){
+  for(var i=shuffleBag.length-1;i>=0;i--)if(pool.indexOf(shuffleBag[i])>=0)return shuffleBag.splice(i,1)[0];
+  return null
  }
- return shuffleBag.pop()||null
+ var k=take();if(k)return k;
+ shuffleBag=keys.filter(function(key){return key!==current});
+ for(var i=shuffleBag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=shuffleBag[i];shuffleBag[i]=shuffleBag[j];shuffleBag[j]=tmp}
+ return take()
 }
 function autoStep(){
- if(picker||!p.rotation)return;
+ if(picker||!p.rotation||shuffleSwitchTimer)return;
  if(!p.shuffle){step(1);return}
  if(shuffleProbe&&!shuffleProbe.confirmed)return;
- var now=Date.now(),current=selected&&selected.key;
- var candidates=visible.filter(function(x){return shuffleEligible(x,now)});
- // Keep the eligible set stable across camera changes so the shuffle bag is not reset each time.
- if(!candidates.some(function(x){return x.key!==current||!active})){scheduleShuffle(30000);return}
- var key=nextShuffled(candidates.map(function(x){return x.key}),active?current:null,group.value+'\u001f'+search.value.trim());
- var item=candidates.find(function(x){return x.key===key});
- if(item){
+ var item=preparedValid(shufflePrepared)?shufflePrepared:chooseShuffle();
+ cancelWarm();
+ if(!item){scheduleShuffle(30000);return}
+ var token=attempt;
+ function launch(){
+  shuffleSwitchTimer=null;
+  if(token!==attempt||picker||!shuffleEnabled()){fadeCamera(false);return}
+  if(!preparedValid(item)){fadeCamera(false);scheduleShuffle(300);return}
   try{start(item,false,undefined,true,false)}
-  catch(e){if(!shuffleFailure('błąd uruchomienia'))scheduleShuffle(1000)}
- }else scheduleShuffle(30000)
+  catch(e){fadeCamera(false);if(!shuffleFailure('błąd uruchomienia'))scheduleShuffle(1000)}
+ }
+ if(active){fadeCamera(true);shuffleSwitchTimer=setTimeout(launch,SHUFFLE_FADE)}
+ else launch()
 }
 function armRotation(){
+ if(shuffleEnabled()&&shuffleProbe&&!shuffleProbe.confirmed&&!picker){cancelRotation(true);return}
  cancelRotation();
  if(!shuffleEnabled())clearShuffleProbe();
  if(picker||!p.rotation||visible.length<2)return;
- if(shuffleEnabled()&&shuffleProbe&&!shuffleProbe.confirmed)return;
+ if(shuffleEnabled()&&active&&selected&&v.readyState>=2&&!v.paused)rememberShuffle(selected.key);
  scheduleRotation(p.rotation*1000)
 }
 // A second independent heartbeat prevents a lost timeout from stopping rotation.
 // Read the video clock directly as some webOS engines deliver timeupdate irregularly.
 function rotationHeartbeat(){
- if(!p.rotation||picker||visible.length<2)return;
+ if(!p.rotation||picker||visible.length<2||shuffleSwitchTimer)return;
  if(shuffleEnabled()&&shuffleProbe&&!shuffleProbe.confirmed){
   if(active&&!v.paused&&v.readyState>=2&&isFinite(v.currentTime))observeShuffleProgress(v.currentTime);
   if(shuffleProbe&&!shuffleProbe.confirmed&&Date.now()>=shuffleProbe.deadline)shuffleFailure('brak postępu obrazu');
@@ -397,7 +503,7 @@ function retry(reason){
  },[1000,5000,15000][retryCount-1])
 }
 function start(item,again,preferred,randomCandidate,alternate){
- if(!item)return;clearShuffleProbe();if(!again||randomCandidate)cancelRotation();active=false;clearTimeout(retryTimer);retryTimer=null;if(!again)retryCount=0;
+ if(!item)return;clearShuffleProbe();if(!again||randomCandidate)cancelRotation(!!randomCandidate);if(randomCandidate&&shuffleEnabled())fadeCamera(true);else fadeCamera(false);active=false;clearTimeout(retryTimer);retryTimer=null;if(!again)retryCount=0;
  selected=item;p.last=item.key;save();attempt++;var token=attempt;
  if(hls){hls.destroy();hls=null}v.muted=true;v.defaultMuted=true;v.pause();v.removeAttribute('src');v.load();
  radioAfterCamera();
