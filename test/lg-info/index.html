@@ -49,7 +49,7 @@
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
 <div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
-<div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. 0: radio wł./wył., 1: grupy, 2: kamery, 3: menu radia, 4: automatyczna zmiana, 5: czas zmiany, 6/7: radio −/+, 8: głośność radia, 9: losowanie kamer wł./wył. (nazwa kamery i źródło w menu OK). Skróty zależą od pilota.</div>
+<div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. 0: radio wł./wył., 1: grupy, 2: kamery, 3: menu radia, 4: automatyczna zmiana, 5: czas zmiany, 6/7: radio −/+, 8: głośność radia, 9: losowanie dostępnych kamer wł./wył. (nazwa kamery i źródło w menu OK). Skróty zależą od pilota.</div>
 <script async src="../lg-weather/weather.js?v=20261203"></script>
 <script>
 (function(root){
@@ -277,6 +277,51 @@ function rotationLabels(){
 }
 // Shuffle only the current filtered group; track stable camera keys, never stream URLs.
 var shuffleBag=[],shuffleSignature='';
+var shuffleUnavailable=Object.create(null),shuffleProbe=null,shuffleProbeTimer=null;
+var SHUFFLE_COOLDOWN=30*60*1000,SHUFFLE_START_LIMIT=10000;
+function clearShuffleProbe(){clearTimeout(shuffleProbeTimer);shuffleProbeTimer=null;shuffleProbe=null}
+function shuffleEnabled(){return !!(p.shuffle&&p.rotation)}
+function shuffleEligible(item,now){
+ var until=shuffleUnavailable[item.key];
+ if(until&&until<=now){delete shuffleUnavailable[item.key];until=0}
+ return !until
+}
+function scheduleShuffle(delay){
+ clearTimeout(rotationTimer);rotationTimer=null;
+ if(!picker&&shuffleEnabled()&&visible.length>1)rotationTimer=setTimeout(autoStep,delay)
+}
+function shuffleFailure(reason){
+ var trial=shuffleProbe;
+ if(!shuffleEnabled()||!trial||trial.token!==attempt||!selected)return false;
+ clearTimeout(shuffleProbeTimer);shuffleProbeTimer=null;
+ if(!trial.confirmed&&!trial.alternate&&supportsJs(selected)){
+  start(byKey[selected.key]||selected,true,engineMode==='native'?'js':'native',true,true);
+  return true
+ }
+ var failed=selected;
+ shuffleUnavailable[failed.key]=Date.now()+SHUFFLE_COOLDOWN;
+ clearShuffleProbe();active=false;clearTimeout(retryTimer);retryTimer=null;retryEpoch++;
+ if(hls){hls.destroy();hls=null}
+ v.pause();v.removeAttribute('src');v.load();
+ status('Losowo: pomijam '+failed.name+' – '+reason);
+ if(stage.classList.contains('full'))hint('Brak obrazu: '+failed.name+' • pomijam');
+ scheduleShuffle(300);
+ return true
+}
+function beginShuffleProbe(token,alternate){
+ shuffleProbe={token:token,alternate:!!alternate,confirmed:false,firstTime:null};
+ shuffleProbeTimer=setTimeout(function(){
+  if(shuffleProbe&&shuffleProbe.token===token&&token===attempt&&!shuffleProbe.confirmed)shuffleFailure('brak postępu obrazu')
+ },SHUFFLE_START_LIMIT)
+}
+function observeShuffleProgress(time){
+ var trial=shuffleProbe;
+ if(!trial||trial.token!==attempt||trial.confirmed||!shuffleEnabled())return;
+ if(trial.firstTime===null||time<trial.firstTime){trial.firstTime=time;return}
+ if(time-trial.firstTime<0.25)return;
+ trial.confirmed=true;clearTimeout(shuffleProbeTimer);shuffleProbeTimer=null;
+ delete shuffleUnavailable[selected.key];armRotation()
+}
 function resetShuffle(){shuffleBag=[];shuffleSignature=''}
 function nextShuffled(keys,current,scope){
  var signature=JSON.stringify([scope,keys.slice().sort()]);
@@ -291,18 +336,30 @@ function nextShuffled(keys,current,scope){
  return shuffleBag.pop()||null
 }
 function autoStep(){
+ if(picker||!p.rotation)return;
  if(!p.shuffle){step(1);return}
- var key=nextShuffled(visible.map(function(x){return x.key}),selected&&selected.key,group.value+'\u001f'+search.value.trim());
- var item=visible.find(function(x){return x.key===key});
- if(item)start(item,false)
+ if(shuffleProbe&&!shuffleProbe.confirmed)return;
+ var now=Date.now(),current=selected&&selected.key;
+ var candidates=visible.filter(function(x){return shuffleEligible(x,now)&&(x.key!==current||!active)});
+ // Do not restart the only healthy camera; wait for another candidate's cooldown.
+ if(!candidates.length){scheduleShuffle(30000);return}
+ var key=nextShuffled(candidates.map(function(x){return x.key}),current,group.value+'\u001f'+search.value.trim());
+ var item=candidates.find(function(x){return x.key===key});
+ if(item)start(item,false,undefined,true,false);
+ else scheduleShuffle(30000)
 }
 function armRotation(){
- clearTimeout(rotationTimer);if(!picker&&p.rotation&&visible.length>1)rotationTimer=setTimeout(function(){autoStep();armRotation()},p.rotation*1000)
+ clearTimeout(rotationTimer);rotationTimer=null;
+ if(!shuffleEnabled())clearShuffleProbe();
+ if(picker||!p.rotation||visible.length<2)return;
+ if(shuffleEnabled()&&shuffleProbe&&!shuffleProbe.confirmed)return;
+ rotationTimer=setTimeout(autoStep,p.rotation*1000)
 }
 function supportsJs(item){return !!(item&&/\.m3u8(?:[?#]|$)/i.test(item.url)&&window.Hls&&Hls.isSupported())}
 function supraslStream(item){return !!(item&&/^https:\/\/panolive\.pl:8083\/cam\/suprasl[12]_hd\/playlist\.m3u8(?:[?#]|$)/i.test(item.url))}
 function retry(reason){
  if(!active||!selected||retryTimer)return;
+ if(shuffleFailure(reason))return;
  if(retryCount>=3){active=false;status('Błąd: '+reason+' – wybierz Odtwórz lub inną kamerę.');return}
  var t=attempt, epoch=++retryEpoch, oldMode=engineMode;retryCount++;progressSince=0;
  status('Ponawiam połączenie '+retryCount+'/3: '+reason);
@@ -315,31 +372,34 @@ function retry(reason){
   })
  },[1000,5000,15000][retryCount-1])
 }
-function start(item,again,preferred){
- if(!item)return;active=false;clearTimeout(retryTimer);retryTimer=null;if(!again)retryCount=0;
+function start(item,again,preferred,randomCandidate,alternate){
+ if(!item)return;clearShuffleProbe();clearTimeout(rotationTimer);rotationTimer=null;active=false;clearTimeout(retryTimer);retryTimer=null;if(!again)retryCount=0;
  selected=item;p.last=item.key;save();attempt++;var token=attempt;
  if(hls){hls.destroy();hls=null}v.muted=true;v.defaultMuted=true;v.pause();v.removeAttribute('src');v.load();
  radioAfterCamera();
  engineMode=(preferred==='js'||(!preferred&&supraslStream(item)))&&supportsJs(item)?'js':'native';
  lastProgress=Date.now();lastTime=-1;progressSince=0;active=true;
+ if(randomCandidate&&shuffleEnabled())beginShuffleProbe(token,alternate);
  cameraIdentity(item);image();ticker.select();updateFav();cam.value=item.key;if(cam.selectedIndex<0&&visible.length)cam.selectedIndex=0;pickerLabels();
  status('Łączenie: '+item.name+' – '+(engineMode==='native'?'HLS natywny':'HLS.js')+' (auto)');
- function play(){var result=v.play();if(result&&result.catch)result.catch(function(e){if(token===attempt&&e.name!=='AbortError'){if(e.name==='NotAllowedError'){status('Naciśnij Odtwórz, aby rozpocząć.');active=false}else retry(e.name||'brak obrazu')}})}
+ function play(){var result=v.play();if(result&&result.catch)result.catch(function(e){if(token===attempt&&e.name!=='AbortError'){if(e.name==='NotAllowedError'){status('Naciśnij Odtwórz, aby rozpocząć.');clearShuffleProbe();active=false;clearTimeout(rotationTimer);rotationTimer=null}else retry(e.name||'brak obrazu')}})}
  if(engineMode==='js'){
   var engine=new Hls();hls=engine;engine.on(Hls.Events.MEDIA_ATTACHED,function(){if(token===attempt)engine.loadSource(item.url)});engine.on(Hls.Events.MANIFEST_PARSED,function(){if(token===attempt)play()});engine.on(Hls.Events.ERROR,function(e,d){if(token===attempt&&d.fatal)retry(d.details||d.type)});engine.attachMedia(v)
  }else{v.src=item.url;play()}
- if(!again)armRotation()
+ if(!again||randomCandidate)armRotation()
 }
 v.onplaying=function(){if(!active||!selected)return;radioAfterCamera();status('Odtwarzanie: '+selected.name+' – '+(engineMode==='native'?'natywne':'HLS.js')+' (auto)')};
 v.ontimeupdate=function(){if(active&&!v.paused&&v.readyState>=2&&v.currentTime!==lastTime){
  var now=Date.now();if(!progressSince||now-lastProgress>5000)progressSince=now;
+ if(lastTime>=0&&v.currentTime>lastTime)delete shuffleUnavailable[selected.key];
+ observeShuffleProgress(v.currentTime);
  lastTime=v.currentTime;lastProgress=now;
  if(retryTimer&&now-progressSince>=2000){clearTimeout(retryTimer);retryTimer=null;retryEpoch++;status('Odtwarzanie: '+selected.name+' – połączenie odzyskane')}
  if(now-progressSince>=15000&&!retryTimer)retryCount=0
 }};
 v.onerror=function(){if(active&&v.error)retry('błąd odtwarzania '+v.error.code)};
 v.onended=function(){if(active)retry('koniec transmisji')};
-setInterval(function(){if(active&&selected&&Date.now()-lastProgress>(progressSince?45000:(supraslStream(selected)?15000:25000)))retry('brak postępu obrazu')},5000);
+setInterval(function(){if(active&&selected&&Date.now()-lastProgress>(shuffleEnabled()&&shuffleProbe&&shuffleProbe.confirmed?10000:progressSince?45000:(supraslStream(selected)?15000:25000)))retry('brak postępu obrazu')},5000);
 function step(delta){if(!visible.length)return;var i=visible.findIndex(function(x){return selected&&x.key===selected.key});i=i<0?(delta>0?0:visible.length-1):(i+delta+visible.length)%visible.length;start(visible[i],false)}
 function choose(){var x=byKey[cam.value];if(x)start(x,false)}
 cam.onchange=choose;$('play').onclick=choose;$('prev').onclick=function(){step(-1)};$('next').onclick=function(){step(1)};
@@ -768,7 +828,7 @@ function openRadioMenu(){
   {label:radioActive?'Wyłącz radio':'Włącz ostatnie radio',action:function(){toggleRadio()}}
  ],stage)
 }
-function toggleShuffleFromRemote(){$('shuffleToggle').click();hint(p.shuffle?'Losowo w wybranej grupie • '+p.rotationInterval+' s':'Kolejność zgodna z listą')}
+function toggleShuffleFromRemote(){$('shuffleToggle').click();hint(p.shuffle?'Losowo: sprawdzam dostępność • '+p.rotationInterval+' s':'Kolejność zgodna z listą')}
 function openQuickMenu(){
  showMenu('Szybkie menu',[
   {label:'[1] Grupa kamer: '+(group.options[group.selectedIndex]||{}).textContent,action:function(){openPicker(group,stage,true)}},
