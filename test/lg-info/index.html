@@ -80,7 +80,7 @@
 <div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><button id="radioImportToggle" type="button" aria-expanded="false">Import stacji JSON</button><button id="radioBackup" type="button">Kopia własnych stacji</button><a href="../radio-finder/" target="_blank" rel="noopener noreferrer">Radio Finder</a></div><div id="radioImportPanel" hidden><div class="small">Wybierz plik z Radio Finder lub wklej JSON. Import wyłącznie do Moich stacji; istniejące pozycje nie są nadpisywane. Maks. 200 stacji łącznie. Zapis dotyczy tej przeglądarki.</div><div class="bar"><input id="radioImportFile" type="file" accept=".json,application/json" aria-label="Plik JSON stacji radiowych"></div><textarea id="radioImportText" aria-label="Wklej JSON stacji" placeholder="Opcjonalnie wklej zawartość pliku JSON"></textarea><div class="bar"><label><input id="radioImportUnverified" type="checkbox"> Uwzględnij także stacje bez oznaczenia potwierdzonego MP3/CORS (np. własna kopia zapasowa)</label></div><div class="bar"><button id="radioImportPreview" type="button">Sprawdź listę</button><button id="radioImportApply" type="button" disabled>Dodaj nowe stacje</button><button id="radioImportClose" type="button">Anuluj / zamknij</button></div><div id="radioImportReport" role="status" aria-live="polite"></div><div class="small">Oznaczenie zgodności pochodzi z pliku i nie gwarantuje działania na telewizorze. Import nie łączy się ze stacjami i nie uruchamia radia.</div></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><button id="audioMode" type="button">Dźwięk: kamera ▾ (8)</button><button id="radioVolume" type="button">Wzmocnienie radia: 80%</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio V4: decodeAudioData / Web Audio, MP3 z CORS, bez WebAssembly i bez drugiego odtwarzacza HTML5. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
 </header>
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
-<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><div id="cameraFade" aria-hidden="true"></div><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
+<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><div id="cameraFade" aria-hidden="true"></div><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel" id="placeLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel" id="eventLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="remoteHelp" hidden role="dialog" aria-modal="true" aria-labelledby="remoteHelpTitle"><div id="remoteHelpPanel" tabindex="-1"><div class="helpHeader"><div><div class="helpBrand">SMART TV INFO • LG-INFO</div><h2 id="remoteHelpTitle">Instrukcja pilota</h2><div class="helpSubtitle">Skróty na pełnym ekranie • w menu strzałki wybierają pozycję, OK zatwierdza. Strzałki zależą od modelu i trybu pracy LG. Rozmiar, krycie i położenie pogody dostępne również w menu OK.</div></div><button id="remoteHelpClose" type="button">Zamknij (0)</button></div><div class="helpColumns"><section class="helpSection"><h3>Kamery i odtwarzanie</h3><div class="helpLine"><span class="helpKey">1</span><span>Wybór grupy kamer</span></div><div class="helpLine"><span class="helpKey">2</span><span>Wybór kamery</span></div><div class="helpLine"><span class="helpKey">4</span><span>Automatyczna zmiana wł./wył.</span></div><div class="helpLine"><span class="helpKey">5</span><span>Czas zmiany: 10 s – 5 min</span></div><div class="helpLine"><span class="helpKey">9</span><span>Losowanie dostępnych kamer</span></div><div class="helpLine"><span class="helpKey">P+ / P−</span><span>Następna / poprzednia kamera</span></div><div class="helpLine"><span class="helpKey">↑ / ↓</span><span>Poprzednia / następna kamera</span></div><div class="helpLine"><span class="helpKey red">Czerwony</span><span>Poprzednia kamera</span></div><div class="helpLine"><span class="helpKey green">Zielony</span><span>Następna kamera</span></div></section><section class="helpSection"><h3>Dźwięk i radio</h3><div class="helpLine"><span class="helpKey">3</span><span>Menu stacji radiowych</span></div><div class="helpLine"><span class="helpKey">6</span><span>Poprzednia stacja radia</span></div><div class="helpLine"><span class="helpKey">7</span><span>Następna stacja radia</span></div><div class="helpLine"><span class="helpKey">8</span><span>Źródło dźwięku: radio, kamera, cisza</span></div><div class="helpLine"><span class="helpKey">VOL +/−</span><span>Głośność telewizora</span></div></section><section class="helpSection"><h3>Informacje i obsługa</h3><div class="helpLine"><span class="helpKey yellow">Żółty</span><span>Pogoda wł./wył.</span></div><div class="helpLine"><span class="helpKey blue">Niebieski</span><span>Turystyka i wydarzenia wł./wył.</span></div><div class="helpLine"><span class="helpKey">← / →</span><span>Powiększ / pomniejsz pogodę</span></div><div class="helpLine"><span class="helpKey">OK</span><span>Szybkie menu / zatwierdzenie</span></div><div class="helpLine"><span class="helpKey">BACK</span><span>Zamknij menu / wyjdź z pełnego ekranu</span></div><div class="helpLine"><span class="helpKey">0</span><span>Instrukcja obsługi</span></div></section></div><div class="helpModes"><div class="helpMode"><b>Radio</b>Radio gra niezależnie od obrazu. Kamera wyciszona.</div><div class="helpMode"><b>Kamera</b>Dźwięk transmisji, jeśli nadawca go udostępnia.</div><div class="helpMode"><b>Cisza</b>Radio i kamera bez dźwięku.</div></div><div class="helpFooter"><span>0 / OK / BACK – zamknij • ↑ ↓ – przewijanie instrukcji</span><span>Automatyczna zmiana wstrzymana na czas pomocy.</span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. 0: instrukcja, 1: grupy, 2: kamery, 3: menu radia, 4: automatyczna zmiana, 5: czas zmiany, 6/7: radio −/+, 8: źródło dźwięku, 9: losowanie dostępnych kamer wł./wył. (nazwa kamery i źródło w menu OK). Skróty zależą od pilota.</div>
@@ -162,28 +162,90 @@ function messages(data,key,item,today){
  });
  return {places:places,events:events};
 }
+// Supplement an empty row only. Never replace available local or county messages.
+function tickerDistance(a,b){
+ if(!a||!b||a.country!==b.country||![a.lat,a.lon,b.lat,b.lon].every(function(x){return typeof x==='number'&&isFinite(x)}))return Infinity;
+ var r=Math.PI/180,dy=(b.lat-a.lat)*r,dx=(b.lon-a.lon)*r;
+ var h=Math.sin(dy/2)*Math.sin(dy/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dx/2)*Math.sin(dx/2);
+ return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)))
+}
+function tickerFactId(t){return norm(String(t||'').replace(/^.*?\s[–—]\s[^:]+:\s*/,'').replace(/^.{1,100}:\s*/,''))}
+function tickerFactLabel(t){
+ if(/przyrod|jezior|rzek|gór|klif|wysp|las|park narod|rezerwat|faun|flor/i.test(t))return 'PRZYRODA';
+ if(/histori|średniowie|wiek[ui]?\b|\b[12][0-9]{3}\b|założon|powstał|zbudow|król|cesarz/i.test(t))return 'HISTORIA';
+ return 'CIEKAWOSTKI'
+}
+function supplementalMessages(data,key,item,today,loc){
+ var base=messages(data,key,item,today);
+ if(base.places.length&&base.events.length)return base;
+ var c=data.cities[key]||loc;if(!c||!c.country)return base;
+ var near=Object.keys(data.cities).filter(function(k){return k!==key}).map(function(k){return {key:k,city:data.cities[k],km:tickerDistance(c,data.cities[k])}}).filter(function(x){return x.km<=35&&norm(x.city.name)!==norm(c.name)}).sort(function(a,b){return a.km-b.km});
+ var local=[],around=[],seen=Object.create(null);
+ function fact(f,where){
+  if(!f||!f.text||!f.source||f.source==='Opis kamery')return;
+  var id=tickerFactId(f.text);if(!id||seen[id])return;seen[id]=true;
+  var row={text:where?where.city.name+' (ok. '+Math.max(1,Math.round(where.km))+' km): '+f.text:f.text,source:f.source,label:where?'OKOLICA':tickerFactLabel(f.text),factId:id};
+  (where?around:local).push(row)
+ }
+ (c.objects||[]).concat(c.facts||[]).forEach(function(f){fact(f,null)});
+ // Nearest radius first, up to 35 km, never cross national borders.
+ near.forEach(function(n){(n.city.facts||[]).concat(n.city.objects||[]).forEach(function(f){if(around.length<40)fact(f,n)})});
+ var primaryIds=Object.create(null);
+ base.places.forEach(function(f){primaryIds[tickerFactId(f.text)]=true});
+ if(!base.places.length)base.places=local.concat(around).slice(0,30);
+ if(!base.events.length){
+  var nearBy=Object.create(null);near.forEach(function(n){nearBy[n.key]=n});
+  var date=new Date(today+'T12:00:00Z');date.setUTCDate(date.getUTCDate()+14);
+  var end=isNaN(date.getTime())?today:date.toISOString().slice(0,10),eventSeen=Object.create(null),extra=[];
+  (data.events||[]).forEach(function(e){
+   var n=nearBy[e.city];if(!n||e.municipal!==true||e.kind!=='culture_event'||e.nearby||e.area_scope||!e.title||!e.start||e.start>end||(e.end||e.start)<today)return;
+   if(e.venue_city&&norm(e.venue_city)!==norm(n.city.name)&&!(n.city.aliases||[]).some(function(a){return norm(a)===norm(e.venue_city)}))return;
+   var id=(e.url||e.title)+'|'+e.start;if(eventSeen[id])return;eventSeen[id]=true;
+   extra.push({text:dateLabel(e.start)+(e.end&&e.end!==e.start?'–'+dateLabel(e.end):'')+' – '+n.city.name+' (ok. '+Math.max(1,Math.round(n.km))+' km): '+e.title,source:e.source,label:'WYDARZENIA W OKOLICY',km:n.km,start:e.start})
+  });
+  extra.sort(function(a,b){return a.km-b.km||a.start.localeCompare(b.start)});
+  base.events=extra.length?extra.slice(0,20):local.concat(around).slice(0,40);
+ }
+ // Verified registry facts are a last resort, not invented tourism descriptions.
+ var geo=[];
+ if(c.name&&c.county)geo.push({text:c.name+' – '+c.county+'.',source:'Baza lokalizacji kamer',label:'LOKALIZACJA',factId:'geo-county'});
+ if(c.name&&typeof c.lat==='number'&&typeof c.lon==='number'&&isFinite(c.lat)&&isFinite(c.lon)){
+  geo.push({text:'Położenie: '+c.name+' – '+Math.abs(c.lat).toFixed(3)+'° '+(c.lat>=0?'N':'S')+', '+Math.abs(c.lon).toFixed(3)+'° '+(c.lon>=0?'E':'W')+'.',source:'Baza lokalizacji kamer',label:'GEOGRAFIA',factId:'geo-coordinates'})
+ }
+ if(!base.places.length)base.places=geo.slice();
+ if(!base.events.length||base.events.every(function(f){return !!f.factId}))base.events=base.events.concat(geo);
+ return base
+}
 function randomIndex(n,previous){if(n<2)return 0;var r=Math.floor(Math.random()*(n-(previous>=0?1:0)));return previous>=0&&r>=previous?r+1:r}
 function pickMessage(rows,last){var prev=rows.findIndex(function(r){return r.text===last});return randomIndex(rows.length,prev)}
 function CameraTicker(o){
  var self=this,data=o.seed||null,items={places:[],events:[]},pi=0,ei=0,timer=null,key='',lastLoad=0,busy=false,hasCamera=false,history=Object.create(null);
- function pick(){var h=history[key]||{};pi=pickMessage(items.places,h.place);ei=pickMessage(items.events,h.event);history[key]={place:items.places[pi]&&items.places[pi].text,event:items.events[ei]&&items.events[ei].text}}
+ function pick(){
+  var h=history[key]||{};pi=pickMessage(items.places,h.place);
+  var a=items.places[pi],id=a&&(a.factId||tickerFactId(a.text));
+  var available=items.events.map(function(e,i){return {e:e,i:i}}).filter(function(x){return !a||x.e.text!==a.text&&(x.e.factId||tickerFactId(x.e.text))!==id});
+  var idx=pickMessage(available.map(function(x){return x.e}),h.event);
+  ei=available.length?available[idx].i:-1;
+  history[key]={place:a&&a.text,event:ei>=0&&items.events[ei]&&items.events[ei].text}
+ }
  function hide(){o.element.hidden=true;o.stage.classList.remove('withTicker');var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom='3%'}
  function render(){
-  var item=o.selected(),a=items.places.length?items.places[pi%items.places.length]:null,e=items.events.length?items.events[ei%items.events.length]:null;
+  var item=o.selected(),a=items.places.length?items.places[pi%items.places.length]:null,e=ei>=0&&items.events.length?items.events[ei%items.events.length]:null;
   var showName=!!item&&o.settings.name,showClock=!!item&&o.settings.clock,showPlaces=hasCamera&&o.settings.tickerEnabled&&!!a,showEvents=hasCamera&&o.settings.tickerEnabled&&!!e;
   o.cameraRow.hidden=!showName&&!showClock;o.cameraIdentity.hidden=!showName;o.clock.hidden=!showClock;
   o.placeRow.hidden=!showPlaces;o.eventRow.hidden=!showEvents;
   if(!showName&&!showClock&&!showPlaces&&!showEvents){hide();return}
+  document.getElementById('placeLabel').textContent=a&&a.label||'TURYSTYKA';document.getElementById('eventLabel').textContent=e&&e.label||'WYDARZENIA';
   o.placeText.textContent=a?a.text:'';o.placeSource.textContent=a?a.source||'':'';
   o.eventText.textContent=e?e.text:'';o.eventSource.textContent=e?e.source||'':'';
   o.element.hidden=false;o.stage.classList.add('withTicker');
   var off=(o.element.offsetHeight||80)+Math.round(o.stage.clientHeight*.03);o.stage.style.setProperty('--ticker-bottom',off+'px');
   var w=document.getElementById('weather');if(w&&o.settings.position>=2)w.style.bottom=off+'px';
  }
- function arm(){clearInterval(timer);if(!key||!o.settings.tickerEnabled)return;timer=setInterval(function(){
-  var item=o.selected();if(data&&item)items=messages(data,key,item,localDay());pick();render()
+ function arm(){clearInterval(timer);if(!hasCamera||!o.settings.tickerEnabled)return;timer=setInterval(function(){
+  var item=o.selected();if(data&&item)items=supplementalMessages(data,key,item,localDay(),o.location(item));pick();render()
  },Math.max(10,Number(o.settings.tickerTime)||20)*1000)}
- self.select=function(){var item=o.selected(),loc=item&&o.location(item);hasCamera=!!item&&item.group!=='TV'&&item.group!=='Telewizja Polska';key=cityFor(data,item,loc);items=data&&item?messages(data,key,item,localDay()):{places:[],events:[]};pick();render();arm()};
+ self.select=function(){var item=o.selected(),loc=item&&o.location(item);hasCamera=!!item&&item.group!=='TV'&&item.group!=='Telewizja Polska';key=cityFor(data,item,loc);items=data&&item?supplementalMessages(data,key,item,localDay(),loc):{places:[],events:[]};pick();render();arm()};
  self.updateSettings=function(){
   var size=Number(o.settings.tickerSize)||6,alpha=(Number(o.settings.tickerOpacity)||85)/100;
   var rowHeight=Math.max(32,Math.round(o.stage.clientHeight*size/100));
