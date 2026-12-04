@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kamery LG – informacje 3.0</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101820;color:#fff;font:18px Arial,sans-serif}header{padding:10px 14px}.bar{display:flex;align-items:center;flex-wrap:wrap;margin:4px 0}button,select,input{font:inherit;padding:9px;background:#24394b;color:white;border:1px solid #8294a5;border-radius:5px;margin:3px;min-height:42px}button:focus,select:focus,input:focus{outline:3px solid #ffcf45}#cam{flex:1;min-width:180px;max-width:95vw}#search{width:210px;max-width:95vw}#group{max-width:95vw}#stage{position:relative;background:#000;width:100%;height:65vh;overflow:hidden}video{width:100%;height:100%;object-fit:contain}#weather{position:absolute;right:2%;top:3%;width:12%;max-height:75%;object-fit:contain;pointer-events:none;background:transparent;border-radius:5px}#stage.full{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:10;outline:none}#name,#clock,#hint{position:absolute;background:rgba(0,0,0,.7);padding:7px 10px;border-radius:4px;pointer-events:none}#name{bottom:3%;left:2%}#clock{bottom:3%;right:2%}#hint{top:3%;left:2%;font-size:16px;display:none;max-width:90%}#status,#info{padding:6px 14px;font-size:15px;color:#cad8e4}#settings[hidden]{display:none}#stage:not(.full) #hint{display:none}.small{font-size:15px;color:#cad8e4}a{color:#b6daff}button[disabled]{opacity:.4}
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#fff;font:18px Arial,sans-serif}header{padding:10px 14px}.bar{display:flex;align-items:center;flex-wrap:wrap;margin:4px 0}button,select,input{font:inherit;padding:9px;background:#24394b;color:white;border:1px solid #8294a5;border-radius:5px;margin:3px;min-height:42px}button:focus,select:focus,input:focus{outline:3px solid #ffcf45}#cam{flex:1;min-width:180px;max-width:95vw}#search{width:210px;max-width:95vw}#group{max-width:95vw}#stage{position:relative;background:#000;width:100%;height:65vh;overflow:hidden}video{width:100%;height:100%;object-fit:contain}#youtubeHost{position:absolute;inset:0;background:#000;display:none;z-index:0;overflow:hidden}#youtubePlayer,#youtubePlayer iframe{width:100%;height:100%;border:0}#stage.youtubeMode #video{display:none}#stage.youtubeMode #youtubeHost{display:block}#stage.youtubeMode #weather,#stage.youtubeMode #hint{display:none!important}#weather{position:absolute;right:2%;top:3%;width:12%;max-height:75%;object-fit:contain;pointer-events:none;background:transparent;border-radius:5px}#stage.full{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:10;outline:none}#name,#clock,#hint{position:absolute;background:rgba(0,0,0,.7);padding:7px 10px;border-radius:4px;pointer-events:none}#name{bottom:3%;left:2%}#clock{bottom:3%;right:2%}#hint{top:3%;left:2%;font-size:16px;display:none;max-width:90%}#status,#info{padding:6px 14px;font-size:15px;color:#cad8e4}#settings[hidden]{display:none}#stage:not(.full) #hint{display:none}.small{font-size:15px;color:#cad8e4}a{color:#b6daff}button[disabled]{opacity:.4}
 
 #ticker{position:absolute;bottom:0;left:0;right:0;z-index:3;color:#fff;line-height:1.25;pointer-events:none;font-size:clamp(14px,1.35vw,25px)}
 #ticker[hidden]{display:none}
@@ -80,7 +80,7 @@
 <div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div><div class="bar"><strong>Radio internetowe (test LG)</strong></div><div class="bar"><label for="radioFreePicker">Radia bezpłatne:</label><select id="radioFreeList" aria-label="Katalog bezpłatnych stacji"></select><button id="radioFreePicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz bezpłatne radio ▾</button><a id="radioCatalogSource" target="_blank" rel="noopener noreferrer" hidden>Źródło nadawcy</a></div><div class="bar"><label for="radioList">Moje stacje:</label><select id="radioList" aria-label="Zapisane stacje radiowe"></select><button id="radioPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz stację ▾</button><button id="radioNew" type="button">+ Nowa stacja</button></div><div class="bar"><button id="radioImportToggle" type="button" aria-expanded="false">Import stacji JSON</button><button id="radioBackup" type="button">Kopia własnych stacji</button><a href="../radio-finder/" target="_blank" rel="noopener noreferrer">Radio Finder</a></div><div id="radioImportPanel" hidden><div class="small">Wybierz plik z Radio Finder lub wklej JSON. Import wyłącznie do Moich stacji; istniejące pozycje nie są nadpisywane. Maks. 200 stacji łącznie. Zapis dotyczy tej przeglądarki.</div><div class="bar"><input id="radioImportFile" type="file" accept=".json,application/json" aria-label="Plik JSON stacji radiowych"></div><textarea id="radioImportText" aria-label="Wklej JSON stacji" placeholder="Opcjonalnie wklej zawartość pliku JSON"></textarea><div class="bar"><label><input id="radioImportUnverified" type="checkbox"> Uwzględnij także stacje bez oznaczenia potwierdzonego MP3/CORS (np. własna kopia zapasowa)</label></div><div class="bar"><button id="radioImportPreview" type="button">Sprawdź listę</button><button id="radioImportApply" type="button" disabled>Dodaj nowe stacje</button><button id="radioImportClose" type="button">Anuluj / zamknij</button></div><div id="radioImportReport" role="status" aria-live="polite"></div><div class="small">Oznaczenie zgodności pochodzi z pliku i nie gwarantuje działania na telewizorze. Import nie łączy się ze stacjami i nie uruchamia radia.</div></div><div class="bar"><input id="radioName" type="text" maxlength="80" placeholder="Nazwa stacji radiowej" aria-label="Nazwa stacji radiowej"><input id="radioUrl" type="url" placeholder="Oficjalny adres HTTPS strumienia MP3" aria-label="Adres strumienia radiowego"></div><div class="bar"><button id="radioSave" type="button">Zapisz stację</button><button id="radioDelete" type="button" disabled>Usuń stację</button><button id="radioStart" type="button">Włącz radio</button><button id="radioStop" type="button" disabled>Wyłącz radio</button><button id="audioMode" type="button">Dźwięk: kamera ▾ (8)</button><button id="radioVolume" type="button">Wzmocnienie radia: 80%</button><span id="radioStatus" role="status">Radio wyłączone</span></div><div class="small">Radio V4: decodeAudioData / Web Audio, MP3 z CORS, bez WebAssembly i bez drugiego odtwarzacza HTML5. AAC nie jest obsługiwany w tym trybie. Obraz ma priorytet. Własne stacje i wybór katalogu są zapisywane lokalnie. Bezpłatne słuchanie nie oznacza zgody na publiczną retransmisję.</div></div>
 </header>
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
-<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><div id="cameraFade" aria-hidden="true"></div><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel" id="placeLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel" id="eventLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
+<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><div id="youtubeHost" aria-label="Transmisja YouTube"><div id="youtubePlayer"></div></div><div id="cameraFade" aria-hidden="true"></div><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel" id="placeLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel" id="eventLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="remoteHelp" hidden role="dialog" aria-modal="true" aria-labelledby="remoteHelpTitle"><div id="remoteHelpPanel" tabindex="-1"><div class="helpHeader"><div><div class="helpBrand">SMART TV INFO • LG-INFO</div><h2 id="remoteHelpTitle">Instrukcja pilota</h2><div class="helpSubtitle">Skróty na pełnym ekranie • w menu strzałki wybierają pozycję, OK zatwierdza. Strzałki zależą od modelu i trybu pracy LG. Rozmiar, krycie i położenie pogody dostępne również w menu OK.</div></div><button id="remoteHelpClose" type="button">Zamknij (0)</button></div><div class="helpColumns"><section class="helpSection"><h3>Kamery i odtwarzanie</h3><div class="helpLine"><span class="helpKey">1</span><span>Wybór grupy kamer</span></div><div class="helpLine"><span class="helpKey">2</span><span>Wybór kamery</span></div><div class="helpLine"><span class="helpKey">4</span><span>Automatyczna zmiana wł./wył.</span></div><div class="helpLine"><span class="helpKey">5</span><span>Czas zmiany: 10 s – 5 min</span></div><div class="helpLine"><span class="helpKey">9</span><span>Losowanie dostępnych kamer</span></div><div class="helpLine"><span class="helpKey">P+ / P−</span><span>Następna / poprzednia kamera</span></div><div class="helpLine"><span class="helpKey">↑ / ↓</span><span>Poprzednia / następna kamera</span></div><div class="helpLine"><span class="helpKey red">Czerwony</span><span>Poprzednia kamera</span></div><div class="helpLine"><span class="helpKey green">Zielony</span><span>Następna kamera</span></div></section><section class="helpSection"><h3>Dźwięk i radio</h3><div class="helpLine"><span class="helpKey">3</span><span>Menu stacji radiowych</span></div><div class="helpLine"><span class="helpKey">6</span><span>Poprzednia stacja radia</span></div><div class="helpLine"><span class="helpKey">7</span><span>Następna stacja radia</span></div><div class="helpLine"><span class="helpKey">8</span><span>Źródło dźwięku: radio, kamera, cisza</span></div><div class="helpLine"><span class="helpKey">VOL +/−</span><span>Głośność telewizora</span></div></section><section class="helpSection"><h3>Informacje i obsługa</h3><div class="helpLine"><span class="helpKey yellow">Żółty</span><span>Pogoda wł./wył.</span></div><div class="helpLine"><span class="helpKey blue">Niebieski</span><span>Turystyka i wydarzenia wł./wył.</span></div><div class="helpLine"><span class="helpKey">← / →</span><span>Powiększ / pomniejsz pogodę</span></div><div class="helpLine"><span class="helpKey">OK</span><span>Szybkie menu / zatwierdzenie</span></div><div class="helpLine"><span class="helpKey">BACK</span><span>Zamknij menu / wyjdź z pełnego ekranu</span></div><div class="helpLine"><span class="helpKey">0</span><span>Instrukcja obsługi</span></div></section></div><div class="helpModes"><div class="helpMode"><b>Radio</b>Radio gra niezależnie od obrazu. Kamera wyciszona.</div><div class="helpMode"><b>Kamera</b>Dźwięk transmisji, jeśli nadawca go udostępnia.</div><div class="helpMode"><b>Cisza</b>Radio i kamera bez dźwięku.</div></div><div class="helpFooter"><span>0 / OK / BACK – zamknij • ↑ ↓ – przewijanie instrukcji</span><span>Automatyczna zmiana wstrzymana na czas pomocy.</span></div></div></div>
 <div id="status" role="status">Pobieranie playlisty…</div><div id="info"></div>
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony: kamera −, zielony: kamera +, żółty: pogoda wł./wył., niebieski: informacje wł./wył. 0: instrukcja, 1: grupy, 2: kamery, 3: menu radia, 4: automatyczna zmiana, 5: czas zmiany, 6/7: radio −/+, 8: źródło dźwięku, 9: losowanie dostępnych kamer wł./wył. (nazwa kamery i źródło w menu OK). Skróty zależą od pilota.</div>
@@ -267,6 +267,7 @@ if(typeof module!=='undefined')module.exports={norm:norm,cityFor:cityFor,message
 
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js"></script>
+<script async src="https://www.youtube.com/iframe_api"></script>
 <script>
 (function(){
 'use strict';
@@ -277,6 +278,7 @@ function getJson(url,ms){return deadline(fetch(url,{cache:'no-store'}).then(func
 function weatherApi(){return window.WeatherPilot||{find:function(){return null},setRegistry:function(){},get:function(){return Promise.reject(Error('Pogoda niedostępna'))}}}
 var sizes=[5,8,10,12,15,18,25,35,45],opacities=[20,40,60,80,100],positions=['Prawy górny','Lewy górny','Prawy dolny','Lewy dolny'];
 var items=[],visible=[],byKey=Object.create(null),selected=null,hls=null,attempt=0,refreshTask=null,retryTimer=null,rotationTimer=null,hintTimer=null,retryCount=0,lastProgress=Date.now(),lastTime=-1,active=false,engineMode='native',progressSince=0,retryEpoch=0;
+var ytPlayer=null,ytToken=0,ytVideoId='',ytApiWait=null,ytReady=false;
 var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,rotationInterval:10,shuffle:false,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20,radioName:'',radioUrl:'',radioStations:[],radioSelected:'',radioPreset:'',radioRejected:{},radioVolume:80,cameraSound:true};
 function load(){
  var data={};try{var own=localStorage.getItem('lgCamerasInfoPilot');data=JSON.parse(own||localStorage.getItem('lgCamerasWeatherPilot')||'{}')||{};if(!own)data.last=''}catch(e){}
@@ -292,6 +294,19 @@ function status(s){$('status').textContent=s;if(stage.classList.contains('full')
 function hint(s){$('hint').textContent=s;$('hint').style.display='block';clearTimeout(hintTimer);hintTimer=setTimeout(function(){$('hint').style.display='none'},3500)}
 function option(el,value,label){var o=document.createElement('option');o.value=value;o.textContent=label;el.appendChild(o)}
 function normalize(s){s=s.toLowerCase();if(s.normalize)s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');return s.replace(/ł/g,'l')}
+function youtubeId(raw){
+ try{
+  var u=new URL(String(raw||'').trim()),h=u.hostname.toLowerCase().replace(/^www\./,'');
+  if(h==='youtu.be')return (u.pathname.split('/')[1]||'').replace(/[^A-Za-z0-9_-].*$/,'');
+  if(h==='youtube.com'||h==='m.youtube.com'||h==='youtube-nocookie.com'){
+   if(u.pathname==='/watch')return (u.searchParams.get('v')||'').replace(/[^A-Za-z0-9_-].*$/,'');
+   var m=u.pathname.match(/^\/(?:live|embed|shorts)\/([A-Za-z0-9_-]{6,})/);return m?m[1]:'';
+  }
+ }catch(e){}
+ return ''
+}
+function isYoutube(item){return !!(item&&youtubeId(item.url))}
+function engineLabel(){return engineMode==='youtube'?'YouTube':engineMode==='js'?'HLS.js':'HLS natywny'}
 function parse(s){
  var out=[],current=null,seen=Object.create(null);
  s.split(/\r?\n/).forEach(function(raw){
@@ -310,7 +325,7 @@ function cameraIdentity(item){
  var host='';
  if(item){try{host=new URL(item.url).hostname.replace(/^www\./i,'')}catch(e){}}
  // A transport hostname is not proof of the copyright owner's identity.
- $('cameraSource').textContent=item&&item.provider?'Dostawca: '+item.provider:host?'Domena transmisji: '+host:'Źródło: nieustalone';
+ $('cameraSource').textContent=item&&item.provider?'Dostawca: '+item.provider:isYoutube(item)?'Źródło: YouTube (osadzone)':host?'Domena transmisji: '+host:'Źródło: nieustalone';
  $('cameraSource').title=$('cameraSource').textContent;
 }
 function isFav(k){return p.favorites.indexOf(k)>=0}
@@ -340,7 +355,7 @@ var weatherRequest=0,weatherKey='',weatherBucket=-1,weatherCache={},weatherShown
 function hideWeather(){clearTimeout(weatherFadeTimer);weatherShown=false;weather.style.opacity=0;weatherFadeTimer=setTimeout(function(){if(!weatherShown)weather.style.display='none'},350)}
 function image(){
  var token=++weatherRequest, item=selected;
- if(!item||!p.weather){hideWeather();return}
+ if(!item||!p.weather||isYoutube(item)){hideWeather();return}
  var l=weatherApi().find(item.name,item.group),bucket=Math.floor(Date.now()/600000);
  function current(){return token===weatherRequest&&selected&&selected.key===item.key&&p.weather}
  function display(src){
@@ -446,8 +461,11 @@ function decodedVideoFrames(){
  try{if(v.getVideoPlaybackQuality){var q=v.getVideoPlaybackQuality(),n=q&&q.totalVideoFrames;if(typeof n==='number'&&isFinite(n)&&n>0)return n}}catch(e){}
  var n=v.webkitDecodedFrameCount;return typeof n==='number'&&isFinite(n)&&n>0?n:null
 }
-function videoReady(){return !v.paused&&v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0}
+function youtubeState(){try{return ytPlayer&&ytReady&&ytPlayer.getPlayerState?ytPlayer.getPlayerState():-1}catch(e){return -1}}
+function currentCameraTime(){if(engineMode==='youtube'){try{return Number(ytPlayer.getCurrentTime())||0}catch(e){return 0}}return Number(v.currentTime)||0}
+function videoReady(){if(engineMode==='youtube')return youtubeState()===1;return !v.paused&&v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0}
 function noteVideoFrames(now){
+ if(engineMode==='youtube')return null;
  var n=decodedVideoFrames();
  if(n!==null&&(shuffleFrameLast===null||n!==shuffleFrameLast)){shuffleFrameLast=n;shuffleFrameProgress=now}
  return n
@@ -552,7 +570,7 @@ function shuffleFailure(reason){
  var minutes=markShuffleFailure(failed,now);shuffleInfo();
  clearShuffleProbe();active=false;clearTimeout(retryTimer);retryTimer=null;retryEpoch++;attempt++;
  if(hls){hls.destroy();hls=null}
- v.pause();v.removeAttribute('src');v.load();
+ stopYoutube();v.pause();v.removeAttribute('src');v.load();
  status('Losowo: pomijam '+failed.name+' – '+reason+' • ponowna próba za '+minutes+' min');
  if(stage.classList.contains('full'))hint('Brak obrazu: '+failed.name+' • pomijam');
  scheduleShuffle(300);
@@ -573,7 +591,7 @@ function observeShuffleProgress(time){
  if(trial.firstTime===null||time<trial.firstTime){trial.firstTime=time;trial.firstWall=now;trial.firstFrame=frame;return}
  if(time-trial.firstTime<0.25)return;
  // Use positive frame counters when exposed; older webOS may expose no usable counter.
- if(frame!==null&&trial.firstFrame!==null&&frame<=trial.firstFrame)return;
+ if(engineMode!=='youtube'&&frame!==null&&trial.firstFrame!==null&&frame<=trial.firstFrame)return;
  if(frame===null&&now-trial.firstWall<800)return;
  trial.confirmed=true;clearTimeout(shuffleProbeTimer);shuffleProbeTimer=null;
  markShuffleSuccess({key:selected.key,url:shuffleSourceUrl||selected.url});shuffleInfo();rememberShuffle(selected.key);fadeCamera(false);armRotation()
@@ -611,7 +629,7 @@ function rotationHeartbeat(){
  if(!p.rotation||picker||!visible.length||(!shuffleEnabled()&&visible.length<2)||shuffleSwitchTimer)return;
  if(shuffleEnabled())shuffleInfo();
  if(shuffleEnabled()&&shuffleProbe&&!shuffleProbe.confirmed){
-  if(active&&videoReady()&&isFinite(v.currentTime))observeShuffleProgress(v.currentTime);
+  var ct=currentCameraTime();if(active&&videoReady()&&isFinite(ct))observeShuffleProgress(ct);
   if(shuffleProbe&&!shuffleProbe.confirmed&&Date.now()>=shuffleProbe.phaseDeadline)shuffleFailure('brak potwierdzonego obrazu');
   return
  }
@@ -631,22 +649,84 @@ function retry(reason){
   refresh().then(function(){
    if(t!==attempt||epoch!==retryEpoch||!selected)return;
    var item=byKey[selected.key]||selected;
-   var next=oldMode==='native'&&supportsJs(item)?'js':'native';
+   var next=isYoutube(item)?'youtube':oldMode==='native'&&supportsJs(item)?'js':'native';
    retryTimer=null;start(item,true,next)
   })
  },[1000,5000,15000][retryCount-1])
 }
+function ensureYoutubeApi(callback){
+ if(window.YT&&YT.Player){callback();return}
+ var started=Date.now();clearInterval(ytApiWait);
+ ytApiWait=setInterval(function(){
+  if(window.YT&&YT.Player){clearInterval(ytApiWait);ytApiWait=null;callback();return}
+  if(Date.now()-started>12000){clearInterval(ytApiWait);ytApiWait=null;if(active&&engineMode==='youtube')retry('YouTube API niedostępne')}
+ },250)
+}
+function layoutYoutube(){
+ var host=$('youtubeHost');if(!host||engineMode!=='youtube'||!stage.classList.contains('youtubeMode'))return;
+ var t=$('ticker'),bottom=t&&!t.hidden?(t.offsetHeight||0):0;host.style.bottom=bottom+'px'
+}
+setInterval(layoutYoutube,1000);
+function stopYoutube(){
+ ytToken=0;ytVideoId='';ytReady=!!ytPlayer;
+ try{if(ytPlayer&&ytPlayer.stopVideo)ytPlayer.stopVideo()}catch(e){}
+ stage.classList.remove('youtubeMode');$('youtubeHost').style.display='none';$('youtubeHost').style.bottom='0px'
+}
+function youtubeFailure(reason,code){
+ if(!active||engineMode!=='youtube')return;
+ if(code===101||code===150){
+  if(shuffleFailure('YouTube: nadawca zablokował osadzanie'))return;
+  active=false;status('YouTube: ta transmisja nie zezwala na osadzanie – wybierz inną kamerę.');armRotation();return
+ }
+ retry(reason)
+}
+function youtubeLoad(item,token){
+ var id=youtubeId(item.url);if(!id){youtubeFailure('niepoprawny adres YouTube');return}
+ ytToken=token;ytVideoId=id;stage.classList.add('youtubeMode');$('youtubeHost').style.display='block';layoutYoutube();hideWeather();
+ ensureYoutubeApi(function(){
+  if(token!==attempt||engineMode!=='youtube'||!selected||selected.key!==item.key)return;
+  function playNow(){
+   try{ytPlayer.mute();ytPlayer.loadVideoById(id);ytPlayer.playVideo()}catch(e){youtubeFailure('błąd uruchomienia YouTube')}
+  }
+  if(ytPlayer){playNow();return}
+  try{
+   ytPlayer=new YT.Player('youtubePlayer',{
+    videoId:id,
+    playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,iv_load_policy:3},
+    events:{
+     onReady:function(e){ytReady=true;if(engineMode!=='youtube'||ytToken!==attempt)return;try{e.target.mute();e.target.playVideo()}catch(x){}},
+     onStateChange:function(e){
+      if(engineMode!=='youtube'||ytToken!==attempt||!selected)return;
+      if(e.data===1){
+       var now=Date.now();if(!progressSince)progressSince=now;lastProgress=now;radioAfterCamera();recoverRadioAfterCamera();
+       status('Odtwarzanie: '+selected.name+' – YouTube (osadzone, wyciszone)');layoutYoutube()
+      }else if(e.data===0){retry('koniec transmisji YouTube')}
+     },
+     onError:function(e){youtubeFailure('błąd YouTube '+e.data,Number(e.data))}
+    }
+   })
+  }catch(e){youtubeFailure('YouTube Player API: '+e.message)}
+ })
+}
+function stopHlsSurface(){
+ if(hls){hls.destroy();hls=null}
+ v.muted=true;v.defaultMuted=true;try{v.pause()}catch(e){}v.removeAttribute('src');try{v.load()}catch(e){}
+}
 function start(item,again,preferred,randomCandidate,alternate,probeDeadline){
  if(!item)return;clearShuffleProbe();if(!again||randomCandidate)cancelRotation(!!randomCandidate);if(randomCandidate&&shuffleEnabled())fadeCamera(true);else fadeCamera(false);active=false;clearTimeout(retryTimer);retryTimer=null;if(!again)retryCount=0;
  selected=item;shuffleSourceUrl=item.url;shuffleFrameLast=null;shuffleFrameProgress=0;p.last=item.key;save();attempt++;var token=attempt;
- 
- if(hls){hls.destroy();hls=null}v.muted=true;v.defaultMuted=true;v.pause();v.removeAttribute('src');v.load();
+ stopHlsSurface();stopYoutube();
  radioAfterCamera();
- engineMode=(preferred==='js'||(!preferred&&supraslStream(item)))&&supportsJs(item)?'js':'native';
+ engineMode=isYoutube(item)?'youtube':(preferred==='js'||(!preferred&&supraslStream(item)))&&supportsJs(item)?'js':'native';
  lastProgress=Date.now();lastTime=-1;progressSince=0;active=true;
  if(randomCandidate&&shuffleEnabled())beginShuffleProbe(token,alternate,probeDeadline);
  cameraIdentity(item);image();ticker.select();updateFav();cam.value=item.key;if(cam.selectedIndex<0&&visible.length)cam.selectedIndex=0;pickerLabels();
- status('Łączenie: '+item.name+' – '+(engineMode==='native'?'HLS natywny':'HLS.js')+' (auto)');
+ status('Łączenie: '+item.name+' – '+engineLabel()+' (auto)');
+ if(engineMode==='youtube'){
+  youtubeLoad(item,token);
+  if(!again||randomCandidate||!rotationTimer)armRotation();
+  return
+ }
  function play(){var result=v.play();if(result&&result.catch)result.catch(function(e){if(token===attempt&&e.name!=='AbortError'){if(e.name==='NotAllowedError'){
   if(!radioActive&&!v.muted){cameraAudioUnlocked=false;radioAfterCamera();hint('Dźwięk zablokowany przez przeglądarkę • 8: włącz kamerę');play();return}
   if(shuffleEnabled()&&shuffleProbe){shuffleFailure('odtwarzanie zablokowane');return}
@@ -657,7 +737,7 @@ function start(item,again,preferred,randomCandidate,alternate,probeDeadline){
  }else{v.src=item.url;play()}
  if(!again||randomCandidate||!rotationTimer)armRotation()
 }
-v.onplaying=function(){if(!active||!selected)return;radioAfterCamera();recoverRadioAfterCamera();status('Odtwarzanie: '+selected.name+' – '+(engineMode==='native'?'natywne':'HLS.js')+' (auto)')};
+v.onplaying=function(){if(!active||!selected||engineMode==='youtube')return;radioAfterCamera();recoverRadioAfterCamera();status('Odtwarzanie: '+selected.name+' – '+(engineMode==='native'?'natywne':'HLS.js')+' (auto)')};
 v.ontimeupdate=function(){if(active&&!v.paused&&v.readyState>=2&&v.currentTime!==lastTime){
  var now=Date.now();if(!progressSince||now-lastProgress>5000)progressSince=now;
  if(videoReady()){noteVideoFrames(now);if(lastTime>=0&&v.currentTime>lastTime&&!shuffleProbe){markShuffleSuccess({key:selected.key,url:shuffleSourceUrl||selected.url});if(shuffleEnabled())rememberShuffle(selected.key)}}
@@ -666,8 +746,13 @@ v.ontimeupdate=function(){if(active&&!v.paused&&v.readyState>=2&&v.currentTime!=
  if(retryTimer&&now-progressSince>=2000){clearTimeout(retryTimer);retryTimer=null;retryEpoch++;status('Odtwarzanie: '+selected.name+' – połączenie odzyskane')}
  if(now-progressSince>=15000&&!retryTimer)retryCount=0
 }};
-v.onerror=function(){if(active&&v.error)retry('błąd odtwarzania '+v.error.code)};
-v.onended=function(){if(active)retry('koniec transmisji')};
+v.onerror=function(){if(active&&engineMode!=='youtube'&&v.error)retry('błąd odtwarzania '+v.error.code)};
+v.onended=function(){if(active&&engineMode!=='youtube')retry('koniec transmisji')};
+setInterval(function(){
+ if(!active||engineMode!=='youtube'||!selected||!videoReady())return;
+ var now=Date.now(),t=currentCameraTime();
+ if(isFinite(t)&&t!==lastTime){if(!progressSince||now-lastProgress>5000)progressSince=now;observeShuffleProgress(t);lastTime=t;lastProgress=now;if(!shuffleProbe){markShuffleSuccess({key:selected.key,url:selected.url});if(shuffleEnabled())rememberShuffle(selected.key)}if(retryTimer){clearTimeout(retryTimer);retryTimer=null;retryEpoch++}}
+},1000);
 setInterval(function(){
  if(!active||!selected)return;
  var now=Date.now();
@@ -675,7 +760,7 @@ setInterval(function(){
   var frame=noteVideoFrames(now);
   if(now-lastProgress>10000||!videoReady()&&now-lastProgress>5000||frame!==null&&shuffleFrameProgress&&now-shuffleFrameProgress>10000){retry('brak postępu obrazu');return}
  }
- if(now-lastProgress>(shuffleEnabled()&&shuffleProbe&&shuffleProbe.confirmed?10000:progressSince?45000:(supraslStream(selected)?15000:25000)))retry('brak postępu obrazu')
+ if(now-lastProgress>(shuffleEnabled()&&shuffleProbe&&shuffleProbe.confirmed?10000:progressSince?45000:(engineMode==='youtube'?30000:supraslStream(selected)?15000:25000)))retry('brak postępu obrazu')
 },5000);
 function step(delta){if(!visible.length)return;var i=visible.findIndex(function(x){return selected&&x.key===selected.key});i=i<0?(delta>0?0:visible.length-1):(i+delta+visible.length)%visible.length;start(visible[i],false)}
 function choose(){var x=byKey[cam.value];if(x)start(x,false)}
