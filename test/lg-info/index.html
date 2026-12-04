@@ -263,7 +263,7 @@ function render(){
  cam.textContent='';visible.forEach(function(x){option(cam,x.key,(isFav(x.key)?'★ ':'')+x.name)});
  if(!visible.length)option(cam,'','Brak kamer');else{cam.value=selected&&visible.some(function(x){return x.key===selected.key})?selected.key:old;if(cam.selectedIndex<0)cam.selectedIndex=0}
  $('play').disabled=!visible.length;$('prev').disabled=!visible.length;$('next').disabled=!visible.length;
- $('info').textContent='Widoczne: '+visible.length+' / '+items.length+' kamer • Aktualizacja listy co 5 min • pogoda dla rozpoznanych lokalizacji';
+ shuffleInfo();
  updateFav();pickerLabels()
 }
 function applySettings(){
@@ -337,7 +337,7 @@ function clock(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slic
 function refresh(){
  if(refreshTask)return refreshTask;
  refreshTask=deadline(fetch('../../Kamery-pogodowe.m3u8?ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.text()}),12000).then(function(s){
-  var list=parse(s);if(!list.length)throw Error('Pusta lista');items=list;byKey=Object.create(null);items.forEach(function(x){byKey[x.key]=x});
+  var list=parse(s);if(!list.length)throw Error('Pusta lista');items=list;byKey=Object.create(null);items.forEach(function(x){byKey[x.key]=x;shuffleEligible(x,Date.now())});Object.keys(shuffleUnavailable).forEach(function(k){if(!byKey[k])delete shuffleUnavailable[k]});
   if(selected&&byKey[selected.key]){selected=byKey[selected.key];cameraIdentity(selected);image();ticker.select()}
   renderGroups();render();return true
  }).catch(function(e){if(!items.length)status('Nie można pobrać playlisty: '+e.message);else $('info').textContent='Nie udało się odświeżyć listy. Zachowano poprzednie adresy.';return false}).then(function(ok){refreshTask=null;return ok});
@@ -353,14 +353,42 @@ function rotationLabels(){
 }
 // Shuffle only the current filtered group; track stable camera keys, never stream URLs.
 var shuffleCounts=Object.create(null),shuffleRecent=[],shuffleRecordedAttempt=-1,shufflePrepared=null,shuffleWarmTimer=null,shuffleWarmController=null,shuffleSwitchTimer=null;
-var shuffleUnavailable=Object.create(null),shuffleProbe=null,shuffleProbeTimer=null,rotationDue=0;
-var SHUFFLE_COOLDOWN=2*60*1000,SHUFFLE_START_LIMIT=20000,SHUFFLE_GAP=20,SHUFFLE_FADE=320;
+var shuffleUnavailable=Object.create(null),shuffleProbe=null,shuffleProbeTimer=null,rotationDue=0,shuffleSourceUrl='',shuffleFrameLast=null,shuffleFrameProgress=0;
+var SHUFFLE_COOLDOWNS=[2,5,15,30,60],SHUFFLE_START_LIMIT=20000,SHUFFLE_GAP=20,SHUFFLE_FADE=320;
 function clearShuffleProbe(){clearTimeout(shuffleProbeTimer);shuffleProbeTimer=null;shuffleProbe=null}
 function shuffleEnabled(){return !!(p.shuffle&&p.rotation)}
 function shuffleEligible(item,now){
- var until=shuffleUnavailable[item.key];
- if(until&&until<=now){delete shuffleUnavailable[item.key];until=0}
- return !until
+ var record=shuffleUnavailable[item.key];
+ if(record&&record.url!==item.url){delete shuffleUnavailable[item.key];record=null}
+ return !record||record.until<=now
+}
+function markShuffleFailure(item,now){
+ var old=shuffleUnavailable[item.key],count=old&&old.url===item.url?old.count+1:1;
+ var minutes=SHUFFLE_COOLDOWNS[Math.min(count-1,SHUFFLE_COOLDOWNS.length-1)];
+ shuffleUnavailable[item.key]={url:item.url,count:count,until:now+minutes*60000};
+ return minutes
+}
+function markShuffleSuccess(item){
+ if(item&&shuffleUnavailable[item.key]&&shuffleUnavailable[item.key].url===item.url)delete shuffleUnavailable[item.key]
+}
+function shuffleInfo(){
+ var now=Date.now(),eligible=visible.filter(function(x){return shuffleEligible(x,now)}).length;
+ $('info').textContent='Widoczne: '+visible.length+' / '+items.length+' kamer • Losowanie: '+eligible+' dopuszczonych, '+(visible.length-eligible)+' czasowo wykluczonych • Aktualizacja listy co 5 min';
+}
+function nextShuffleDelay(){
+ var now=Date.now(),wait=Infinity;
+ visible.forEach(function(x){if(!shuffleEligible(x,now))wait=Math.min(wait,shuffleUnavailable[x.key].until-now)});
+ return isFinite(wait)?Math.max(300,Math.min(30000,wait)):30000
+}
+function decodedVideoFrames(){
+ try{if(v.getVideoPlaybackQuality){var q=v.getVideoPlaybackQuality(),n=q&&q.totalVideoFrames;if(typeof n==='number'&&isFinite(n)&&n>0)return n}}catch(e){}
+ var n=v.webkitDecodedFrameCount;return typeof n==='number'&&isFinite(n)&&n>0?n:null
+}
+function videoReady(){return !v.paused&&v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0}
+function noteVideoFrames(now){
+ var n=decodedVideoFrames();
+ if(n!==null&&(shuffleFrameLast===null||n!==shuffleFrameLast)){shuffleFrameLast=n;shuffleFrameProgress=now}
+ return n
 }
 function fadeCamera(on){var el=$('cameraFade');if(el)el.classList.toggle('cover',!!on)}
 function cancelWarm(){
@@ -430,6 +458,12 @@ function prepareShuffle(){
  var timeout=setTimeout(function(){ctrl.abort()},2400);
  try{
   fetch(item.url,{method:'GET',mode:'cors',credentials:'omit',cache:'default',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal}).then(function(r){
+   if(shuffleWarmController!==ctrl||!shuffleEnabled())return;
+   // CORS/network/redirect failures are inconclusive; only explicit HTTP 404/410 excludes before switching.
+   if(r.status===404||r.status===410){
+    if(byKey[item.key]&&byKey[item.key].url===item.url){markShuffleFailure(item,Date.now());shufflePrepared=null;shuffleInfo()}
+    ctrl.abort();return
+   }
    if(!r.ok||!r.body||!r.body.getReader){ctrl.abort();return}
    var reader=r.body.getReader();return reader.read().then(function(){return reader.cancel()}).catch(function(){})
   }).catch(function(){}).then(function(){clearTimeout(timeout);if(shuffleWarmController===ctrl)shuffleWarmController=null})
@@ -437,7 +471,7 @@ function prepareShuffle(){
 }
 function scheduleRotation(delay){
  cancelRotation();
- if(picker||!p.rotation||visible.length<2)return;
+ if(picker||!p.rotation||!visible.length||(!shuffleEnabled()&&visible.length<2))return;
  rotationDue=Date.now()+delay;
  rotationTimer=setTimeout(function(){rotationTimer=null;rotationDue=0;autoStep()},delay);
  if(shuffleEnabled()&&active&&delay>=5000)shuffleWarmTimer=setTimeout(prepareShuffle,Math.max(0,delay-3500))
@@ -447,33 +481,40 @@ function shuffleFailure(reason){
  var trial=shuffleProbe;
  if(!shuffleEnabled()||!trial||trial.token!==attempt||!selected)return false;
  clearTimeout(shuffleProbeTimer);shuffleProbeTimer=null;
- if(!trial.confirmed&&!trial.alternate&&supportsJs(selected)){
-  start(byKey[selected.key]||selected,true,engineMode==='native'?'js':'native',true,true);
+ var now=Date.now(),remaining=trial.deadline-now;
+ if(!trial.confirmed&&!trial.alternate&&remaining>=2500&&supportsJs(selected)){
+  start(byKey[selected.key]||selected,true,engineMode==='native'?'js':'native',true,true,trial.deadline);
   return true
  }
- var failed=selected;
- shuffleUnavailable[failed.key]=Date.now()+SHUFFLE_COOLDOWN;
+ var failed={key:selected.key,url:shuffleSourceUrl||selected.url,name:selected.name};
+ var minutes=markShuffleFailure(failed,now);shuffleInfo();
  clearShuffleProbe();active=false;clearTimeout(retryTimer);retryTimer=null;retryEpoch++;attempt++;
  if(hls){hls.destroy();hls=null}
  v.pause();v.removeAttribute('src');v.load();
- status('Losowo: pomijam '+failed.name+' – '+reason);
+ status('Losowo: pomijam '+failed.name+' – '+reason+' • ponowna próba za '+minutes+' min');
  if(stage.classList.contains('full'))hint('Brak obrazu: '+failed.name+' • pomijam');
  scheduleShuffle(300);
  return true
 }
-function beginShuffleProbe(token,alternate){
- shuffleProbe={token:token,alternate:!!alternate,confirmed:false,firstTime:null,deadline:Date.now()+SHUFFLE_START_LIMIT};
+function beginShuffleProbe(token,alternate,deadline){
+ var now=Date.now(),end=deadline||now+SHUFFLE_START_LIMIT;
+ var limit=alternate||!supportsJs(selected)?end:Math.min(end-2500,now+10000);
+ shuffleProbe={token:token,alternate:!!alternate,confirmed:false,firstTime:null,firstWall:null,firstFrame:null,deadline:end,phaseDeadline:limit};
  shuffleProbeTimer=setTimeout(function(){
-  if(shuffleProbe&&shuffleProbe.token===token&&token===attempt&&!shuffleProbe.confirmed)shuffleFailure('brak postępu obrazu')
- },SHUFFLE_START_LIMIT)
+  if(shuffleProbe&&shuffleProbe.token===token&&token===attempt&&!shuffleProbe.confirmed)shuffleFailure('brak potwierdzonego obrazu')
+ },Math.max(0,limit-now))
 }
 function observeShuffleProgress(time){
  var trial=shuffleProbe;
- if(!trial||trial.token!==attempt||trial.confirmed||!shuffleEnabled())return;
- if(trial.firstTime===null||time<trial.firstTime){trial.firstTime=time;return}
+ if(!trial||trial.token!==attempt||trial.confirmed||!shuffleEnabled()||!videoReady()||!isFinite(time))return;
+ var now=Date.now(),frame=noteVideoFrames(now);
+ if(trial.firstTime===null||time<trial.firstTime){trial.firstTime=time;trial.firstWall=now;trial.firstFrame=frame;return}
  if(time-trial.firstTime<0.25)return;
+ // Use positive frame counters when exposed; older webOS may expose no usable counter.
+ if(frame!==null&&trial.firstFrame!==null&&frame<=trial.firstFrame)return;
+ if(frame===null&&now-trial.firstWall<800)return;
  trial.confirmed=true;clearTimeout(shuffleProbeTimer);shuffleProbeTimer=null;
- delete shuffleUnavailable[selected.key];rememberShuffle(selected.key);fadeCamera(false);armRotation()
+ markShuffleSuccess({key:selected.key,url:shuffleSourceUrl||selected.url});shuffleInfo();rememberShuffle(selected.key);fadeCamera(false);armRotation()
 }
 function resetShuffle(){cancelWarm()}
 function autoStep(){
@@ -482,14 +523,14 @@ function autoStep(){
  if(shuffleProbe&&!shuffleProbe.confirmed)return;
  var item=preparedValid(shufflePrepared)?shufflePrepared:chooseShuffle();
  cancelWarm();
- if(!item){scheduleShuffle(30000);return}
+ if(!item){shuffleInfo();if(!active)status('Losowo: brak dostępnych kamer • ponowię próbę automatycznie');scheduleShuffle(nextShuffleDelay());return}
  var token=attempt;
  function launch(){
   shuffleSwitchTimer=null;
   if(token!==attempt||picker||!shuffleEnabled()){fadeCamera(false);return}
   if(!preparedValid(item)){fadeCamera(false);scheduleShuffle(300);return}
   try{start(item,false,undefined,true,false)}
-  catch(e){fadeCamera(false);if(!shuffleFailure('błąd uruchomienia'))scheduleShuffle(1000)}
+  catch(e){fadeCamera(false);if(!shuffleFailure('błąd uruchomienia')){markShuffleFailure(item,Date.now());shuffleInfo();scheduleShuffle(300)}}
  }
  if(active){fadeCamera(true);shuffleSwitchTimer=setTimeout(launch,SHUFFLE_FADE)}
  else launch()
@@ -498,17 +539,18 @@ function armRotation(){
  if(shuffleEnabled()&&shuffleProbe&&!shuffleProbe.confirmed&&!picker){cancelRotation(true);return}
  cancelRotation();
  if(!shuffleEnabled())clearShuffleProbe();
- if(picker||!p.rotation||visible.length<2)return;
- if(shuffleEnabled()&&active&&selected&&v.readyState>=2&&!v.paused&&lastTime>=0&&progressSince)rememberShuffle(selected.key);
+ if(picker||!p.rotation||!visible.length||(!shuffleEnabled()&&visible.length<2))return;
+ if(shuffleEnabled()&&active&&selected&&videoReady()&&lastTime>=0&&progressSince&&(!shuffleProbe||shuffleProbe.confirmed))rememberShuffle(selected.key);
  scheduleRotation(p.rotation*1000)
 }
 // A second independent heartbeat prevents a lost timeout from stopping rotation.
 // Read the video clock directly as some webOS engines deliver timeupdate irregularly.
 function rotationHeartbeat(){
- if(!p.rotation||picker||visible.length<2||shuffleSwitchTimer)return;
+ if(!p.rotation||picker||!visible.length||(!shuffleEnabled()&&visible.length<2)||shuffleSwitchTimer)return;
+ if(shuffleEnabled())shuffleInfo();
  if(shuffleEnabled()&&shuffleProbe&&!shuffleProbe.confirmed){
-  if(active&&!v.paused&&v.readyState>=2&&isFinite(v.currentTime))observeShuffleProgress(v.currentTime);
-  if(shuffleProbe&&!shuffleProbe.confirmed&&Date.now()>=shuffleProbe.deadline)shuffleFailure('brak postępu obrazu');
+  if(active&&videoReady()&&isFinite(v.currentTime))observeShuffleProgress(v.currentTime);
+  if(shuffleProbe&&!shuffleProbe.confirmed&&Date.now()>=shuffleProbe.phaseDeadline)shuffleFailure('brak potwierdzonego obrazu');
   return
  }
  if(rotationDue&&Date.now()>=rotationDue+1500){cancelRotation();autoStep();return}
@@ -532,19 +574,20 @@ function retry(reason){
   })
  },[1000,5000,15000][retryCount-1])
 }
-function start(item,again,preferred,randomCandidate,alternate){
+function start(item,again,preferred,randomCandidate,alternate,probeDeadline){
  if(!item)return;clearShuffleProbe();if(!again||randomCandidate)cancelRotation(!!randomCandidate);if(randomCandidate&&shuffleEnabled())fadeCamera(true);else fadeCamera(false);active=false;clearTimeout(retryTimer);retryTimer=null;if(!again)retryCount=0;
- selected=item;p.last=item.key;save();attempt++;var token=attempt;
+ selected=item;shuffleSourceUrl=item.url;shuffleFrameLast=null;shuffleFrameProgress=0;p.last=item.key;save();attempt++;var token=attempt;
  
  if(hls){hls.destroy();hls=null}v.muted=true;v.defaultMuted=true;v.pause();v.removeAttribute('src');v.load();
  radioAfterCamera();
  engineMode=(preferred==='js'||(!preferred&&supraslStream(item)))&&supportsJs(item)?'js':'native';
  lastProgress=Date.now();lastTime=-1;progressSince=0;active=true;
- if(randomCandidate&&shuffleEnabled())beginShuffleProbe(token,alternate);
+ if(randomCandidate&&shuffleEnabled())beginShuffleProbe(token,alternate,probeDeadline);
  cameraIdentity(item);image();ticker.select();updateFav();cam.value=item.key;if(cam.selectedIndex<0&&visible.length)cam.selectedIndex=0;pickerLabels();
  status('Łączenie: '+item.name+' – '+(engineMode==='native'?'HLS natywny':'HLS.js')+' (auto)');
  function play(){var result=v.play();if(result&&result.catch)result.catch(function(e){if(token===attempt&&e.name!=='AbortError'){if(e.name==='NotAllowedError'){
   if(!radioActive&&!v.muted){cameraAudioUnlocked=false;radioAfterCamera();hint('Dźwięk zablokowany przez przeglądarkę • 8: włącz kamerę');play();return}
+  if(shuffleEnabled()&&shuffleProbe){shuffleFailure('odtwarzanie zablokowane');return}
   status('Naciśnij Odtwórz, aby rozpocząć.');clearShuffleProbe();active=false;if(shuffleEnabled())scheduleShuffle(p.rotation*1000);else armRotation()
  }else retry(e.name||'brak obrazu')}})}
  if(engineMode==='js'){
@@ -555,7 +598,7 @@ function start(item,again,preferred,randomCandidate,alternate){
 v.onplaying=function(){if(!active||!selected)return;radioAfterCamera();recoverRadioAfterCamera();status('Odtwarzanie: '+selected.name+' – '+(engineMode==='native'?'natywne':'HLS.js')+' (auto)')};
 v.ontimeupdate=function(){if(active&&!v.paused&&v.readyState>=2&&v.currentTime!==lastTime){
  var now=Date.now();if(!progressSince||now-lastProgress>5000)progressSince=now;
- if(lastTime>=0&&v.currentTime>lastTime){delete shuffleUnavailable[selected.key];if(shuffleEnabled()&&!shuffleProbe)rememberShuffle(selected.key)}
+ if(videoReady()){noteVideoFrames(now);if(lastTime>=0&&v.currentTime>lastTime&&!shuffleProbe){markShuffleSuccess({key:selected.key,url:shuffleSourceUrl||selected.url});if(shuffleEnabled())rememberShuffle(selected.key)}}
  observeShuffleProgress(v.currentTime);
  lastTime=v.currentTime;lastProgress=now;
  if(retryTimer&&now-progressSince>=2000){clearTimeout(retryTimer);retryTimer=null;retryEpoch++;status('Odtwarzanie: '+selected.name+' – połączenie odzyskane')}
@@ -563,7 +606,15 @@ v.ontimeupdate=function(){if(active&&!v.paused&&v.readyState>=2&&v.currentTime!=
 }};
 v.onerror=function(){if(active&&v.error)retry('błąd odtwarzania '+v.error.code)};
 v.onended=function(){if(active)retry('koniec transmisji')};
-setInterval(function(){if(active&&selected&&Date.now()-lastProgress>(shuffleEnabled()&&shuffleProbe&&shuffleProbe.confirmed?10000:progressSince?45000:(supraslStream(selected)?15000:25000)))retry('brak postępu obrazu')},5000);
+setInterval(function(){
+ if(!active||!selected)return;
+ var now=Date.now();
+ if(shuffleEnabled()&&shuffleProbe&&shuffleProbe.confirmed){
+  var frame=noteVideoFrames(now);
+  if(now-lastProgress>10000||!videoReady()&&now-lastProgress>5000||frame!==null&&shuffleFrameProgress&&now-shuffleFrameProgress>10000){retry('brak postępu obrazu');return}
+ }
+ if(now-lastProgress>(shuffleEnabled()&&shuffleProbe&&shuffleProbe.confirmed?10000:progressSince?45000:(supraslStream(selected)?15000:25000)))retry('brak postępu obrazu')
+},5000);
 function step(delta){if(!visible.length)return;var i=visible.findIndex(function(x){return selected&&x.key===selected.key});i=i<0?(delta>0?0:visible.length-1):(i+delta+visible.length)%visible.length;start(visible[i],false)}
 function choose(){var x=byKey[cam.value];if(x)start(x,false)}
 cam.onchange=choose;$('play').onclick=choose;$('prev').onclick=function(){step(-1)};$('next').onclick=function(){step(1)};
