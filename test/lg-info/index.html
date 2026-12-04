@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kamery LG – informacje 3.0</title>
+<html lang="pl"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kamery LG – informacje 3.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101820;color:#fff;font:18px Arial,sans-serif}header{padding:10px 14px}.bar{display:flex;align-items:center;flex-wrap:wrap;margin:4px 0}button,select,input{font:inherit;padding:9px;background:#24394b;color:white;border:1px solid #8294a5;border-radius:5px;margin:3px;min-height:42px}button:focus,select:focus,input:focus{outline:3px solid #ffcf45}#cam{flex:1;min-width:180px;max-width:95vw}#search{width:210px;max-width:95vw}#group{max-width:95vw}#stage{position:relative;background:#000;width:100%;height:65vh;overflow:hidden}video{width:100%;height:100%;object-fit:contain}#youtubeHost{position:absolute;inset:0;background:#000;display:none;z-index:0;overflow:hidden}#youtubePlayer,#youtubePlayer iframe{width:100%;height:100%;border:0}#stage.youtubeMode #video{display:none}#stage.youtubeMode #youtubeHost{display:block}#stage.youtubeMode #weather,#stage.youtubeMode #hint{display:none!important}#weather{position:absolute;right:2%;top:3%;width:12%;max-height:75%;object-fit:contain;pointer-events:none;background:transparent;border-radius:5px}#stage.full{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:10;outline:none}#name,#clock,#hint{position:absolute;background:rgba(0,0,0,.7);padding:7px 10px;border-radius:4px;pointer-events:none}#name{bottom:3%;left:2%}#clock{bottom:3%;right:2%}#hint{top:3%;left:2%;font-size:16px;display:none;max-width:90%}#status,#info{padding:6px 14px;font-size:15px;color:#cad8e4}#settings[hidden]{display:none}#stage:not(.full) #hint{display:none}.small{font-size:15px;color:#cad8e4}a{color:#b6daff}button[disabled]{opacity:.4}
 
@@ -654,6 +654,12 @@ function retry(reason){
   })
  },[1000,5000,15000][retryCount-1])
 }
+function youtubeOrigin(){
+ try{
+  if(location.protocol==='http:'||location.protocol==='https:')return location.origin;
+ }catch(e){}
+ return ''
+}
 function ensureYoutubeApi(callback){
  if(window.YT&&YT.Player){callback();return}
  var started=Date.now();clearInterval(ytApiWait);
@@ -674,6 +680,10 @@ function stopYoutube(){
 }
 function youtubeFailure(reason,code){
  if(!active||engineMode!=='youtube')return;
+ if(code===153){
+  if(shuffleFailure('YouTube: brak identyfikacji aplikacji / HTTP Referer'))return;
+  active=false;status('YouTube: błąd 153 – ten tryb webOS nie przekazuje wymaganego HTTP Referer. Otwórz LG-INFO z adresu HTTPS albo użyj źródła HLS.');hint('YouTube 153: webOS nie przekazał HTTP Referer');armRotation();return
+ }
  if(code===101||code===150){
   if(shuffleFailure('YouTube: nadawca zablokował osadzanie'))return;
   active=false;status('YouTube: ta transmisja nie zezwala na osadzanie – wybierz inną kamerę.');armRotation();return
@@ -692,7 +702,7 @@ function youtubeLoad(item,token){
   try{
    ytPlayer=new YT.Player('youtubePlayer',{
     videoId:id,
-    playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,playsinline:1,rel:0,iv_load_policy:3},
+    playerVars:{autoplay:1,controls:1,disablekb:1,fs:0,playsinline:1,rel:0,iv_load_policy:3,origin:youtubeOrigin()||undefined,widget_referrer:(location.href||'')},
     events:{
      onReady:function(e){ytReady=true;if(engineMode!=='youtube'||ytToken!==attempt)return;try{e.target.mute();e.target.playVideo()}catch(x){}},
      onStateChange:function(e){
@@ -702,7 +712,8 @@ function youtubeLoad(item,token){
        status('Odtwarzanie: '+selected.name+' – YouTube (osadzone, wyciszone)');layoutYoutube()
       }else if(e.data===0){retry('koniec transmisji YouTube')}
      },
-     onError:function(e){youtubeFailure('błąd YouTube '+e.data,Number(e.data))}
+     onError:function(e){youtubeFailure('błąd YouTube '+e.data,Number(e.data))},
+     onAutoplayBlocked:function(){if(engineMode==='youtube'&&ytToken===attempt){status('YouTube: autoplay zablokowany – naciśnij Odtwórz/OK.');hint('YouTube: naciśnij Odtwórz')}}
     }
    })
   }catch(e){youtubeFailure('YouTube Player API: '+e.message)}
