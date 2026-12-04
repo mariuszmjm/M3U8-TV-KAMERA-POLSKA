@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-03T10:12:16.878520+00:00",
-  "timestamp_local": "2026-12-03T11:12:16.878520+01:00",
+  "timestamp_utc": "2026-12-04T07:17:53.387244+00:00",
+  "timestamp_local": "2026-12-04T08:17:53.387244+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -52,11 +52,11 @@
       "camera": "Jasło",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Miasta",
@@ -151,11 +151,11 @@
       "camera": "Bazylika Katedralna Narodzenia NMP w Tarnowie",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -174,10 +174,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -459,11 +459,11 @@
       "camera": "Parafia Św. Jakuba Starszego Apostoła w Tuchowie",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
