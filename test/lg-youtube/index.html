@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LG YouTube — test zwykłego pilota V1</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#101820;color:#eef4f7;font:20px Arial,sans-serif}body{display:flex;flex-direction:column;padding:10px 16px;gap:8px}header{display:flex;justify-content:space-between;align-items:center;font-size:19px}h1{font-size:23px;margin:0}#screen{flex:1;min-height:200px;position:relative;display:flex;justify-content:center;align-items:center;background:#000}#player{width:100%;height:100%;border:0}#screen iframe{width:100%;height:100%;border:0}button,select{font:inherit;color:#fff;background:#263f53;border:2px solid #6c8494;border-radius:6px;padding:8px 12px;min-height:44px}button:focus,select:focus{outline:4px solid #ffd36a;outline-offset:1px}button.red{background:#972a32}button.green{background:#216442}#controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}#status{color:#d8e8f4;font-size:18px}#instructions{font-size:17px;line-height:1.3}#log{height:94px;overflow:auto;background:#182530;margin:0;padding:6px;font:15px monospace;white-space:pre-wrap}#frameState{color:#ffd36a}#screen:focus-within{outline:2px solid #ffd36a}a{color:#a7d8ff}#nativeHint{color:#b5c8d6}
+</style></head>
+<body><header><h1>LG YouTube V1 — test zwykłego pilota</h1><span id="frameState">Fokus: aplikacja</span></header>
+<div id="screen"><div id="player"></div></div>
+<div id="controls">
+<button id="a" class="red">A / 1 / czerwony — fokus YouTube</button>
+<button id="b">B / 2 — nawigacja natywna</button>
+<button id="c">C / 3 — powrót po 15 s</button>
+<button id="return" class="green">0 / zielony — powrót</button>
+<button id="next">4 — zmień kamerę</button>
+<button id="clear">5 — wyczyść log</button>
+</div>
+<div id="status" role="status">Ładowanie oficjalnego odtwarzacza…</div>
+<div id="instructions">A: po przekazaniu fokusu użyj strzałek i OK. B: spróbuj przejść strzałką ↑ z przycisku B do odtwarzacza (natywna nawigacja przeglądarki), ewentualnie Tab na klawiaturze USB. C: fokus YouTube tylko na 15 sekund. Zielony lub 0 wraca, o ile klawisz dotrze do strony; A/B mają awaryjny powrót po 45 s. Nie używaj BACK. Reklamę można pominąć wyłącznie oryginalnym przyciskiem YouTube.</div>
+<pre id="log" aria-label="Diagnostyka klawiszy"></pre>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)},player=null,ready=false,mode='',timer=null,deadline=0,previous='',rows=[],idx=0;
+var cameras=[['Ostrów Wielkopolski — Rynek','jFjun_RJ36A'],['Piwniczna-Zdrój — Rynek','GeGeBwc1tm4'],['Krotoszyn — Rynek','qRwZpf1bGY0'],['Czeladź — Rynek','u-r8OyLEBbc']];
+var buttons=['a','b','c','return','next','clear'];
+function log(t){rows.push(new Date().toLocaleTimeString()+' '+t);if(rows.length>35)rows.shift();$('log').textContent=rows.join('\n');$('log').scrollTop=$('log').scrollHeight}
+function status(t){$('status').textContent=t}
+function frame(){try{return player&&player.getIframe()}catch(e){return null}}
+function keyCode(e){var map={ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40,Enter:13,ColorF0Red:403,Red:403,ColorF1Green:404,Green:404,Tab:9};return map[e.key]||map[e.code]||Number(e.keyCode||e.which||0)}
+function returnToApp(reason){clearTimeout(timer);timer=null;deadline=0;mode='';var f=frame();if(f)f.setAttribute('tabindex','-1');$('return').focus();status('Sterowanie LG — '+reason+' • '+cameras[idx][0]);log('Powrót: '+reason)}
+function begin(which){if(!ready||!frame()){status('Odtwarzacz jeszcze niegotowy');return}clearTimeout(timer);mode=which;var seconds=which==='C'?15:45;deadline=Date.now()+seconds*1000;var f=frame();f.setAttribute('tabindex','0');f.style.setProperty('nav-down','#return');$('b').style.setProperty('nav-up','#'+f.id);$('b').style.setProperty('spatial-navigation-action','focus');
+ if(which==='B'){$('b').focus();log('B: pozostawiono natywną nawigację ↑/Tab')}else{try{f.focus()}catch(e){log('Błąd focus: '+e.message)}}
+ status('Tryb '+which+' — '+(which==='B'?'spróbuj ↑ lub Tab do ramki':'strzałki i OK w odtwarzaczu')+' • awaryjny powrót za '+seconds+' s');
+ log('Tryb '+which+'; focus='+focusName());
+ timer=setTimeout(function(){returnToApp('automatyczny powrót po '+seconds+' s')},seconds*1000)
+}
+function focusName(){var a=document.activeElement;if(a===frame()&&a)return 'IFRAME YouTube';return a?(a.id||a.tagName):'brak'}
+function next(){if(!ready){status('Odtwarzacz jeszcze niegotowy');return}returnToApp('zmiana kamery');idx=(idx+1)%cameras.length;try{player.loadVideoById(cameras[idx][1]);status(cameras[idx][0]);log('Kamera '+cameras[idx][0])}catch(e){status(e.message)}}
+$('a').onclick=function(){begin('A')};$('b').onclick=function(){begin('B')};$('c').onclick=function(){begin('C')};$('return').onclick=function(){returnToApp('ręczny')};$('next').onclick=next;$('clear').onclick=function(){rows=[];$('log').textContent='';log('Log wyczyszczony')};
+window.addEventListener('keydown',function(e){var k=keyCode(e),digit=/^[0-9]$/.test(e.key||'')?Number(e.key):k>=48&&k<=57?k-48:k>=96&&k<=105?k-96:-1;
+ log('KEY '+k+' key='+String(e.key||'')+' code='+String(e.code||'')+' focus='+focusName());
+ function consume(){e.preventDefault();e.stopPropagation()}
+ if(k===404||digit===0){consume();if(!e.repeat)returnToApp('zielony / 0');return}
+ if(k===403||digit===1){consume();if(!e.repeat)begin('A');return}
+ if(digit===2||digit===3||digit===4||digit===5){consume();if(!e.repeat){if(digit===2)begin('B');if(digit===3)begin('C');if(digit===4)next();if(digit===5)$('clear').click()}return}
+ if(mode==='B'&&(k===38||k===9)){log('B: pozostawiono domyślną obsługę klawisza');return}
+ if(mode&&focusName()==='IFRAME YouTube')return;
+ if(k===37||k===39||k===38||k===40){consume();var i=buttons.indexOf(document.activeElement&&document.activeElement.id);$(buttons[(Math.max(0,i)+(k===37||k===38?-1:1)+buttons.length)%buttons.length]).focus()}
+},true);
+setInterval(function(){var n=focusName();$('frameState').textContent='Fokus: '+n+(mode?' | '+mode+' '+Math.max(0,Math.ceil((deadline-Date.now())/1000))+' s':'');if(n!==previous){log('FOKUS '+previous+' → '+n);previous=n}},250);
+window.addEventListener('blur',function(){log('BLUR okna (możliwe przejście do ramki/systemu)')});window.addEventListener('focus',function(){log('FOCUS okna')});
+window.onYouTubeIframeAPIReady=function(){player=new YT.Player('player',{videoId:cameras[0][1],playerVars:{autoplay:1,controls:1,disablekb:0,playsinline:1,origin:location.origin},events:{onReady:function(e){ready=true;var f=frame();if(f)f.setAttribute('tabindex','-1');try{e.target.mute();e.target.playVideo()}catch(x){}status('Gotowy: '+cameras[idx][0]+' — wybierz A, B lub C');$('a').focus();log('YouTube ready')},onStateChange:function(e){log('YT state '+e.data)},onError:function(e){status('Błąd YouTube '+e.data+' — klawisz 4: inna kamera');log('YT error '+e.data)},onAutoplayBlocked:function(){status('Autoplay zablokowany — uruchom odtwarzanie w YouTube');log('Autoplay blocked')}}})};
+$('a').focus();log('Start V1 • '+navigator.userAgent);var script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.onerror=function(){status('Nie udało się załadować API YouTube')};document.head.appendChild(script);
+})();
+</script></body></html>
