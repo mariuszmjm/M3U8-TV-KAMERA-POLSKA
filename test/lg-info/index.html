@@ -292,10 +292,11 @@ function weatherLocation(item){
 var sizes=[5,8,10,12,15,18,25,35,45],opacities=[20,40,60,80,100],positions=['Prawy górny','Lewy górny','Prawy dolny','Lewy dolny'];
 var items=[],visible=[],byKey=Object.create(null),selected=null,hls=null,attempt=0,refreshTask=null,retryTimer=null,rotationTimer=null,hintTimer=null,retryCount=0,lastProgress=Date.now(),lastTime=-1,active=false,engineMode='native',progressSince=0,retryEpoch=0;
 var ytPlayer=null,ytToken=0,ytVideoId='',ytApiWait=null,ytReady=false;
-var defaults={size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,rotationInterval:10,shuffle:false,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20,radioName:'',radioUrl:'',radioStations:[],radioSelected:'',radioPreset:'',radioRejected:{},radioVolume:80,cameraSound:true};
+var defaults={youtubeLayout:'full',size:18,opacity:100,position:0,weather:true,name:true,clock:false,rotation:0,rotationInterval:10,shuffle:false,last:'',favorites:[],tickerEnabled:true,tickerSize:6,tickerOpacity:85,tickerTime:20,radioName:'',radioUrl:'',radioStations:[],radioSelected:'',radioPreset:'',radioRejected:{},radioVolume:80,cameraSound:true};
 function load(){
  var data={};try{var own=localStorage.getItem('lgCamerasInfoPilot');data=JSON.parse(own||localStorage.getItem('lgCamerasWeatherPilot')||'{}')||{};if(!own)data.last=''}catch(e){}
  var p={};Object.keys(defaults).forEach(function(k){p[k]=typeof data[k]===typeof defaults[k]?data[k]:defaults[k]});
+ if(p.youtubeLayout!=='full'&&p.youtubeLayout!=='separate')p.youtubeLayout='full';
  if(sizes.indexOf(p.size)<0)p.size=12;if(opacities.indexOf(p.opacity)<0)p.opacity=100;if([0,1,2,3].indexOf(p.position)<0)p.position=0;if(data.rotationUnit!=='seconds')p.rotation=p.rotation*60;if([0,10,20,60,120,300].indexOf(p.rotation)<0)p.rotation=0;p.rotationUnit='seconds';
  if([10,20,60,120,300].indexOf(p.rotationInterval)<0)p.rotationInterval=10;
  if(p.rotation>0)p.rotationInterval=p.rotation;
@@ -683,6 +684,7 @@ function ensureYoutubeApi(callback){
 }
 function layoutYoutube(){
  var host=$('youtubeHost');if(!host||engineMode!=='youtube'||!stage.classList.contains('youtubeMode'))return;
+ if(p.youtubeLayout==='full'){host.style.top='0';host.style.bottom='0';host.style.left='0';host.style.right='0';return}
  var t=$('ticker'),bottom=t&&!t.hidden?(t.offsetHeight||0):0;
  var reserve=p.weather?Math.min(48,Math.max(9,Number(p.size)||18)+4):0;
  host.style.bottom=bottom+'px';host.style.top='0';
@@ -1429,6 +1431,10 @@ function openWeatherMenu(){
  {label:'Położenie: '+positions[p.position],action:function(){openWeatherChoice('Położenie pogody','position',[0,1,2,3],positions)}}
  ],stage)
 }
+function toggleYoutubeLayout(){
+ p.youtubeLayout=p.youtubeLayout==='full'?'separate':'full';save();layoutYoutube();
+ hint('YouTube: '+(p.youtubeLayout==='full'?'pełny obraz':'obraz wydzielony'))
+}
 function openQuickMenu(){
  showMenu('Szybkie menu',[
   {label:'[0] Instrukcja pilota',action:function(){openRemoteHelp(stage)}},
@@ -1441,6 +1447,7 @@ function openQuickMenu(){
   {label:'[9] Kolejność losowa: '+(p.shuffle?'wł.':'wył.'),action:toggleShuffleFromRemote},
   {label:'Pogoda: '+(p.weather?'wł.':'wył.'),action:function(){$('toggle').click();hint($('toggle').textContent)}},
   {label:'Ustawienia pogody: rozmiar, krycie, położenie',action:openWeatherMenu},
+  {label:'YouTube – obraz: '+(p.youtubeLayout==='full'?'pełny':'wydzielony')+' (zmień)',action:toggleYoutubeLayout},
   {label:'Turystyka i wydarzenia: '+(p.tickerEnabled?'wł.':'wył.'),action:function(){$('tickerToggle').click();hint($('tickerToggle').textContent)}},
   {label:'Nazwa kamery i źródło: '+(p.name?'wł.':'wył.'),action:function(){$('nameToggle').click();hint($('nameToggle').textContent)}},
   {label:selected&&isFav(selected.key)?'Usuń kamerę z ulubionych':'Dodaj kamerę do ulubionych',disabled:!selected,action:function(){$('fav').click();hint($('fav').textContent)}},
