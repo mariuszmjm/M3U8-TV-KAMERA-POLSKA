@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-03T08:58:18.620924+00:00",
+  "checked": "2026-12-07T15:25:59.482683+00:00",
   "stations": [
     {
       "id": "fip",
@@ -518,13 +518,6 @@
       "name": "Radio Dogmazic [https://dogmazic.net]",
       "genre": "CC/PD • katalog TrustFM",
       "url": "https://radio.dogmazic.net:8001/stream.mp3",
-      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
-    },
-    {
-      "id": "trust-794fef8ae09a3a7b",
-      "name": "Radio END80 Public Domain Radio [https://public-domain-radio-end80.mdn.live]",
-      "genre": "CC/PD • katalog TrustFM",
-      "url": "https://stream.zeno.fm/siph273feaovv",
       "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     }
   ],
@@ -1364,7 +1357,8 @@
     {
       "id": "trust-794fef8ae09a3a7b",
       "name": "Radio END80 Public Domain Radio [https://public-domain-radio-end80.mdn.live]",
-      "status": "ok"
+      "status": "excluded",
+      "reason": "The read operation timed out"
     },
     {
       "id": "trust-d9f7dc3522ee25cb",
