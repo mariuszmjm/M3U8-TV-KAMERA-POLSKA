@@ -13,6 +13,7 @@ TZ=ZoneInfo("Europe/Warsaw")
 OUT=base.ROOT/"aztv-history"
 WINDOW=7
 RETENTION=14
+TARGET_SLOTS=("06:30","08:00","10:00","12:00","16:00","18:00","20:00","23:00")
 
 def now():
     return dt.datetime.now(UTC)
@@ -76,10 +77,9 @@ def summarize(snapshots, current):
                        "status":status(rr)})
         for hour in range(24):
             h=hourly[(k,hour)]
-            if h:
-                hours.append({"group":k[0],"camera":k[1],"ordinal":k[2],"local_hour":hour,
-                              "checks":len(h),"media_ok":sum(r["media_ok"] for r in h),
-                              "availability_pct":round(100*sum(r["media_ok"] for r in h)/len(h),1)})
+            hours.append({"group":k[0],"camera":k[1],"ordinal":k[2],"local_hour":hour,
+                          "checks":len(h),"media_ok":sum(r["media_ok"] for r in h),
+                          "availability_pct":round(100*sum(r["media_ok"] for r in h)/len(h),1) if h else ""})
     return totals,hours
 
 def run():
@@ -116,6 +116,19 @@ def run():
     for host in sorted({r["host"] for r in results}):
         rr=[r for r in results if r["host"]==host]
         lines.append(f"- {host}: media {sum(r['media_ok'] for r in rr)}/{len(rr)}; HLS {sum(r['hls'] for r in rr)}/{len(rr)}; przyczyny: "+", ".join(f"{k}={v}" for k,v in sorted(Counter(r["reason"] for r in rr).items())))
+    lines+=["","## Kompletność historii", "",
+            "Cel minimalny: 8 pomiarów dziennie. Dodatkowe i opóźnione kontrole są zachowywane.",
+            "Brak pomiaru to brak danych, nie awaria kamery.",
+            "Godziny w CSV są godzinami faktycznego rozpoczęcia; puste procenty oznaczają brak próbek.",
+            "Raport jest aktualny na czas ostatniego zapisanego pomiaru; po 4 godzinach od niego należy traktować wynik jako historyczny.",
+            "", "| Data lokalna | Pomiary | Ocena liczby pomiarów |", "|---|---:|---|"]
+    daily=Counter(dt.datetime.fromisoformat(x["timestamp_utc"]).astimezone(TZ).date() for x in recent)
+    today=stamp.astimezone(TZ).date()
+    for delta in range(6,-1,-1):
+        day=today-dt.timedelta(days=delta)
+        count=daily[day]
+        label="dzień w toku" if day==today else ("minimum osiągnięte" if count>=8 else "niepełne dane")
+        lines.append(f"| {day} | {count} | {label} |")
     lines+=["","## Statusy w oknie 7 dni"]
     for k,v in sorted(Counter(r["status"] for r in totals).items()):
         lines.append(f"- {k}: {v}")
@@ -134,7 +147,8 @@ def test():
     s2={"timestamp_utc":"2026-12-03T17:00:00+00:00","results":[bad]}
     totals,hours=summarize([s1,s2],[bad])
     assert totals[0]["status"]=="VARIABLE_AVAILABILITY" and totals[0]["availability_pct"]==50
-    assert [h["local_hour"] for h in hours]==[8,18]
+    assert [h["local_hour"] for h in hours if h["checks"]]==[8,18]
+    assert len(hours)==24 and hours[0]["availability_pct"]=="" and hours[0]["checks"]==0
     assert status([bad])=="NOT_FOUND_ALL"
     assert status([{**bad,"reason":"connection_refused"}])=="CONNECTION_REFUSED_ALL"
     assert status([r])=="AVAILABLE_ALL_SAMPLES"
