@@ -22,43 +22,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Select Warsaw local time
-        id: slot
-        env:
-          EVENT: ${{ github.event_name }}
-          SCHEDULE: ${{ github.event.schedule }}
+      - name: Record actual execution time
         run: |
-          python - <<'PY'
-          import datetime as dt, os
-          from zoneinfo import ZoneInfo
-          event=os.environ["EVENT"]
-          minute=30 if os.environ.get("SCHEDULE","").startswith("30 ") else 0
-          current=dt.datetime.now(dt.timezone.utc)
-          nominal=current.replace(minute=minute,second=0,microsecond=0)
-          if nominal>current:nominal-=dt.timedelta(hours=1)
-          local=nominal.astimezone(ZoneInfo("Europe/Warsaw"))
-          slots={"06:30","08:00","10:00","12:00","16:00","18:00","20:00","23:00"}
-          enabled=event!="schedule" or local.strftime("%H:%M") in slots
-          print("Local slot:",local.isoformat(),"enabled:",enabled)
-          with open(os.environ["GITHUB_OUTPUT"],"a") as f:f.write("enabled="+str(enabled).lower()+"\n")
-          PY
+          echo "UTC: $(date -u --iso-8601=seconds)"
+          TZ=Europe/Warsaw date --iso-8601=seconds
+          echo 'Every delivered scheduled event is measured, including delayed events.'
       - name: Test report logic
-        if: steps.slot.outputs.enabled == 'true'
         run: python scripts/aztv_history.py --test
       - name: Check existing AZTV streams
-        if: steps.slot.outputs.enabled == 'true'
         run: python scripts/aztv_history.py
       - name: Summary
-        if: steps.slot.outputs.enabled == 'true' && success()
+        if: success()
         run: cat aztv-history/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
-        if: steps.slot.outputs.enabled == 'true' && success()
+        if: success()
         with:
           name: AZTV-history
           path: aztv-history/
           retention-days: 14
       - name: Save diagnostic history only
-        if: steps.slot.outputs.enabled == 'true' && success()
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
