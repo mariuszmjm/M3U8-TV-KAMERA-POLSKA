@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-08T06:19:50.836406+00:00",
-  "timestamp_local": "2026-12-08T07:19:50.836406+01:00",
+  "timestamp_utc": "2026-12-08T15:46:10.476812+00:00",
+  "timestamp_local": "2026-12-08T16:46:10.476812+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -151,11 +151,11 @@
       "camera": "Bazylika Katedralna Narodzenia NMP w Tarnowie",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -228,11 +228,11 @@
       "camera": "Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -305,11 +305,11 @@
       "camera": "Parafia Św. Józefa Oblubieńca NMP w Lubomierzu",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -415,11 +415,11 @@
       "camera": "Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -525,11 +525,11 @@
       "camera": "Parafia Św. Jana Ewangelisty w Zalasowej",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
