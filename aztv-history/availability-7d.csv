@@ -1,52 +1,52 @@
 ﻿group,camera,ordinal,host_latest,checks,media_ok,hls_ok,availability_pct,last_good_local,last_http,last_reason,status
-Miasta,Rabka Zdrój,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Miasta,Rynek w Bochni,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Miasta,Rynek miejski w Limanowej,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Miasta,Laskowa,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Miasta,Jasło,1,cdn01.aztv.pl,10,5,5,50.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Miasta,Krościenko,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Miasta,Nasielsk,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Jeziora i inne miejsca,Czorsztyn,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,cdn01.aztv.pl,10,5,5,50.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,cdn01.aztv.pl,10,9,9,90.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,cdn01.aztv.pl,10,3,3,30.0,2026-12-08T07:19:50.836406+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
-Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,cdn01.aztv.pl,10,9,9,90.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia Św. Marcina w Biskupicach,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,cdn01.aztv.pl,10,9,9,90.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,cdn01.aztv.pl,10,8,8,80.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,cdn01.aztv.pl,10,3,3,30.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,cdn01.aztv.pl,10,0,0,0.0,,404,not_found_or_removed_unconfirmed,NOT_FOUND_ALL
-Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,cdn01.aztv.pl,10,9,9,90.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,cdn01.aztv.pl,10,2,2,20.0,2026-12-08T07:19:50.836406+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
-Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,cdn01.aztv.pl,10,9,9,90.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,cdn01.aztv.pl,10,2,2,20.0,2026-12-08T07:19:50.836406+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
-Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,cdn01.aztv.pl,10,10,10,100.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
-Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,cdn01.aztv.pl,10,7,7,70.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,cdn01.aztv.pl,10,9,9,90.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,cdn01.aztv.pl,10,9,9,90.0,2026-12-08T07:19:50.836406+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
-Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,cdn02.aztv.pl,10,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
-Telewizja Polska,Telewizja Jasło,1,cdn01.aztv.pl,10,5,5,50.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
-Telewizja Polska,Telewizja Jaslo,1,cdn01.aztv.pl,10,5,5,50.0,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Miasta,Rabka Zdrój,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Miasta,Rynek w Bochni,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Miasta,Rynek miejski w Limanowej,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Miasta,Laskowa,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Miasta,Jasło,1,cdn01.aztv.pl,11,6,6,54.5,2026-12-08T20:15:26.180790+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Miasta,Krościenko,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Miasta,Nasielsk,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Jeziora i inne miejsca,Czorsztyn,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,cdn01.aztv.pl,11,5,5,45.5,2026-12-08T16:46:10.476812+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
+Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,cdn01.aztv.pl,11,10,10,90.9,2026-12-08T20:15:26.180790+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,cdn01.aztv.pl,11,3,3,27.3,2026-12-08T07:19:50.836406+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
+Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,cdn01.aztv.pl,11,10,10,90.9,2026-12-08T20:15:26.180790+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia Św. Marcina w Biskupicach,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,cdn01.aztv.pl,11,10,10,90.9,2026-12-08T20:15:26.180790+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,cdn01.aztv.pl,11,9,9,81.8,2026-12-08T20:15:26.180790+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,cdn01.aztv.pl,11,3,3,27.3,2026-12-08T16:46:10.476812+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
+Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,cdn01.aztv.pl,11,0,0,0.0,,404,not_found_or_removed_unconfirmed,NOT_FOUND_ALL
+Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,cdn01.aztv.pl,11,10,10,90.9,2026-12-08T20:15:26.180790+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,cdn01.aztv.pl,11,2,2,18.2,2026-12-08T07:19:50.836406+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
+Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,cdn01.aztv.pl,11,10,10,90.9,2026-12-08T20:15:26.180790+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,cdn01.aztv.pl,11,2,2,18.2,2026-12-08T07:19:50.836406+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
+Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,cdn01.aztv.pl,11,11,11,100.0,2026-12-08T20:15:26.180790+01:00,200,manifest_available,AVAILABLE_ALL_SAMPLES
+Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,cdn01.aztv.pl,11,8,8,72.7,2026-12-08T20:15:26.180790+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,cdn01.aztv.pl,11,10,10,90.9,2026-12-08T20:15:26.180790+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,cdn01.aztv.pl,11,9,9,81.8,2026-12-08T07:19:50.836406+01:00,404,not_found_or_removed_unconfirmed,VARIABLE_AVAILABILITY
+Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,cdn02.aztv.pl,11,0,0,0.0,,URLError,connection_refused,CONNECTION_REFUSED_ALL
+Telewizja Polska,Telewizja Jasło,1,cdn01.aztv.pl,11,5,6,45.5,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
+Telewizja Polska,Telewizja Jaslo,1,cdn01.aztv.pl,11,5,6,45.5,2026-12-08T16:46:10.476812+01:00,200,manifest_available,VARIABLE_AVAILABILITY
