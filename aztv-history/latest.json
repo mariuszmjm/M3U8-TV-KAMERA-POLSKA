@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-07T18:11:07.079795+00:00",
-  "timestamp_local": "2026-12-07T19:11:07.079795+01:00",
+  "timestamp_utc": "2026-12-08T06:19:50.836406+00:00",
+  "timestamp_local": "2026-12-08T07:19:50.836406+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -96,11 +96,11 @@
       "camera": "Sanktuarium Matki Boskiej Bolesnej w Limanowej",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -151,11 +151,11 @@
       "camera": "Bazylika Katedralna Narodzenia NMP w Tarnowie",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -305,11 +305,11 @@
       "camera": "Parafia Św. Józefa Oblubieńca NMP w Lubomierzu",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -415,11 +415,11 @@
       "camera": "Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
