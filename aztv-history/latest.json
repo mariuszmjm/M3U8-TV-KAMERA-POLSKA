@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-09T18:11:57.861142+00:00",
-  "timestamp_local": "2026-12-09T19:11:57.861142+01:00",
+  "timestamp_utc": "2026-12-09T19:51:40.850489+00:00",
+  "timestamp_local": "2026-12-09T20:51:40.850489+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -548,10 +548,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Telewizja Polska",
@@ -559,10 +559,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     }
   ]
 }
