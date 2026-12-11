@@ -227,8 +227,6 @@ https://hoktastream4.webcamera.pl/jeleniagora_cam_73a10c/jeleniagora_cam_73a10c.
 https://hoktastream2.webcamera.pl/karpacz_cam_ab594f/karpacz_cam_ab594f.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/k/karpacz-pl.svg" group-title="Miasta",Karpacz - widok na centrum miasta
 https://hoktastream5.webcamera.pl/karpacz_cam_133512/karpacz_cam_133512.stream/playlist.m3u8
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/k/karpacz-pl.svg" group-title="Jeziora i inne miejsca",Karpacz - widok na stadion lekkoatletyczny
-https://hoktastream1.webcamera.pl/karpacz_cam_96f84d/karpacz_cam_96f84d.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/l/lubin-pl.svg" group-title="Miasta",Lubin - Skwer Kajko i Kokosza
 https://kam1.mailfull.pl/17_2_skwerkik/memfs/a506ca85-4612-4fb2-bf20-eeeace94d007.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/l/legnica-pl.svg" group-title="Miasta",Legnica
@@ -273,8 +271,6 @@ https://1000228020.rsc.cdn77.org/live/nad403.stream/playlist.m3u8
 https://streaming.airmax.pl/umwmieroszowie/index.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/w/walbrzych-pl.svg" group-title="Miasta",Wałbrzych Plac Na Rozdrożu
 https://streaming.airmax.pl/walbrzychpa/tracks-v1/mono.m3u8
-#EXTINF:-1  group-title="Jeziora i inne miejsca",Pieszyce Wielka Sowa
-https://kamery.emnetgluszyca.pl:5443/LiveApp/streams/ZJOxqQjE5rMaCYOO1737705272155.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/g/glogowek-pl.svg" group-title="Miasta",Głogówek - Ratusz
 https://streaming.airmax.pl/ratuszglogowek2/index.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/k/kedzierzyn-kozle-pl.svg" group-title="Miasta",Kędzierzyn Koźle
@@ -347,8 +343,6 @@ https://stream.arkomnet.eu/mrondo/tracks-v1/mono.m3u8
 https://hoktastream3.webcamera.pl/kalwariazeb_cam_e81271/kalwariazeb_cam_e81271.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/a/andrychow-pl.svg" group-title="Miasta",Andrychów - widok na panoramę Beskidu Małego
 https://hoktastream3.webcamera.pl/andrychow_cam_3aad9b/andrychow_cam_3aad9b.stream/playlist.m3u8
-#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/a/andrychow-pl.svg" group-title="Jeziora i inne miejsca",Andrychów - widok na basen
-https://hoktastream1.webcamera.pl/basen_cam_f93e66/basen_cam_f93e66.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/w/wadowice-pl.svg" group-title="Miasta",WADOWICE - widok na Rynek i Bazylikę
 https://hoktastream3.webcamera.pl/wadowice_cam_f87101/wadowice_cam_f87101.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/m/myslenice-pl.svg" group-title="Miasta",Myślenice - widok na rynek
@@ -730,7 +724,14 @@ https://ochotnica.epicserv.pl/streams/cam4/playlist.m3u8
 https://ochotnica.epicserv.pl/streams/cam-cross/playlist.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca", Ochotnica Dolna - Kalwaria Tylmanowa
 https://ochotnica.epicserv.pl/streams/cam-tylman/playlist.m3u8
-
+#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/a/andrychow-pl.svg" group-title="Jeziora i inne miejsca",Andrychów - widok na basen
+https://hoktastream1.webcamera.pl/basen_cam_f93e66/basen_cam_f93e66.stream/playlist.m3u8
+#EXTINF:-1  group-title="Jeziora i inne miejsca",Pieszyce Wielka Sowa
+https://kamery.emnetgluszyca.pl:5443/LiveApp/streams/ZJOxqQjE5rMaCYOO1737705272155.m3u8
+#EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/k/karpacz-pl.svg" group-title="Jeziora i inne miejsca",Karpacz - widok na stadion lekkoatletyczny
+https://hoktastream1.webcamera.pl/karpacz_cam_96f84d/karpacz_cam_96f84d.stream/playlist.m3u8
+#EXTINF:-1  group-title="Jeziora i inne miejsca", Dąbrowa Górnicza - Pogoria III
+https://kam1.dabrowa-gornicza.pl:4443/video-pogoria-hires/vi.m3u8
 
 #EXTINF:-1  group-title="Kościoły",Parafia p.w. Miłosierdzia Bożego Zakopane - Chramcówki
 https://hoktastream2.webcamera.pl/chramcowki_cam_616201/chramcowki_cam_616201.stream/playlist.m3u8
