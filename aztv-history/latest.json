@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-12T21:26:51.366216+00:00",
-  "timestamp_local": "2026-12-12T22:26:51.366216+01:00",
+  "timestamp_utc": "2026-12-13T09:24:57.330491+00:00",
+  "timestamp_local": "2026-12-13T10:24:57.330491+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -96,11 +96,11 @@
       "camera": "Sanktuarium Matki Boskiej Bolesnej w Limanowej",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -162,11 +162,11 @@
       "camera": "Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -283,11 +283,11 @@
       "camera": "Parafia Św. Judy Tadeusza w Krakowie - Czyżynach",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -305,11 +305,11 @@
       "camera": "Parafia Św. Józefa Oblubieńca NMP w Lubomierzu",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -338,11 +338,11 @@
       "camera": "Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -394,10 +394,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -415,11 +415,11 @@
       "camera": "Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -548,10 +548,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Telewizja Polska",
@@ -559,10 +559,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     }
   ]
 }
