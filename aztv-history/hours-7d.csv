@@ -1,7 +1,7 @@
 ﻿group,camera,ordinal,local_hour,checks,media_ok,availability_pct
 Miasta,Rabka Zdrój,1,0,0,0,
 Miasta,Rabka Zdrój,1,1,0,0,
-Miasta,Rabka Zdrój,1,2,0,0,
+Miasta,Rabka Zdrój,1,2,1,1,100.0
 Miasta,Rabka Zdrój,1,3,1,0,0.0
 Miasta,Rabka Zdrój,1,4,0,0,
 Miasta,Rabka Zdrój,1,5,0,0,
@@ -22,10 +22,10 @@ Miasta,Rabka Zdrój,1,19,2,0,0.0
 Miasta,Rabka Zdrój,1,20,5,2,40.0
 Miasta,Rabka Zdrój,1,21,0,0,
 Miasta,Rabka Zdrój,1,22,2,1,50.0
-Miasta,Rabka Zdrój,1,23,2,0,0.0
+Miasta,Rabka Zdrój,1,23,1,0,0.0
 Miasta,Rynek w Bochni,1,0,0,0,
 Miasta,Rynek w Bochni,1,1,0,0,
-Miasta,Rynek w Bochni,1,2,0,0,
+Miasta,Rynek w Bochni,1,2,1,1,100.0
 Miasta,Rynek w Bochni,1,3,1,0,0.0
 Miasta,Rynek w Bochni,1,4,0,0,
 Miasta,Rynek w Bochni,1,5,0,0,
@@ -46,10 +46,10 @@ Miasta,Rynek w Bochni,1,19,2,0,0.0
 Miasta,Rynek w Bochni,1,20,5,2,40.0
 Miasta,Rynek w Bochni,1,21,0,0,
 Miasta,Rynek w Bochni,1,22,2,1,50.0
-Miasta,Rynek w Bochni,1,23,2,0,0.0
+Miasta,Rynek w Bochni,1,23,1,0,0.0
 Miasta,Rynek miejski w Limanowej,1,0,0,0,
 Miasta,Rynek miejski w Limanowej,1,1,0,0,
-Miasta,Rynek miejski w Limanowej,1,2,0,0,
+Miasta,Rynek miejski w Limanowej,1,2,1,1,100.0
 Miasta,Rynek miejski w Limanowej,1,3,1,0,0.0
 Miasta,Rynek miejski w Limanowej,1,4,0,0,
 Miasta,Rynek miejski w Limanowej,1,5,0,0,
@@ -70,10 +70,10 @@ Miasta,Rynek miejski w Limanowej,1,19,2,0,0.0
 Miasta,Rynek miejski w Limanowej,1,20,5,2,40.0
 Miasta,Rynek miejski w Limanowej,1,21,0,0,
 Miasta,Rynek miejski w Limanowej,1,22,2,1,50.0
-Miasta,Rynek miejski w Limanowej,1,23,2,0,0.0
+Miasta,Rynek miejski w Limanowej,1,23,1,0,0.0
 Miasta,Laskowa,1,0,0,0,
 Miasta,Laskowa,1,1,0,0,
-Miasta,Laskowa,1,2,0,0,
+Miasta,Laskowa,1,2,1,1,100.0
 Miasta,Laskowa,1,3,1,1,100.0
 Miasta,Laskowa,1,4,0,0,
 Miasta,Laskowa,1,5,0,0,
@@ -94,10 +94,10 @@ Miasta,Laskowa,1,19,2,2,100.0
 Miasta,Laskowa,1,20,5,5,100.0
 Miasta,Laskowa,1,21,0,0,
 Miasta,Laskowa,1,22,2,2,100.0
-Miasta,Laskowa,1,23,2,2,100.0
+Miasta,Laskowa,1,23,1,1,100.0
 Miasta,Jasło,1,0,0,0,
 Miasta,Jasło,1,1,0,0,
-Miasta,Jasło,1,2,0,0,
+Miasta,Jasło,1,2,1,1,100.0
 Miasta,Jasło,1,3,1,1,100.0
 Miasta,Jasło,1,4,0,0,
 Miasta,Jasło,1,5,0,0,
@@ -118,10 +118,10 @@ Miasta,Jasło,1,19,2,2,100.0
 Miasta,Jasło,1,20,5,5,100.0
 Miasta,Jasło,1,21,0,0,
 Miasta,Jasło,1,22,2,2,100.0
-Miasta,Jasło,1,23,2,1,50.0
+Miasta,Jasło,1,23,1,1,100.0
 Miasta,Krościenko,1,0,0,0,
 Miasta,Krościenko,1,1,0,0,
-Miasta,Krościenko,1,2,0,0,
+Miasta,Krościenko,1,2,1,1,100.0
 Miasta,Krościenko,1,3,1,0,0.0
 Miasta,Krościenko,1,4,0,0,
 Miasta,Krościenko,1,5,0,0,
@@ -142,10 +142,10 @@ Miasta,Krościenko,1,19,2,0,0.0
 Miasta,Krościenko,1,20,5,2,40.0
 Miasta,Krościenko,1,21,0,0,
 Miasta,Krościenko,1,22,2,1,50.0
-Miasta,Krościenko,1,23,2,0,0.0
+Miasta,Krościenko,1,23,1,0,0.0
 Miasta,Nasielsk,1,0,0,0,
 Miasta,Nasielsk,1,1,0,0,
-Miasta,Nasielsk,1,2,0,0,
+Miasta,Nasielsk,1,2,1,1,100.0
 Miasta,Nasielsk,1,3,1,0,0.0
 Miasta,Nasielsk,1,4,0,0,
 Miasta,Nasielsk,1,5,0,0,
@@ -166,10 +166,10 @@ Miasta,Nasielsk,1,19,2,0,0.0
 Miasta,Nasielsk,1,20,5,2,40.0
 Miasta,Nasielsk,1,21,0,0,
 Miasta,Nasielsk,1,22,2,1,50.0
-Miasta,Nasielsk,1,23,2,0,0.0
+Miasta,Nasielsk,1,23,1,0,0.0
 Jeziora i inne miejsca,Czorsztyn,1,0,0,0,
 Jeziora i inne miejsca,Czorsztyn,1,1,0,0,
-Jeziora i inne miejsca,Czorsztyn,1,2,0,0,
+Jeziora i inne miejsca,Czorsztyn,1,2,1,0,0.0
 Jeziora i inne miejsca,Czorsztyn,1,3,1,0,0.0
 Jeziora i inne miejsca,Czorsztyn,1,4,0,0,
 Jeziora i inne miejsca,Czorsztyn,1,5,0,0,
@@ -190,10 +190,10 @@ Jeziora i inne miejsca,Czorsztyn,1,19,2,0,0.0
 Jeziora i inne miejsca,Czorsztyn,1,20,5,0,0.0
 Jeziora i inne miejsca,Czorsztyn,1,21,0,0,
 Jeziora i inne miejsca,Czorsztyn,1,22,2,0,0.0
-Jeziora i inne miejsca,Czorsztyn,1,23,2,0,0.0
+Jeziora i inne miejsca,Czorsztyn,1,23,1,0,0.0
 Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,0,0,0,
 Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,1,0,0,
-Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,2,0,0,
+Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,2,1,0,0.0
 Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,3,1,0,0.0
 Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,4,0,0,
 Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,5,0,0,
@@ -214,10 +214,10 @@ Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,19,2,0,0.0
 Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,20,5,0,0.0
 Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,21,0,0,
 Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,22,2,0,0.0
-Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,23,2,0,0.0
+Kościoły,Sanktuarium Matki Boskiej Bolesnej w Limanowej,1,23,1,0,0.0
 Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,0,0,0,
 Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,1,0,0,
-Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,2,0,0,
+Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,2,1,0,0.0
 Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,3,1,0,0.0
 Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,4,0,0,
 Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,5,0,0,
@@ -238,10 +238,10 @@ Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,19,2,0,0.0
 Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,20,5,0,0.0
 Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,21,0,0,
 Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,22,2,0,0.0
-Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,23,2,0,0.0
+Kościoły,Sanktuarium Matki Bożej Pocieszenia w Pasierbcu,1,23,1,0,0.0
 Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,0,0,0,
 Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,1,0,0,
-Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,2,0,0,
+Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,2,1,1,100.0
 Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,3,1,1,100.0
 Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,4,0,0,
 Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,5,0,0,
@@ -262,10 +262,10 @@ Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odp
 Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,20,5,5,100.0
 Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,21,0,0,
 Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,22,2,2,100.0
-Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,23,2,2,100.0
+Kościoły,Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie,1,23,1,1,100.0
 Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,0,0,0,
 Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,1,0,0,
-Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,2,0,0,
+Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,2,1,1,100.0
 Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,3,1,1,100.0
 Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,4,0,0,
 Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,5,0,0,
@@ -286,10 +286,10 @@ Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,19,2,2,100.0
 Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,20,5,5,100.0
 Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,21,0,0,
 Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,22,2,2,100.0
-Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,23,2,2,100.0
+Kościoły,Sanktuarium Św. Rity w Nowym Sączu,1,23,1,1,100.0
 Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,0,0,0,
 Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,1,0,0,
-Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,2,0,0,
+Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,2,1,1,100.0
 Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,3,1,1,100.0
 Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,4,0,0,
 Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,5,0,0,
@@ -310,10 +310,10 @@ Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,19,2,2,100.0
 Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,20,5,5,100.0
 Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,21,0,0,
 Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,22,2,2,100.0
-Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,23,2,2,100.0
+Kościoły,Sanktuarium Matki Bożej Zawierzenia w Tarnowcu,1,23,1,1,100.0
 Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,0,0,0,
 Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,1,0,0,
-Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,2,0,0,
+Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,2,1,0,0.0
 Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,3,1,0,0.0
 Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,4,0,0,
 Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,5,0,0,
@@ -334,10 +334,10 @@ Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,19,2,0,0.0
 Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,20,5,1,20.0
 Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,21,0,0,
 Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,22,2,0,0.0
-Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,23,2,0,0.0
+Kościoły,Bazylika Katedralna Narodzenia NMP w Tarnowie,1,23,1,0,0.0
 Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,0,0,0,
 Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,1,0,0,
-Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,2,0,0,
+Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,2,1,0,0.0
 Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,3,1,0,0.0
 Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,4,0,0,
 Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,5,0,0,
@@ -358,10 +358,10 @@ Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,19,2
 Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,20,5,1,20.0
 Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,21,0,0,
 Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,22,2,0,0.0
-Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,23,2,0,0.0
+Kościoły,Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach,1,23,1,0,0.0
 Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,0,0,0,
 Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,1,0,0,
-Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,2,0,0,
+Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,2,1,1,100.0
 Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,3,1,1,100.0
 Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,4,0,0,
 Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,5,0,0,
@@ -382,10 +382,10 @@ Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w No
 Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,20,5,4,80.0
 Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,21,0,0,
 Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,22,2,2,100.0
-Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,23,2,2,100.0
+Kościoły,Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu,1,23,1,1,100.0
 Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,0,0,0,
 Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,1,0,0,
-Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,2,0,0,
+Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,2,1,1,100.0
 Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,3,1,0,0.0
 Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,4,0,0,
 Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,5,0,0,
@@ -406,10 +406,10 @@ Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,19,2,0,0.0
 Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,20,5,2,40.0
 Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,21,0,0,
 Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,22,2,1,50.0
-Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,23,2,0,0.0
+Kościoły,Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice,1,23,1,0,0.0
 Kościoły,Parafia Św. Marcina w Biskupicach,1,0,0,0,
 Kościoły,Parafia Św. Marcina w Biskupicach,1,1,0,0,
-Kościoły,Parafia Św. Marcina w Biskupicach,1,2,0,0,
+Kościoły,Parafia Św. Marcina w Biskupicach,1,2,1,1,100.0
 Kościoły,Parafia Św. Marcina w Biskupicach,1,3,1,1,100.0
 Kościoły,Parafia Św. Marcina w Biskupicach,1,4,0,0,
 Kościoły,Parafia Św. Marcina w Biskupicach,1,5,0,0,
@@ -430,10 +430,10 @@ Kościoły,Parafia Św. Marcina w Biskupicach,1,19,2,2,100.0
 Kościoły,Parafia Św. Marcina w Biskupicach,1,20,5,5,100.0
 Kościoły,Parafia Św. Marcina w Biskupicach,1,21,0,0,
 Kościoły,Parafia Św. Marcina w Biskupicach,1,22,2,2,100.0
-Kościoły,Parafia Św. Marcina w Biskupicach,1,23,2,2,100.0
+Kościoły,Parafia Św. Marcina w Biskupicach,1,23,1,1,100.0
 Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,0,0,0,
 Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,1,0,0,
-Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,2,0,0,
+Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,2,1,1,100.0
 Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,3,1,1,100.0
 Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,4,0,0,
 Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,5,0,0,
@@ -454,10 +454,10 @@ Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,19,2,2,10
 Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,20,5,5,100.0
 Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,21,0,0,
 Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,22,2,2,100.0
-Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,23,2,2,100.0
+Kościoły,Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy,1,23,1,1,100.0
 Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,0,0,0,
 Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,1,0,0,
-Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,2,0,0,
+Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,2,1,1,100.0
 Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,3,1,1,100.0
 Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,4,0,0,
 Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,5,0,0,
@@ -478,10 +478,10 @@ Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,19,2,2,100.0
 Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,20,5,5,100.0
 Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,21,0,0,
 Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,22,2,2,100.0
-Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,23,2,2,100.0
+Kościoły,Parafia Św. Franciszka z Asyżu w Cieniawie,1,23,1,1,100.0
 Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,0,0,0,
 Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,1,0,0,
-Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,2,0,0,
+Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,2,1,0,0.0
 Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,3,1,0,0.0
 Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,4,0,0,
 Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,5,0,0,
@@ -502,10 +502,10 @@ Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazo
 Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,20,5,0,0.0
 Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,21,0,0,
 Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,22,2,0,0.0
-Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,23,2,0,0.0
+Kościoły,Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku,1,23,1,0,0.0
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,0,0,0,
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,1,0,0,
-Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,2,0,0,
+Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,2,1,0,0.0
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,3,1,0,0.0
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,4,0,0,
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,5,0,0,
@@ -526,10 +526,10 @@ Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,20,5,0,0.0
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,21,0,0,
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,22,2,0,0.0
-Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,23,2,0,0.0
+Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny Kazimierza Mała,1,23,1,0,0.0
 Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,0,0,0,
 Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,1,0,0,
-Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,2,0,0,
+Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,2,1,1,100.0
 Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,3,1,0,0.0
 Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,4,0,0,
 Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,5,0,0,
@@ -550,10 +550,10 @@ Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,
 Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,20,5,3,60.0
 Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,21,0,0,
 Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,22,2,2,100.0
-Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,23,2,2,100.0
+Kościoły,Parafia pw. Podwyższenia Krzyża Świętego w Kazimierzy Wielkiej,1,23,1,1,100.0
 Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,0,0,0,
 Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,1,0,0,
-Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,2,0,0,
+Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,2,1,1,100.0
 Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,3,1,1,100.0
 Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,4,0,0,
 Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,5,0,0,
@@ -574,10 +574,10 @@ Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,19,2,2,100.0
 Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,20,5,5,100.0
 Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,21,0,0,
 Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,22,2,2,100.0
-Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,23,2,2,100.0
+Kościoły,Parafia Najświętszego Serca Pana Jezusa w Krakowie,1,23,1,1,100.0
 Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,0,0,0,
 Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,1,0,0,
-Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,2,0,0,
+Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,2,1,1,100.0
 Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,3,1,0,0.0
 Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,4,0,0,
 Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,5,0,0,
@@ -598,10 +598,10 @@ Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,19,2,0,0.0
 Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,20,5,2,40.0
 Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,21,0,0,
 Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,22,2,1,50.0
-Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,23,2,0,0.0
+Kościoły,Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta,1,23,1,0,0.0
 Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,0,0,0,
 Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,1,0,0,
-Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,2,0,0,
+Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,2,1,0,0.0
 Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,3,1,0,0.0
 Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,4,0,0,
 Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,5,0,0,
@@ -622,10 +622,10 @@ Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,19,2,0,0.0
 Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,20,5,0,0.0
 Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,21,0,0,
 Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,22,2,0,0.0
-Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,23,2,0,0.0
+Kościoły,Parafia Św. Judy Tadeusza w Krakowie - Czyżynach,1,23,1,0,0.0
 Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,0,0,0,
 Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,1,0,0,
-Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,2,0,0,
+Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,2,1,1,100.0
 Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,3,1,0,0.0
 Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,4,0,0,
 Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,5,0,0,
@@ -646,10 +646,10 @@ Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,19,2,0,0.0
 Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,20,5,2,40.0
 Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,21,0,0,
 Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,22,2,1,50.0
-Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,23,2,0,0.0
+Kościoły,Parafia Matki Bożej Nieustającej Pomocy w Krynicy,1,23,1,0,0.0
 Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,0,0,0,
 Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,1,0,0,
-Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,2,0,0,
+Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,2,1,0,0.0
 Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,3,1,0,0.0
 Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,4,0,0,
 Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,5,0,0,
@@ -670,10 +670,10 @@ Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,19,2,0,0.0
 Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,20,5,0,0.0
 Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,21,0,0,
 Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,22,2,0,0.0
-Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,23,2,0,0.0
+Kościoły,Parafia Św. Józefa Oblubieńca NMP w Lubomierzu,1,23,1,0,0.0
 Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,0,0,0,
 Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,1,0,0,
-Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,2,0,0,
+Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,2,1,1,100.0
 Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,3,1,0,0.0
 Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,4,0,0,
 Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,5,0,0,
@@ -694,10 +694,10 @@ Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,19,2,0,0.0
 Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,20,5,2,40.0
 Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,21,0,0,
 Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,22,2,1,50.0
-Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,23,2,0,0.0
+Kościoły,– Parafia pw. Św. Jana Chrzciciela w Łącku,1,23,1,0,0.0
 Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,0,0,0,
 Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,1,0,0,
-Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,2,0,0,
+Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,2,1,1,100.0
 Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,3,1,0,0.0
 Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,4,0,0,
 Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,5,0,0,
@@ -718,10 +718,10 @@ Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,19,2,2,100.0
 Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,20,5,4,80.0
 Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,21,0,0,
 Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,22,2,2,100.0
-Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,23,2,2,100.0
+Kościoły,Parafia pw. Dobrego Pasterza Nowa Wieś,1,23,1,1,100.0
 Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,0,0,0,
 Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,1,0,0,
-Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,2,0,0,
+Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,2,1,0,0.0
 Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,3,1,0,0.0
 Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,4,0,0,
 Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,5,0,0,
@@ -742,10 +742,10 @@ Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,
 Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,20,5,0,0.0
 Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,21,0,0,
 Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,22,2,0,0.0
-Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,23,2,0,0.0
+Kościoły,Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach,1,23,1,0,0.0
 Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,0,0,0,
 Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,1,0,0,
-Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,2,0,0,
+Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,2,1,1,100.0
 Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,3,1,0,0.0
 Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,4,0,0,
 Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,5,0,0,
@@ -766,10 +766,10 @@ Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,19,2,0,0.0
 Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,20,5,2,40.0
 Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,21,0,0,
 Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,22,2,1,50.0
-Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,23,2,0,0.0
+Kościoły,Parafia pw. Św. Mikołaja Biskupa w Przyszowej,1,23,1,0,0.0
 Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,0,0,0,
 Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,1,0,0,
-Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,2,0,0,
+Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,2,1,1,100.0
 Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,3,1,1,100.0
 Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,4,0,0,
 Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,5,0,0,
@@ -790,10 +790,10 @@ Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,19,2,2,10
 Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,20,5,5,100.0
 Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,21,0,0,
 Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,22,2,2,100.0
-Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,23,2,2,100.0
+Kościoły,Parafia pw. Przemienienia Pańskiego w Radomyślu Wielkim,1,23,1,1,100.0
 Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,0,0,0,
 Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,1,0,0,
-Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,2,0,0,
+Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,2,1,1,100.0
 Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,3,1,1,100.0
 Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,4,0,0,
 Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,5,0,0,
@@ -814,10 +814,10 @@ Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,19,2,2,100.0
 Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,20,5,5,100.0
 Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,21,0,0,
 Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,22,2,2,100.0
-Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,23,2,2,100.0
+Kościoły,Parafia pw. Św. Józefa w Rzeszowie,1,23,1,1,100.0
 Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,0,0,0,
 Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,1,0,0,
-Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,2,0,0,
+Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,2,1,1,100.0
 Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,3,1,0,0.0
 Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,4,0,0,
 Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,5,0,0,
@@ -838,10 +838,10 @@ Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,19,2,0,0.0
 Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,20,5,2,40.0
 Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,21,0,0,
 Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,22,2,1,50.0
-Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,23,2,0,0.0
+Kościoły,Parafia Świetego Jana Chrzciciela w Skalbmierzu,1,23,1,0,0.0
 Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,0,0,0,
 Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,1,0,0,
-Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,2,0,0,
+Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,2,1,1,100.0
 Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,3,1,1,100.0
 Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,4,0,0,
 Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,5,0,0,
@@ -862,10 +862,10 @@ Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,19,2,2,100.0
 Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,20,5,5,100.0
 Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,21,0,0,
 Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,22,2,2,100.0
-Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,23,2,2,100.0
+Kościoły,Parafia Św. Andrzeja Apostoła w Słopnicach,1,23,1,1,100.0
 Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,0,0,0,
 Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,1,0,0,
-Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,2,0,0,
+Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,2,1,1,100.0
 Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,3,1,1,100.0
 Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,4,0,0,
 Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,5,0,0,
@@ -886,10 +886,10 @@ Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,19,2,2,100.0
 Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,20,5,5,100.0
 Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,21,0,0,
 Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,22,2,2,100.0
-Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,23,2,2,100.0
+Kościoły,Parafia Wszystkich Świetych w Sobolowie,1,23,1,1,100.0
 Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,0,0,0,
 Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,1,0,0,
-Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,2,0,0,
+Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,2,1,0,0.0
 Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,3,1,0,0.0
 Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,4,0,0,
 Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,5,0,0,
@@ -910,10 +910,10 @@ Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,19,2,0,0.0
 Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,20,5,0,0.0
 Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,21,0,0,
 Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,22,2,0,0.0
-Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,23,2,0,0.0
+Kościoły,Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi,1,23,1,0,0.0
 Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,0,0,0,
 Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,1,0,0,
-Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,2,0,0,
+Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,2,1,1,100.0
 Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,3,1,0,0.0
 Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,4,0,0,
 Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,5,0,0,
@@ -934,10 +934,10 @@ Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,19,2,0,
 Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,20,5,2,40.0
 Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,21,0,0,
 Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,22,2,1,50.0
-Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,23,2,0,0.0
+Kościoły,Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie,1,23,1,0,0.0
 Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,0,0,0,
 Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,1,0,0,
-Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,2,0,0,
+Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,2,1,1,100.0
 Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,3,1,0,0.0
 Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,4,0,0,
 Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,5,0,0,
@@ -958,10 +958,10 @@ Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,19,2,0,0.0
 Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,20,5,2,40.0
 Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,21,0,0,
 Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,22,2,1,50.0
-Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,23,2,0,0.0
+Kościoły,Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku,1,23,1,0,0.0
 Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,0,0,0,
 Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,1,0,0,
-Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,2,0,0,
+Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,2,1,1,100.0
 Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,3,1,1,100.0
 Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,4,0,0,
 Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,5,0,0,
@@ -982,10 +982,10 @@ Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,19,2,2,100.0
 Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,20,5,5,100.0
 Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,21,0,0,
 Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,22,2,2,100.0
-Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,23,2,2,100.0
+Kościoły,Parafia pw. Krzyża Świętego i MBNP w Tarnowie,1,23,1,1,100.0
 Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,0,0,0,
 Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,1,0,0,
-Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,2,0,0,
+Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,2,1,1,100.0
 Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,3,1,0,0.0
 Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,4,0,0,
 Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,5,0,0,
@@ -1006,10 +1006,10 @@ Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,19,2,2,100.0
 Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,20,5,4,80.0
 Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,21,0,0,
 Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,22,2,2,100.0
-Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,23,2,2,100.0
+Kościoły,Parafia Św. Jakuba Starszego Apostoła w Tuchowie,1,23,1,1,100.0
 Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,0,0,0,
 Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,1,0,0,
-Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,2,0,0,
+Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,2,1,1,100.0
 Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,3,1,0,0.0
 Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,4,0,0,
 Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,5,0,0,
@@ -1030,10 +1030,10 @@ Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej
 Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,20,5,2,40.0
 Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,21,0,0,
 Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,22,2,1,50.0
-Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,23,2,0,0.0
+Kościoły,Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej,1,23,1,0,0.0
 Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,0,0,0,
 Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,1,0,0,
-Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,2,0,0,
+Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,2,1,1,100.0
 Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,3,1,1,100.0
 Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,4,0,0,
 Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,5,0,0,
@@ -1054,10 +1054,10 @@ Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,19,2,2,100.0
 Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,20,5,5,100.0
 Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,21,0,0,
 Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,22,2,2,100.0
-Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,23,2,2,100.0
+Kościoły,Parafia pw. Św. Wincentego Pallottiego w Warszawie,1,23,1,1,100.0
 Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,0,0,0,
 Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,1,0,0,
-Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,2,0,0,
+Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,2,1,1,100.0
 Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,3,1,0,0.0
 Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,4,0,0,
 Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,5,0,0,
@@ -1078,10 +1078,10 @@ Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,19,2,
 Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,20,5,2,40.0
 Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,21,0,0,
 Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,22,2,1,50.0
-Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,23,2,0,0.0
+Kościoły,Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu,1,23,1,0,0.0
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,0,0,0,
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,1,0,0,
-Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,2,0,0,
+Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,2,1,1,100.0
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,3,1,0,0.0
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,4,0,0,
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,5,0,0,
@@ -1102,10 +1102,10 @@ Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,1
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,20,5,2,40.0
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,21,0,0,
 Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,22,2,1,50.0
-Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,23,2,0,0.0
+Kościoły,Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej,1,23,1,0,0.0
 Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,0,0,0,
 Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,1,0,0,
-Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,2,0,0,
+Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,2,1,1,100.0
 Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,3,1,0,0.0
 Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,4,0,0,
 Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,5,0,0,
@@ -1126,10 +1126,10 @@ Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,19,2,0,0.0
 Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,20,5,2,40.0
 Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,21,0,0,
 Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,22,2,1,50.0
-Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,23,2,0,0.0
+Kościoły,Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej,1,23,1,0,0.0
 Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,0,0,0,
 Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,1,0,0,
-Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,2,0,0,
+Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,2,1,1,100.0
 Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,3,1,1,100.0
 Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,4,0,0,
 Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,5,0,0,
@@ -1150,10 +1150,10 @@ Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,19,2,2,100.0
 Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,20,5,4,80.0
 Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,21,0,0,
 Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,22,2,2,100.0
-Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,23,2,2,100.0
+Kościoły,Parafia Św. Jana Ewangelisty w Zalasowej,1,23,1,1,100.0
 Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,0,0,0,
 Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,1,0,0,
-Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,2,0,0,
+Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,2,1,1,100.0
 Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,3,1,0,0.0
 Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,4,0,0,
 Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,5,0,0,
@@ -1174,10 +1174,10 @@ Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,19,2,0,0.0
 Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,20,5,2,40.0
 Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,21,0,0,
 Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,22,2,1,50.0
-Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,23,2,0,0.0
+Kościoły,Kościół Niepokalanego Serca NMP w Woli Piskulińskiej,1,23,1,0,0.0
 Telewizja Polska,Telewizja Jasło,1,0,0,0,
 Telewizja Polska,Telewizja Jasło,1,1,0,0,
-Telewizja Polska,Telewizja Jasło,1,2,0,0,
+Telewizja Polska,Telewizja Jasło,1,2,1,0,0.0
 Telewizja Polska,Telewizja Jasło,1,3,1,1,100.0
 Telewizja Polska,Telewizja Jasło,1,4,0,0,
 Telewizja Polska,Telewizja Jasło,1,5,0,0,
@@ -1198,10 +1198,10 @@ Telewizja Polska,Telewizja Jasło,1,19,2,2,100.0
 Telewizja Polska,Telewizja Jasło,1,20,5,2,40.0
 Telewizja Polska,Telewizja Jasło,1,21,0,0,
 Telewizja Polska,Telewizja Jasło,1,22,2,2,100.0
-Telewizja Polska,Telewizja Jasło,1,23,2,1,50.0
+Telewizja Polska,Telewizja Jasło,1,23,1,1,100.0
 Telewizja Polska,Telewizja Jaslo,1,0,0,0,
 Telewizja Polska,Telewizja Jaslo,1,1,0,0,
-Telewizja Polska,Telewizja Jaslo,1,2,0,0,
+Telewizja Polska,Telewizja Jaslo,1,2,1,0,0.0
 Telewizja Polska,Telewizja Jaslo,1,3,1,1,100.0
 Telewizja Polska,Telewizja Jaslo,1,4,0,0,
 Telewizja Polska,Telewizja Jaslo,1,5,0,0,
@@ -1222,4 +1222,4 @@ Telewizja Polska,Telewizja Jaslo,1,19,2,2,100.0
 Telewizja Polska,Telewizja Jaslo,1,20,5,2,40.0
 Telewizja Polska,Telewizja Jaslo,1,21,0,0,
 Telewizja Polska,Telewizja Jaslo,1,22,2,2,100.0
-Telewizja Polska,Telewizja Jaslo,1,23,2,1,50.0
+Telewizja Polska,Telewizja Jaslo,1,23,1,1,100.0
