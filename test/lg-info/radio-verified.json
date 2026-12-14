@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-07T15:25:59.482683+00:00",
+  "checked": "2026-12-14T20:56:00.104282+00:00",
   "stations": [
     {
       "id": "fip",
@@ -451,6 +451,13 @@
       "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     },
     {
+      "id": "trust-9beed185eeb11102",
+      "name": "Radio Valnevera  [https://www.radiovalnevera.it]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://admin.radiovalnevera.it/listen/radiovalnevera/radio.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
       "id": "trust-aa303070540a7459",
       "name": "#OO Radio [https://ryno.cc]",
       "genre": "CC/PD • katalog TrustFM",
@@ -458,10 +465,10 @@
       "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     },
     {
-      "id": "trust-c9c373fafb56d0b1",
-      "name": "Radio Atlantide Capo Vaticano [https://www.radiocapovaticano.it]",
+      "id": "trust-d3a696fc92be2aea",
+      "name": "Radio Oltrepo Pavese [https://www.radiooltrepo.com]",
       "genre": "CC/PD • katalog TrustFM",
-      "url": "https://eu1.reliastream.com/proxy/racvracv?mp=/stream",
+      "url": "https://sr10.inmystream.it/proxy/andrea1?mp=/stream",
       "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     },
     {
@@ -514,10 +521,87 @@
       "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     },
     {
-      "id": "trust-3c57c7458778f414",
-      "name": "Radio Dogmazic [https://dogmazic.net]",
+      "id": "trust-27efeb06aec66880",
+      "name": "Frekvenci Chill [https://frekvenci.com]",
       "genre": "CC/PD • katalog TrustFM",
-      "url": "https://radio.dogmazic.net:8001/stream.mp3",
+      "url": "https://stream.frekvenci.com/chill",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-e43cbfe034174753",
+      "name": "Frekvenci Dark [https://frekvenci.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.frekvenci.com/dark",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-d439e69cc7ecb6b9",
+      "name": "Frekvenci Deep [https://frekvenci.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.frekvenci.com/deep",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-644f298186d6c9db",
+      "name": "Frekvenci Dreams [https://frekvenci.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.frekvenci.com/dreams",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-c4355191ab0a00f5",
+      "name": "Frekvenci Future [https://frekvenci.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.frekvenci.com/future",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-706540446feb5e98",
+      "name": "Frekvenci Night Drive[https://frekvenci.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.frekvenci.com/nightdrive",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-979f1636dabdc9d4",
+      "name": "Frekvenci Romance [https://frekvenci.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.frekvenci.com/romance",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-b71d4eb6582f229e",
+      "name": "Frekvenci Pop [https://frekvenci.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.frekvenci.com/pop",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-5870442343567c0c",
+      "name": "Frekvenci Space [https://frekvenci.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.frekvenci.com/space",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-9485e0a59310ed99",
+      "name": "Andreea VIP Radio [https://andreea.vip]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://malaimare.eu/listen/andreea/radio.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-2509ca0dd2c8937c",
+      "name": "Aria Ambient Radio [https://malaimare.eu]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://malaimare.eu/listen/aria_ambient_radio/radio.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-60576caba7aa6890",
+      "name": "Phaune Radio [https://phauneradio.com]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://stream.phauneradio.com/phaune_256",
       "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     }
   ],
@@ -1251,6 +1335,17 @@
       "status": "ok"
     },
     {
+      "id": "trust-9beed185eeb11102",
+      "name": "Radio Valnevera  [https://www.radiovalnevera.it]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-80945c77989330a9",
+      "name": "Radio Autómata  [https://automata.bearblog.dev/]",
+      "status": "excluded",
+      "reason": "not public HTTPS"
+    },
+    {
       "id": "trust-04ec58a088696853",
       "name": "Dance Electro Hug [https://dance.electrohug.net]",
       "status": "excluded",
@@ -1274,9 +1369,15 @@
       "reason": "not public HTTPS"
     },
     {
+      "id": "trust-d3a696fc92be2aea",
+      "name": "Radio Oltrepo Pavese [https://www.radiooltrepo.com]",
+      "status": "ok"
+    },
+    {
       "id": "trust-c9c373fafb56d0b1",
       "name": "Radio Atlantide Capo Vaticano [https://www.radiocapovaticano.it]",
-      "status": "ok"
+      "status": "excluded",
+      "reason": "HTTP Error 502: Bad Gateway"
     },
     {
       "id": "trust-e05bf2cb005d1bb1",
@@ -1350,9 +1451,16 @@
       "reason": "format application/ogg"
     },
     {
+      "id": "trust-f099c02245575071",
+      "name": "Sinfonia Radio [https://sinfonia-technica.com/]",
+      "status": "excluded",
+      "reason": "CORS missing"
+    },
+    {
       "id": "trust-3c57c7458778f414",
       "name": "Radio Dogmazic [https://dogmazic.net]",
-      "status": "ok"
+      "status": "excluded",
+      "reason": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)>"
     },
     {
       "id": "trust-794fef8ae09a3a7b",
@@ -1479,6 +1587,66 @@
       "name": "24/7 Sevenoaks Radio [https://sevenoaks.247onlineradio.com]",
       "status": "excluded",
       "reason": "not public HTTPS"
+    },
+    {
+      "id": "trust-27efeb06aec66880",
+      "name": "Frekvenci Chill [https://frekvenci.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-e43cbfe034174753",
+      "name": "Frekvenci Dark [https://frekvenci.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-d439e69cc7ecb6b9",
+      "name": "Frekvenci Deep [https://frekvenci.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-644f298186d6c9db",
+      "name": "Frekvenci Dreams [https://frekvenci.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-c4355191ab0a00f5",
+      "name": "Frekvenci Future [https://frekvenci.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-706540446feb5e98",
+      "name": "Frekvenci Night Drive[https://frekvenci.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-979f1636dabdc9d4",
+      "name": "Frekvenci Romance [https://frekvenci.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-b71d4eb6582f229e",
+      "name": "Frekvenci Pop [https://frekvenci.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-5870442343567c0c",
+      "name": "Frekvenci Space [https://frekvenci.com]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-9485e0a59310ed99",
+      "name": "Andreea VIP Radio [https://andreea.vip]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-2509ca0dd2c8937c",
+      "name": "Aria Ambient Radio [https://malaimare.eu]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-60576caba7aa6890",
+      "name": "Phaune Radio [https://phauneradio.com]",
+      "status": "ok"
     }
   ]
 }
