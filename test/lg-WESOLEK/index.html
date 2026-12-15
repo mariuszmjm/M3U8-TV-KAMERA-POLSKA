@@ -1,0 +1,1625 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183532"><title>WESOŁEK :-) — Twoja chwila dla siebie</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#f5efdf;background:#173631;min-height:100vh;--ink:#f5efdf;--muted:#c0d2c4;--panel:rgba(22,51,46,.84);--line:rgba(211,231,211,.23);--gold:#e8c98c}body.day{background:#eee9d9;color:#233e35;--ink:#233e35;--muted:#48665a;--panel:rgba(255,253,244,.90);--line:rgba(40,71,56,.23);--gold:#795519}button,select,input{font:inherit}button,select{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:10px 15px;background:var(--panel);color:var(--ink)}button:hover,button:focus,select:focus,input:focus{outline:2px solid var(--gold);outline-offset:3px}button.primary{background:#e8c98c;color:#26382d;border-color:#e8c98c;font-weight:650}button[aria-pressed=true]{border:2px solid var(--gold)}button:disabled{opacity:.5;cursor:default}button:disabled:hover{outline:none}.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(155deg,#173b39,#365b4b 52%,#1b3337)}.day .scene{background:linear-gradient(155deg,#eae2ca,#c2d5b9 55%,#a7c3bb)}.scene:before,.scene:after{content:'';position:absolute;border-radius:50%;width:75vw;height:75vw;min-width:400px;min-height:400px;background:radial-gradient(ellipse,rgba(218,190,126,.23),transparent 66%);top:-30%;right:-10%}.scene:after{top:auto;bottom:-45%;right:auto;left:-10%;background:radial-gradient(ellipse,rgba(110,166,135,.4),transparent 66%)}.wrap{max-width:1000px;margin:auto;padding:26px 26px 18px}.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.brand{font-weight:750;font-size:23px;letter-spacing:-.7px}.brand span{color:var(--gold)}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:650}.sub{color:var(--muted);font-size:14px}.top button{font-size:14px}.welcome{padding:42px 0 25px;max-width:740px;margin:auto;text-align:center}h1,h2,p{margin:0}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,65px);line-height:1.12;margin:14px 0 18px}h2{font-size:19px;font-weight:600}.welcome p{color:var(--muted);font-size:17px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:23px;padding:24px}.choices{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}.choices button{flex:1 1 43%;text-align:left;padding:15px}.choices strong{display:block;font-weight:650}.choices small{display:block;color:var(--muted);margin-top:4px}.startrow,.controls,.options{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}.options{justify-content:space-between;margin:16px 0}.options label{display:block;color:var(--muted);font-size:13px}.options select{display:block;margin-top:5px;width:100%}.startrow .primary{flex:1 1 230px}.daily{padding:20px 10px 10px;text-align:center;color:var(--muted);font-family:Georgia,serif;font-size:19px}.daily .eyebrow{font-family:system-ui,sans-serif;display:block;margin-bottom:8px}.stage{min-height:410px;min-height:52vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(22px,6vw,64px);margin-top:25px}.stage .symbol{font-size:40px;margin-bottom:15px;color:var(--gold)}.stage h2{margin:13px 0;color:var(--muted)}.reading{font-family:Georgia,serif;font-size:clamp(25px,4vw,47px);line-height:1.35;white-space:pre-line;max-width:850px;overflow-wrap:break-word;width:100%}.credit{margin-top:24px;color:var(--muted);font-size:13px}.controls{margin-bottom:14px}.controls button{min-width:44px}.foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:13px}.foot select{padding:7px}.foot input{width:85px}.settings{margin-top:15px}.settings .options{justify-content:flex-start}.settings .options>*{flex:1 1 180px}.notice{font-size:12px;color:var(--muted);margin-top:10px}.hidden{display:none!important}.end{text-align:center;padding:65px 20px}.end h1{font-size:43px}footer{margin-top:25px;color:var(--muted);font-size:12px;text-align:center}body.large .wrap{max-width:1400px}body.large .stage{min-height:62vh}body.large .reading{font-size:clamp(34px,4.7vw,68px)}@media(max-width:600px){.wrap{padding:18px 14px}.panel{padding:18px}.welcome{padding:25px 0 20px}.choices button{flex:1 1 100%;padding:11px}.stage{min-height:48vh;padding:25px 17px}.controls{gap:7px}.controls button{padding:9px 10px}.top .sub{display:none}.options>div{flex:1 1 130px}.foot{justify-content:center}.stage .reading{font-size:28px}.brand{font-size:20px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@supports not (font-size:clamp(1px,2vw,3px)){h1{font-size:42px}.reading{font-size:32px}.stage{padding:35px}}
+
+/* Quiet controls: pastel surfaces, bold universal vector icons, no visible labels. */
+.controls{margin:24px auto 16px;gap:12px;max-width:560px}
+.controls .symbol-button{width:53px;height:53px;min-width:0;padding:13px;border:1px solid rgba(255,255,255,.16);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 9px rgba(0,0,0,.09);transition:box-shadow .3s,background-color .3s;flex:0 0 auto;color:#263c38}
+.controls .symbol-button svg{width:25px;height:25px;display:block;flex-shrink:0}
+.controls .symbol-button:hover{box-shadow:0 0 0 4px rgba(240,232,204,.16);outline:none}
+.controls .symbol-button:focus{outline:2px solid var(--gold);outline-offset:4px}
+.controls .symbol-button:focus:not(:focus-visible){outline:none}
+.controls .symbol-button:disabled{opacity:.42;box-shadow:none}
+#prev,#next{background:#adc8d2;color:#284b57}
+#hold{background:#e2c88f;color:#5a4722;width:59px;height:59px;padding:15px}
+#like{background:#deb9be;color:#763f4a}
+#like[aria-pressed=true] .heart{fill:currentColor}
+#soundToggle{background:#c9c4df;color:#51456d}
+#settingToggle{background:#b3cbb6;color:#35573f}
+#exit{background:#d4c8b7;color:#665543}
+#soundToggle[aria-expanded=true],#settingToggle[aria-expanded=true],#hold[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+#soundPanel{justify-content:center;margin:14px auto;max-width:560px}
+#soundPanel>div{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.scene{background:linear-gradient(155deg,#173b39,#365b4b 52%,#1b3337)}
+.scene:before,.scene:after{animation:quiet-colors 57s ease-in-out infinite alternate}
+.scene:after{animation-duration:83s;animation-delay:-17s}
+.day .scene:before{background:radial-gradient(ellipse,rgba(239,197,126,.25),transparent 66%)}
+.day .scene:after{background:radial-gradient(ellipse,rgba(100,160,169,.25),transparent 66%)}
+@keyframes quiet-colors{0%{opacity:.38;transform:translate(0,0)}45%{opacity:.77;transform:translate(-5%,5%)}100%{opacity:.50;transform:translate(4%,-3%)}}
+@media(prefers-reduced-motion:reduce){.scene:before,.scene:after{animation:none}.controls .symbol-button{transition:none}}
+@media(max-width:600px){.controls{gap:7px;max-width:100%;margin:19px auto 12px}.controls .symbol-button{width:44px;height:44px;padding:10px}.controls .symbol-button svg{width:22px;height:22px}#hold{width:48px;height:48px;padding:11px}}
+
+/* Watermarks: a quiet atmosphere at the edges, a clear centre for reading. */
+.stage{position:relative;overflow:hidden;isolation:isolate;background:var(--panel)}
+.stage>*:not(.atmosphere){position:relative;z-index:1}
+.atmosphere{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;color:#a6c1a8}
+.atmosphere svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 3s ease-in-out;display:block}
+.atmosphere[data-scene="garden"] .garden,.atmosphere[data-scene="water"] .water,.atmosphere[data-scene="leaves"] .leaves,.atmosphere[data-scene="stars"] .stars{opacity:.13}
+.day .atmosphere{color:#557f68}
+.day .atmosphere[data-scene="garden"] .garden,.day .atmosphere[data-scene="water"] .water,.day .atmosphere[data-scene="leaves"] .leaves,.day .atmosphere[data-scene="stars"] .stars{opacity:.11}
+.atmosphere .water{color:#9cc9d9}.day .atmosphere .water{color:#437e98}
+.atmosphere .leaves{color:#e1c08e}.day .atmosphere .leaves{color:#a57537}
+.atmosphere .stars{color:#d7d2ab}.day .atmosphere .stars{color:#617e91}
+.atmosphere:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(22,51,46,.83) 0%,rgba(22,51,46,.48) 36%,transparent 73%)}
+.day .atmosphere:after{background:radial-gradient(ellipse at center,rgba(255,253,244,.9) 0%,rgba(255,253,244,.54) 36%,transparent 73%)}
+body.still .scene:before,body.still .scene:after{animation:none}
+body.still .atmosphere svg{transition:none}
+.controls,.top,footer{transition:opacity 1.4s ease}
+body.immersed .controls,body.immersed .top,body.immersed footer{opacity:0;pointer-events:none}
+body.immersed .controls:focus-within,body.immersed .top:focus-within{opacity:1;pointer-events:auto}
+.stage:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.atmosphere svg,.controls,.top,footer{transition:none}}
+@media(max-width:600px){.atmosphere svg{width:125%;left:-12.5%}}
+
+.philosophy{max-width:680px;margin:26px auto 6px;padding:24px 12px 8px;text-align:center;border-top:1px solid var(--line);color:var(--muted)}.philosophy h2{font-family:Georgia,serif;font-weight:400;font-size:23px;color:var(--ink);margin:8px 0 12px}.philosophy p{font-size:15px;line-height:1.75;margin:10px 0}.philosophy details{margin-top:16px}.philosophy summary{display:inline-block;cursor:pointer;color:var(--gold);font-size:14px;padding:7px 10px;border-bottom:1px solid var(--line)}.philosophy summary:focus{outline:2px solid var(--gold);outline-offset:3px}.philosophy details[open] summary{margin-bottom:10px}.philosophy .manifesto{text-align:left;max-width:580px;margin:0 auto}.philosophy .motto{font:italic 19px/1.6 Georgia,serif;color:var(--ink);text-align:center;margin:20px 0 8px}
+.source-link{position:relative;color:var(--muted);font-size:13px;margin-top:12px;padding:8px;z-index:2;text-underline-offset:4px}.source-link:focus{outline:2px solid var(--gold)}.radio-info{font-size:12px;color:var(--muted);margin:7px 0}.radio-info a{color:inherit}.stage:focus{outline:none}
+/* No countdown and no movement of the text: only an unhurried dissolve. */
+#stage{height:52vh;min-height:410px;justify-content:stretch;align-items:stretch;}
+body.large #stage{height:62vh;min-height:410px}
+#cardContent{width:100%;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;opacity:1;transition:opacity 1.15s ease-in-out;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#cardContentInner{margin:auto 0;display:flex;flex-direction:column;align-items:center;width:100%;flex-shrink:0}
+#cardContent.fading{opacity:0;pointer-events:none}
+#cardContent .reading{flex-shrink:0}
+body.still #cardContent{transition:none}
+#radioRetry{font-size:13px;margin:6px 0;padding:7px 12px}
+@media(max-width:600px){#stage{height:56vh;min-height:390px;padding:24px 17px}}
+@media(prefers-reduced-motion:reduce){#cardContent{transition:none}}
+
+.finder{margin-top:14px;width:100%;border-top:1px solid var(--line);padding-top:12px}.finder summary{cursor:pointer;color:var(--muted);font-size:14px}.finder-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.finder-tools select{flex:1 1 125px;max-width:100%}.finder-tools button{flex:0 0 auto}.finder-results{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:5px}.finder-results button{text-align:left;white-space:normal;overflow-wrap:anywhere;width:100%;padding:8px 11px}.finder-results small{display:block;color:var(--muted);font-size:11px}.finder-msg{font-size:12px;color:var(--muted);margin:8px 0}.finder a{color:inherit}#soundPanel{max-width:100%;overflow-wrap:anywhere}
+
+/* 1.0.8: fit whole card, including descenders, without an inner scroll area. */
+#cardContent{overflow:visible;overscroll-behavior:auto}
+#cardContentInner{min-width:0;padding:3px 2px 6px}
+#cardContent .reading{line-height:1.43;padding:0 0 .22em;overflow-wrap:break-word;word-wrap:break-word;max-width:100%}
+#cardContentInner.compact .symbol{font-size:30px;margin-bottom:6px}
+#cardContentInner.compact h2{margin:6px 0 9px}
+#cardContentInner.compact .credit{margin-top:12px}
+#cardContentInner.compact .source-link{margin-top:5px;padding:5px}
+
+/* 1.0.11: responsive reading space and soft card-size changes. */
+body{--scene-base:#293c39;--scene-light:#a6b8a4;--scene-shade:#192a32;--card-solid:#263c38;--card-glow:#263c38;--panel:var(--card-solid);--ink:#f5efdf;--muted:#c9d5d2;--line:rgba(230,235,230,.22);color:var(--ink)}
+body.day{--scene-base:#dfdfd1;--scene-light:#faf0db;--scene-shade:#b4c3b9;--card-solid:#f7f5eb;--card-glow:#f7f5eb;--panel:var(--card-solid);--ink:#283833;--muted:#4e5e58;--line:rgba(40,56,51,.23);color:var(--ink)}
+.scene,.day .scene{background:var(--scene-base);transition:background-color 12s ease-in-out}
+.scene:before,.day .scene:before{background:radial-gradient(ellipse,var(--scene-light),transparent 69%);opacity:.28;animation:none}
+.scene:after,.day .scene:after{background:radial-gradient(ellipse,var(--scene-shade),transparent 69%);opacity:.42;animation:none}
+/* Soft fixed light layers; no timed progress cue. */
+.scene:before,.scene:after{background:radial-gradient(ellipse,rgba(255,255,255,.22),transparent 69%);}
+.scene:after,.day .scene:after{background:radial-gradient(ellipse,rgba(30,34,41,.16),transparent 69%)}
+.scene:before,.day .scene:before{background:radial-gradient(ellipse,rgba(255,255,255,.32),transparent 69%)}
+.panel,button,select{transition:background-color 12s ease-in-out,border-color .3s ease}
+#stage{height:clamp(390px,52vh,670px);min-height:0;transition:height 1.8s cubic-bezier(.42,0,.32,1),background-color 12s ease-in-out;overflow:hidden}
+#cardContent{transition:opacity 1.2s ease-in-out}
+.atmosphere:after,.day .atmosphere:after{background:none}
+.atmosphere svg{mask-image:radial-gradient(ellipse at center,transparent 27%,rgba(0,0,0,.15) 48%,#000 85%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 27%,rgba(0,0,0,.15) 48%,#000 85%)}
+.wrap{max-width:1100px;width:100%}.reading{font-size:clamp(24px,3.8vw,47px)}
+body[data-size="compact"] .wrap{max-width:760px}body[data-size="compact"] #stage{height:clamp(340px,44vh,540px);padding:clamp(22px,4vw,40px)}body[data-size="compact"] .reading{font-size:clamp(23px,3vw,34px)}
+body[data-size="comfort"] .wrap{max-width:1100px}body[data-size="comfort"] #stage{height:clamp(410px,56vh,720px)}body[data-size="comfort"] .reading{font-size:clamp(26px,4vw,50px)}
+body[data-size="large"] .wrap{max-width:1450px}body[data-size="large"] #stage{height:clamp(430px,62vh,900px)}body[data-size="large"] .reading{font-size:clamp(30px,4.7vw,68px);max-width:1000px}
+@media(min-width:1600px){body[data-size="auto"] .wrap,body:not([data-size]) .wrap{max-width:1320px}body[data-size="auto"] #stage,body:not([data-size]) #stage{height:clamp(480px,56vh,780px)}body[data-size="auto"] .reading,body:not([data-size]) .reading{font-size:clamp(42px,3.4vw,60px)}}
+@media(max-width:600px){#stage,body[data-size="compact"] #stage,body[data-size="comfort"] #stage,body[data-size="large"] #stage{height:clamp(340px,55vh,620px);padding:24px 17px}body[data-size="compact"] .stage .reading{font-size:24px}body[data-size="comfort"] .stage .reading,.stage .reading{font-size:28px}body[data-size="large"] .stage .reading{font-size:32px}.top select{font-size:13px;max-width:100%}}
+@media(max-height:500px) and (min-width:601px){#stage,body[data-size="compact"] #stage,body[data-size="comfort"] #stage,body[data-size="large"] #stage{height:340px;padding:20px 30px}.stage .reading{font-size:27px}}
+body.still #stage,body.still .scene,body.still .panel,body.still button,body.still select,body.theme-switch #stage,body.theme-switch .scene,body.theme-switch .panel,body.theme-switch button,body.theme-switch select{transition:none!important}
+@media(prefers-reduced-motion:reduce){#stage,.scene,.panel,button,select{transition:none!important}}
+body[data-palette="sage"]{--scene-base:#293e37;--card-solid:#20352f}body.day[data-palette="sage"]{--scene-base:#d7e2d5;--card-solid:#f1f5ec}
+body[data-palette="blue"]{--scene-base:#303e50;--card-solid:#263442}body.day[data-palette="blue"]{--scene-base:#cbdbe3;--card-solid:#edf3f7}
+body[data-palette="sand"]{--scene-base:#4a4139;--card-solid:#3a332e}body.day[data-palette="sand"]{--scene-base:#e9dcc8;--card-solid:#faf1e3}
+body[data-palette="lavender"]{--scene-base:#423c51;--card-solid:#332e42}body.day[data-palette="lavender"]{--scene-base:#ded8e8;--card-solid:#f4f0f8}
+body[data-palette="rose"]{--scene-base:#493a43;--card-solid:#3c3037}body.day[data-palette="rose"]{--scene-base:#e8d8d8;--card-solid:#faf0ef}
+body[data-palette="stone"]{--scene-base:#3d444b;--card-solid:#30363d}body.day[data-palette="stone"]{--scene-base:#dedfdf;--card-solid:#f3f3f1}
+
+/* Older webOS engines (Chromium 53): no clamp(), inset or flex gap. */
+body.tv .wrap{padding:30px 44px 24px;max-width:1450px}
+body.tv .top{margin-bottom:8px}body.tv .top>div{margin:4px}body.tv .controls button{margin:5px 7px;min-width:58px;min-height:58px}
+body.tv .choices button{margin:5px;flex:1 1 43%}body.tv .options>div{margin:6px}body.tv .startrow>button{margin:5px}body.tv .finder-results button{margin:3px 0;font-size:18px}body.tv .finder-results{max-height:300px}body.tv button:focus,body.tv select:focus,body.tv summary:focus,body.tv a:focus,body.tv input:focus{outline:3px solid var(--gold);outline-offset:3px}body.tv #stage:focus{outline:none}body.tv .scene,body.tv .atmosphere{top:0;right:0;bottom:0;left:0}body.tv .radio-info select{max-width:90%}body.tv #tvHelp{margin:14px 0;text-align:left}body.tv #tvHelp p{margin:7px 0}body.tv #tvHelp button{margin-top:12px}body.tv .reading{word-wrap:break-word}body.tv.immersed .controls:focus-within,body.tv.immersed .top:focus-within{opacity:0;pointer-events:none}
+@supports not (font-size:clamp(1px,2vw,3px)) {body.tv h1{font-size:48px}body.tv[data-size="auto"] #stage,body.tv[data-size="comfort"] #stage{height:56vh;padding:36px}body.tv[data-size="compact"] #stage{height:44vh;padding:26px}body.tv[data-size="large"] #stage{height:62vh;padding:40px}body.tv .reading{font-size:42px}body.tv[data-size="compact"] .reading{font-size:30px}body.tv[data-size="large"] .reading{font-size:50px}}
+</style></head><body><div class="scene" aria-hidden="true"></div><main class="wrap"><header class="top"><div><div class="brand">WESOŁEK <span>:-)</span></div><div class="sub">Twoja chwila dla siebie</div></div><div><button id="theme" aria-label="Zmień motyw">Motyw</button> <select id="displaySize" aria-label="Rozmiar prezentacji" title="Rozmiar prezentacji"><option value="auto">Rozmiar: automatyczny</option><option value="compact">Kameralny</option><option value="comfort">Wygodny</option><option value="large">Duży</option></select></div></header>
+<section id="entry"><div class="welcome"><div class="eyebrow" id="greet">Dobrze, że jesteś</div><h1>Tu niczego nie musisz.</h1><p>Odrobina humoru, trochę mądrości i spokojna chwila.<br>Wybierz nastrój albo po prostu daj się zaskoczyć.</p></div><div class="panel"><h2>Na co masz ochotę?</h2><div class="choices" id="choices"><button data-mode="trust" aria-pressed="true"><strong>✦ Zaufaj Wesołkowi</strong><small>Trochę wszystkiego, bez wybierania</small></button><button data-mode="fun" aria-pressed="false"><strong>☺ Uśmiech</strong><small>Dowcipy i codzienne absurdy</small></button><button data-mode="think" aria-pressed="false"><strong>❧ Refleksja</strong><small>Aforyzmy i fraszki</small></button><button data-mode="rest" aria-pressed="false"><strong>☾ Spokojna chwila</strong><small>Łagodne myśli i chwile ciszy</small></button></div><div class="options"><div><label for="duration">Ile masz czasu?</label><select id="duration"><option value="0">Bez pośpiechu, bez limitu</option><option value="5">5 minut</option><option value="10">10 minut</option><option value="15">15 minut</option><option value="30">30 minut</option></select></div><div><label for="music">Tło dźwiękowe</label><select id="music"><option value="none">Cisza</option><option value="ambient">Oddech natury</option><option value="piano">Ciepłe struny</option><option value="mixed">Swobodna kompozycja</option><optgroup label="Radio relaksacyjne – internet"><option value="radio-relaxjazz">RelaxingJazz.com – Smooth Jazz</option><option value="radio-swissjazz" selected>Radio Swiss Jazz</option><option value="radio-swissclassic">Radio Swiss Classic</option><option value="radio-swisspop">Radio Swiss Pop</option><option value="radio-yc-ycradio">YourClassical – Klasyka</option><option value="radio-yc-cms">YourClassical – MPR Classic</option><option value="radio-yc-chamber">YourClassical – Kameralna</option><option value="radio-yc-choral">YourClassical – Chóralna</option><option value="radio-yc-favorites">YourClassical – Ulubiona klasyka</option><option value="radio-yc-guitar">YourClassical – Gitara</option><option value="radio-yc-sleep">YourClassical – Kołysanki</option><option value="radio-yc-piano">YourClassical – Spokojne pianino</option><option value="radio-yc-relax">YourClassical – Relax</option><option value="radio-yc-holiday">YourClassical – Świąteczna</option><option value="radio-yc-band">YourClassical – Orkiestra</option><option value="radio-wrti-classical">WRTI – Klasyka</option><option value="radio-wrti-jazz">WRTI – Jazz</option><option value="radio-allclassical">All Classical Radio</option><option value="radio-rp-mellow">Radio Paradise – Mellow Mix</option><option value="radio-rp-main">Radio Paradise – Main Mix</option></optgroup></select></div></div><div class="startrow"><button id="begin" class="primary">Wejdź na chwilę →</button><button id="browse">Wybieram sam</button></div><p class="notice">Bez logowania. Wybór nastroju pozostaje na tym urządzeniu. Radio w tle uruchamia się po wejściu, chyba że wybierzesz ciszę lub własną muzykę. Radio łączy się bezpośrednio z nadawcą, a materiały z internetu otwierają się tylko na Twoje życzenie.</p></div><div class="daily"><span class="eyebrow">Myśl na dziś</span><span id="daily"></span></div><section class="philosophy" aria-labelledby="philosophy-title"><span class="eyebrow">Odpoczynek · Relaks · Humor</span><h2 id="philosophy-title">Mały ogród w wielkim internecie</h2><p>Wesołek jest miejscem, w którym nie trzeba niczego osiągać. Można się uśmiechnąć, zatrzymać przy ciekawej myśli, posłuchać muzyki lub po prostu pobyć w ciszy.</p><details><summary>❧ Filozofia Wesołka</summary><div class="manifesto"><p><strong>Odpoczynek bez pośpiechu.</strong> Nie odmierzamy widocznie czasu. Nie wymagamy aktywności, nie zabiegamy o uwagę. Każdy może zostać tak długo, jak ma ochotę.</p><p><strong>Relaks bliski naturze.</strong> Tło nie konkuruje z tekstem, a muzyka nie konkuruje z myślami. Dźwięk powinien się rodzić, wybrzmiewać i pozostawiać miejsce dla ciszy. Naturalność jest dla nas ważniejsza od matematycznej doskonałości.</p><p><strong>Humor pełen życzliwości.</strong> Szukamy radości w codzienności, absurdzie i ludzkiej pomysłowości. Nie budujemy uśmiechu na cierpieniu, poniżaniu ani krzywdzie ludzi i zwierząt. Unikamy treści dzielących i dyskryminujących.</p><p><strong>Mądrość bez pouczania.</strong> Aforyzmy i fraszki są zaproszeniem do refleksji, nie instrukcją życia. Własne teksty AI oznaczamy uczciwie; szanujemy twórczość innych.</p><p><strong>Wolność i subtelność.</strong> Możesz zaufać Wesołkowi lub samodzielnie wybierać. Możesz słuchać muzyki albo wybrać ciszę. Bez reklam Wesołka, logowania i śledzenia. Wybrane źródła zewnętrzne mają własne zasady prywatności.</p><p class="motto">Nie musimy śmiać się z kogoś, żeby śmiać się razem.</p></div></details></section></section>
+<section id="space" class="hidden"><div class="stage panel" id="stage" aria-live="polite" tabindex="-1"><div class="atmosphere" id="atmosphere" data-scene="garden" aria-hidden="true">
+<svg class="garden" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="2.5"><g><path d="M-30 470Q120 390 97 120M30 510Q180 380 160 235M1000 510Q825 390 908 125M970 510Q820 450 810 290"/><g fill="currentColor" fill-opacity=".35"><path d="M96 215Q26 181 28 128Q93 145 96 215M103 265Q168 178 203 194Q192 244 103 265M90 339Q18 300 18 250Q85 272 90 339M152 358Q218 301 229 326Q218 367 152 358M897 204Q967 161 974 110Q908 132 897 204M882 287Q820 207 787 224Q793 270 882 287M877 352Q965 300 982 318Q947 363 877 352M823 400Q751 340 725 360Q757 407 823 400"/></g></g><circle cx="855" cy="70" r="43" stroke-width="1.5"/><circle cx="855" cy="70" r="58" stroke-width=".8"/></svg>
+<svg class="water" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="2"><g transform="translate(0 375)"><path d="M-70 0Q35 -45 140 0T350 0T560 0T770 0T980 0T1190 0M-90 25Q15 -20 120 25T330 25T540 25T750 25T960 25T1170 25M-70 55Q35 10 140 55T350 55T560 55T770 55T980 55T1190 55M-100 85Q5 40 110 85T320 85T530 85T740 85T950 85T1160 85M-60 115Q45 70 150 115T360 115T570 115T780 115T990 115T1200 115"/></g><g stroke-width="1.3"><ellipse cx="70" cy="90" rx="45" ry="13"/><ellipse cx="70" cy="90" rx="76" ry="25"/><ellipse cx="70" cy="90" rx="108" ry="37"/><ellipse cx="930" cy="140" rx="58" ry="19"/><ellipse cx="930" cy="140" rx="90" ry="32"/></g></svg>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" class="leaves" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="2"><defs><g id="leafShape"><path d="M0 0Q-34 -23 0 -70Q32 -42 0 0Z" fill="currentColor" fill-opacity=".25"/><path d="M0 7V-57M0 -15L-15 -32M0 -25L14 -40"/></g></defs><path d="M-20 0Q135 90 172 260M1020 15Q870 110 830 300"/><g><use href="#leafShape" xlink:href="#leafShape" transform="translate(65 68) rotate(-30)"/><use href="#leafShape" xlink:href="#leafShape" transform="translate(112 115) rotate(72)"/><use href="#leafShape" xlink:href="#leafShape" transform="translate(150 180) rotate(-50)"/><use href="#leafShape" xlink:href="#leafShape" transform="translate(900 95) rotate(40)"/><use href="#leafShape" xlink:href="#leafShape" transform="translate(855 165) rotate(-70)"/><use href="#leafShape" xlink:href="#leafShape" transform="translate(830 230) rotate(65)"/><use href="#leafShape" xlink:href="#leafShape" transform="translate(95 465) rotate(115)"/><use href="#leafShape" xlink:href="#leafShape" transform="translate(925 460) rotate(-105)"/></g></svg>
+<svg class="stars" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" fill="currentColor"><path d="M876 38A50 50 0 1 0 940 102A44 44 0 0 1 876 38Z" fill-opacity=".65"/><g><circle cx="84" cy="66" r="2.8"/><circle cx="142" cy="112" r="1.8"/><circle cx="204" cy="42" r="2"/><circle cx="38" cy="180" r="2"/><circle cx="815" cy="46" r="2.4"/><circle cx="960" cy="168" r="2"/><circle cx="845" cy="190" r="1.9"/><circle cx="80" cy="410" r="2"/><circle cx="156" cy="450" r="2.4"/><circle cx="880" cy="436" r="2.4"/><circle cx="958" cy="390" r="2"/></g><g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M110 32v18m-9 -9h18M52 125v14m-7 -7h14M930 225v18m-9 -9h18M845 378v16m-8 -8h16"/></g><path d="M0 500Q180 435 340 500M660 500Q825 445 1000 500" fill="none" stroke="currentColor" stroke-width="1"/></svg></div><div id="cardContent"><div id="cardContentInner"><div class="symbol" id="symbol">❧</div><div class="eyebrow" id="kind"></div><h2 id="title"></h2><div class="reading" id="reading"></div><div class="credit" id="credit"></div><a id="sourceLink" class="source-link hidden" target="_blank" rel="noopener noreferrer" href="#">❧ Zobacz źródło</a></div></div></div><div class="controls" aria-label="Sterowanie prezentacją"><button type="button" class="symbol-button" id="prev" aria-label="Poprzedni tekst" title="Poprzedni tekst"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5 3 12l7 7M4 12h16"/></svg></button><button type="button" class="symbol-button" id="hold" aria-label="Pauza" title="Pauza" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="symbol-button" id="next" aria-label="Następny tekst" title="Następny tekst"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 7 7-7 7M20 12H4"/></svg></button><button type="button" class="symbol-button" id="like" aria-label="Zachowaj w ulubionych" title="Zachowaj w ulubionych" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path class="heart" d="M20.8 8.6c0 4.1-8.8 9.9-8.8 9.9s-8.8-5.8-8.8-9.9a4.7 4.7 0 0 1 8.8-2.2 4.7 4.7 0 0 1 8.8 2.2Z"/></svg></button><button type="button" class="symbol-button" id="soundToggle" aria-label="Muzyka i głośność" title="Muzyka i głośność" aria-expanded="false" aria-controls="soundPanel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 7l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.5" fill="currentColor"/></svg></button><button type="button" class="symbol-button" id="settingToggle" aria-label="Ustawienia" title="Ustawienia" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4l.6 2.6 2 .9 2.3-1.4 2.8 2.8-1.4 2.3.9 2 .0 0 2.6.6v4l-2.6.6-.9 2 1.4 2.3-2.8 2.8-2.3-1.4-2 .9L14 26" transform="translate(1 0) scale(.83)" opacity="0"/><path d="M9.6 3.4h4.8l.6 2.5 2 .9 2.3-1.3 2 3.5-2 1.8v2.4l2 1.8-2 3.5-2.3-1.3-2 .9-.6 2.5H9.6L9 18.1l-2-.9-2.3 1.3-2-3.5 2-1.8v-2.4l-2-1.8 2-3.5L7 6.8l2-.9Z"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" class="symbol-button" id="exit" aria-label="Zakończ spotkanie" title="Zakończ spotkanie"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H5v16h6M10 12h11m-4-4 4 4-4 4"/></svg></button></div><div class="foot panel hidden" id="soundPanel"><div><label for="sound">Radio / muzyka: </label><select id="sound"><option value="none">Cisza</option><option value="ambient">Oddech natury</option><option value="piano">Ciepłe struny</option><option value="mixed">Swobodna kompozycja</option><optgroup label="Radio relaksacyjne – internet"><option value="radio-relaxjazz">RelaxingJazz.com – Smooth Jazz</option><option value="radio-swissjazz" selected>Radio Swiss Jazz</option><option value="radio-swissclassic">Radio Swiss Classic</option><option value="radio-swisspop">Radio Swiss Pop</option><option value="radio-yc-ycradio">YourClassical – Klasyka</option><option value="radio-yc-cms">YourClassical – MPR Classic</option><option value="radio-yc-chamber">YourClassical – Kameralna</option><option value="radio-yc-choral">YourClassical – Chóralna</option><option value="radio-yc-favorites">YourClassical – Ulubiona klasyka</option><option value="radio-yc-guitar">YourClassical – Gitara</option><option value="radio-yc-sleep">YourClassical – Kołysanki</option><option value="radio-yc-piano">YourClassical – Spokojne pianino</option><option value="radio-yc-relax">YourClassical – Relax</option><option value="radio-yc-holiday">YourClassical – Świąteczna</option><option value="radio-yc-band">YourClassical – Orkiestra</option><option value="radio-wrti-classical">WRTI – Klasyka</option><option value="radio-wrti-jazz">WRTI – Jazz</option><option value="radio-allclassical">All Classical Radio</option><option value="radio-rp-mellow">Radio Paradise – Mellow Mix</option><option value="radio-rp-main">Radio Paradise – Main Mix</option></optgroup></select> <label for="volume">Głośność </label><input id="volume" type="range" min="0" max="100" value="25"></div><details class="finder" id="finder"><summary>♫ Znajdź spokojne radio</summary><div class="finder-tools"><label for="finderTerm">Nastrój</label><select id="finderTerm"><option value="all">Wszystkie stacje startowe</option><option value="ambient">Ambient</option><option value="smooth">Smooth</option><option value="soft">Soft</option><option value="easy">Easy listening</option><option value="chillout">Chillout</option><option value="relax">Relax</option><option value="piano">Piano</option><option value="instrumental">Instrumental</option><option value="classical">Classical</option><option value="lounge">Lounge</option><option value="nature">Nature</option><option value="jazz">Jazz</option><option value="soul">Soul</option><option value="folk">Folk / akustyczna</option><option value="celtic">Celtycka</option><option value="guitar">Gitara</option><option value="pop">Soft pop</option><option value="retro">Retro</option><option value="space">Kosmiczna</option></select><button id="finderGo" type="button">Szukaj</button></div><p class="finder-msg" id="finderMsg" role="status">Wybierz nastrój i wyszukaj stacje. Nic nie zacznie grać bez Twojej zgody.</p><div id="finderResults" class="finder-results"></div><p class="notice">Moje brzmienie</p><div id="radioFavorites" class="finder-results"></div><div class="finder-tools"><button id="saveRadio" type="button">♡ Zapisz wybrane radio</button></div><details><summary>Własny adres radia</summary><div class="finder-tools"><input id="customRadio" type="url" placeholder="https://…" aria-label="Adres strumienia HTTPS" style="min-width:0;max-width:100%;flex:1"><button id="customPlay" type="button">▶ Odtwórz</button></div></details><p class="notice">Katalog: <a href="https://www.radio-browser.info/" target="_blank" rel="noopener noreferrer">Radio Browser</a>. Wyniki według nazw stacji, nie gwarantują spokojnego repertuaru. Audycje zewnętrzne mogą zawierać reklamy lub rozmowy.</p></details><div id="radioInfo" class="radio-info hidden"><p id="radioStatus" role="status"></p>Źródło: <a id="radioLink" target="_blank" rel="noopener noreferrer"></a>. Audycja zewnętrzna; jej repertuar nie jest moderowany przez Wesołka. <button id="radioRetry" class="hidden" type="button">▶ Spróbuj ponownie</button><button id="radioFallback" class="hidden" type="button">❧ Własna muzyka</button><div id="radioNative" style="margin:10px 0"><audio id="radioPlayer" controls preload="none" style="width:100%;max-width:380px"></audio><p class="notice">Możesz też nacisnąć ▶ bezpośrednio na odtwarzaczu.</p></div><details id="radioDetails"><summary>Sprawdź połączenie z radiem</summary><p class="notice" id="radioEnv"></p><p><button id="copyRadioDiag" type="button">Kopiuj raport diagnostyczny</button></p><p><label for="radioStream">Adres strumienia</label> <select id="radioStream"></select> <button id="radioManual" type="button">▶ Odtwórz wybrany</button></p><p><a id="radioDirect" target="_blank" rel="noopener noreferrer">Otwórz sam strumień w nowej karcie</a></p><pre id="radioLog" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;font-size:12px"></pre></details></div></div><div class="notice" id="status" role="status"></div><div class="settings panel hidden" id="settings"><h2>Twoja przestrzeń</h2><div class="options"><div><label for="mode">Dobór treści</label><select id="mode"><option value="trust">Zaufaj Wesołkowi</option><option value="fun">Uśmiech</option><option value="think">Refleksja</option><option value="rest">Spokojna chwila</option><option value="fav">Zachowane</option></select></div><div><label for="category">Kategoria</label><select id="category"><option value="all">Wszystkie</option><option value="cod">Codzienność</option><option value="job">Zawodowy</option><option value="tech">Technologia</option><option value="animals">Zwierzęta</option><option value="abs">Absurdy (fikcja)</option><option value="own">Aforyzmy i fraszki AI</option><option value="wis">Mądrości</option><option value="classic">Tradycyjne</option><option value="host">Wesołek od siebie</option><option value="wonder">Małe zachwyty</option><option value="surprise">Małe niespodzianki</option><option value="net">Uśmiech z internetu – fakty</option><option value="literature">Klasyka – źródła literackie</option><option value="film">Filmy i przyroda – wybór ręczny</option></select></div><div><label for="speed">Tempo prezentacji</label><select id="speed"><option value="auto">Dostosowane do tekstu</option><option value="15">15 sekund</option><option value="30">30 sekund</option><option value="60">60 sekund</option><option value="manual">Tylko ręcznie</option></select></div></div><div class="options"><div><label for="scenery">Otoczenie tekstu</label><select id="scenery"><option value="auto">Zaufaj Wesołkowi</option><option value="garden">Ogród</option><option value="water">Spokojny nurt</option><option value="leaves">Ciepłe liście</option><option value="stars">Pod gwiazdami</option><option value="none">Bez scenerii</option></select></div><div><label for="palette">Kolorystyka</label><select id="palette"><option value="auto">Losowe, spokojne barwy</option><option value="sage">Szałwia</option><option value="blue">Mglisty błękit</option><option value="sand">Ciepły piasek</option><option value="lavender">Lawenda</option><option value="rose">Pudrowy róż</option><option value="stone">Kamień i perła</option></select></div><div><label for="immersion">Widoczność przycisków</label><select id="immersion"><option value="on">Subtelnie zanikają</option><option value="off">Zawsze widoczne</option></select></div><div><label for="motion">Przejścia tła</label><select id="motion"><option value="on">Bardzo łagodne</option><option value="off">Nieruchome</option></select></div></div><p class="notice">Dotknij ekranu, porusz myszą lub użyj klawiatury, aby przywrócić przyciski. Klawiatura: ← / → zmiana, spacja pauza (gdy fokus nie jest na przycisku), Esc powrót do wejścia. Na TV użyj standardowej nawigacji przeglądarki.</p></div></section>
+<section id="ending" class="hidden end"><div class="eyebrow">Do zobaczenia</div><h1>Niech ten uśmiech<br>zostanie z Tobą.</h1><p class="sub">Dziękujemy za wspólną chwilę.</p><div class="startrow" style="margin-top:24px"><button class="primary" id="again">Wróć do Wesołka</button></div></section><section id="tvHelp" class="panel hidden"><h2>Obsługa pilotem</h2><p>Strzałki: wybór elementu · OK: zatwierdzenie. Gdy ikony są ukryte, OK je przywraca.</p><p>Czerwony: poprzedni tekst · Zielony: następny · Żółty: muzyka · Niebieski: ustawienia.</p><p>0: pomoc · Back: zamknij panel lub wróć do powitania.</p><button id="tvHelpClose">Zamknij</button></section><footer>WESOŁEK :-) · wersja 1.1.0 „Mały ogród” · teksty AI i wybrane źródła · radio w tle · odnośniki opcjonalne</footer></main>
+<script>
+var DATA=[
+ [
+  "cod",
+  "Lista zakupów",
+  "Poszedłem do sklepu tylko po chleb. Wróciłem z pełną torbą zakupów.\nJutro pójdę po chleb."
+ ],
+ [
+  "cod",
+  "Porządek",
+  "Mam w domu specjalną szufladę na rzeczy, które nie mają swojego miejsca.\nTo jedyne miejsce, w którym wszystko jest na swoim miejscu."
+ ],
+ [
+  "cod",
+  "Kawa",
+  "Postanowiłem pić kawę tylko przy wyjątkowych okazjach.\nDziś wyjątkowo udało mi się wstać."
+ ],
+ [
+  "cod",
+  "Plan dnia",
+  "Mój plan dnia jest bardzo elastyczny. Potrafi się rozciągnąć aż do jutra."
+ ],
+ [
+  "cod",
+  "Minimalizm",
+  "Kupiłem trzy książki o minimalizmie. Zastanawiam się, gdzie je postawić."
+ ],
+ [
+  "cod",
+  "Spacer",
+  "Wyszedłem na spacer bez celu.\nO dziwo, dotarłem dokładnie tam, gdzie zamierzałem."
+ ],
+ [
+  "cod",
+  "Kalendarz",
+  "Znalazłem w kalendarzu wolny dzień. Wpisałem sobie: nie zapomnieć nic nie robić."
+ ],
+ [
+  "cod",
+  "Przepis",
+  "Przepis mówił: dopraw do smaku.\nDoprawiłem. Teraz przepis jest moim zdaniem znacznie lepszy."
+ ],
+ [
+  "job",
+  "Księgowość",
+  "– Czy można zamknąć miesiąc?\n– Można. A czy dokumenty wiedzą, że miesiąc się skończył?"
+ ],
+ [
+  "job",
+  "Archiwum",
+  "W biurze wprowadzono system bez papieru.\nInstrukcja nowego systemu ma 84 strony."
+ ],
+ [
+  "job",
+  "Spotkanie",
+  "Zorganizowaliśmy spotkanie, żeby ustalić termin spotkania, na którym ograniczymy liczbę spotkań."
+ ],
+ [
+  "job",
+  "Excel",
+  "Excel zapytał, czy zapisać zmiany.\nW końcu ktoś w firmie zapytał mnie o zdanie."
+ ],
+ [
+  "job",
+  "Termin",
+  "– Na kiedy to potrzebne?\n– Jak najszybciej.\n– Świetnie, mam akurat wolny termin pomiędzy zaraz a natychmiast."
+ ],
+ [
+  "job",
+  "Dokumenty",
+  "– Gdzie jest najnowsza wersja?\n– W folderze „Ostateczne”, obok „Ostateczne 2” i „Ostateczne naprawdę”."
+ ],
+ [
+  "tech",
+  "Inteligentny dom",
+  "Mój dom jest tak inteligentny, że zanim zapalę światło, proponuje mi aktualizację oprogramowania."
+ ],
+ [
+  "tech",
+  "Hasło",
+  "Komputer zalecił mi silniejsze hasło.\nDodałem do niego wykrzyknik. Teraz brzmi stanowczo."
+ ],
+ [
+  "tech",
+  "Zegar",
+  "Zegarek przypomniał mi, że czas odpocząć.\nPo chwili przypomniał, że za długo siedzę. Chyba potrzebuje kolegi."
+ ],
+ [
+  "tech",
+  "Nawigacja",
+  "Nawigacja powiedziała: zawróć, jeśli to możliwe.\nDoceniam, że przynajmniej ona uwzględnia moje zdanie."
+ ],
+ [
+  "tech",
+  "Pliki",
+  "Zrobiłem folder „Do uporządkowania”.\nOd tej pory wszystkie pliki mają swoje miejsce."
+ ],
+ [
+  "tech",
+  "Robot",
+  "Robot sprzątający znalazł pod kanapą pilota.\nPierwszy raz w domu ktoś posprzątał i od razu zapewnił rozrywkę."
+ ],
+ [
+  "animals",
+  "Karton",
+  "Kupiłem kotu piękne legowisko.\nKot wybrał karton po legowisku. Przynajmniej obaj jesteśmy zadowoleni z zakupu."
+ ],
+ [
+  "animals",
+  "Przerwa",
+  "Mój pies obserwuje, jak pracuję przy biurku.\nGdy wstaję, natychmiast wprowadza swoją propozycję: spacer."
+ ],
+ [
+  "animals",
+  "Biuro kota",
+  "Kot usiadł na klawiaturze.\nUznałem, że właśnie rozpoczęła się niezaplanowana przerwa techniczna."
+ ],
+ [
+  "animals",
+  "Ogród",
+  "Wiewiórka schowała orzech i rozejrzała się dookoła.\nWyglądała, jakby właśnie założyła tajne konto oszczędnościowe."
+ ],
+ [
+  "animals",
+  "Koc",
+  "Pies ma własny koc, własną poduszkę i własne legowisko.\nNajwyżej ceni sobie połowę mojej kanapy."
+ ],
+ [
+  "abs",
+  "Ogłoszenie",
+  "Przykład wymyślonego ogłoszenia:\n„Uwaga! Drzwi otwierają się automatycznie po ręcznym naciśnięciu klamki”."
+ ],
+ [
+  "abs",
+  "Instrukcja",
+  "Wymyślona instrukcja:\n„Przed rozpoczęciem czytania instrukcji zapoznaj się z jej treścią”."
+ ],
+ [
+  "abs",
+  "Kolejka",
+  "Wymyślony komunikat:\n„Osoby bez kolejki prosimy o ustawienie się w kolejce dla osób bez kolejki”."
+ ],
+ [
+  "abs",
+  "Zegar",
+  "Wymyślona etykieta:\n„Zegar bezgłośny. Dźwięk ciszy można wyłączyć w ustawieniach”."
+ ],
+ [
+  "abs",
+  "Godziny otwarcia",
+  "Wymyślony szyld:\n„Otwarte codziennie, z wyjątkiem dni, w które jest zamknięte”."
+ ],
+ [
+  "wis",
+  "O prostocie",
+  "Prostota to nie brak pomysłów, lecz umiejętność wybrania jednego."
+ ],
+ [
+  "wis",
+  "O czasie",
+  "Czasem najlepszym sposobem wykorzystania czasu jest przestać go wykorzystywać."
+ ],
+ [
+  "wis",
+  "O wiedzy",
+  "Wiedza odpowiada na pytania. Mądrość pomaga wybrać właściwe pytanie."
+ ],
+ [
+  "wis",
+  "O odpoczynku",
+  "Nie każda chwila musi być pożyteczna, żeby była potrzebna."
+ ],
+ [
+  "wis",
+  "O rozmowie",
+  "Dobra rozmowa to taka, po której obie strony mają więcej do przemyślenia, a nie więcej do powiedzenia."
+ ],
+ [
+  "wis",
+  "O cierpliwości",
+  "Trawa nie rośnie szybciej od częstego sprawdzania, czy już urosła."
+ ],
+ [
+  "wis",
+  "O planowaniu",
+  "Plan powinien mieć trochę wolnego miejsca. Życie lubi dopisywać własne punkty."
+ ],
+ [
+  "wis",
+  "O uśmiechu",
+  "Uśmiech to jedna z niewielu rzeczy, które można rozdawać, nie mając mniej."
+ ],
+ [
+  "wis",
+  "O ciekawości",
+  "Znak zapytania jest małym narzędziem do otwierania wielkich drzwi."
+ ],
+ [
+  "wis",
+  "O przyzwyczajeniach",
+  "Czasem warto pójść inną drogą, choćby po to, żeby zobaczyć, co mijaliśmy codziennie."
+ ],
+ [
+  "wis",
+  "O dobrym dniu",
+  "Dobry dzień nie musi być wyjątkowy. Wystarczy, że zauważymy w nim coś zwyczajnie dobrego."
+ ],
+ [
+  "wis",
+  "O mądrości",
+  "Im więcej się uczę, tym więcej znajduję powodów, żeby się uczyć."
+ ],
+ [
+  "wis",
+  "O porządku",
+  "Nie wszystko trzeba układać według alfabetu. Pomysły najlepiej czują się w towarzystwie innych pomysłów."
+ ],
+ [
+  "wis",
+  "O pomysłach",
+  "Wielkie pomysły czasami przychodzą w kapciach."
+ ],
+ [
+  "wis",
+  "Na lipę",
+  "Gościu, siądź pod mym liściem, a odpoczni sobie!",
+  "Jan Kochanowski · fragment fraszki · domena publiczna",
+  "https://wolnelektury.pl/katalog/lektura/fraszki-ksiegi-wtore-na-lipe-gosciu-siadz-pod-mym-lisciem-a-/"
+ ],
+ [
+  "wis",
+  "O drobiazgach",
+  "Nie trzeba wielkiego wydarzenia, żeby mieć małą radość."
+ ],
+ [
+  "classic",
+  "Ziarnko",
+  "Ziarnko do ziarnka, a zbierze się miarka.",
+  "Przysłowie ludowe · tradycyjne"
+ ],
+ [
+  "classic",
+  "Czas",
+  "Co nagle, to po diable.",
+  "Przysłowie ludowe · tradycyjne"
+ ],
+ [
+  "classic",
+  "Gdzie kucharek sześć",
+  "Gdzie kucharek sześć, tam nie ma co jeść.",
+  "Przysłowie ludowe · tradycyjne"
+ ],
+ [
+  "classic",
+  "Dwie głowy",
+  "Co dwie głowy, to nie jedna.",
+  "Przysłowie ludowe · tradycyjne"
+ ],
+ [
+  "classic",
+  "Nauka",
+  "Czego Jaś się nie nauczy, tego Jan nie będzie umiał.",
+  "Przysłowie ludowe · tradycyjne"
+ ],
+ [
+  "classic",
+  "Własne tempo",
+  "Spiesz się powoli.",
+  "Tradycyjna maksyma"
+ ],
+ [
+  "classic",
+  "Kto pyta",
+  "Kto pyta, nie błądzi.",
+  "Przysłowie ludowe · tradycyjne"
+ ],
+ [
+  "own",
+  "Kapcie",
+  "Wielkie plany najlepiej zaczynać w kapciach. Łatwiej wtedy twardo stąpać po ziemi.",
+  "WESOŁEK :-) · tekst AI · Codzienność"
+ ],
+ [
+  "own",
+  "Kawa",
+  "Kawa nie rozwiązuje problemów, ale pozwala je rozpatrzyć w lepszym towarzystwie.",
+  "WESOŁEK :-) · tekst AI · Codzienność"
+ ],
+ [
+  "own",
+  "Szuflada",
+  "Szuflada na drobiazgi jest dowodem, że nawet chaos potrzebuje adresu.",
+  "WESOŁEK :-) · tekst AI · Codzienność"
+ ],
+ [
+  "own",
+  "Zegar",
+  "Zegar wie, która jest godzina, ale nigdy nie podpowie, na co warto ją przeznaczyć.",
+  "WESOŁEK :-) · tekst AI · Codzienność"
+ ],
+ [
+  "own",
+  "Zakupy",
+  "Lista zakupów uczy pokory: człowiek planuje, a promocja dopisuje przypisy.",
+  "WESOŁEK :-) · tekst AI · Codzienność"
+ ],
+ [
+  "own",
+  "Okno",
+  "Czasem wystarczy otworzyć okno, żeby dzień dostał nowy rozdział.",
+  "WESOŁEK :-) · tekst AI · Codzienność"
+ ],
+ [
+  "own",
+  "Krzesło",
+  "Krzesło w kuchni ma tę przewagę nad fotelem w biurze, że nie oczekuje wyników.",
+  "WESOŁEK :-) · tekst AI · Codzienność"
+ ],
+ [
+  "own",
+  "Parasol",
+  "Parasol jest małym dachem dla wielkich planów.",
+  "WESOŁEK :-) · tekst AI · Codzienność"
+ ],
+ [
+  "own",
+  "Skarpetki",
+  "Nie każda para musi myśleć jednakowo. Nawet skarpetki czasem wybierają własny kolor.",
+  "WESOŁEK :-) · tekst AI · Codzienność"
+ ],
+ [
+  "own",
+  "Wolna chwila",
+  "Wolna chwila przestaje być wolna, gdy wpiszemy jej za dużo obowiązków.",
+  "WESOŁEK :-) · tekst AI · Czas i spokój"
+ ],
+ [
+  "own",
+  "Pośpiech",
+  "Pośpiech potrafi skrócić drogę i wydłużyć listę rzeczy do poprawienia.",
+  "WESOŁEK :-) · tekst AI · Czas i spokój"
+ ],
+ [
+  "own",
+  "Niedziela",
+  "Niedziela to dzień, w którym nawet kalendarz powinien mówić szeptem.",
+  "WESOŁEK :-) · tekst AI · Czas i spokój"
+ ],
+ [
+  "own",
+  "Plan B",
+  "W planie dnia warto zostawić miejsce na coś, czego nie da się zaplanować: zachwyt.",
+  "WESOŁEK :-) · tekst AI · Czas i spokój"
+ ],
+ [
+  "own",
+  "Spacer",
+  "Spacer bez celu ma tę zaletę, że każda uliczka jest właściwa.",
+  "WESOŁEK :-) · tekst AI · Czas i spokój"
+ ],
+ [
+  "own",
+  "Zachód słońca",
+  "Zachód słońca codziennie urządza premierę, a nigdy nie wymaga biletu.",
+  "WESOŁEK :-) · tekst AI · Czas i spokój"
+ ],
+ [
+  "own",
+  "Odpoczynek",
+  "Odpoczynek nie jest projektem. Nie potrzebuje harmonogramu ani raportu końcowego.",
+  "WESOŁEK :-) · tekst AI · Czas i spokój"
+ ],
+ [
+  "own",
+  "Jutro",
+  "Jutro ma jedną wadę: zawsze pojawia się pod nazwą dzisiaj.",
+  "WESOŁEK :-) · tekst AI · Czas i spokój"
+ ],
+ [
+  "own",
+  "Tempo",
+  "Nie trzeba być pierwszym przy ławce w parku. Wystarczy na niej usiąść.",
+  "WESOŁEK :-) · tekst AI · Czas i spokój"
+ ],
+ [
+  "own",
+  "Pytajnik",
+  "Znak zapytania ma skromny kształt, ale potrafi pomieścić cały wszechświat.",
+  "WESOŁEK :-) · tekst AI · Mądrość i ciekawość"
+ ],
+ [
+  "own",
+  "Odpowiedź",
+  "Dobra odpowiedź zamyka jedno pytanie i zostawia uchylone drzwi do następnego.",
+  "WESOŁEK :-) · tekst AI · Mądrość i ciekawość"
+ ],
+ [
+  "own",
+  "Książka",
+  "Książka nie ma nóg, a potrafi zabrać człowieka dalej niż niejedna podróż.",
+  "WESOŁEK :-) · tekst AI · Mądrość i ciekawość"
+ ],
+ [
+  "own",
+  "Okulary",
+  "Zmiana punktu widzenia nie zawsze wymaga nowych okularów.",
+  "WESOŁEK :-) · tekst AI · Mądrość i ciekawość"
+ ],
+ [
+  "own",
+  "Mapa",
+  "Wiedza jest mapą, ciekawość – powodem, żeby wyjść z domu.",
+  "WESOŁEK :-) · tekst AI · Mądrość i ciekawość"
+ ],
+ [
+  "own",
+  "Przecinek",
+  "Przecinek przypomina, że nawet w ważnej sprawie dobrze czasem zrobić przerwę.",
+  "WESOŁEK :-) · tekst AI · Mądrość i ciekawość"
+ ],
+ [
+  "own",
+  "Pewność",
+  "Pewność siebie dobrze wygląda w towarzystwie znaku zapytania.",
+  "WESOŁEK :-) · tekst AI · Mądrość i ciekawość"
+ ],
+ [
+  "own",
+  "Pomysł",
+  "Pomysł nie musi być wielki. Wystarczy, że ma dokąd pójść.",
+  "WESOŁEK :-) · tekst AI · Mądrość i ciekawość"
+ ],
+ [
+  "own",
+  "Szufladki",
+  "Mądrość zaczyna się wtedy, gdy pozwalamy pomysłom wychodzić z podpisanych szufladek.",
+  "WESOŁEK :-) · tekst AI · Mądrość i ciekawość"
+ ],
+ [
+  "own",
+  "Rozmowa",
+  "Najlepsza rozmowa nie ma zwycięzcy, za to często ma ciąg dalszy przy herbacie.",
+  "WESOŁEK :-) · tekst AI · Życzliwość i relacje"
+ ],
+ [
+  "own",
+  "Komplement",
+  "Komplement bez okazji jest jak niespodziewany kawałek ciasta – dzień od razu robi się ciekawszy.",
+  "WESOŁEK :-) · tekst AI · Życzliwość i relacje"
+ ],
+ [
+  "own",
+  "Gościnność",
+  "Gościnność zaczyna się nie od zastawy, lecz od dostawienia krzesła.",
+  "WESOŁEK :-) · tekst AI · Życzliwość i relacje"
+ ],
+ [
+  "own",
+  "Drobny gest",
+  "Mały gest może mieć wielkie znaczenie, choć nie zajmuje miejsca w kalendarzu.",
+  "WESOŁEK :-) · tekst AI · Życzliwość i relacje"
+ ],
+ [
+  "own",
+  "Zgoda",
+  "Nie trzeba mieć identycznych poglądów na herbatę, żeby napić się jej razem.",
+  "WESOŁEK :-) · tekst AI · Życzliwość i relacje"
+ ],
+ [
+  "own",
+  "Słuchanie",
+  "Słuchanie to sztuka zostawiania miejsca w rozmowie komuś poza sobą.",
+  "WESOŁEK :-) · tekst AI · Życzliwość i relacje"
+ ],
+ [
+  "own",
+  "Uśmiech",
+  "Uśmiech jest zaproszeniem, które nie wymaga wcześniejszej rezerwacji.",
+  "WESOŁEK :-) · tekst AI · Życzliwość i relacje"
+ ],
+ [
+  "own",
+  "Dziękuję",
+  "Słowo „dziękuję” mieści się w jednym oddechu, a potrafi rozjaśnić cały dzień.",
+  "WESOŁEK :-) · tekst AI · Życzliwość i relacje"
+ ],
+ [
+  "own",
+  "Przyjaźń",
+  "Przyjaźń to luksus rozmowy, w której cisza nie wymaga tłumaczenia.",
+  "WESOŁEK :-) · tekst AI · Życzliwość i relacje"
+ ],
+ [
+  "own",
+  "Bilans",
+  "Dobry bilans dnia powinien uwzględniać również kawę i przyjemne rozmowy.",
+  "WESOŁEK :-) · tekst AI · Praca i biuro"
+ ],
+ [
+  "own",
+  "Procedura",
+  "Dobra procedura upraszcza życie. Doskonała mieści się na jednej stronie.",
+  "WESOŁEK :-) · tekst AI · Praca i biuro"
+ ],
+ [
+  "own",
+  "Termin",
+  "Termin wykonania zadania nie jest jeszcze pomysłem na jego wykonanie.",
+  "WESOŁEK :-) · tekst AI · Praca i biuro"
+ ],
+ [
+  "own",
+  "Arkusz",
+  "Arkusz kalkulacyjny pomieści tysiące liczb, ale na pomysł trzeba wciąż znaleźć osobną komórkę.",
+  "WESOŁEK :-) · tekst AI · Praca i biuro"
+ ],
+ [
+  "own",
+  "Zebranie",
+  "Na dobrym zebraniu najważniejszy punkt programu to ten, po którym wiadomo, co robić.",
+  "WESOŁEK :-) · tekst AI · Praca i biuro"
+ ],
+ [
+  "own",
+  "Segregator",
+  "Segregator uczy, że nawet najważniejsze sprawy potrzebują czasem przekładki.",
+  "WESOŁEK :-) · tekst AI · Praca i biuro"
+ ],
+ [
+  "own",
+  "Podpis",
+  "Podpis zajmuje sekundę. Dobrze, gdy namysł zajmuje trochę więcej.",
+  "WESOŁEK :-) · tekst AI · Praca i biuro"
+ ],
+ [
+  "own",
+  "Porządek",
+  "Porządek na biurku jest przyjemny, szczególnie gdy wiadomo, gdzie schowano dokumenty.",
+  "WESOŁEK :-) · tekst AI · Praca i biuro"
+ ],
+ [
+  "own",
+  "Księga",
+  "W księgach wszystko ma swoją stronę. W życiu warto czasem przeczytać obie.",
+  "WESOŁEK :-) · tekst AI · Praca i biuro"
+ ],
+ [
+  "own",
+  "Aktualizacja",
+  "Najlepsza aktualizacja człowieka nie wymaga restartu, tylko ciekawej rozmowy.",
+  "WESOŁEK :-) · tekst AI · Technologia i AI"
+ ],
+ [
+  "own",
+  "Hasło",
+  "Dobre hasło jest trudne do odgadnięcia. Dobra myśl – łatwa do zapamiętania.",
+  "WESOŁEK :-) · tekst AI · Technologia i AI"
+ ],
+ [
+  "own",
+  "Przycisk",
+  "Technologia daje nam mnóstwo przycisków. Mądrość podpowiada, których nie trzeba naciskać.",
+  "WESOŁEK :-) · tekst AI · Technologia i AI"
+ ],
+ [
+  "own",
+  "Pamięć",
+  "Komputer zapisuje każdą wersję pliku. Człowiek najlepiej pamięta tę, przy której dobrze się bawił.",
+  "WESOŁEK :-) · tekst AI · Technologia i AI"
+ ],
+ [
+  "own",
+  "Algorytm",
+  "Algorytm może wybrać najkrótszą trasę do parku, ale nie wie, przy którym drzewie warto przystanąć.",
+  "WESOŁEK :-) · tekst AI · Technologia i AI"
+ ],
+ [
+  "own",
+  "Chmura",
+  "Kiedyś patrzyliśmy na chmury, żeby przewidzieć pogodę. Dziś zaglądamy do chmury, żeby znaleźć zdjęcia.",
+  "WESOŁEK :-) · tekst AI · Technologia i AI"
+ ],
+ [
+  "own",
+  "Tryb samolotowy",
+  "Tryb samolotowy przypomina, że czasem do oderwania się od ziemi wystarczy wyłączyć powiadomienia.",
+  "WESOŁEK :-) · tekst AI · Technologia i AI"
+ ],
+ [
+  "own",
+  "Sztuczna inteligencja",
+  "Sztuczna inteligencja może pomóc zaplanować wolny wieczór. Wolny wieczór zaczyna się, gdy skończymy planować.",
+  "WESOŁEK :-) · tekst AI · Technologia i AI"
+ ],
+ [
+  "own",
+  "Folder",
+  "Folder „Różne” to cyfrowa wersja twórczej swobody.",
+  "WESOŁEK :-) · tekst AI · Technologia i AI"
+ ],
+ [
+  "own",
+  "Kot",
+  "Kot nie planuje odpoczynku. Po prostu rozpoznaje dobrą okazję.",
+  "WESOŁEK :-) · tekst AI · Przyroda i zwierzęta"
+ ],
+ [
+  "own",
+  "Pies",
+  "Pies potrafi odnaleźć radość w tej samej trasie, którą człowiek przeszedł już sto razy.",
+  "WESOŁEK :-) · tekst AI · Przyroda i zwierzęta"
+ ],
+ [
+  "own",
+  "Ślimak",
+  "Ślimak nie potrzebuje nawigacji do domu. Wystarczy mu własne tempo.",
+  "WESOŁEK :-) · tekst AI · Przyroda i zwierzęta"
+ ],
+ [
+  "own",
+  "Ogród",
+  "Ogród jest miejscem, w którym cierpliwość nabiera kolorów.",
+  "WESOŁEK :-) · tekst AI · Przyroda i zwierzęta"
+ ],
+ [
+  "own",
+  "Wróbel",
+  "Wróbel codziennie zaczyna koncert, nie sprawdzając liczby sprzedanych biletów.",
+  "WESOŁEK :-) · tekst AI · Przyroda i zwierzęta"
+ ],
+ [
+  "own",
+  "Drzewo",
+  "Drzewo nie musi zmieniać adresu, żeby każdego roku zobaczyć inny świat.",
+  "WESOŁEK :-) · tekst AI · Przyroda i zwierzęta"
+ ],
+ [
+  "own",
+  "Pszczoła",
+  "Pszczoła odwiedza wiele kwiatów, a nie prowadzi rankingu ogrodów.",
+  "WESOŁEK :-) · tekst AI · Przyroda i zwierzęta"
+ ],
+ [
+  "own",
+  "Chmury",
+  "Chmury codziennie zmieniają wystawę, choć nie mają ani galerii, ani kuratora.",
+  "WESOŁEK :-) · tekst AI · Przyroda i zwierzęta"
+ ],
+ [
+  "own",
+  "Karton",
+  "Kot przypomina, że wartość prezentu może znajdować się również w opakowaniu.",
+  "WESOŁEK :-) · tekst AI · Przyroda i zwierzęta"
+ ],
+ [
+  "own",
+  "O prostocie",
+  "Tak planował rzecz niewielką,\nże instrukcję stworzył wielką.",
+  "WESOŁEK :-) · tekst AI · Fraszki WESOŁKA"
+ ],
+ [
+  "own",
+  "O kawie",
+  "Kawa parzy się powoli,\nniech i myśl się nie mozoli.",
+  "WESOŁEK :-) · tekst AI · Fraszki WESOŁKA"
+ ],
+ [
+  "own",
+  "O komputerze",
+  "Komputer liczy znak po znaku,\na ja liczę liście w parku.",
+  "WESOŁEK :-) · tekst AI · Fraszki WESOŁKA"
+ ],
+ [
+  "own",
+  "O odpoczynku",
+  "W planie dnia mam punkt ciekawy:\nchwilę wolną na łyk kawy.",
+  "WESOŁEK :-) · tekst AI · Fraszki WESOŁKA"
+ ],
+ [
+  "own",
+  "O mądrości",
+  "Kto pytania wciąż zadaje,\nten ciekawszy świat poznaje.",
+  "WESOŁEK :-) · tekst AI · Fraszki WESOŁKA"
+ ],
+ [
+  "own",
+  "O porządku",
+  "Wszystko ładnie ułożone,\ntylko klucze – gdzie są one?",
+  "WESOŁEK :-) · tekst AI · Fraszki WESOŁKA"
+ ],
+ [
+  "own",
+  "O spacerze",
+  "Nie dla medali, nie dla sławy,\nspaceruję dla zabawy.",
+  "WESOŁEK :-) · tekst AI · Fraszki WESOŁKA"
+ ],
+ [
+  "own",
+  "O księgowym",
+  "Bilans zamknięty, kawa wypita,\nteraz niech park księgowego wita.",
+  "WESOŁEK :-) · tekst AI · Fraszki WESOŁKA"
+ ],
+ [
+  "own",
+  "O uśmiechu",
+  "Nie potrzeba sceny, sławy,\nby z uśmiechem siąść do kawy.",
+  "WESOŁEK :-) · tekst AI · Fraszki WESOŁKA"
+ ],
+ [
+  "host",
+  "Bez pośpiechu",
+  "Ziemia obraca się sama. Przynajmniej jednej rzeczy nie musimy dzisiaj robić.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "host",
+  "Przy herbacie",
+  "Gdyby herbata potrafiła mówić, chyba najpierw poprosiłaby, żeby dać jej chwilę.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "host",
+  "Małe plany",
+  "Miałem dzisiaj wielki plan. Na szczęście znalazło się w nim miejsce na małą przerwę.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "host",
+  "Zwykły dzień",
+  "Nie przygotowałem dzisiaj żadnego zadania. To moje najbardziej nietypowe zadanie.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "host",
+  "O oknie",
+  "Otworzyłem okno na świat. Dosłownie. W pierwszej kolejności wleciało świeże powietrze.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "wonder",
+  "Geometria zimy",
+  "Kryształki śniegu mają sześciokrotną symetrię. Przyroda potrafi rysować geometrię bez linijki.",
+  "WESOŁEK :-) · ciekawostka przyrodnicza, opracowanie AI"
+ ],
+ [
+  "wonder",
+  "Ośmiornica",
+  "Ośmiornice mają trzy serca. Natura nie zawsze ogranicza się do jednego rozwiązania.",
+  "WESOŁEK :-) · ciekawostka przyrodnicza, opracowanie AI"
+ ],
+ [
+  "wonder",
+  "Mały kompas",
+  "Słoneczniki w fazie wzrostu potrafią podążać za ruchem słońca. Ich własny sposób na słoneczny dzień.",
+  "WESOŁEK :-) · ciekawostka przyrodnicza, opracowanie AI"
+ ],
+ [
+  "wonder",
+  "Niewidoczny kolor",
+  "Tęcza to w rzeczywistości pełny okrąg. Z ziemi zwykle widzimy tylko jego część.",
+  "WESOŁEK :-) · ciekawostka przyrodnicza, opracowanie AI"
+ ],
+ [
+  "surprise",
+  "Mała niespodzianka",
+  "A może przez chwilę popatrzysz przez okno? Niczego nie trzeba tam polubić ani zapisać.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "surprise",
+  "Bez instrukcji",
+  "Znajdź w pokoju coś, co lubisz. Nie musisz nikomu wyjaśniać, dlaczego.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "surprise",
+  "Drobna przyjemność",
+  "Jeśli masz ochotę, pomyśl o zapachu, który kojarzy Ci się z dobrym dniem.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O ogrodzie",
+  "Nie każde miejsce musi prowadzić dokądś. Niektóre istnieją po to, żeby w nich pobyć.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O prostocie",
+  "W świecie pełnym przycisków najcenniejszy bywa ten, którego nie trzeba naciskać.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "net",
+  "Kot na kosmicznej częstotliwości",
+  "W grudniu 2023 NASA przetestowała transmisję laserową z głębokiego kosmosu. Bohaterem przesłanego filmu był kot Taters. Tak oto kot pomógł sprawdzić technologię przyszłości.",
+  "NASA · zdarzenie autentyczne, 11.12.2023",
+  "https://www.nasa.gov/technology/nasas-tech-demo-streams-first-video-from-deep-space-via-laser/"
+ ],
+ [
+  "net",
+  "Kaczuszki bez końca",
+  "Charlotte Lee kolekcjonuje gumowe kaczuszki od 1996 roku. W listopadzie 2026 jej zbiór liczył 12 209 różnych egzemplarzy. To już całkiem pokaźne stado!",
+  "Guinness World Records · autentyczny rekord, 06.11.2026",
+  "https://www.guinnessworldrecords.com/world-records/largest-collection-of-rubber-ducks"
+ ],
+ [
+  "net",
+  "Herbata dla całego miasta",
+  "Tang Yu zgromadził 30 tysięcy różnych czajniczków do herbaty. Wybór jednego na popołudniową herbatę mógłby być osobnym hobby.",
+  "Guinness World Records · autentyczny rekord; ostatnie zdanie: komentarz Wesołka",
+  "https://www.guinnessworldrecords.com/world-records/largest-collection-of-teapots"
+ ],
+ [
+  "literature",
+  "Na lipę – fragment",
+  "Gościu, siądź pod mym liściem, a odpoczni sobie,\nNie dojdzie cię tu słońce, przyrzekam ja tobie,",
+  "Jan Kochanowski · Fraszki, Księgi II · wydanie 1919 · domena publiczna",
+  "https://pl.wikisource.org/wiki/Jana_Kochanowskiego_Dzie%C5%82a_polskie_%281919%29/Fraszki/Ksi%C4%99gi_II/Na_lip%C4%99"
+ ],
+ [
+  "literature",
+  "Z sąsiedzkiego życia – fragment",
+  "Paweł i Gaweł w jednym stali domu,\nPaweł na górze, a Gaweł na dole;",
+  "Aleksander Fredro · Paweł i Gaweł · fragment, domena publiczna",
+  "https://pl.wikisource.org/wiki/Pawe%C5%82_i_Gawe%C5%82_%28Fredro%2C_1880%29"
+ ],
+ [
+  "literature",
+  "Wolność i granice – fragment",
+  "Wolnoć Tomku w swoim domku.",
+  "Aleksander Fredro · Paweł i Gaweł · fragment, domena publiczna",
+  "https://pl.wikisource.org/wiki/Pawe%C5%82_i_Gawe%C5%82_%28Fredro%2C_1880%29"
+ ],
+ [
+  "film",
+  "Kot z kosmosu",
+  "Piętnaście sekund kociej codzienności przesłanej przez kosmiczny laser. Zobacz oryginalny film udostępniony przez NASA.",
+  "NASA Scientific Visualization Studio · materiał zewnętrzny",
+  "https://svs.gsfc.nasa.gov/31275/"
+ ],
+ [
+  "film",
+  "Spacer nad oceanem",
+  "Zatrzymaj się na chwilę nad wodą. Kamera z Monterey Bay pozwala przyglądać się morskiemu krajobrazowi na żywo.",
+  "Monterey Bay Aquarium · kamera na żywo; obraz nie jest moderowany przez Wesołka",
+  "https://www.montereybayaquarium.org/cams-videos/live-cams/monterey-bay-cam"
+ ],
+ [
+  "film",
+  "Ptasi zakątek",
+  "Chwila obserwowania przyrody. Wybierz kamerę ptaszarni wśród oficjalnych transmisji akwarium.",
+  "Monterey Bay Aquarium · transmisje zewnętrzne, niekontrolowane przez Wesołka",
+  "https://www.montereybayaquarium.org/cams-videos/live-cams"
+ ],
+ [
+  "own",
+  "O ciszy",
+  "Cisza nie jest przerwą w rozmowie ze światem. Jest jego najspokojniejszym zdaniem.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O muzyce",
+  "Instrument ma struny, człowiek ma wspomnienia. Dobra muzyka potrafi poruszyć jedne i drugie.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O prostocie",
+  "Najbardziej zaawansowaną funkcją ławki jest to, że można na niej nic nie robić.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O kawie",
+  "Kawa nie rozwiązuje wszystkich problemów. Ale znakomicie nadaje się do tych, które mogą jeszcze chwilę poczekać.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O ciekawości",
+  "Pytajnik to wykrzyknik, który postanowił posłuchać.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O ogrodzie",
+  "Kwiaty nie czytają prognoz sukcesu. Po prostu kwitną, kiedy nadejdzie ich pora.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O pracy",
+  "Lista zadań jest bardzo przydatna. Zwłaszcza kiedy znajdzie się na niej miejsce na nic.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O podróżach",
+  "Czasami najkrótsza wycieczka prowadzi od biurka do otwartego okna.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O cierpliwości",
+  "Herbata uczy, że nawet gorące sprawy stają się przyjemniejsze, kiedy trochę ostygną.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O czasie",
+  "Zegar liczy minuty. Ogród liczy wiosny. Oba mają rację, ale tylko jeden pachnie.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O rozmowie",
+  "Dobrze jest mieć swoje zdanie. Jeszcze lepiej mieć dla cudzego zdania wolne krzesło.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O uśmiechu",
+  "Uśmiech to najkrótszy list, który można wysłać bez alfabetu.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O odpoczynku",
+  "Nie wszystko w życiu trzeba zapisać. Niektóre chwile wystarczy przeżyć.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O technice",
+  "Inteligentny dom jest naprawdę inteligentny, kiedy pozwala mieszkańcom spokojnie zasnąć.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O harmonii",
+  "Dźwięk powinien dotykać ciszy tak delikatnie, jak wiatr dotyka powierzchni jeziora.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O muzyce",
+  "Niech muzyka nie wypełnia przestrzeni. Niech w niej oddycha.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O naturze",
+  "Natura nie gra według metronomu, a jednak trudno odmówić jej harmonii.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O dobrym dniu",
+  "Nie każdy dzień musi mieć puentę. Niektórym wystarczy dobre zakończenie przy herbacie.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O technologii",
+  "Człowiek stworzył technologię, żeby ułatwić sobie życie. Może nadszedł czas, żeby nauczył ją również nie przeszkadzać mu w życiu.",
+  "WESOŁEK :-) · tekst AI"
+ ],
+ [
+  "own",
+  "O wspólnym śmiechu",
+  "Nie musimy śmiać się z kogoś, żeby śmiać się razem.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O humorze",
+  "Nikt nie powinien cierpieć dlatego, że ktoś inny chce się śmiać.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O odpoczynku",
+  "Nie każda chwila musi być wykorzystana. Niektórymi wystarczy się nacieszyć.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O ciekawości",
+  "Mądrość zaczyna się tam, gdzie odpowiedź nie kończy ciekawości.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O cieście",
+  "Nie trzeba mieć ostatniego słowa. Czasem lepiej mieć ostatni kawałek ciasta.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O uśmiechu",
+  "Nie wszystko, co wartościowe, musi być pożyteczne. Uśmiech nie wykonuje żadnej pracy, a potrafi zmienić cały dzień.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O weselszym świecie",
+  "Świata nie trzeba codziennie naprawiać. Czasem wystarczy sprawić, żeby stał się odrobinę weselszy.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O oszczędzaniu czasu",
+  "Zaprojektowaliśmy urządzenia, żeby oszczędzały nam czas. Teraz przydałoby się zaprojektować miejsce, w którym nie musimy go oszczędzać.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O prostocie",
+  "Dobra prostota zaczyna się wtedy, gdy już nie trzeba tłumaczyć, do czego służy przycisk.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O ogrodzie",
+  "W dobrym ogrodzie nie potrzeba drogowskazu do każdej ławki. Wystarczy, że gdzieś jest miejsce, na którym chce się usiąść.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O tle",
+  "Najpiękniejsze tło to takie, którego nie zauważamy, ale którego zaczyna nam brakować, gdy znika.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O ciszy",
+  "Muzyka zaczyna oddychać wtedy, gdy kompozytor pozostawia miejsce dla ciszy.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O przestrzeni",
+  "Nie dopasowujmy człowieka do przestrzeni. Dopasujmy przestrzeń do człowieka.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O technologii",
+  "Niech technologia znika z pola widzenia, kiedy przestaje być potrzebna.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O otwartym oknie",
+  "Nie każda chwila potrzebuje planu. Niektóre potrzebują tylko otwartego okna.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O mądrości",
+  "Choćbyś wszystkie książki znał,\ndobrze, żebyś wątpliwość miał.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O pośpiechu",
+  "Tak się spieszył przez dzień cały,\nże go chwile omijały.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O szczęściu",
+  "Szczęścia szukał w wielkim świecie,\na miał w domu, na parapecie.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O księgowości",
+  "Choć się zgadza każda strona,\njeszcze faktura zagubiona.",
+  "WESOŁEK :-) · tekst AI · Z rozmów o WESOŁKU"
+ ],
+ [
+  "own",
+  "O słuchaniu",
+  "Dobra rozmowa zaczyna się wtedy, gdy przestajemy układać odpowiedź, zanim rozmówca skończy zdanie.",
+  "WESOŁEK :-) · tekst AI · Zrozumienie"
+ ],
+ [
+  "own",
+  "O perspektywie",
+  "Dwie osoby mogą patrzeć na to samo drzewo. Jedna widzi cień, druga jabłka. Dobrze, gdy obie usiądą pod nim razem.",
+  "WESOŁEK :-) · tekst AI · Zrozumienie"
+ ],
+ [
+  "own",
+  "O pytaniu",
+  "Nie każde pytanie otwiera drzwi. Niektóre po prostu pozwalają zauważyć klamkę.",
+  "WESOŁEK :-) · tekst AI · Zrozumienie"
+ ],
+ [
+  "own",
+  "O dyskusji",
+  "Mieli rację obaj panowie,\nwięc zrobili przerwę w rozmowie.\nPrzy herbacie zgodnie odkryli,\nże o różnych sprawach mówili.",
+  "WESOŁEK :-) · tekst AI · Zrozumienie"
+ ],
+ [
+  "own",
+  "O drzewie",
+  "Drzewo nie porównuje swojej wysokości z sąsiadem. Ma własną drogę do słońca.",
+  "WESOŁEK :-) · tekst AI · Rozwój"
+ ],
+ [
+  "own",
+  "O nauce",
+  "Nauka jest jedyną podróżą, z której wracamy z większą liczbą drogowskazów niż na początku.",
+  "WESOŁEK :-) · tekst AI · Rozwój"
+ ],
+ [
+  "own",
+  "O nauczycielu",
+  "Dobry nauczyciel nie zostawia uczniowi swoich śladów do odrysowania. Pomaga mu odkryć własny krok.",
+  "WESOŁEK :-) · tekst AI · Rozwój"
+ ],
+ [
+  "own",
+  "O uczniu",
+  "Mistrz uczniowi rzecz tłumaczył,\naż i sam w niej więcej zobaczył.",
+  "WESOŁEK :-) · tekst AI · Rozwój"
+ ],
+ [
+  "own",
+  "O sadzonce",
+  "Nie poganiaj wiosną drzewa,\nkażdy owoc sam dojrzewa.",
+  "WESOŁEK :-) · tekst AI · Rozwój"
+ ],
+ [
+  "own",
+  "O doskonałości",
+  "Doskonałość jest pięknym kierunkiem, ale niezbyt wygodnym adresem zamieszkania.",
+  "WESOŁEK :-) · tekst AI · Doskonalenie"
+ ],
+ [
+  "own",
+  "O poprawianiu",
+  "Dobrze jest poprawiać własne dzieło. Jeszcze lepiej wiedzieć, kiedy można już zaprosić gości.",
+  "WESOŁEK :-) · tekst AI · Doskonalenie"
+ ],
+ [
+  "own",
+  "O małym kroku",
+  "Nie każda poprawka musi być rewolucją. Czasami wystarczy przestawić lampę, żeby zobaczyć więcej.",
+  "WESOŁEK :-) · tekst AI · Doskonalenie"
+ ],
+ [
+  "own",
+  "O instrukcji",
+  "Chciał ulepszyć rzecz gotową,\nwięc wymyślił nazwę nową.\nPotem usiadł, rzecz obejrzał\ni do zmian naprawdę dojrzał.",
+  "WESOŁEK :-) · tekst AI · Doskonalenie"
+ ],
+ [
+  "own",
+  "O rzemiośle",
+  "Szlifuj pomysł, nie bez końca,\nżeby zdążył wyjść do słońca.",
+  "WESOŁEK :-) · tekst AI · Doskonalenie"
+ ],
+ [
+  "own",
+  "O moście",
+  "Dobry most ma poręcze, ale nie zatrzymuje podróżnych.",
+  "WESOŁEK :-) · tekst AI · Bezpieczeństwo"
+ ],
+ [
+  "own",
+  "O zaufaniu",
+  "Zaufanie przypomina klucz do domu. Najprzyjemniej, gdy nie trzeba go co chwilę wyjmować.",
+  "WESOŁEK :-) · tekst AI · Bezpieczeństwo"
+ ],
+ [
+  "own",
+  "O przystani",
+  "Przystań nie istnieje po to, żeby łódź nigdy z niej nie wypływała.",
+  "WESOŁEK :-) · tekst AI · Bezpieczeństwo"
+ ],
+ [
+  "own",
+  "O ogrodzeniu",
+  "Płot postawił dla ochrony,\nfurtkę zrobił z każdej strony.",
+  "WESOŁEK :-) · tekst AI · Bezpieczeństwo"
+ ],
+ [
+  "own",
+  "O orkiestrze",
+  "Orkiestra nie potrzebuje samych skrzypiec, żeby zagrać harmonijnie.",
+  "WESOŁEK :-) · tekst AI · Podmiotowość"
+ ],
+ [
+  "own",
+  "O wyborze",
+  "Dobry drogowskaz wskazuje drogę, lecz nie zakłada podróżnemu butów.",
+  "WESOŁEK :-) · tekst AI · Podmiotowość"
+ ],
+ [
+  "own",
+  "O własnym głosie",
+  "Wspólny śpiew jest najciekawszy wtedy, gdy każdy zachowuje własną barwę głosu.",
+  "WESOŁEK :-) · tekst AI · Podmiotowość"
+ ],
+ [
+  "own",
+  "O chórze",
+  "Każdy śpiewa własnym głosem,\nrazem brzmią jak wiatr nad kłosem.",
+  "WESOŁEK :-) · tekst AI · Podmiotowość"
+ ],
+ [
+  "own",
+  "O kierunku",
+  "Choć wędrujemy obok siebie,\nkażdy widzi coś innego w niebie.",
+  "WESOŁEK :-) · tekst AI · Podmiotowość"
+ ],
+ [
+  "own",
+  "O stole",
+  "Największą zaletą okrągłego stołu jest to, że nikt nie musi szukać jego czoła.",
+  "WESOŁEK :-) · tekst AI · Współpraca i wzajemność"
+ ],
+ [
+  "own",
+  "O pomaganiu",
+  "Pomoc jest jak podanie komuś drabiny. To on wybiera, na którą gałąź chce się wspiąć.",
+  "WESOŁEK :-) · tekst AI · Współpraca i wzajemność"
+ ],
+ [
+  "own",
+  "O wspólnym pomyśle",
+  "Kiedy dwie osoby przynoszą po jednym pomyśle, najlepszy bywa ten trzeci, którego żadna nie przyniosła.",
+  "WESOŁEK :-) · tekst AI · Współpraca i wzajemność"
+ ],
+ [
+  "own",
+  "O godności",
+  "Wartość człowieka nie rośnie od wysokości krzesła, na którym go posadzono.",
+  "WESOŁEK :-) · tekst AI · Współpraca i wzajemność"
+ ],
+ [
+  "own",
+  "O uczciwości",
+  "Uczciwość oszczędza pamięć. Nie trzeba zapamiętywać kilku wersji tego samego zdarzenia.",
+  "WESOŁEK :-) · tekst AI · Współpraca i wzajemność"
+ ],
+ [
+  "own",
+  "O odpowiedzialności",
+  "Najlepiej podpisuje się decyzje, pod którymi można potem spokojnie usiąść przy kawie.",
+  "WESOŁEK :-) · tekst AI · Współpraca i wzajemność"
+ ],
+ [
+  "own",
+  "O wspólnym dziele",
+  "Jeden deski, drugi młotek,\nwspólnie postawili płotek.\nA że miło się gadało,\njeszcze ławkę dobudowano.",
+  "WESOŁEK :-) · tekst AI · Współpraca i wzajemność"
+ ],
+ [
+  "own",
+  "O inteligencji",
+  "Inteligencję urządzenia najłatwiej docenić, gdy człowiek nie musi czytać jego instrukcji.",
+  "WESOŁEK :-) · tekst AI · Człowiek i technologia"
+ ],
+ [
+  "own",
+  "O aktualizacji",
+  "Komputer pyta, czy uruchomić się ponownie. Człowiek czasem potrzebuje jedynie spaceru.",
+  "WESOŁEK :-) · tekst AI · Człowiek i technologia"
+ ],
+ [
+  "own",
+  "O księgach",
+  "W księgowości szukamy salda. W życiu przydaje się także równowaga.",
+  "WESOŁEK :-) · tekst AI · Człowiek i technologia"
+ ],
+ [
+  "own",
+  "O automatyzacji",
+  "Najlepszy automat wykonuje swoją pracę tak dyskretnie, że człowiek ma czas na własny pomysł.",
+  "WESOŁEK :-) · tekst AI · Człowiek i technologia"
+ ],
+ [
+  "own",
+  "O sztucznej inteligencji",
+  "Maszyna potrafi policzyć liście. Człowiek może postanowić, że dzisiaj wystarczy posłuchać ich szelestu.",
+  "WESOŁEK :-) · tekst AI · Człowiek i technologia"
+ ],
+ [
+  "own",
+  "O bilansie",
+  "Sprawdził cyfry, sprawdził daty,\nwreszcie wyszedł wąchać kwiaty.",
+  "WESOŁEK :-) · tekst AI · Człowiek i technologia"
+ ],
+ [
+  "own",
+  "O przycisku",
+  "Ekran zgasł, zamilkły sprawy,\nświat za oknem wciąż ciekawy.",
+  "WESOŁEK :-) · tekst AI · Człowiek i technologia"
+ ]
+];
+var $=function(id){return document.getElementById(id);};var mode='trust',category='all',current=null,feedHistory=[],at=-1,recent=[],fav={},active=false,paused=false,elapsed=0,limit=0,last=0,cardElapsed=0,cardLimit=25,step=0,themeOverride=false,sound='none',ctx=null,master=null,audioTimer=null,audioNodes=[],chordIndex=0;
+try{fav=JSON.parse(localStorage.getItem('wesolek.fav')||'{}')||{};}catch(e){};
+function wisdom(r){return r[0]==='own'||r[0]==='wis'||r[0]==='classic'||r[0]==='literature';}function label(r){return ({cod:'Codzienność',job:'Humor zawodowy',tech:'Technologia',animals:'Zwierzęta',abs:'Wymyślone absurdy',wis:'Mądrość z uśmiechem',own:'Mądrość z uśmiechem',classic:'Mądrości tradycyjne',host:'Wesołek od siebie',wonder:'Małe zachwyty',surprise:'Mała niespodzianka',net:'Uśmiech z internetu · fakt',literature:'Klasyka literacka',film:'Zaproszenie do obejrzenia'})[r[0]]||'WESOŁEK';}
+function theme(){var h=new Date().getHours();document.body.classList.toggle('day',h>=6&&h<19);$('greet').textContent=h<12&&h>=5?'Dzień dobry, dobrze że jesteś':h>=18?'Dobry wieczór, dobrze że jesteś':'Dobrze, że jesteś';}theme();$('theme').onclick=function(){themeOverride=true;document.body.classList.toggle('day');};$('displaySize').onchange=function(){document.body.setAttribute('data-size',this.value);fitCard();};
+function daily(){var a=DATA.filter(function(r){return r[0]==='own'&&r[2].indexOf('\n')<0;}),d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);$('daily').textContent='„'+a[n%a.length][2]+'” — WESOŁEK · AI';}daily();
+function setMode(m){mode=m;$('mode').value=m;var b=$('choices').getElementsByTagName('button');for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',String(b[i].getAttribute('data-mode')===m));}var buttons=$('choices').getElementsByTagName('button');for(var j=0;j<buttons.length;j++)buttons[j].onclick=function(){setMode(this.getAttribute('data-mode'));};
+function eligible(){var ids=[];for(var i=0;i<DATA.length;i++){var r=DATA[i];if(category!=='all'&&r[0]!==category)continue;if(category==='all'&&r[0]==='film'&&mode!=='fav')continue;if(mode==='fav'&&!fav[i])continue;if(category==='all'&&mode==='fun'&&(wisdom(r)||r[0]==='wonder'||r[0]==='surprise'))continue;if(category==='all'&&(mode==='think'||mode==='rest')&&!wisdom(r))continue;ids.push(i);}return ids;}
+function pick(){step++;if(category==='all'&&(mode==='rest'&&step%3===0||mode==='trust'&&step%6===0))return -1;var a=eligible();if(!a.length)return -2;var b=a.filter(function(i){return recent.indexOf(i)<0;});if(!b.length){recent=[];b=a.filter(function(i){return i!==current;});if(!b.length)b=a;}if(mode==='trust'&&category==='all'){var target=step%10, h=b.filter(function(i){var k=DATA[i][0];return target===4?k==='host':target===5?k==='net':target===9?(k==='surprise'||k==='wonder'):target%3===0?wisdom(DATA[i]):!wisdom(DATA[i])&&k!=='host'&&k!=='wonder'&&k!=='surprise';});if(h.length)b=h;}var id=b[Math.floor(Math.random()*b.length)];recent.push(id);if(recent.length>25)recent.shift();return id;}
+
+// Fit at the point where the card is visible. Preserve generous line height and
+// a readable minimum font size; expand the entire card for exceptionally long text.
+var fitTimer=null;
+function reducedMotion(){return document.body.classList.contains('still')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);}
+function fitCard(immediate){
+ var stage=$('stage'),content=$('cardContent'),inner=$('cardContentInner'),reading=$('reading');
+ if($('space').classList.contains('hidden')||!stage.clientWidth)return 0;
+ var old=stage.getBoundingClientRect().height;
+ // Measure the natural baseline without animating or exposing the measuring layout.
+ stage.style.transitionProperty='background-color';stage.style.height='';reading.style.fontSize='';inner.classList.remove('compact');
+ var baseline=stage.getBoundingClientRect().height,available=content.clientHeight,base=parseFloat(window.getComputedStyle(reading).fontSize)||28;
+ if(available>0&&inner.getBoundingClientRect().height>available-3){
+  inner.classList.add('compact');
+  var min=Math.min(base,window.innerWidth<=600?20:22),lo=min,hi=base;
+  if(inner.getBoundingClientRect().height>available-3){
+   reading.style.fontSize=min+'px';
+   if(inner.getBoundingClientRect().height<=available-3){
+    for(var i=0;i<9;i++){var mid=(lo+hi)/2;reading.style.fontSize=mid+'px';if(inner.getBoundingClientRect().height<=available-3)lo=mid;else hi=mid;}
+    reading.style.fontSize=Math.floor(lo*10)/10+'px';
+   }
+  }
+ }
+ var target=Math.ceil(baseline+Math.max(0,inner.getBoundingClientRect().height+5-content.clientHeight));
+ // Always calculate from baseline, never from the previous expanded card.
+ if(immediate||reducedMotion()||Math.abs(old-target)<2){stage.style.height=target+'px';void stage.offsetHeight;stage.style.transitionProperty='';return 0;}
+ stage.style.height=old+'px';void stage.offsetHeight;stage.style.transitionProperty='';stage.style.height=target+'px';return 1800;
+}
+function scheduleFit(){clearTimeout(fitTimer);fitTimer=setTimeout(fitCard,80);}
+window.addEventListener('resize',scheduleFit);
+window.addEventListener('orientationchange',scheduleFit);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleFit);
+
+function renderCard(id,immediate){current=id;cardElapsed=0;var r=DATA[id];$('symbol').textContent=id<0?'☾':wisdom(r)?'❧':'☺';$('kind').textContent=id===-1?'Chwila dla siebie':id===-2?'Twoja przestrzeń':label(r);$('title').textContent=id===-1?'':id===-2?'Brak tekstów':r[1];$('reading').textContent=id===-1?'Przez chwilę po prostu bądź.':id===-2?'Zmień kategorię lub zachowaj tekst, który Ci się podoba.':r[2];$('credit').textContent=id<0?'':(r[3]||(wisdom(r)?'WESOŁEK · tekst AI':'WESOŁEK · humor demonstracyjny / fikcja'));var link=$('sourceLink'),url=r&&r[4];link.classList.toggle('hidden',!url);if(url){link.href=url;link.textContent=r[0]==='film'?'▶ Otwórz materiał u źródła':'❧ Zobacz źródło';}else link.removeAttribute('href');$('like').disabled=id<0;$('like').setAttribute('aria-pressed',String(!!fav[id]));updateLike(id);$('prev').disabled=at<=0;cardLimit=getLimit();chooseScenery();return fitCard(immediate);}
+var transitionTimer=null,transitionDone=null,transitioning=false;
+function cancelCardTransition(){clearTimeout(transitionTimer);clearTimeout(transitionDone);transitionTimer=transitionDone=null;transitioning=false;$('cardContent').classList.remove('fading');}
+function show(id,immediate){
+ if(transitioning)return;
+ var content=$('cardContent');
+ var reduced=document.body.classList.contains('still')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+ if(immediate||current===null||reduced||$('space').classList.contains('hidden')){cancelCardTransition();renderCard(id,true);content.scrollTop=0;return;}
+ transitioning=true;content.classList.add('fading');
+ transitionTimer=setTimeout(function(){if(!active){cancelCardTransition();return;}var resizeTime=renderCard(id);content.scrollTop=0;transitionTimer=setTimeout(function(){if(!active){cancelCardTransition();return;}content.classList.remove('fading');transitionDone=setTimeout(function(){transitioning=false;cardElapsed=0;},1200);},resizeTime);},1200);
+}
+function getLimit(){if(current>=0&&DATA[current][0]==='film')return Infinity;var v=$('speed').value;if(v==='manual')return Infinity;if(v!=='auto')return Number(v);return current===-1?35:current===-2?Infinity:Math.max(14,Math.min(50,9+DATA[current][2].length/12));}
+function next(){if(transitioning)return;if(at<feedHistory.length-1){at++;show(feedHistory[at]);return;}var id=pick();feedHistory.push(id);at++;show(id);}
+function resetFeed(){cancelCardTransition();feedHistory=[];at=-1;recent=[];step=0;next();}
+function page(id){if(id!=='space')cancelCardTransition();['entry','space','ending'].forEach(function(k){$(k).classList.toggle('hidden',k!==id);});window.scrollTo(0,0);}
+function updateLike(id){var b=$('like'),t=fav[id]?'Usuń z ulubionych':'Zachowaj w ulubionych';b.setAttribute('aria-label',t);b.title=t;}
+function pause(on){paused=on;var b=$('hold'),t=on?'Wznów':'Pauza';b.setAttribute('aria-label',t);b.title=t;b.setAttribute('aria-pressed',String(on));b.querySelector('path').setAttribute('d',on?'M8 5l12 7-12 7Z':'M9 5v14M15 5v14');}
+function begin(manual){$('soundPanel').classList.add('hidden');$('soundToggle').setAttribute('aria-expanded','false');category='all';$('category').value='all';$('speed').value=manual?'manual':'auto';$('settings').classList.toggle('hidden',!manual);$('settingToggle').setAttribute('aria-expanded',String(manual));elapsed=0;limit=Number($('duration').value)*60;active=true;pause(false);last=Date.now();resetFeed();page('space');fitCard(true);$('sound').value=$('music').value;setSound($('sound').value);$('stage').focus();wakeControls();}
+function end(){active=false;wakeControls();stopSound();page('ending');$('again').focus();}
+function back(){active=false;wakeControls();stopSound();page('entry');daily();if(!themeOverride)theme();$('begin').focus();}
+$('sourceLink').onclick=function(){pause(true);if(!requestedRadio){stopSound();$('sound').value='none';}};$('begin').onclick=function(){begin(false);};$('browse').onclick=function(){setMode('trust');begin(true);};$('again').onclick=back;$('exit').onclick=end;$('next').onclick=next;$('prev').onclick=function(){if(!transitioning&&at>0){at--;show(feedHistory[at]);}};$('hold').onclick=function(){pause(!paused);};$('like').onclick=function(){if(transitioning||current<0)return;if(fav[current])delete fav[current];else fav[current]=true;try{localStorage.setItem('wesolek.fav',JSON.stringify(fav));}catch(e){$('status').textContent='Zachowane tylko w tej sesji.';}$('like').setAttribute('aria-pressed',String(!!fav[current]));updateLike(current);};$('soundToggle').onclick=function(){var hidden=$('soundPanel').classList.toggle('hidden');this.setAttribute('aria-expanded',String(!hidden));if(!hidden){$('settings').classList.add('hidden');$('settingToggle').setAttribute('aria-expanded','false');}};$('settingToggle').onclick=function(){var hidden=$('settings').classList.toggle('hidden');this.setAttribute('aria-expanded',String(!hidden));if(!hidden){$('soundPanel').classList.add('hidden');$('soundToggle').setAttribute('aria-expanded','false');}};$('mode').onchange=function(){setMode(this.value);category='all';$('category').value='all';resetFeed();};$('category').onchange=function(){category=this.value;if(mode==='fav')setMode('trust');resetFeed();};$('speed').onchange=function(){cardLimit=getLimit();cardElapsed=0;};
+setInterval(function(){if(!active)return;var now=Date.now(),dt=Math.min(1,(now-last)/1000);last=now;if(document.hidden||paused)return;elapsed+=dt;if(limit&&elapsed>=limit){end();return;}if(transitioning)return;cardElapsed+=dt;if(cardElapsed>=cardLimit)next();},200);
+document.addEventListener('keydown',function(e){if(!active)return;var k=e.keyCode,t=e.target.tagName;if(k===27){e.preventDefault();back();return;}if(t==='SELECT'||t==='INPUT'||t==='BUTTON')return;if(k===37){e.preventDefault();$('prev').click();}if(k===39){e.preventDefault();next();}if(k===32){e.preventDefault();pause(!paused);}});
+// The atmosphere never represents time remaining.
+var idleTimer=null, lastScene='garden';
+function chooseScenery(){var choice=$('scenery').value;if(choice==='auto'){var h=new Date().getHours(),r=DATA[current];choice=(!document.body.classList.contains('day')&&Math.random()<.30)?'stars':current===-1||mode==='rest'?'water':r&&(wisdom(r)||r[0]==='surprise')?'leaves':r&&r[0]==='wonder'?'water':'garden';}lastScene=choice;$('atmosphere').setAttribute('data-scene',choice);}
+// Fade chrome after inactivity, regardless of slideshow pause or manual mode.
+var keyboardNavigation=false, fadingControls=false;
+function panelsOpen(){return !$('settings').classList.contains('hidden')||!$('soundPanel').classList.contains('hidden');}
+function focusInChrome(){var f=document.activeElement;return !!(f&&(document.querySelector('.controls').contains(f)||document.querySelector('.top').contains(f)));}
+function fadeControls(){idleTimer=null;if(!active||$('immersion').value==='off')return;
+  if(panelsOpen()||(keyboardNavigation&&focusInChrome())){idleTimer=setTimeout(fadeControls,1000);return;}
+  if(focusInChrome()){fadingControls=true;document.activeElement.blur();fadingControls=false;}
+  document.body.classList.add('immersed');
+}
+function wakeControls(){if(fadingControls)return;document.body.classList.remove('immersed');if(idleTimer)clearTimeout(idleTimer);idleTimer=null;if(!active||$('immersion').value==='off')return;idleTimer=setTimeout(fadeControls,18000);}
+$('scenery').onchange=chooseScenery;$('immersion').onchange=wakeControls;$('motion').onchange=function(){document.body.classList.toggle('still',this.value==='off');if(transitioning&&this.value==='off'){cancelCardTransition();renderCard(feedHistory[at],true);$('cardContent').scrollTop=0;}};
+['mousemove','mousedown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){keyboardNavigation=false;wakeControls();},true);});
+document.addEventListener('keydown',function(){keyboardNavigation=true;wakeControls();},true);
+document.addEventListener('focusin',wakeControls);
+document.addEventListener('focusout',function(){if(!fadingControls)wakeControls();});
+document.addEventListener('click',function(e){if(!active)return;if(e.detail>0)keyboardNavigation=false;wakeControls();});
+
+var paletteNames=['sage','blue','sand','lavender','rose','stone'],paletteNow='';
+function pickPalette(){var mode=$('palette').value,choices=paletteNames.filter(function(p){return p!==paletteNow;});paletteNow=mode==='auto'?choices[Math.floor(Math.random()*choices.length)]:mode;document.body.setAttribute('data-palette',paletteNow);}
+$('palette').onchange=pickPalette;
+pickPalette();
+setInterval(function(){if(active&&!document.hidden&&!reducedMotion()&&$('palette').value==='auto')pickPalette();},73000);
+
+var oldTheme=$('theme').onclick;$('theme').onclick=function(){document.body.classList.add('theme-switch');oldTheme.call(this);chooseScenery();void document.body.offsetHeight;document.body.classList.remove('theme-switch');};
+// Original procedural soundscape: sparse acoustic-inspired phrases, no samples.
+var room=null,roomSend=null,sessionBus=null,breathBuffer=null,previousHarmony=-1;
+function rand(a,b){return a+Math.random()*(b-a);}
+function stopSound(){sound='none';if(audioTimer)clearTimeout(audioTimer);audioTimer=null;var old=sessionBus;sessionBus=null;if(ctx&&old){try{old.gain.cancelScheduledValues(ctx.currentTime);old.gain.setTargetAtTime(0,ctx.currentTime,.38);}catch(e){}setTimeout(function(){try{old.disconnect();}catch(e){}},3300);}var nodes=audioNodes.slice();audioNodes=[];nodes.forEach(function(n){try{n.stop(ctx.currentTime+3.1);}catch(e){}});}
+function setVolume(){if(ctx&&master)master.gain.setTargetAtTime(Math.pow(Number($('volume').value)/100,1.3)*.65,ctx.currentTime,.18);}
+function initRoom(){var rate=ctx.sampleRate,n=Math.floor(rate*2.7),imp=ctx.createBuffer(2,n,rate);for(var c=0;c<2;c++){var arr=imp.getChannelData(c),smooth=0;for(var i=0;i<n;i++){smooth=.58*smooth+.42*(Math.random()*2-1);var t=i/rate;arr[i]=smooth*Math.pow(1-i/n,3.8)*.16*(1-Math.exp(-t*100));}}room=ctx.createConvolver();room.buffer=imp;roomSend=ctx.createGain();roomSend.gain.value=.15;room.connect(roomSend);roomSend.connect(master);breathBuffer=ctx.createBuffer(1,Math.floor(rate*9),rate);var b=breathBuffer.getChannelData(0);for(var j=0;j<b.length;j++)b[j]=Math.random()*2-1;}
+function track(n,extras){audioNodes.push(n);n.onended=function(){try{n.disconnect();extras.forEach(function(x){x.disconnect();});}catch(e){}var i=audioNodes.indexOf(n);if(i>=0)audioNodes.splice(i,1);};}
+// Smooth raised-cosine envelope, with zero amplitude and slope at the edges.
+function softEnvelope(param,t,len,peak,air){var attack=Math.min(len*.35,air?rand(.95,1.55):rand(.18,.32)),release=Math.min(len*.48,air?rand(1.35,2.1):rand(.9,1.5)),holdEnd=len-release,curve=new Float32Array(512);function ease(x){return .5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)));}for(var i=0;i<curve.length;i++){var x=len*i/(curve.length-1);if(x<attack)curve[i]=peak*ease(x/attack);else if(x<holdEnd)curve[i]=peak*(1-(air ? .22 : .68)*ease((x-attack)/Math.max(.001,holdEnd-attack)));else curve[i]=peak*(air ? .78 : .32)*(1-ease((x-holdEnd)/release));}curve[0]=0;curve[curve.length-1]=0;param.value=0;param.setValueCurveAtTime(curve,t,len);}
+function organicTone(note,t,len,amp,voice){if(!sessionBus)return;var bus=sessionBus,f=440*Math.pow(2,(note-69)/12),air=voice==='air',end=t+len,detune=rand(-2.2,2.2),partials=air?[1,.16,.055,.018]:[1,.32,.13,.048,.015,.006];
+ for(var p=0;p<partials.length;p++){var o=ctx.createOscillator(),g=ctx.createGain(),a=amp*partials[p]*rand(.88,1.12),ratio=(p+1)*(air?1:Math.sqrt(1+.00014*p*p)),life=air?len:Math.max(.8,len/(1+p*.27)),finish=t+life; o.type='sine';o.frequency.value=f*ratio;o.detune.setValueAtTime(detune+rand(-.45,.45),t);if(air){o.detune.linearRampToValueAtTime(detune+rand(-2.2,2.2),t+life*.35);o.detune.linearRampToValueAtTime(detune+rand(-2,2),finish);}softEnvelope(g.gain,t,life,a,air);o.connect(g);g.connect(bus);track(o,[g]);o.start(t);o.stop(finish+.05);}
+ if(air&&breathBuffer){var src=ctx.createBufferSource(),bp=ctx.createBiquadFilter(),ng=ctx.createGain();src.buffer=breathBuffer;bp.type='bandpass';bp.frequency.value=Math.min(1050,Math.max(350,f*1.7));bp.Q.value=.55;softEnvelope(ng.gain,t,len,amp*.028,true);src.connect(bp);bp.connect(ng);ng.connect(bus);track(src,[bp,ng]);src.start(t,rand(0,.5));src.stop(end+.05);}}
+function phrase(){if(sound==='none'||!active)return;var harmonies=[[48,55,60,64,67,69],[45,52,57,60,64,67],[41,48,53,57,60,64],[43,50,55,59,62,64],[50,57,60,65,69,72]],h=Math.floor(rand(0,harmonies.length));if(h===previousHarmony)h=(h+1)%harmonies.length;previousHarmony=h;var c=harmonies[h],t=ctx.currentTime+.08,tail=0,air=sound==='ambient',n=sound==='piano'?3+Math.floor(rand(0,3)):2+Math.floor(rand(0,2));if(sound==='mixed')air=Math.random()<.58;var pattern=Math.random()<.5?[0,2,4,3,5]:[1,3,2,4,2];for(var i=0;i<n;i++){var duration=air?rand(3.2,6.1):rand(2.5,4.7);organicTone(c[pattern[i]],t+tail,duration,rand(.075,.12)*(i===0?1:.75),air?'air':'wood');tail+=air?rand(2.1,3.6):rand(.7,1.65);}if(Math.random()<.4&&!air)organicTone(c[0],t+.1,rand(3.5,5),.045,'wood');audioTimer=setTimeout(phrase,(tail+(air?rand(5,9):rand(5,10)))*1000);}
+function setSound(s){stopSound();$('status').textContent='';if(s==='none')return;try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('unsupported');if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;var low=ctx.createBiquadFilter();low.type='lowpass';low.frequency.value=2250;low.Q.value=.45;master.connect(low);low.connect(ctx.destination);initRoom();}if(ctx.resume){var p=ctx.resume();if(p&&p.catch)p.catch(function(){$('status').textContent='Dźwięk jest zablokowany przez przeglądarkę.';});}sessionBus=ctx.createGain();sessionBus.gain.value=0;sessionBus.connect(master);sessionBus.connect(room);sessionBus.gain.setTargetAtTime(1,ctx.currentTime,.8);sound=s;setVolume();phrase();}catch(e){stopSound();$('sound').value='none';$('status').textContent='Ta przeglądarka nie obsługuje generatora dźwięku.';}}
+$('sound').onchange=function(){$('music').value=this.value;setSound(this.value);};$('volume').oninput=setVolume;document.addEventListener('visibilitychange',function(){if(document.hidden&&active){pause(true);if(!requestedRadio){stopSound();$('sound').value='none';}}});
+
+var RADIO={"radio-relaxjazz": {"name": "RelaxingJazz.com – Smooth Jazz", "page": "https://relaxingjazz.com/listen/", "streams": ["https://443-1.autopo.st/171/stream/1/", "https://443-1.autopo.st/171/stream/3/", "https://443-1.autopo.st/171/stream/2/"], "tags": "smooth soft easy relax lounge instrumental chillout"}, "radio-swissjazz": {"name": "Radio Swiss Jazz", "page": "https://www.radioswissjazz.ch/de/empfang/internet", "streams": ["https://stream.srg-ssr.ch/srgssr/rsj/mp3/128"], "tags": "smooth soft easy relax lounge instrumental jazz"}, "radio-swissclassic": {"name": "Radio Swiss Classic", "page": "https://www.radioswissclassic.ch/de/empfang/internet", "streams": ["https://stream.srg-ssr.ch/srgssr/rsc_de/mp3/128"], "tags": "classical piano instrumental soft relax easy"}, "radio-swisspop": {"name": "Radio Swiss Pop", "page": "https://www.radioswisspop.ch/en/reception/internet", "streams": ["https://stream.srg-ssr.ch/srgssr/rsp/mp3/128"], "tags": "pop soft easy retro"}, "radio-yc-ycradio": {"name": "YourClassical – Klasyka", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://ycradio.stream.publicradio.org/ycradio.mp3", "https://ycradio.stream.publicradio.org/ycradio.aac"], "tags": "classical instrumental"}, "radio-yc-cms": {"name": "YourClassical – MPR Classic", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://cms.stream.publicradio.org/cms.mp3", "https://cms.stream.publicradio.org/cms.aac"], "tags": "classical instrumental"}, "radio-yc-chamber": {"name": "YourClassical – Kameralna", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://chambermusic.stream.publicradio.org/chambermusic.mp3", "https://chambermusic.stream.publicradio.org/chambermusic.aac"], "tags": "classical instrumental acoustic"}, "radio-yc-choral": {"name": "YourClassical – Chóralna", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://choral.stream.publicradio.org/choral.mp3", "https://choral.stream.publicradio.org/choral.aac"], "tags": "classical vocal soft"}, "radio-yc-favorites": {"name": "YourClassical – Ulubiona klasyka", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://favorites.stream.publicradio.org/favorites.mp3", "https://favorites.stream.publicradio.org/favorites.aac"], "tags": "classical easy instrumental"}, "radio-yc-guitar": {"name": "YourClassical – Gitara", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://favorites.stream.publicradio.org/guitar.mp3", "https://favorites.stream.publicradio.org/guitar.aac"], "tags": "guitar acoustic folk instrumental soft"}, "radio-yc-sleep": {"name": "YourClassical – Kołysanki", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://lullabies.stream.publicradio.org/lullabies.mp3", "https://lullabies.stream.publicradio.org/lullabies.aac"], "tags": "relax sleep ambient soft instrumental"}, "radio-yc-piano": {"name": "YourClassical – Spokojne pianino", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://peacefulpiano.stream.publicradio.org/peacefulpiano.mp3", "https://peacefulpiano.stream.publicradio.org/peacefulpiano.aac"], "tags": "piano instrumental relax soft"}, "radio-yc-relax": {"name": "YourClassical – Relax", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://relax.stream.publicradio.org/relax.mp3", "https://relax.stream.publicradio.org/relax.aac"], "tags": "relax soft ambient instrumental classical"}, "radio-yc-holiday": {"name": "YourClassical – Świąteczna", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://holiday.stream.publicradio.org/holiday_yc.mp3", "https://holiday.stream.publicradio.org/holiday_yc.aac"], "tags": "holiday classical soft"}, "radio-yc-band": {"name": "YourClassical – Orkiestra", "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio", "streams": ["https://concertband.stream.publicradio.org/concertband.mp3", "https://concertband.stream.publicradio.org/concertband.aac"], "tags": "classical instrumental"}, "radio-wrti-classical": {"name": "WRTI – Klasyka", "page": "https://www.wrti.org/listen-live-to-wrti", "streams": ["https://wrti-live.streamguys1.com/classical-mp3"], "tags": "classical instrumental"}, "radio-wrti-jazz": {"name": "WRTI – Jazz", "page": "https://www.wrti.org/listen-live-to-wrti", "streams": ["https://wrti-live.streamguys1.com/jazz-mp3"], "tags": "jazz smooth lounge"}, "radio-allclassical": {"name": "All Classical Radio", "page": "https://www.allclassical.org/about/technical-information/listen-help/", "streams": ["https://allclassical.streamguys1.com/ac96kmp3", "https://allclassical.streamguys1.com/ac128kmp3"], "tags": "classical instrumental easy"}, "radio-rp-mellow": {"name": "Radio Paradise – Mellow Mix", "page": "https://radioparadise.com/", "streams": ["https://stream.radioparadise.com/mellow-320"], "tags": "soft mellow acoustic folk easy chillout"}, "radio-rp-main": {"name": "Radio Paradise – Main Mix", "page": "https://radioparadise.com/", "streams": ["https://stream.radioparadise.com/mp3-128"], "tags": "eclectic pop rock acoustic"}},radioToken=0,radioTimer=null,radioFade=null,requestedRadio=null,radioIndex=0,radioRunning=false,radioLog=[],radioAudio=$('radioPlayer');
+var synthStop=stopSound,synthStart=setSound,synthVolume=setVolume;
+function radioLevel(){return Math.pow(Number($('volume').value)/100,1.3)*.65;}
+var radioPolicy=[];document.addEventListener('securitypolicyviolation',function(e){var msg='CSP: '+e.violatedDirective+' · '+e.blockedURI;radioPolicy.push(msg);logRadio(msg);});
+function radioContext(){return 'Adres strony: '+(location.hostname||'plik lokalny')+' · '+location.protocol+' · ramka: '+(window.self!==window.top?'tak':'nie')+' · online: '+navigator.onLine;}
+function logRadio(t){radioLog.push(t);if(radioLog.length>50)radioLog.shift();$('radioLog').textContent=radioLog.join('\n');}
+function clearRadioTimers(){if(radioFade!==null)clearInterval(radioFade);if(radioTimer!==null)clearTimeout(radioTimer);radioFade=radioTimer=null;}
+function disconnectRadio(){radioToken++;clearRadioTimers();radioRunning=false;var a=radioAudio;a.onplaying=a.onerror=a.onwaiting=a.onstalled=a.onended=a.onpause=a.oncanplay=a.onloadedmetadata=a.onprogress=null;try{a.pause();a.removeAttribute('src');a.load();}catch(e){}}
+function freshRadioPlayer(){var old=radioAudio,a=document.createElement('audio');a.id='radioPlayer';a.controls=true;a.preload='none';a.style.cssText='width:100%;max-width:380px';old.parentNode.replaceChild(a,old);radioAudio=a;return a;}
+function releaseRadio(){disconnectRadio();requestedRadio=null;$('radioInfo').classList.add('hidden');$('radioRetry').classList.add('hidden');$('radioFallback').classList.add('hidden');}
+stopSound=function(){releaseRadio();synthStop();};
+function startRadio(s,manualIndex){stopSound();requestedRadio=s;sound=s;var station=RADIO[s];radioLog=[];$('radioLog').textContent='';$('radioEnv').textContent='Tryb: '+location.protocol+' · MP3: '+(radioAudio.canPlayType('audio/mpeg')||'nieobsługiwany')+' · AAC: '+(radioAudio.canPlayType('audio/mp4; codecs=\"mp4a.40.2\"')||'niepotwierdzony');logRadio(radioContext());logRadio('Tryb: '+location.protocol+' · '+navigator.userAgent);radioPolicy.forEach(logRadio);$('radioInfo').classList.remove('hidden');$('radioLink').href=station.page;$('radioLink').textContent=station.name;var sel=$('radioStream');sel.innerHTML='';station.streams.forEach(function(u,i){var o=document.createElement('option');o.value=i;o.textContent=u.replace('https://','');sel.appendChild(o);});radioIndex=typeof manualIndex==='number'?manualIndex:0;
+ function launch(){disconnectRadio();var token=radioToken,a=freshRadioPlayer(),settled=false,everPlayed=false;radioRunning=true;sel.value=String(radioIndex);$('radioDirect').href=station.streams[radioIndex];$('radioStatus').textContent='Łączenie z radiem…';logRadio('Próba: '+station.streams[radioIndex]);a.muted=false;try{a.volume=radioLevel();}catch(e){}
+ function valid(){return token===radioToken&&requestedRadio===s;}
+ function offer(message){if(!valid())return;$('radioStatus').textContent=message;$('radioRetry').classList.remove('hidden');$('radioFallback').classList.remove('hidden');}
+ function failure(reason,blocked){if(!valid()||settled)return;if(radioTimer!==null)clearTimeout(radioTimer);radioTimer=null;logRadio(reason);if(!blocked&&typeof manualIndex!=='number'&&radioIndex+1<station.streams.length){settled=true;radioIndex++;launch();return;}offer(blocked?'Naciśnij ▶ na odtwarzaczu poniżej.':'Nie udało się odtworzyć radia. Sprawdź raport lub naciśnij ▶.');$('radioDetails').open=true;}
+ function watch(){if(!valid()||settled||a.error||radioTimer!==null)return;radioTimer=setTimeout(function(){radioTimer=null;if(!valid()||a.error)return;logRadio('Oczekiwanie: networkState='+a.networkState+', readyState='+a.readyState);offer('Radio jeszcze się buforuje. Możesz poczekać lub nacisnąć ▶.');},45000);}
+ a.onerror=function(){var e=a.error,c=e?e.code:0;failure('Błąd '+c+': '+({1:'przerwano',2:'problem sieciowy',3:'błąd dekodowania',4:'źródło niedostępne lub nieobsługiwane'}[c]||'nieznany')+(e&&e.message?' — '+e.message:''),false);};a.onended=function(){offer('Strumień zakończony. Naciśnij ▶ lub spróbuj ponownie.');};a.onwaiting=watch;a.onstalled=watch;
+ a.onloadedmetadata=function(){if(valid())logRadio('Odebrano metadane audio.');};a.oncanplay=function(){if(valid())logRadio('Przeglądarka gotowa do odtwarzania.');};
+ a.onplaying=function(){if(!valid()||settled)return;if(radioTimer!==null)clearTimeout(radioTimer);radioTimer=null;$('radioStatus').textContent='Radio gra w tle.';$('radioRetry').classList.add('hidden');$('radioFallback').classList.add('hidden');if(!everPlayed){everPlayed=true;logRadio('Odtwarzanie rozpoczęte.');}};
+ a.onpause=function(){if(valid()&&everPlayed&&!a.ended){if(radioTimer!==null)clearTimeout(radioTimer);radioTimer=null;$('radioStatus').textContent='Radio wstrzymane. Naciśnij ▶, aby wznowić.';}};
+ a.src=station.streams[radioIndex];watch();try{var promise=a.play();if(promise&&promise.catch)promise.catch(function(e){if(!valid())return;if(e.name==='AbortError'){logRadio('Odtwarzanie przerwane: '+e.message);offer('Naciśnij ▶ na odtwarzaczu poniżej.');return;}failure((e.name||'Błąd')+': '+(e.message||''),e.name==='NotAllowedError');});}catch(e){failure(String(e),false);}
+ }
+
+ launch();
+}
+setSound=function(s){if(!RADIO[s]){synthStart(s);return;}startRadio(s);};
+$('copyRadioDiag').onclick=function(){var t=radioContext()+'\n'+$('radioEnv').textContent+'\n'+$('radioLog').textContent+'\nKatalog: '+$('finderMsg').textContent; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$('radioStatus').textContent='Raport skopiowany.';},function(){window.prompt('Skopiuj raport:',t);});}else window.prompt('Skopiuj raport:',t);};
+$('radioRetry').onclick=function(){if(requestedRadio)startRadio(requestedRadio);};
+$('radioManual').onclick=function(){if(requestedRadio)startRadio(requestedRadio,Number($('radioStream').value));};
+$('radioStream').onchange=function(){if(requestedRadio)$('radioDirect').href=RADIO[requestedRadio].streams[Number(this.value)];};
+$('radioFallback').onclick=function(){$('sound').value='ambient';$('music').value='ambient';setSound('ambient');};
+setVolume=function(){synthVolume();if(radioRunning&&radioFade===null)try{radioAudio.volume=radioLevel();}catch(e){}};$('volume').oninput=setVolume;
+// Optional additional approved cards loaded only from own hosting, never from unreviewed sources.
+if(location.protocol==='https:'||location.protocol==='http:'){try{var req=new XMLHttpRequest();req.open('GET','approved.json',true);req.timeout=5000;req.onload=function(){if(req.status!==200)return;try{var arr=JSON.parse(req.responseText);if(!Array.isArray(arr))return;arr.forEach(function(x){if(x.approved!==true||['net','literature','film','own'].indexOf(x.category)<0||typeof x.title!=='string'||typeof x.text!=='string'||typeof x.credit!=='string'||x.text.length>900||(x.url&&!/^https:\/\//.test(x.url))||(!x.url&&x.category!=='own'))return;var row=[x.category,x.title,x.text,x.credit,x.url||''];if(!DATA.some(function(r){return r[2]===row[2];}))DATA.push(row);});daily();}catch(e){}};req.send();}catch(e){}}
+
+
+// Local starter list always works independently of the remote directory.
+(function(){
+ var mirrors=(location.hostname==='127.0.0.1'&&location.port==='8765'?['/api/radio','https://de1.api.radio-browser.info','https://all.api.radio-browser.info']:['https://de1.api.radio-browser.info','https://all.api.radio-browser.info']),serial=0,request=null,defaults=Object.keys(RADIO),saved=[];
+ function secure(u){return typeof u==='string'&&/^https:\/\//i.test(u)&&!/[\s<>]/.test(u)&&u.length<2048&&!/somafm\.com/i.test(u)&&!/\.(m3u8?|pls)(\?|$)/i.test(u);}
+ function safePage(u,fallback){return secure(u)?u:fallback;}
+ function addOption(key,name){['sound','music'].forEach(function(id){var sel=$(id),opt=Array.prototype.filter.call(sel.options,function(o){return o.value===key;})[0];if(!opt){opt=document.createElement('option');opt.value=key;sel.appendChild(opt);}opt.textContent='Radio · '+name;});}
+ function choose(key){if(!RADIO[key])return;addOption(key,RADIO[key].name);$('sound').value=key;$('music').value=key;startRadio(key);$('finder').open=false;}
+ function playStation(st,urls){var key=st.key||'radio-finder';if(!st.key)RADIO[key]={name:st.name.trim().slice(0,120),page:safePage(st.homepage,urls[0]),streams:urls};choose(key);}
+ function selectResults(data,term){var out=[],seen={};if(!Array.isArray(data))return out;data.forEach(function(st){if(!st||typeof st.name!=='string'||String(st.lastcheckok)!=='1'||String(st.hls)==='1'||String(st.ssl_error)==='1'||!(/^(MP3|AAC\+?|HE-AAC)$/i.test(st.codec||'')))return;
+ var tags=(st.name+' '+(st.tags||'')).toLowerCase();if(tags.indexOf(term)<0||/\b(news|talk|politics|sport|sports|religious|religion|sermon|podcast|hardcore|metal)\b/.test(tags))return;
+ var urls=[st.url_resolved,st.url].filter(function(u,i,a){return secure(u)&&a.indexOf(u)===i;});if(!urls.length||seen[urls[0]]||/somafm\.com/i.test(urls.join(' ')+' '+(st.homepage||'')+' '+st.name))return;seen[urls[0]]=true;out.push({st:st,urls:urls});});return out.slice(0,40);}
+ function local(term){var all=defaults.map(function(k){var r=RADIO[k];return {st:{key:k,name:r.name,homepage:r.page,codec:'MP3 / AAC',local:true},urls:r.streams,tags:r.tags||''};});if(term==='all')return all;var rows=all.filter(function(r){return (r.st.name+' '+r.tags).toLowerCase().indexOf(term)>=0;});return rows;}
+ function render(rows,msg){var root=$('finderResults');root.textContent='';rows.forEach(function(row){var b=document.createElement('button'),small=document.createElement('small');b.type='button';b.textContent='▶ '+row.st.name.trim();small.textContent=row.st.local?'Lista wbudowana · bez katalogu':[row.st.country,row.st.codec,row.st.bitrate?row.st.bitrate+' kb/s':''].filter(Boolean).join(' · ');b.appendChild(small);b.onclick=function(){playStation(row.st,row.urls);};root.appendChild(b);});$('finderMsg').textContent=msg;}
+ function search(){var token=++serial,term=$('finderTerm').value,base=local(term),query=term==='all'?'ambient':term;if(request)try{request.abort();}catch(e){}render(base,'Lista gotowa. Sprawdzam także katalog internetowy…');var i=0,errors=[];
+ function attempt(){if(token!==serial)return;if(i>=mirrors.length*2){render(base,'Katalog niedostępny ('+errors.join('; ')+'). '+(location.protocol==='file:'?'Uruchom START-WESOLEK.cmd z paczki ZIP. ':'')+'Lista wbudowana pozostaje dostępna.');return;}var req=new XMLHttpRequest(),done=false,host=mirrors[Math.floor(i/2)],field=i++%2?'tag':'name';request=req;function fail(reason){if(done||token!==serial)return;done=true;errors.push(host+': '+(typeof reason==='string'?reason:'sieć lub CORS'));attempt();}try{req.open('GET',host+'/json/stations/search?'+field+'='+encodeURIComponent(query)+'&hidebroken=true&order=votes&reverse=true&limit=100',true);req.timeout=host==='/api/radio'?20000:8000;req.onload=function(){if(done||token!==serial)return;if(req.status!==200){fail('HTTP '+req.status);return;}try{var data=JSON.parse(req.responseText);if(!Array.isArray(data))throw Error('format');var more=selectResults(data,query),seen={};if(!more.length&&field==='name'){done=true;attempt();return;}var merged=base.concat(more).filter(function(r){var u=r.urls[0];if(seen[u])return false;seen[u]=true;return true;});done=true;render(merged.slice(0,60),more.length?'Lista wbudowana i wyniki katalogu.':'Brak dodatkowych wyników. Wybierz stację z listy wbudowanej.');}catch(e){fail();}};req.onerror=function(){fail('sieć lub CORS');};req.ontimeout=function(){fail('przekroczony czas');};req.send();}catch(e){fail();}}
+ attempt();}
+ function store(){try{localStorage.setItem('wesolek.radioFavorites.v1',JSON.stringify(saved));}catch(e){}}
+ function drawSaved(){var root=$('radioFavorites');root.textContent='';saved.forEach(function(r,i){var key='radio-saved-'+encodeURIComponent(r.streams[0]);RADIO[key]=r;addOption(key,r.name);var row=document.createElement('div'),b=document.createElement('button'),del=document.createElement('button');row.style.display='flex';row.style.gap='6px';b.type=del.type='button';b.textContent='▶ '+r.name;b.onclick=function(){choose(key);};del.textContent='×';del.setAttribute('aria-label','Usuń '+r.name);del.style.width='auto';del.onclick=function(){saved.splice(i,1);store();drawSaved();};row.appendChild(b);row.appendChild(del);root.appendChild(row);});if(!saved.length)root.textContent='Tu pojawią się Twoje ulubione stacje.';}
+ try{var data=JSON.parse(localStorage.getItem('wesolek.radioFavorites.v1')||'[]');if(Array.isArray(data))saved=data.filter(function(r){return r&&typeof r.name==='string'&&Array.isArray(r.streams)&&r.streams.length&&r.streams.every(secure)&&secure(r.page);}).slice(0,25);}catch(e){}
+ $('saveRadio').onclick=function(){var r=RADIO[requestedRadio];if(!r){$('finderMsg').textContent='Najpierw wybierz radio.';return;}if(!saved.some(function(x){return x.streams[0]===r.streams[0];})&&saved.length<25){saved.push({name:r.name,page:r.page,streams:r.streams.slice()});store();drawSaved();}$('finderMsg').textContent='Stacja w Moim brzmieniu.';};
+ $('customPlay').onclick=function(){var u=$('customRadio').value.trim();if(!secure(u)){$('finderMsg').textContent='Podaj bezpośredni adres HTTPS strumienia audio.';return;}RADIO['radio-custom']={name:'Moje radio',page:u,streams:[u]};choose('radio-custom');};
+ $('finderGo').onclick=search;$('finderTerm').onchange=function(){++serial;if(request)try{request.abort();}catch(e){}render(local(this.value),'Wybierz stację lub wyszukaj więcej w katalogu.');};
+ drawSaved();render(local($('finderTerm').value),'Wybierz stację lub wyszukaj więcej w katalogu.');
+})();
+
+(function(){
+ if(!(/web[o0]s|netcast|smart-tv|smarttv|hbbtv/i.test(navigator.userAgent)||/(?:[?&])tv=1(?:&|$)/.test(location.search)))return;
+ document.body.classList.add('tv');
+ var help=$('tvHelp');function visible(el){if(!el||el.disabled||!el.getClientRects().length)return false;var p=el;while(p&&p!==document.body){if(p.classList&&p.classList.contains('hidden'))return false;if(p.tagName==='DETAILS'&&!p.open&&el!==p.querySelector('summary'))return false;p=p.parentElement;}return true;}
+ function focus(el){if(!visible(el))return;el.focus();try{var r=el.getBoundingClientRect();if(r.bottom>window.innerHeight-30||r.top<0)el.scrollIntoView({block:'nearest'});}catch(e){}}
+ function panelClose(id,toggle){if(!$(id).classList.contains('hidden')){$(toggle).click();focus($(toggle));return true;}return false;}
+ function toggleHelp(){var on=help.classList.toggle('hidden');if(!on){wakeControls();focus($('tvHelpClose'));}else focus(active?$('hold'):$('begin'));}
+ $('tvHelpClose').onclick=toggleHelp;
+ var oldFade=fadeControls;fadeControls=function(){if(!help.classList.contains('hidden')){idleTimer=setTimeout(fadeControls,1000);return;}if(active&&!panelsOpen()){keyboardNavigation=false;}oldFade();};
+ function scope(){if(!help.classList.contains('hidden'))return help;if(active&&!$('soundPanel').classList.contains('hidden'))return $('soundPanel');if(active&&!$('settings').classList.contains('hidden'))return $('settings');return document.querySelector('main');}
+ function candidates(){return Array.prototype.filter.call(scope().querySelectorAll('button,select,input,summary,a[href]'),visible);}
+ function navigate(k){var a=candidates(),f=document.activeElement;if(a.indexOf(f)<0){focus(active&&scope()===document.querySelector('main')?$('hold'):a[0]);return;}var r=f.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,best=null,score=Infinity;a.forEach(function(el){if(el===f)return;var q=el.getBoundingClientRect(),dx=q.left+q.width/2-x,dy=q.top+q.height/2-y,along=k===37?-dx:k===39?dx:k===38?-dy:dy,across=k===37||k===39?Math.abs(dy):Math.abs(dx);if(along<5)return;var cost=along+across*3;if(cost<score){score=cost;best=el;}});if(best)focus(best);}
+ window.addEventListener('keydown',function(e){var k=e.keyCode,f=document.activeElement,tag=f&&f.tagName,wasHidden=document.body.classList.contains('immersed');if([37,38,39,40,13,461,27,403,404,405,406,48,415,19,413].indexOf(k)<0)return;
+  if(k===461||k===27){if(tag==='SELECT'&&k===27)return; e.preventDefault();e.stopImmediatePropagation();if(!help.classList.contains('hidden')){toggleHelp();return;}if(panelClose('soundPanel','soundToggle')||panelClose('settings','settingToggle'))return;if(active){back();return;}if(!$('ending').classList.contains('hidden')){back();return;}if(k===461){try{if(window.webOS&&webOS.platformBack)webOS.platformBack();else window.close();}catch(err){}}return;}
+  if(tag==='INPUT'&&(f.type==='url'||f.type==='text'))return;
+  if(tag==='SELECT'&&[37,38,39,40,13].indexOf(k)>=0)return;
+  if(tag==='INPUT'&&f.type==='range'&&(k===37||k===39))return;
+  if(k===13&&!wasHidden&&f&&['BUTTON','SUMMARY','A'].indexOf(tag)>=0)return;
+  e.preventDefault();e.stopImmediatePropagation();wakeControls();keyboardNavigation=true;
+  if(k===48){toggleHelp();return;}
+  if(!active&&k===13){$('begin').click();return;}
+  if(k===13&&active){if(wasHidden){focus($('hold'));return;}focus($('hold'));return;}
+  if(active&&[403,404,405,406,415,19,413].indexOf(k)>=0){if(k===403)$('prev').click();if(k===404)$('next').click();if(k===405){$('soundToggle').click();focus($('soundPanel').classList.contains('hidden')?$('soundToggle'):$('sound'));}if(k===406){$('settingToggle').click();focus($('settings').classList.contains('hidden')?$('settingToggle'):$('mode'));}if(k===415)pause(false);if(k===19)pause(true);if(k===413)end();return;}
+  if([37,38,39,40].indexOf(k)>=0){if(wasHidden){focus($('hold'));return;}navigate(k);}
+ },true);
+ focus($('begin'));
+})();
+
+</script></body></html>
