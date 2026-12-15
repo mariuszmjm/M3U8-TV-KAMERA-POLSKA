@@ -1,48 +1,156 @@
 #finderButton{background:#154c58;border-color:#65c7bb}
 #radioFinder[hidden],#radioFinder [hidden]{display:none!important}
-#radioFinder{position:fixed;z-index:60;top:0;right:0;bottom:0;left:0;display:flex;justify-content:flex-end;align-items:center;padding:2.5vh 2.5vw;background:linear-gradient(90deg,rgba(0,8,18,.18),rgba(0,8,18,.64));font-size:18px;font-size:clamp(17px,1.4vw,27px)}
-#radioFinder .rfPanel{display:flex;flex-direction:column;background:#101e2c;color:#f5fbff;width:37em;max-width:100%;height:100%;max-height:46em;border:1px solid #5b778b;border-radius:14px;padding:.85em;box-shadow:0 12px 40px rgba(0,0,0,.4)}
-.rfBar{display:flex;align-items:center;flex:none}
-.rfBar>*+*{margin-left:.4em!important}
-.rfHead{padding-bottom:.6em}
-.rfHead h2{flex:1;margin:0;font-size:1.32em;letter-spacing:-.03em}
-.rfHead h2 span,.rfTabs button#rfSaved[aria-pressed=true]{color:#ffcf45}
-#radioFinder button,#radioFinder input{margin:0;padding:.48em .66em;min-height:2.35em;border-radius:.42em;border:1px solid #435f73;background:#20384b;cursor:pointer}
-#radioFinder input{flex:1;min-width:0;background:#091622;cursor:text}
-#radioFinder input::placeholder{color:#aec3d5}
-#radioFinder button:hover{background:#33566d}
-#radioFinder button:focus,#radioFinder input:focus{outline:3px solid #ffcf45;outline-offset:-3px;background:#304e63}
-.rfNow{background:#0b3038;border:1px solid #23535b;border-radius:.55em;padding:.5em}
-#rfStatus{flex:1;min-width:0;font-weight:bold;color:#a6f6e2;line-height:1.25;overflow-wrap:anywhere;max-height:3.75em;overflow:auto}
-#radioFinder .rfNow button{background:#174750;border-color:#3e797e}
-#radioFinder .rfNow button:focus{background:#25626a}
-.rfTabs{margin:.65em 0}
-#radioFinder .rfTabs button{flex:1;white-space:nowrap;padding:.45em .2em;background:transparent;border-color:transparent;color:#bfd0df}
-#radioFinder .rfTabs button[aria-pressed=true]{background:#244357;border-color:#6e9db5;color:white;font-weight:bold}
-#radioFinder #rfGo{background:#08796d;border-color:#37bca9;color:white;font-weight:bold}
-#rfLabel,#radioFinder footer{font-size:.87em;color:#b9cfde;padding:.72em 0}
-#radioFinder footer{padding-bottom:0;text-align:center}
-#rfList{flex:1;min-height:0;overflow:auto;border-top:1px solid #375268;border-bottom:1px solid #375268}
-.rfRow{display:flex;padding:.24em 0;border-bottom:1px solid #233d50}
-#radioFinder .rfRow button{background:transparent;border:0;display:flex;align-items:center;min-height:2.8em}
-#radioFinder .rfRow button:hover,#radioFinder .rfRow button:focus{background:#284b62}
-.rfPlay{flex:1;min-width:0;text-align:left}
-.rfPlay:before{content:'';flex:none;width:0;height:0;border-left:.65em solid #91b9d1;border-top:.43em solid transparent;border-bottom:.43em solid transparent;margin-right:.85em}
-.rfPlay[aria-current=true]:before{content:'♫';border:0;width:.65em;height:auto;color:#72ebcd}
-.rfPlay[aria-current=true]{color:#80efd5}
-.rfPlay strong,.rfPlay small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rfPlay strong{flex:1}
-.rfPlay small{max-width:40%;margin-left:.5em;color:#a9c5d6}
-.rfStar{width:3.1em;justify-content:center;color:#b4cad8}
-.rfStar span{font-size:1.5em;line-height:1}
-.rfStar[aria-pressed=true]{color:#ffd35f}
-@media(max-width:600px),(max-height:520px){
- #radioFinder{padding:0;font-size:15px}
- #radioFinder .rfPanel{padding:.5em;border-radius:0}
- #radioFinder button,#radioFinder input{padding:.34em .5em}
- .rfTabs{margin:.35em 0}
- .rfHead h2{font-size:1.18em}
- .rfHead h2 span,#radioFinder footer,.rfPlay small{display:none}
- #rfStatus{font-size:.92em}
- .rfHead,#rfLabel{padding:.3em 0}
+#radioFinder{--a:#66ecd0;--l:#334258;--m:#b2c2d7;position:fixed;z-index:90;top:0;left:0;bottom:0;right:0;background:rgba(2,7,15,.74);display:flex;align-items:center;justify-content:center;color:#f5f8ff;font:normal 17px/1.26 Arial,sans-serif;font-size:clamp(16px,min(1.33vw,2.38vh),30px);text-align:left}
+#radioFinder *{box-sizing:border-box}
+.rfPanel{position:relative;background:#101925;border:1px solid #485d78;border-radius:1em;box-shadow:0 12px 60px #03102280;overflow:hidden;height:94vh;width:72em;max-width:95vw;max-height:48em;display:flex;flex-direction:column}
+#radioFinder button,#radioFinder input,#radioFinder textarea{font:inherit;margin:0;color:inherit;min-width:0;height:auto;min-height:2.4em;background:#1e2c40;border:1px solid #3b5068;border-radius:.48em;padding:.48em .76em;box-shadow:none}
+#radioFinder button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;cursor:pointer;font-weight:600;line-height:1.15}
+#radioFinder button:disabled{opacity:.42;cursor:default}
+#radioFinder button:enabled:hover{background:#304762}
+#radioFinder button:focus,#radioFinder input:focus,#radioFinder textarea:focus{outline:3px solid #ffda60!important;outline-offset:-3px!important;z-index:1}
+#radioFinder button.rfPrimary,#radioFinder #rfPower{background:var(--a);color:#082625;border-color:transparent}
+#radioFinder button.rfPrimary:hover,#radioFinder #rfPower:hover{background:#a1ffeb}
+#radioFinder input,#radioFinder textarea{width:100%;display:block;background:#0d1521;color:white;font-weight:400}
+#radioFinder input::placeholder,#radioFinder textarea::placeholder{color:#91a4be}
+#radioFinder input[type=checkbox]{display:inline-block;width:1em;height:1em;min-height:0;accent-color:var(--a);vertical-align:middle}
+#radioFinder label{display:block;color:inherit;margin:0}
+#radioFinder svg{width:1.18em;height:1.18em;flex:none}
+#radioFinder i{display:flex;align-items:center;justify-content:center;margin:0 .55em 0 0}
+#radioFinder h2,#radioFinder h3,#radioFinder h4{margin:0;color:white;letter-spacing:-.02em}
+.rfHeader,.rfBetween,.rfTransport,.rfVolume,.rfTabs,.rfPair,#rfPages,#rfFooter,#rfActions,.rfRow{display:flex;align-items:center}
+.rfHeader{background:#192637;padding:.9em 1.15em;border-bottom:1px solid var(--l);flex:none}
+#rfTitle{display:flex;align-items:center;font-size:1.38em;font-weight:700;width:12.18em;flex:none}
+#rfTitle i{color:var(--a)}
+#radioFinder .rfTransport button,#radioFinder #rfClose,#radioFinder #rfBack,#radioFinder .rfVolume button,#radioFinder #rfPages button{padding:0;width:2.4em;height:2.4em;flex:none}
+#radioFinder .rfTransport button,#radioFinder .rfVolume button{background:transparent;border-color:transparent}
+#radioFinder #rfPower{border-radius:50%;margin:0 .12em}
+#rfStatus{flex:1;min-width:0;padding:0 .85em;font-weight:600;overflow:hidden;overflow-wrap:anywhere;max-height:2.52em;color:#e5fff9}
+.rfVolume{font-size:.92em;border:1px solid #40536a;border-radius:.6em;margin-right:1em;color:#dce8f9}
+#rfLevel{width:3.1em;text-align:center;font-variant-numeric:tabular-nums}
+.rfContent{flex:1;min-height:0;display:flex}
+#rfFilters,#rfBrowse{min-height:0;display:flex;flex-direction:column}
+#rfFilters{flex:none;width:19em;border-right:1px solid var(--l);background:#142031;padding:1em 1.05em}
+.rfForm,#rfList,#rfChoices,.rfScroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#506684 transparent;scrollbar-width:thin}
+.rfForm{flex:1;padding:0 .25em;margin:0 -.25em}
+.rfBetween,#rfFooter{justify-content:space-between}
+#radioFinder #rfReset,#radioFinder #rfClear{background:transparent;color:var(--a);font-size:.87em;border-color:transparent;padding:.1em;min-height:2em}
+#radioFinder #rfQuery{margin:.5em 0 .12em}
+.rfForm>.rfField,.rfForm>.rfPair{margin:.72em 0;color:#c2d0e3;font-size:.88em}
+.rfPair>*{flex:1;min-width:0}
+.rfPair>*+*{margin-left:.6em!important}
+#radioFinder .rfField button,#radioFinder .rfPair input{margin-top:.25em;width:100%;justify-content:space-between;font-size:1.09em;font-weight:500;min-height:2.38em;color:#fff;padding:.44em .64em}
+#radioFinder .rfChoice{white-space:normal;text-align:left}
+.rfChoice:after{content:'';flex:none;width:.44em;height:.44em;border-right:2px solid #aebed5;border-bottom:2px solid #aebed5;transform:rotate(45deg);margin:0 .22em .25em .6em}
+#radioFinder button.rfCheck{min-height:2em;background:transparent;border:0;padding:.3em .18em;color:#d1dff2;font-size:.92em;font-weight:500;justify-content:flex-start}
+#radioFinder .rfForm .rfCheck{display:flex;width:100%}
+.rfCheck:before{content:'';width:1.14em;height:1.14em;box-sizing:border-box;border:1.6px solid #768aa6;border-radius:.25em;margin-right:.56em;color:#092724;line-height:1.04em;text-align:center;font-weight:bold}
+.rfCheck[aria-pressed=true]:before{content:'✓';background:var(--a);border-color:var(--a)}
+#radioFinder #rfGo{margin-top:.6em;min-height:2.65em;width:100%;flex:none}
+#radioFinder #rfFilterBtn{display:none}
+#rfBrowse{flex:1;min-width:0;padding:.5em 1em .82em}
+.rfTabs{flex:none;overflow:auto;border-bottom:1px solid var(--l)}
+#radioFinder .rfTabs button{color:var(--m);border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;padding:.62em .7em;min-height:2.7em;flex:1}
+#radioFinder .rfTabs button[aria-pressed=true]{color:var(--a);border-color:var(--a)}
+#rfLabel{font-size:.9em;color:var(--m);padding:.7em .22em .3em;flex:none;overflow-wrap:anywhere}
+#rfActions{flex:none;justify-content:space-between;padding:0 .12em .45em}
+#rfActions button{font-size:.86em}
+#rfList{flex:1;border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
+.rfRow{padding:.12em 0;border-bottom:1px solid #263449}
+#radioFinder .rfRow button{background:transparent;border:0;padding:.45em;min-height:2.68em;color:var(--m)}
+#radioFinder .rfRow .rfPlay{flex:1;min-width:0;text-align:left;justify-content:flex-start;color:#fff}
+#radioFinder .rfPlay i{width:2em;height:2em;margin-right:.8em;border-radius:50%;background:#21344a;flex:none;color:#b9d1e8}
+#radioFinder .rfPlay svg{width:1em;height:1em}
+#radioFinder .rfPlay[aria-current=true],#radioFinder .rfPlay[aria-current=true] i{color:var(--a)}
+#radioFinder .rfPlay[aria-current=true] i{background:#18423f}
+.rfStation{flex:1;min-width:0}
+.rfFormat{width:7.6em;flex:none;text-align:right;font-size:.87em;color:#c1d2e6;padding-right:.6em}
+#radioFinder .rfRow small,.rfStation strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#radioFinder .rfRow small{font-size:.84em;font-weight:400;color:#a6bad1;margin-top:.24em}
+#radioFinder .rfRow .rfOk small{color:var(--a)}
+#radioFinder .rfRow .rfWarn small{color:#ffbb83}
+#radioFinder .rfRow .rfStar,#radioFinder .rfRow .rfPick,#radioFinder .rfRow .rfDetails{width:2.72em;flex:none;justify-content:center;font-size:1em}
+.rfStar[aria-pressed=true] svg{color:#ffda60;fill:currentColor}
+.rfPick:before{margin-right:0}
+.rfBottom{padding-top:.68em;flex:none;justify-content:flex-start}
+#radioFinder #rfTools{border-color:#326460;color:#a6f1e3;background:#163b3e;margin-right:.6em}
+#rfPages{margin-left:auto}
+#rfPage{margin:0 .64em;font-size:.94em}
+#rfFooter{flex:none;padding:.71em 1.4em;background:#162233;border-top:1px solid var(--l);color:#a7bad0;font-size:.84em}
+.rfEmpty{margin:1em .3em;color:var(--m)}
+#rfLayer{position:absolute;top:0;left:0;right:0;bottom:0;z-index:10;background:#040d19ce;display:flex;align-items:center;justify-content:center;padding:1em}
+.rfCard{width:39em;max-width:100%;max-height:100%;display:flex;flex-direction:column;border:1px solid #506783;background:#142133;box-shadow:0 10px 40px #02071199;border-radius:.86em;padding:1.1em}
+.rfCard>.rfBetween{margin-bottom:.8em;flex:none}
+.rfCard h3{font-size:1.23em;overflow-wrap:anywhere}
+#radioFinder h4{margin:.6em 0;font-size:1.08em}
+.rfCard p,#rfNotice,#rfAddress{margin:.45em 0;color:#c3d1e2;font-size:.96em;overflow-wrap:anywhere}
+#rfOptions{display:flex;flex-direction:column;min-height:0}
+#rfCountrySearch{flex:none;margin-bottom:.6em!important}
+#radioFinder #rfChoices button{width:100%;border:0;margin:.12em 0;justify-content:space-between;padding:.6em .84em;text-align:left;white-space:normal}
+#radioFinder #rfChoices button[aria-pressed=true]{background:#175049;color:#a7ffec}
+#rfChoices small{color:#bfcfe1;font-weight:400;margin-left:.5em}
+#rfAddress,#rfNotice{padding:.6em .75em;background:#0c1928;color:#b3f5e6;border-radius:.45em}
+.rfGroup,#radioFinder .bar{display:flex;flex-wrap:wrap;margin:.44em -.2em}
+#radioFinder .rfGroup button,#radioFinder .bar>*{margin:.2em}
+#radioFinder .rfScroll button{white-space:normal}
+#radioFinder .rfScroll input,#radioFinder .rfScroll textarea{margin-bottom:.45em}
+#rfProgress{width:100%;accent-color:var(--a);height:.76em}
+#rfNotice{margin:1em 0 0}
+@media(max-height:680px){
+ .rfPanel{height:98vh}
+ #rfFooter{display:none}
+ .rfHeader{padding:.48em .9em}
+ #rfFilters{padding:.52em 1em}
+ .rfForm>.rfField,.rfForm>.rfPair{margin:.46em 0}
+}
+@media(max-width:980px){
+ .rfPanel{max-width:98vw}
+ #rfFilters{width:16em;padding-left:.7em;padding-right:.7em}
+ #rfTitle{width:10em}
+ #rfBrowse{padding:.35em .55em .62em}
+ #radioFinder .rfTabs button{padding:.58em .47em;font-size:.94em}
+ #radioFinder #rfGo{font-size:.92em}
+ .rfFormat{width:5.7em}
+ #rfActions{font-size:.91em}
+}
+@media(max-width:820px){
+ .rfPanel{width:100%;height:100%;max-height:100%;max-width:100%;border-radius:0;border:0}
+ .rfHeader{padding:.5em .7em;flex-wrap:wrap}
+ #rfTitle{font-size:1.16em;width:auto;flex:1}
+ #rfStatus{flex:0 0 100%;order:4;padding:0;font-size:.92em;margin-top:.45em}
+ .rfContent{flex-direction:column}
+ #rfFooter,#rfFilters,#radioFinder.rfFiltering #rfBrowse{display:none}
+ #radioFinder #rfFilterBtn{display:flex;margin:.45em;flex:none}
+ #radioFinder.rfFiltering #rfFilters{display:flex;flex:1;width:100%;border:0}
+ .rfVolume{margin:0 .45em}
+ #rfActions{flex-wrap:wrap}
+ #radioFinder .rfBottom button{padding:.48em .6em;font-size:.86em}
+}
+@media(max-width:560px){
+ #radioFinder{font-size:15px}
+ .rfHeader{padding:.45em}
+ #radioFinder #rfTitle i,.rfFormat,#radioFinder .rfPlay i,#radioFinder #rfTools i{display:none}
+ .rfVolume{font-size:.85em;margin:0 .1em}
+ #radioFinder .rfTransport button,#radioFinder #rfClose,#radioFinder .rfVolume button{width:2.1em;min-height:2.15em;height:2.15em}
+ #radioFinder .rfRow .rfStar,#radioFinder .rfRow .rfPick,#radioFinder .rfRow .rfDetails{width:2.3em}
+ #radioFinder #rfPages button{width:2em}
+ #rfPage{margin:0 .3em;font-size:.83em}
+ #rfLayer{padding:.38em}
+ .rfCard{padding:.7em}
+ #rfTitle{font-size:1.02em}
+ #radioFinder .rfChoice{padding:.5em}
+}
+#rfTitle svg{margin:0;color:var(--a)}
+@media(max-width:560px){
+ #radioFinder .rfTabs{flex-wrap:wrap}
+ #radioFinder .rfTabs button{flex:1 0 auto;min-height:2.33em;padding:.35em .6em}
+}
+@media(max-width:440px){
+ #radioFinder .rfTabs button{min-width:30%}
+ #radioFinder .rfBottom button{padding:.44em .38em}
+ #radioFinder #rfLevel{width:2.8em}
+}
+@media(max-width:355px){
+ #radioFinder .rfVolume{order:4;margin:.4em 0}
+ #radioFinder #rfStatus{flex:1 0 55%;padding-left:.5em}
+ #radioFinder .rfBottom{flex-wrap:wrap}
 }

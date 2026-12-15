@@ -7,7 +7,8 @@
   <meta name="theme-color" content="#090d16">
   <title>LG-NEWS • Wiadomości i radio</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="../lg-info/radio-finder.css?v=3">
   <link rel="preload" href="categories.webp" as="image">
 </head>
 <body>
@@ -87,33 +88,17 @@
       </div>
       <div class="actions"><button id="save" class="primary">Zapisz ustawienia</button><button id="cancel">Anuluj</button><button id="reset">Domyślne</button></div>
     </section>
-    <section id="radio" hidden>
-      <nav class="tabs" aria-label="Radio Finder"><button data-tab="list">Stacje</button><button data-tab="stars">Ulubione</button><button data-tab="import">Dodaj stacje</button></nav>
-      <div id="searchBox">
-        <form id="searchForm"><input type="search" id="search" placeholder="Nazwa stacji lub gatunek" maxlength="80" aria-label="Nazwa stacji lub gatunek"><button id="country" type="button">Polska</button><button class="primary" type="submit"><i data-icon="search"></i>Szukaj</button></form>
-        <p id="resultsLabel" role="status"></p>
-      </div>
-      <div class="scroll">
-        <div id="results"></div>
-        <div id="import" hidden>
-          <p>Wklej adres strumienia MP3 (HTTPS) albo listę JSON z Radio Finder lub LG-INFO.</p>
-          <input id="customName" placeholder="Nazwa stacji dla pojedynczego adresu" maxlength="80" aria-label="Nazwa stacji">
-          <textarea id="customUrl" rows="3" maxlength="600000" placeholder="Adres HTTPS lub lista JSON" aria-label="Adres lub lista stacji"></textarea>
-          <div class="buttons"><button id="addStations" class="primary">Dodaj do ulubionych</button><button id="loadJson">Wczytaj JSON</button><input type="file" hidden id="radioFile" accept=".json,application/json"></div>
-          <p id="importStatus" role="status"></p>
-          <a class="button" rel="noopener noreferrer" target="_blank" href="https://mariuszmjm.github.io/M3U8-TV-KAMERA-POLSKA/test/radio-finder/">Pełny Radio Finder<i data-icon="external"></i></a>
-        </div>
-      </div>
-      <div class="actions"><button id="radioPlay" data-icon="play" aria-label="Włącz radio"></button><span id="playerStatus" role="status"></span><button id="done">Gotowe</button></div>
-    </section>
   </div>
 </div>
+<div id="radioFinder" role="dialog" aria-modal="true" aria-labelledby="rfTitle" hidden></div>
 <div id="toast" role="status" hidden></div>
 <noscript>Włącz JavaScript, aby korzystać z LG-NEWS.</noscript>
 <script src="common.js?v=2"></script>
 <script src="regions.js?v=2"></script>
 <script src="news.js?v=2"></script>
-<script src="radio.js"></script>
-<script src="app.js?v=2"></script>
+<script src="../lg-info/radio-catalog.js?v=3"></script>
+<script src="../lg-info/radio-finder.js?v=3"></script>
+<script src="radio.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

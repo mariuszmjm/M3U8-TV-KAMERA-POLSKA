@@ -173,11 +173,13 @@ function openDialog(id,title,mark){
   modal=id;arm();$('toast').hidden=true;$('veil').hidden=false;
   $('screen').setAttribute('aria-hidden','true');
   $('heading').className='';$('heading').innerHTML=icon(mark);$('heading').appendChild(document.createTextNode(title));
-  ['radio','story','config'].forEach(function(k){$(k).hidden=k!==id;});
+  if(id==='radio'){$('veil').hidden=true;return;}
+  ['story','config'].forEach(function(k){$(k).hidden=k!==id;});
   $('close').focus();
 }
 function closeDialog(){
   if(!modal)return;
+  if(modal==='radio')Radio.close();
   $('toast').hidden=true;modal='';$('veil').hidden=true;
   if(localEntry&&history.state&&history.state.lgNews){localEntry=false;history.back();}
   $('screen').removeAttribute('aria-hidden');
@@ -187,7 +189,7 @@ function closeDialog(){
   arm();
 }
 $('veil').onclick=function(e){if(e.target===this)closeDialog();};
-$('back').onclick=$('done').onclick=$('close').onclick=$('cancel').onclick=closeDialog;
+$('back').onclick=$('close').onclick=$('cancel').onclick=closeDialog;
 function options(parent,title,choices,obj,key,category,change){
   var line=el('div','field'),tag=el('span');
   line.setAttribute('role','group');line.setAttribute('aria-label',title);
@@ -321,7 +323,7 @@ $('save').onclick=function(){
   rebuildBoard();News.status();
 };
 $('refresh').onclick=function(){News.refresh(true);};
-[['↑  ↓','Wybór paska lub przycisku'],['←  →','Zmiana zestawu wiadomości na pasku'],['OK','Otwórz wiadomość lub potwierdź wybór'],['Wstecz / Esc','Zamknij okno'],['Czerwony / R','Radio Finder'],['Zielony / P','Włącz lub zatrzymaj radio'],['Żółty / Spacja','Wstrzymaj lub wznów zmianę pasków'],['Niebieski / U','Ustawienia']].forEach(function(k){
+[['↑  ↓','Wybór paska lub przycisku'],['←  →','Zmiana zestawu wiadomości na pasku'],['OK','Otwórz wiadomość lub potwierdź wybór'],['Wstecz / Esc','Zamknij okno'],['Czerwony / R / 3','Radio Finder'],['6 / 7','Poprzednia / następna stacja'],['Zielony / P','Włącz lub zatrzymaj radio'],['Żółty / Spacja','Wstrzymaj lub wznów zmianę pasków'],['Niebieski / U','Ustawienia']].forEach(function(k){
   var line=el('div','key');line.appendChild(el('b','',k[0]));line.appendChild(el('span','',k[1]));$('keys').appendChild(line);
 });
 function inFull(){return document.fullscreenElement||document.webkitFullscreenElement;}
@@ -357,13 +359,6 @@ function move(code){
   var active=document.activeElement,scope=modal?$('dialog'):$('screen'),list=focusable(scope);
   if(list.indexOf(active)<0)return focusNode($('board').querySelector('button:not(:disabled)')||list[0]);
   var vertical=code===38||code===40,sign=(code===37||code===38)?-1:1;
-  if(modal==='radio'&&active.closest('.result')){
-    var line=active.parentNode,star=active===line.lastChild;
-    if(!vertical)return focusNode(sign===1?line.lastChild:line.firstChild);
-    var adjacent=sign===1?line.nextElementSibling:line.previousElementSibling;
-    if(adjacent)return focusNode(star?adjacent.lastChild:adjacent.firstChild);
-    return focusNode(sign===1?$('done'):$('searchBox').hidden?document.querySelector('[data-tab="stars"]'):$('search'));
-  }
   if(modal==='config'&&active.classList.contains('region')&&code===40){
     var last=$('regionList').lastChild;
     if(active.offsetTop===last.offsetTop)return focusNode($('save'));
@@ -402,6 +397,11 @@ function move(code){
 }
 document.addEventListener('keydown',function(e){
   var key=e.keyCode||e.which,active=document.activeElement;
+  if(modal==='radio'){
+    key=key||({Enter:13,ArrowLeft:37,ArrowRight:39,ArrowUp:38,ArrowDown:40,Escape:27,Backspace:8})[e.key]||0;
+    Radio.keys(e,key,key===461||key===10009||key===27||key===8||e.key==='BrowserBack'||e.key==='GoBack');
+    return;
+  }
   if(key===13&&active===$('level')){e.preventDefault();focusNode($('prev'));return;}
   var typing=/^(INPUT|TEXTAREA)$/.test(active.tagName)&&active.type!=='range';
   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
@@ -429,7 +429,7 @@ document.addEventListener('keydown',function(e){
     return;
   }
   if(modal||e.repeat)return;
-  var action=({403:Radio.open,82:Radio.open,404:Radio.toggle,80:Radio.toggle,405:togglePause,32:togglePause,406:configure,85:configure,70:full,415:Radio.toggle,19:Radio.toggle})[key];
+  var action=({51:Radio.open,54:function(){Radio.step(-1)},55:function(){Radio.step(1)},403:Radio.open,82:Radio.open,404:Radio.toggle,80:Radio.toggle,405:togglePause,32:togglePause,406:configure,85:configure,70:full,415:Radio.toggle,19:Radio.toggle})[key];
   if(action){e.preventDefault();action();}
 });
 document.addEventListener('mousedown',function(){document.body.classList.remove('keys');});

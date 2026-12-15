@@ -23,6 +23,17 @@ Na paskach pojawiają się kolejno wiadomości z wybranych województw, o ile s�
 
 Wiadomości pochodzą z kanałów RSS i publicznych interfejsów WordPress wydawców wymienionych w plikach `news.js` i `regions.js`. Część kanałów jest dostępna przez usługę rss2json. Aplikacja sprawdza aktualizacje co 10 minut przy otwartej stronie. Usługi zewnętrzne mogą wprowadzać opóźnienia. Zapisane artykuły są pomijane po siedmiu dniach od daty publikacji. Grafiki kategorii są ilustracjami wygenerowanymi na potrzeby aplikacji. Nagłówki i opisy pochodzą od wskazanych wydawców.
 
-Wyszukiwarka korzysta z wbudowanej listy, katalogu LG-INFO i bazy [Radio Browser](https://www.radio-browser.info/). Można dodać adres HTTPS ze strumieniem MP3 lub zaimportować listę JSON z [Radio Finder](../radio-finder/). Odtwarzanie rozpoczyna się po wybraniu stacji lub naciśnięciu przycisku odtwarzania. Dostępność strumieni zależy od nadawców oraz możliwości przeglądarki.
+## Radio Finder
+
+**Katalog LG** zawiera stacje startowe, katalog LG-INFO i zapisane stacje. Przycisk **Kraj** otwiera listę Radio Browser z polskimi nazwami. Wpisz nazwę lub kod kraju albo wybierz go strzałkami. **Cały świat** usuwa ograniczenie do jednego kraju. Zakładka **Online** i przycisk **Szukaj w Radio Browser** uruchamiają wyszukiwanie. Na małym ekranie użyj **Kraj i filtry**.
+
+Możesz wpisać nazwę, gatunek i język (np. „jazz” i „english”), wybrać kodek, ustawić sortowanie i liczbę wyników na stronie. Strzałki obok numeru strony pobierają kolejne wyniki. Domyślne filtry pokazują stacje HTTPS bez HLS, oznaczone przez katalog jako sprawne. **Wyczyść** wyłącza filtry. Przy stacjach HTTP można sprawdzić szczegóły i skopiować adres. Odtwarzanie wymaga bezpiecznego strumienia i kodeka obsługiwanego przez przeglądarkę.
+
+- **3** otwiera Radio Finder. **OK** na stacji włącza radio. Ponowne OK na grającej stacji lub Wstecz zamyka panel.
+- **←** z nazwy stacji przenosi do wyboru kraju. **→** i **OK** zapisują gwiazdkę. Przy co najmniej dwóch ulubionych **6** i **7** zmieniają stację wśród ulubionych. Gwiazdki każdej aplikacji są zapisywane lokalnie i widoczne też w katalogu drugiej aplikacji w tej samej przeglądarce.
+- Kwadraty przy nazwach pozwalają zbudować listę **Wybrane** z różnych wyszukiwań. **Test i eksport** sprawdza do 100 stacji jednocześnie w partiach po trzy. Test czyta do 16 KiB strumienia i sprawdza dostęp CORS oraz trzy kolejne ramki MP3.
+- Można skopiować adresy lub pobrać M3U, CSV i JSON dla LG. Eksport obejmuje bezpośrednie adresy HTTPS bez HLS. Domyślnie uwzględnia tylko potwierdzone próbki. Przycisk **…** otwiera adres i test pojedynczej stacji.
+
+Przycisk **Dodaj / importuj** przyjmuje adres HTTPS lub plik JSON i pozwala zapisać stacje w ulubionych LG-NEWS. Zakładka **Moje stacje** pokazuje listę zapisaną w LG-INFO. Obie aplikacje korzystają ze wspólnych plików `radio-finder.js`, `radio-catalog.js` i `radio-finder.css` z katalogu `../lg-info/`.
 
 Krój Inter jest dołączony na licencji [SIL Open Font License 1.1](ofl.txt).

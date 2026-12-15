@@ -29,7 +29,7 @@ h1 img{height:.88em;margin:0 .28em 0 .11em;transform:skewX(10deg)}
 #clock{font-size:2.05vw;letter-spacing:-.035em;font-weight:730;font-variant-numeric:tabular-nums;margin:0 1.7vw 0 1.32vw}
 #clock small{font-weight:540;font-size:.67em;margin-left:.06em;color:#a6afc0;letter-spacing:0}
 .top-tools{height:3.3vh;border-left:1px solid var(--edge);padding-left:1.7vw}
-.top-tools button,#prev,#next,#close,#radioPlay{height:2.78em;width:2.78em;padding:0}
+.top-tools button,#prev,#next,#close{height:2.78em;width:2.78em;padding:0}
 .top-tools button+button{margin-left:.7em}
 .top-tools svg{width:1.48em;height:1.48em}
 #board{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -109,7 +109,7 @@ footer{justify-content:space-between;flex:none;height:11.2vh}
 #dialog{width:51em;max-width:94vw;background:#121927;border:1px solid var(--edge);border-radius:1.22em;padding:1.5em;display:flex;flex-direction:column;max-height:94vh;box-shadow:0 1.5em 5em rgba(0,0,0,.6)}
 #dialog section{display:flex;flex-direction:column;min-height:0}
 #dialog .scroll,#story{overflow:auto;min-height:0;padding:.46em;margin:0 -.46em;scrollbar-color:#50617c transparent;scrollbar-width:thin}
-.head,.actions,.buttons,.tabs,form,.field,.result,.key{display:flex;align-items:center;flex:none}
+.head,.actions,.buttons,.tabs,form,.field,.key{display:flex;align-items:center;flex:none}
 .head{margin-bottom:1em;justify-content:space-between}
 h2{font-size:1.72em;letter-spacing:-.035em;display:flex;align-items:center}
 h2 svg{margin-right:.5em;color:var(--accent)}
@@ -122,7 +122,7 @@ p{color:#b6c1d5;line-height:1.45;margin:.8em 0}
 .buttons{flex-wrap:wrap}
 .buttons button{margin-top:.75em}
 .actions>*+*,.buttons>*+*,form>*+*{margin-left:.6em}
-.primary,#radioPlay{background:var(--accent);border-color:transparent;color:white}
+.primary{background:var(--accent);border-color:transparent;color:white}
 #reset,#done{margin-left:auto}
 .tabs{border-bottom:1px solid #354057;margin-bottom:.75em}
 .tabs button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;color:#a7b3c9;margin-right:1em;padding:0 .4em}
@@ -147,19 +147,6 @@ label input{display:block;color:white;margin-top:.4em}
 .sample{display:flex;align-items:center;margin:1em 0 0;justify-content:center}
 #preview{width:15em;height:5.7em;position:relative;border-radius:.6em;overflow:hidden}
 #preview .sponsor{width:100%}
-#playerStatus{flex:1;min-width:0;margin-right:.6em;color:#d0daeb;overflow:hidden;text-overflow:ellipsis}
-#resultsLabel{font-size:.92em;margin:.68em 0 .48em}
-#results{min-height:9em;height:41vh}
-.result{border-bottom:1px solid #2b3547}
-.result>button{background:transparent;border:0;height:3.42em;justify-content:flex-start}
-.result>button:hover{background:#242f43}
-.result>button:first-child{padding:0 .6em;flex:1;min-width:0}
-.result>button:first-child span{overflow:hidden;text-overflow:ellipsis}
-.result>button:first-child svg{width:1.12em;margin-right:.85em}
-.result>button:first-child small{margin-left:auto;padding-left:1em;max-width:44%;font-size:.83em;color:#a6b6cf;text-overflow:ellipsis;overflow:hidden}
-.result>button+button{padding:0 .7em;height:2.8em;color:#a6b6cf}
-.result button.current{color:#ff5078}
-.result button.favorite svg{fill:#ffc343;color:#ffc343}
 #toast{position:fixed;bottom:10vh;z-index:30;max-width:86vw;left:50%;transform:translateX(-50%);background:#eef2f8;color:#121824;border-radius:.6em;box-shadow:0 1em 2em #080a10;padding:1em 1.4em;font-size:1.1em;text-align:center}
 @media(min-aspect-ratio:19/10){
   :root{--unit:2.05vh}
@@ -224,13 +211,9 @@ label input{display:block;color:white;margin-top:.4em}
   .actions,.buttons,form{font-size:.89em}
   .actions button,.actions a,.buttons button,form button{padding:0 .55em}
   form{flex-wrap:wrap}
-  #search{width:100%;margin-bottom:.55em}
-  #country{margin-left:0}
   form button{flex:1}
   .buttons button{margin-left:0;margin-right:.48em}
   #storyTitle{font-size:1.4em}
-  #results{height:36vh}
-  .result>button:first-child small{max-width:30%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .empty{margin:auto;text-align:center;padding:1.2em}

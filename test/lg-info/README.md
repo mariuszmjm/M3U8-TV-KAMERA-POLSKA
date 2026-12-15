@@ -10,13 +10,18 @@ Pasek i jego startowe dane są osadzone w HTML, a pełna baza data.json pobieran
 ## 3.0 – wszystkie kamery
 Dane miejscowości wynikają z rejestru pogody (dokładne klucze grupa+nazwa oraz identyfikatory GPS). Import MKiDN obejmuje wszystkie jednoznaczne polskie miejscowości. Wikipedia PL: maksymalnie 60 tytułów na przebieg, 20 w jednym zapytaniu, kontrola współrzędnych do 15 km, brak stron ujednoznaczniających; cache 90 dni dla opisów i 30 dni dla braku wyniku. Informacje bazowe GPS są widoczne od razu; opisy uzupełniają się stopniowo. Brak danych nie jest brakiem wydarzeń w rzeczywistości. Kamery nierozpoznane pokazują komunikat, kanały TV pozostają bez pasków. Nie pobiera się dodatkowych stron z TV. Źródło i licencja Wikipedii w JSON.
 
-## Radio Finder w LG-INFO
+## Radio Finder
 
-Przycisk **Radio Finder** lub klawisz **3** otwiera listę bez zmiany kamery. Strzałki góra i dół wybierają stację. **OK** uruchamia radio. Ponowne **OK** na grającej stacji lub **Wstecz** zamyka panel. Przycisk **Wyłącz** przywraca dźwięk kamery, o ile nadawca go udostępnia. **8** na pełnym ekranie pozwala też wybrać ciszę.
+**Katalog LG** zawiera stacje startowe, katalog LG-INFO i zapisane stacje. Przycisk **Kraj** otwiera listę Radio Browser z polskimi nazwami. Wpisz nazwę lub kod kraju albo wybierz go strzałkami. **Cały świat** usuwa ograniczenie do jednego kraju. Zakładka **Online** i przycisk **Szukaj w Radio Browser** uruchamiają wyszukiwanie. Na małym ekranie użyj **Kraj i filtry**.
 
-Strzałka w prawo i **OK** przełączają gwiazdkę. Przy co najmniej dwóch ulubionych stacjach LG-INFO klawisze **6** i **7** zmieniają stację wśród ulubionych. W innym przypadku przechodzą po całym katalogu. Zapis dotyczy bieżącej przeglądarki. LG-INFO odczytuje też ulubione z LG-NEWS pod tym samym adresem witryny i pokazuje je na liście „Wszystkie”. Zmiany gwiazdek w LG-INFO nie zmieniają ustawień LG-NEWS.
+Możesz wpisać nazwę, gatunek i język (np. „jazz” i „english”), wybrać kodek, ustawić sortowanie i liczbę wyników na stronie. Strzałki obok numeru strony pobierają kolejne wyniki. Domyślne filtry pokazują stacje HTTPS bez HLS, oznaczone przez katalog jako sprawne. **Wyczyść** wyłącza filtry. Przy stacjach HTTP można sprawdzić szczegóły i skopiować adres. Odtwarzanie wymaga bezpiecznego strumienia i kodeka obsługiwanego przez przeglądarkę.
 
-Wpisywanie nazwy filtruje lokalny katalog. **Szukaj online** wysyła zapytanie do Radio Browser w zakresie Polska lub Cały świat. Do odtwarzania na LG wymagany jest bezpośredni strumień MP3 przez HTTPS z obsługą CORS. Nie każda stacja znaleziona online spełnia te warunki. Radio działa przez Web Audio, niezależnie od obrazu. Import JSON i edycja własnych stacji pozostają w ustawieniach.
+- **3** otwiera Radio Finder. **OK** na stacji włącza radio. Ponowne OK na grającej stacji lub Wstecz zamyka panel.
+- **←** z nazwy stacji przenosi do wyboru kraju. **→** i **OK** zapisują gwiazdkę. Przy co najmniej dwóch ulubionych **6** i **7** zmieniają stację wśród ulubionych. Gwiazdki każdej aplikacji są zapisywane lokalnie i widoczne też w katalogu drugiej aplikacji w tej samej przeglądarce.
+- Kwadraty przy nazwach pozwalają zbudować listę **Wybrane** z różnych wyszukiwań. **Test i eksport** sprawdza do 100 stacji jednocześnie w partiach po trzy. Test czyta do 16 KiB strumienia i sprawdza dostęp CORS oraz trzy kolejne ramki MP3.
+- Można skopiować adresy lub pobrać M3U, CSV i JSON dla LG. Eksport obejmuje bezpośrednie adresy HTTPS bez HLS. Domyślnie uwzględnia tylko potwierdzone próbki. Przycisk **…** otwiera adres i test pojedynczej stacji.
+
+**Dodaj / importuj** otwiera edycję własnych stacji, import JSON, tworzenie kopii i diagnostykę. Aby zmienić własną stację, wybierz **Moje stacje → … → Edytuj stację**. Do słuchania razem z kamerą najlepiej wybrać MP3 z CORS. Odsłuch innych kodeków korzysta z odtwarzacza przeglądarki i na części telewizorów może wstrzymać obraz. Klawisz **8** na pełnym ekranie pozwala przełączyć dźwięk między radiem, kamerą i ciszą.
 
 ## YouTube i pilot
 
