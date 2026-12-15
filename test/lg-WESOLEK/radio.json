@@ -1,0 +1,176 @@
+{
+  "radio-relaxjazz": {
+    "name": "RelaxingJazz.com – Smooth Jazz",
+    "page": "https://relaxingjazz.com/listen/",
+    "streams": [
+      "https://443-1.autopo.st/171/stream/1/",
+      "https://443-1.autopo.st/171/stream/3/",
+      "https://443-1.autopo.st/171/stream/2/"
+    ],
+    "tags": "smooth soft easy relax lounge instrumental chillout"
+  },
+  "radio-swissjazz": {
+    "name": "Radio Swiss Jazz",
+    "page": "https://www.radioswissjazz.ch/de/empfang/internet",
+    "streams": [
+      "https://stream.srg-ssr.ch/srgssr/rsj/mp3/128"
+    ],
+    "tags": "smooth soft easy relax lounge instrumental jazz"
+  },
+  "radio-swissclassic": {
+    "name": "Radio Swiss Classic",
+    "page": "https://www.radioswissclassic.ch/de/empfang/internet",
+    "streams": [
+      "https://stream.srg-ssr.ch/srgssr/rsc_de/mp3/128"
+    ],
+    "tags": "classical piano instrumental soft relax easy"
+  },
+  "radio-swisspop": {
+    "name": "Radio Swiss Pop",
+    "page": "https://www.radioswisspop.ch/en/reception/internet",
+    "streams": [
+      "https://stream.srg-ssr.ch/srgssr/rsp/mp3/128"
+    ],
+    "tags": "pop soft easy retro"
+  },
+  "radio-yc-ycradio": {
+    "name": "YourClassical – Klasyka",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://ycradio.stream.publicradio.org/ycradio.mp3",
+      "https://ycradio.stream.publicradio.org/ycradio.aac"
+    ],
+    "tags": "classical instrumental"
+  },
+  "radio-yc-cms": {
+    "name": "YourClassical – MPR Classic",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://cms.stream.publicradio.org/cms.mp3",
+      "https://cms.stream.publicradio.org/cms.aac"
+    ],
+    "tags": "classical instrumental"
+  },
+  "radio-yc-chamber": {
+    "name": "YourClassical – Kameralna",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://chambermusic.stream.publicradio.org/chambermusic.mp3",
+      "https://chambermusic.stream.publicradio.org/chambermusic.aac"
+    ],
+    "tags": "classical instrumental acoustic"
+  },
+  "radio-yc-choral": {
+    "name": "YourClassical – Chóralna",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://choral.stream.publicradio.org/choral.mp3",
+      "https://choral.stream.publicradio.org/choral.aac"
+    ],
+    "tags": "classical vocal soft"
+  },
+  "radio-yc-favorites": {
+    "name": "YourClassical – Ulubiona klasyka",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://favorites.stream.publicradio.org/favorites.mp3",
+      "https://favorites.stream.publicradio.org/favorites.aac"
+    ],
+    "tags": "classical easy instrumental"
+  },
+  "radio-yc-guitar": {
+    "name": "YourClassical – Gitara",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://favorites.stream.publicradio.org/guitar.mp3",
+      "https://favorites.stream.publicradio.org/guitar.aac"
+    ],
+    "tags": "guitar acoustic folk instrumental soft"
+  },
+  "radio-yc-sleep": {
+    "name": "YourClassical – Kołysanki",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://lullabies.stream.publicradio.org/lullabies.mp3",
+      "https://lullabies.stream.publicradio.org/lullabies.aac"
+    ],
+    "tags": "relax sleep ambient soft instrumental"
+  },
+  "radio-yc-piano": {
+    "name": "YourClassical – Spokojne pianino",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://peacefulpiano.stream.publicradio.org/peacefulpiano.mp3",
+      "https://peacefulpiano.stream.publicradio.org/peacefulpiano.aac"
+    ],
+    "tags": "piano instrumental relax soft"
+  },
+  "radio-yc-relax": {
+    "name": "YourClassical – Relax",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://relax.stream.publicradio.org/relax.mp3",
+      "https://relax.stream.publicradio.org/relax.aac"
+    ],
+    "tags": "relax soft ambient instrumental classical"
+  },
+  "radio-yc-holiday": {
+    "name": "YourClassical – Świąteczna",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://holiday.stream.publicradio.org/holiday_yc.mp3",
+      "https://holiday.stream.publicradio.org/holiday_yc.aac"
+    ],
+    "tags": "holiday classical soft"
+  },
+  "radio-yc-band": {
+    "name": "YourClassical – Orkiestra",
+    "page": "https://www.yourclassical.org/story/2018/04/18/listen-to-yourclassical-streams-online-internet-radio",
+    "streams": [
+      "https://concertband.stream.publicradio.org/concertband.mp3",
+      "https://concertband.stream.publicradio.org/concertband.aac"
+    ],
+    "tags": "classical instrumental"
+  },
+  "radio-wrti-classical": {
+    "name": "WRTI – Klasyka",
+    "page": "https://www.wrti.org/listen-live-to-wrti",
+    "streams": [
+      "https://wrti-live.streamguys1.com/classical-mp3"
+    ],
+    "tags": "classical instrumental"
+  },
+  "radio-wrti-jazz": {
+    "name": "WRTI – Jazz",
+    "page": "https://www.wrti.org/listen-live-to-wrti",
+    "streams": [
+      "https://wrti-live.streamguys1.com/jazz-mp3"
+    ],
+    "tags": "jazz smooth lounge"
+  },
+  "radio-allclassical": {
+    "name": "All Classical Radio",
+    "page": "https://www.allclassical.org/about/technical-information/listen-help/",
+    "streams": [
+      "https://allclassical.streamguys1.com/ac96kmp3",
+      "https://allclassical.streamguys1.com/ac128kmp3"
+    ],
+    "tags": "classical instrumental easy"
+  },
+  "radio-rp-mellow": {
+    "name": "Radio Paradise – Mellow Mix",
+    "page": "https://radioparadise.com/",
+    "streams": [
+      "https://stream.radioparadise.com/mellow-320"
+    ],
+    "tags": "soft mellow acoustic folk easy chillout"
+  },
+  "radio-rp-main": {
+    "name": "Radio Paradise – Main Mix",
+    "page": "https://radioparadise.com/",
+    "streams": [
+      "https://stream.radioparadise.com/mp3-128"
+    ],
+    "tags": "eclectic pop rock acoustic"
+  }
+}
