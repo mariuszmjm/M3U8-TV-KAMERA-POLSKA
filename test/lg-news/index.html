@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#090d16">
+  <title>LG-NEWS • Wiadomości i radio</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="categories.webp" as="image">
+</head>
+<body>
+<div id="screen">
+  <header>
+    <h1><img src="logo.svg" alt="">LG-NEWS</h1>
+    <div id="status" class="status wait" role="status">Łączenie</div>
+    <span class="space"></span>
+    <span id="today"></span><time id="clock"></time>
+    <div class="top-tools">
+      <button id="settings" data-icon="settings" aria-label="Ustawienia" title="Ustawienia"></button>
+      <button id="full" data-icon="expand" aria-label="Pełny ekran" title="Pełny ekran"></button>
+    </div>
+  </header>
+  <main id="board" aria-label="Wiadomości"></main>
+  <footer>
+    <div id="player">
+      <button id="play" data-icon="play" aria-label="Włącz radio" title="Włącz radio"></button>
+      <button id="station" title="Wybierz stację">
+        <span id="wave" aria-hidden="true"></span><span id="stationName"></span>
+      </button>
+      <button id="finder"><i data-icon="radio"></i>Radio Finder<i data-icon="up"></i></button>
+      <div id="volume"><button id="mute" data-icon="sound" title="Wycisz" aria-label="Wycisz"></button><input id="level" type="range" min="0" max="100" step="5" aria-label="Głośność radia"></div>
+    </div>
+    <div id="control" role="group" aria-label="Zmiana wiadomości">
+      <button id="prev" data-icon="left" title="Poprzednie wiadomości" aria-label="Poprzednie wiadomości"></button>
+      <button id="pause"><i data-icon="pause"></i><span>Wstrzymaj</span></button>
+      <button id="next" data-icon="right" title="Następne wiadomości" aria-label="Następne wiadomości"></button>
+    </div>
+  </footer>
+</div>
+<audio id="sound" preload="none" playsinline></audio>
+<div id="veil" hidden>
+  <div id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+    <div class="head"><h2 id="heading"></h2><button id="close" data-icon="close" aria-label="Zamknij"></button></div>
+    <section id="story" hidden>
+      <h3 id="storyTitle"></h3>
+      <div id="byline"></div>
+      <p id="description"></p>
+      <div class="actions"><a id="article" class="button primary" href="#" rel="noopener noreferrer" target="_blank">Czytaj u źródła<i data-icon="external"></i></a><button id="back">Wróć do pasków</button></div>
+    </section>
+    <section id="config" hidden>
+      <nav class="tabs" aria-label="Ustawienia"><button data-pane="topics">Kategorie</button><button data-pane="display">Ekran</button><button data-pane="ad">Reklama</button><button data-pane="help">Pilot</button></nav>
+      <div class="scroll">
+        <div id="topics">
+          <p>„Często” daje dwa razy więcej wiadomości niż „Normalnie”, a „Rzadko” o połowę mniej.</p>
+          <div id="choices"></div>
+        </div>
+        <div id="display" hidden>
+          <div id="appearance"></div>
+          <p id="refreshInfo"></p>
+          <button id="refresh"><i data-icon="refresh"></i>Odśwież wiadomości</button>
+        </div>
+        <div id="ad" hidden>
+          <div id="adOptions"></div>
+          <div id="adFields" hidden>
+            <label>Tekst reklamy<input id="slogan" maxlength="42" placeholder="Nazwa firmy lub krótki slogan"></label>
+            <label>Adres logo lub grafiki<input type="url" id="imageUrl" placeholder="https://…" maxlength="1500" autocomplete="off"></label>
+            <div class="buttons"><button id="loadLogo"><i data-icon="image"></i>Wybierz plik</button><input hidden type="file" id="imageFile" accept="image/png,image/jpeg,image/webp"><button id="deleteLogo">Usuń grafikę</button></div>
+          </div>
+          <div class="sample"><div id="preview"></div></div>
+          <p>Reklama i ustawienia są zapisywane tylko w tej przeglądarce.</p>
+        </div>
+        <div id="help" hidden>
+          <div id="keys"></div>
+          <p>Przyciski kolorowe zależą od modelu telewizora. Wszystkie funkcje są też dostępne na ekranie.</p>
+        </div>
+      </div>
+      <div class="actions"><button id="save" class="primary">Zapisz ustawienia</button><button id="cancel">Anuluj</button><button id="reset">Domyślne</button></div>
+    </section>
+    <section id="radio" hidden>
+      <nav class="tabs" aria-label="Radio Finder"><button data-tab="list">Stacje</button><button data-tab="stars">Ulubione</button><button data-tab="import">Dodaj stacje</button></nav>
+      <div id="searchBox">
+        <form id="searchForm"><input type="search" id="search" placeholder="Nazwa stacji lub gatunek" maxlength="80" aria-label="Nazwa stacji lub gatunek"><button id="country" type="button">Polska</button><button class="primary" type="submit"><i data-icon="search"></i>Szukaj</button></form>
+        <p id="resultsLabel" role="status"></p>
+      </div>
+      <div class="scroll">
+        <div id="results"></div>
+        <div id="import" hidden>
+          <p>Wklej adres strumienia MP3 (HTTPS) albo listę JSON z Radio Finder lub LG-INFO.</p>
+          <input id="customName" placeholder="Nazwa stacji dla pojedynczego adresu" maxlength="80" aria-label="Nazwa stacji">
+          <textarea id="customUrl" rows="3" maxlength="600000" placeholder="Adres HTTPS lub lista JSON" aria-label="Adres lub lista stacji"></textarea>
+          <div class="buttons"><button id="addStations" class="primary">Dodaj do ulubionych</button><button id="loadJson">Wczytaj JSON</button><input type="file" hidden id="radioFile" accept=".json,application/json"></div>
+          <p id="importStatus" role="status"></p>
+          <a class="button" rel="noopener noreferrer" target="_blank" href="https://mariuszmjm.github.io/M3U8-TV-KAMERA-POLSKA/test/radio-finder/">Pełny Radio Finder<i data-icon="external"></i></a>
+        </div>
+      </div>
+      <div class="actions"><button id="radioPlay" data-icon="play" aria-label="Włącz radio"></button><span id="playerStatus" role="status"></span><button id="done">Gotowe</button></div>
+    </section>
+  </div>
+</div>
+<div id="toast" role="status" hidden></div>
+<noscript>Włącz JavaScript, aby korzystać z LG-NEWS.</noscript>
+<script src="common.js"></script>
+<script src="news.js"></script>
+<script src="radio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
