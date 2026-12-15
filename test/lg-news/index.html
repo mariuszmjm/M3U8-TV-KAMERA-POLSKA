@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#090d16">
   <title>LG-NEWS • Wiadomości i radio</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="preload" href="categories.webp" as="image">
 </head>
 <body>
@@ -50,11 +50,20 @@
       <div class="actions"><a id="article" class="button primary" href="#" rel="noopener noreferrer" target="_blank">Czytaj u źródła<i data-icon="external"></i></a><button id="back">Wróć do pasków</button></div>
     </section>
     <section id="config" hidden>
-      <nav class="tabs" aria-label="Ustawienia"><button data-pane="topics">Kategorie</button><button data-pane="display">Ekran</button><button data-pane="ad">Reklama</button><button data-pane="help">Pilot</button></nav>
+      <nav class="tabs" aria-label="Ustawienia"><button data-pane="topics">Kategorie</button><button data-pane="regions">Regiony</button><button data-pane="display">Ekran</button><button data-pane="ad">Reklama</button><button data-pane="help">Pilot</button></nav>
       <div class="scroll">
         <div id="topics">
-          <p>„Często” daje dwa razy więcej wiadomości niż „Normalnie”, a „Rzadko” o połowę mniej.</p>
+          <p>„Często” oznacza dwa razy więcej wiadomości, a „Rzadko” o połowę mniej.</p>
           <div id="choices"></div>
+        </div>
+        <div id="regions" hidden>
+          <div class="selectbar">
+            <h3>Województwa <span id="regionCount" role="status"></span></h3>
+            <button id="allRegions">Zaznacz wszystkie</button>
+            <button id="noRegions">Odznacz wszystkie</button>
+          </div>
+          <div id="regionList" role="group" aria-label="Wybór województw"></div>
+          <p id="regionHint"></p>
         </div>
         <div id="display" hidden>
           <div id="appearance"></div>
@@ -101,9 +110,10 @@
 </div>
 <div id="toast" role="status" hidden></div>
 <noscript>Włącz JavaScript, aby korzystać z LG-NEWS.</noscript>
-<script src="common.js"></script>
-<script src="news.js"></script>
+<script src="common.js?v=2"></script>
+<script src="regions.js?v=2"></script>
+<script src="news.js?v=2"></script>
 <script src="radio.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

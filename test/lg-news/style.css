@@ -247,3 +247,60 @@ label input{display:block;color:white;margin-top:.4em}
  .strip:not(.loading) .copy{animation:appear .24s ease-out}
  @keyframes appear{from{opacity:.55;transform:translateY(.12em)}to{opacity:1;transform:none}}
 }
+/* Extra topics and province selection */
+.c8{--tone:#c88a0f;--light:#ffcc58;--dark:#936000}
+.c9{--tone:#55a321;--light:#acec61;--dark:#326319}
+.c10{--tone:#485ae2;--light:#92a4ff;--dark:#253495}
+.c9 .badge span,.c10 .badge span{font-size:.865em;letter-spacing:-.02em}
+.photo.extra>span{background-image:url(extra.webp);background-size:102% 306%}
+.meta .province{font-weight:620;color:#b6c3ff}
+.meta .publisher{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#choices .field #regionLink{color:#c6d1ff;font-size:.81em;padding:0 .7em;height:2em;margin-left:.85em;border-color:#485783;background:#242f4d}
+#choices .field #regionLink:hover{background:#374669}
+.selectbar{display:flex;align-items:center;margin-bottom:.75em}
+.selectbar h3{display:flex;align-items:center;font-size:1.04em;font-weight:650;margin-right:auto}
+#regionCount{font-weight:600;white-space:nowrap;font-size:.83em;color:#d0daff;margin-left:.7em}
+.selectbar>button{margin-left:.5em;font-size:.87em;height:2.4em}
+#regionList{display:flex;flex-wrap:wrap;justify-content:space-between}
+.region{width:49.25%;margin-bottom:.46em;height:3.05em;min-width:0;padding:0 .82em;justify-content:flex-start;text-align:left;background:#192130;border:1px solid #303a50}
+.region[aria-pressed=true]{background:#212c45;border-color:#405378}
+.region:hover,.region[aria-pressed=true]:hover{background:#344463}
+.regionName{font-weight:650;font-size:.96em;letter-spacing:-.012em}
+.regionName small{display:block;color:#aab8d2;margin-top:.16em;font-size:.805em;letter-spacing:0;font-weight:450}
+.tick{display:flex;align-items:center;justify-content:center;flex:none;width:1.24em;height:1.24em;border-radius:.34em;border:1px solid #66758e;margin-right:.8em}
+.tick svg{height:.98em;width:.98em;stroke-width:3;visibility:hidden}
+.region[aria-pressed=true] .tick{background:#546cf4;border-color:#6f87ff}
+.region[aria-pressed=true] .tick svg{visibility:visible}
+#regionHint{font-size:.9em;margin:.2em 0 0}
+@media(min-width:721px) and (min-aspect-ratio:11/10){
+  #dialog{padding:1.22em 1.5em}
+  #config .tabs{margin-bottom:.55em}
+  #config .actions{padding-top:.7em;margin-top:.4em}
+  #choices .field{min-height:2.41em;padding:.2em 0}
+  #choices .field>button{height:2.13em}
+  #topics p{font-size:.94em;margin-bottom:.28em}
+  .region{height:2.78em;margin-bottom:.32em}
+  .regionName small{margin-top:.06em}
+  .selectbar{margin-bottom:.53em}
+  #regionHint{margin-top:.08em}
+}
+@media(max-width:720px),(max-aspect-ratio:11/10){
+  #config .tabs button{padding:0 .13em;font-size:.89em}
+  .selectbar{flex-wrap:wrap;justify-content:space-between}
+  .selectbar h3{width:100%;margin-bottom:.75em}
+  .selectbar>button{width:49%;margin:0;padding:0 .4em}
+  .region{min-height:3.45em;padding:0 .5em}
+  .region .tick{margin-right:.5em}
+  .regionName{font-size:.94em;white-space:normal}
+  .regionName small{display:none}
+  .c10 .meta{flex-wrap:wrap}
+  .c10 .meta .publisher{flex-basis:100%;margin-top:.27em}
+  .c10 .sourceDot{display:none}
+  .c10 .cached{display:none}
+  .strip .meta{white-space:nowrap}
+}
+@media(max-width:490px){
+  .region{width:100%;padding:0 .85em}
+  .regionName small{display:block}
+  #config .tabs button{font-size:3.15vw}
+}

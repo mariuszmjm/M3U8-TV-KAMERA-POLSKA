@@ -14,6 +14,10 @@ function btn(txt,fn,cls){
 }
 function label(e,text){ e.title=text; e.setAttribute('aria-label',text); }
 var icons={
+  tax:'<path d="M5 22V2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2zM9 15l6-6"/><circle cx="9.5" cy="9.4" r=".65"/><circle cx="14.5" cy="14.6" r=".65"/>',
+  idea:'M9 18h6m-5 3.5h4M9 15c0-2-3.5-3.3-3.5-7.1a6.5 6.5 0 0 1 13 0C18.5 11.7 15 13 15 15zM12 15v-5l-2-2m2 2 2-2',
+  mapPin:'<path d="M20 10c0 5.4-8 12-8 12s-8-6.6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.85"/>',
+  check:'m4.5 12 5 5L20 6.5',
   play:'<path fill="currentColor" stroke="none" d="M6 4.7Q6 2.4 8.1 3.6L21 11q1.6 1 0 2L8.1 20.4Q6 21.6 6 19z"/>',
   pause:'<path fill="currentColor" stroke="none" d="M4.6 4q0-1 1-1h3q1 0 1 1v16q0 1-1 1h-3q-1 0-1-1zm9.8 0q0-1 1-1h3q1 0 1 1v16q0 1-1 1h-3q-1 0-1-1z"/>',
   stop:'<rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" stroke="none"/>',
