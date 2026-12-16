@@ -525,3 +525,11 @@ label input{display:block;color:white;margin-top:.4em}
 #legal a{color:#b9dcff;text-decoration:underline;overflow-wrap:break-word}
 #legal a:focus{outline:2px solid var(--accent);outline-offset:3px}
 #legal h3{margin-top:1em}
+
+/* Compact category column – desktop and TV only. Keep the existing mobile layout. */
+@media (min-width:721px) and (min-aspect-ratio:111/100){
+  #board .badge{flex:0 0 13vw;min-width:0;padding-right:.8vw}
+  #board .badge svg{flex:0 0 2.18vw}
+  #board .badge span{min-width:0;white-space:normal;line-height:1.13;overflow-wrap:break-word}
+  #board .c12 .badge span,#board .c18 .badge span,#board .c20 .badge span{font-size:.73em;letter-spacing:-.02em}
+}
