@@ -133,6 +133,26 @@ for src in SOURCES:
     if src["source"] in ("UK Research and Innovation","UK Space Agency","Ministerstwo Nauki – odkrycia"):
         src["auto_category"]=True
 
+# New country rollout: small, reviewed public-information feeds first.
+# No general-purpose redistribution of Russian/Chinese commercial press.
+def reviewed(country,lang,source,category,url,domain,credit,publisher_type,**extra):
+    return dict(country=country,lang=lang,source=source,category=category,url=url,domain=domain,
+                title_only=True,credit=credit,publisher_type=publisher_type,**extra)
+SOURCES.extend([
+    reviewed("US","en","NASA","Nauka i kosmos","https://www.nasa.gov/news-release/feed/","nasa.gov",
+        "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/","Instytucja publiczna"),
+    reviewed("US","en","NSF","Nauka i kosmos","https://www.nsf.gov/rss","nsf.gov",
+        "U.S. National Science Foundation – official headline; automatic translation. https://www.nsf.gov/rss","Instytucja publiczna",format="discover",auto_category=True),
+    reviewed("US","en","SEC","Biznes","https://www.sec.gov/newsroom/press-releases","sec.gov",
+        "U.S. Securities and Exchange Commission – official release headline; automatic translation. https://www.sec.gov/about/rss-feeds","Informacja urzędowa",format="discover"),
+    reviewed("FR","fr","Service Public / DILA","Prawo i społeczeństwo","https://www.service-public.gouv.fr/abonnements/rss/actu-actualites-particuliers.rss","service-public.gouv.fr",
+        "Service Public / DILA – Licence Ouverte 2.0; titre, traduction automatique non officielle. https://www.service-public.gouv.fr/P10008","Informacja urzędowa",auto_category=True),
+    reviewed("FR","fr","Entreprendre Service Public / DILA","Biznes","https://www.service-public.gouv.fr/abonnements/rss/actu-actu-pro.rss","service-public.gouv.fr",
+        "Entreprendre Service Public / DILA – Licence Ouverte 2.0; titre, traduction automatique non officielle. https://www.service-public.gouv.fr/P10008","Informacja urzędowa",auto_category=True),
+])
+# Russia and China are visible in the selector, but unreviewed sources cannot
+# enter the published corpus. The country rollout is intentionally staged.
+
 # General government bulletins are classified by subject rather than country alone.
 for src in SOURCES:
     if src["source"] in ("La Moncloa","GOV.UK"):
@@ -141,12 +161,17 @@ for src in SOURCES:
 CANDIDATES=[
     {"country":"DE","source":"Tagesschau","url":"https://www.tagesschau.de/xml/rss2"},
     {"country":"PT","source":"RTP Notícias","url":"https://www.rtp.pt/noticias/rss"},
+    {"country":"RU","source":"Meduza","url":"https://meduza.io/","reason":"Only specifically licensed articles; publisher operates in Latvia. Do not treat general RSS as blanket translation permission."},
+    {"country":"RU","source":"Official legal acts","url":"https://pravo.gov.ru/","reason":"Verify exact current feed and applicable sanctions before enabling."},
+    {"country":"CN","source":"MOFCOM","url":"https://www.mofcom.gov.cn/xwfb/rcxwfb/index.html","reason":"Verify original-material attribution and translation rights per item; no syndicated third-party press."},
+    {"country":"CN","source":"CNIPA","url":"https://www.cnipa.gov.cn/col/col59/index.html","reason":"Commercial original-form reproduction restricted; legal-act metadata only after verification."},
 ]
 NEW_CATEGORIES={"Media społecznościowe","Media i IPTV","Nie z tej ziemi","Nauka i kosmos","Świat jutra","Zdrowie i życie","Historia i tajemnice","Dobre wiadomości","Prawo i społeczeństwo","Inspiracje"}
-TARGETS=("pl","en","de","es","pt")
+TARGETS=("pl","en","de","es","pt","fr","ru","zh")
+COUNTRIES=("PL","DE","ES","PT","GB","US","FR","RU","CN")
 MAX_ITEMS=5
 MAX_PER_GROUP=8
-MAX_TOTAL=220
+MAX_TOTAL=260
 
 def clean(value,limit):
     s=re.sub(r"<[^>]*>"," ",str(value or ""))
@@ -211,7 +236,7 @@ def make_item(src,title,desc,link,d):
     if cat=="Polska" and src["country"]!="PL":cat="Świat"
     return dict(id=hashlib.sha256(link.encode()).hexdigest()[:20],country=src["country"],
         lang=src["lang"],source=src["source"],category=cat,region=src.get("region",""),
-        title=title,description=desc,link=link,date=d.isoformat(),credit=src["credit"],translations={})
+        title=title,description=desc,link=link,date=d.isoformat(),credit=src["credit"],publisher_type=src.get("publisher_type","Informacja publiczna"),translations={})
 
 def parse_listing(raw,src):
     from bs4 import BeautifulSoup
@@ -322,7 +347,7 @@ def models():
         available=pkg.get_available_packages()
         installed={(p.from_code,p.to_code) for p in pkg.get_installed_packages()}
         # English as bridge, with a direct route if available and already installed.
-        for pair in [("en","pl"),("pl","en"),("es","en"),("en","es"),("en","de"),("de","en"),("en","pt"),("pt","en")]:
+        for pair in [("en","pl"),("pl","en"),("es","en"),("en","es"),("en","de"),("de","en"),("en","pt"),("pt","en"),("en","fr"),("fr","en"),("en","ru"),("ru","en"),("en","zh"),("zh","en")]:
             if pair in installed:continue
             p=next((p for p in available if (p.from_code,p.to_code)==pair),None)
             if p is None:
@@ -392,7 +417,7 @@ def main():
                 errors+=1
                 print("Translation failed",item["lang"],target,type(e).__name__)
     # Round-robin countries, then chronological within each source.
-    grouped=[[x for x in rows if x["country"]==c] for c in ("PL","DE","ES","PT","GB")]
+    grouped=[[x for x in rows if x["country"]==c] for c in COUNTRIES]
     ordered=[]
     for i in range(max((len(g) for g in grouped),default=0)):
         for g in grouped:
