@@ -1,6 +1,8 @@
-name: LG-NEWS International - prototyp
+name: LG-NEWS - tłumaczenia międzynarodowe
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '37 5,11,17,23 * * *'
   push:
     branches: [main]
     paths:
@@ -14,9 +16,11 @@ concurrency:
 jobs:
   translate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -24,7 +28,7 @@ jobs:
         run: python -m py_compile test/lg-news-international/build_news.py
       - name: Install translation engine
         run: python -m pip install argostranslate==1.11.0
-      - name: Build experimental bulletin
+      - name: Build international bulletin
         run: python test/lg-news-international/build_news.py
       - name: Publish prototype data only
         run: |
@@ -33,5 +37,9 @@ jobs:
           git add -- test/lg-news-international/data.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "LG-NEWS International: experimental bulletin"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
+            sleep 3
+          done
+          exit 1
