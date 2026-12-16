@@ -8,7 +8,7 @@ var CentralPartners=(function(){
       if(!a||typeof a!=='object')return null;
       var p=Partners.normalize({partnerMode:2,partners:[a]}).partners[0];
       if(!p||Partners.validate(p))return null;
-      p.category=typeof a.category==='number'&&a.category>=0&&a.category<=11&&a.category%1===0?a.category:-1;
+      p.category=typeof a.category==='number'&&a.category>=0&&a.category<categories.length&&a.category%1===0?a.category:-1;
       p.start=typeof a.start==='string'?a.start:'';
       p.end=typeof a.end==='string'?a.end:'';
       p.weight=[1,2,3,4].indexOf(a.weight)>=0?a.weight:1;
