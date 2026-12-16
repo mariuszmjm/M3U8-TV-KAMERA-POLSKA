@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#090d16">
   <title>LG-NEWS • Wiadomości i radio</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <link rel="stylesheet" href="../lg-info/radio-finder.css?v=3">
   <link rel="preload" href="categories.webp" as="image">
 </head>
@@ -55,7 +55,7 @@
       <div class="actions"><a id="article" class="button primary" href="#" rel="noopener noreferrer" target="_blank">Czytaj u źródła<i data-icon="external"></i></a><button id="back">Wróć do pasków</button></div>
     </section>
     <section id="config" hidden>
-      <nav class="tabs" aria-label="Ustawienia"><button data-pane="topics">Kategorie</button><button data-pane="international">Kraj / język</button><button data-pane="regions">Regiony</button><button data-pane="display">Ekran</button><button data-pane="ad">Reklama</button><button data-pane="help">Pilot</button></nav>
+      <nav class="tabs" aria-label="Ustawienia"><button data-pane="topics">Kategorie</button><button data-pane="international">Kraj / język</button><button data-pane="regions">Regiony</button><button data-pane="display">Ekran</button><button data-pane="partners">Partnerzy</button><button data-pane="help">Pilot</button></nav>
       <div class="scroll">
         <div id="topics">
           <p>„Często” oznacza dwa razy więcej wiadomości, a „Rzadko” o połowę mniej.</p>
@@ -80,17 +80,17 @@
           <p id="refreshInfo"></p>
           <button id="refresh"><i data-icon="refresh"></i>Odśwież wiadomości</button>
         </div>
-        <div id="ad" hidden>
-          <div id="adOptions"></div>
+        <div id="partners" hidden>
+          <div id="partnerOptions"></div>
           <div id="demoPositions" hidden></div>
-          <div id="adFields" hidden>
-            <div class="selectbar"><h3>Reklamodawcy <span id="advertiserCount"></span></h3><button id="addAdvertiser" type="button">+ Dodaj reklamodawcę</button></div>
-            <p>Każdy reklamodawca ma własne logo, adres strony, kraj wiadomości i przypisanie do paska. Przypisanie do konkretnego kraju i paska ma pierwszeństwo. Reklamy przypisane do tego samego miejsca zmieniają się wraz z wiadomościami. „Wszystkie” uzupełnia paski bez osobnego przypisania.</p>
-            <div id="adPlan" aria-live="polite"></div><p id="adDiagnostics"></p><div id="advertiserList"></div>
+          <div id="partnerFields" hidden>
+            <div class="selectbar"><h3>Partnerzy komercyjni <span id="partnerCount"></span></h3><button id="addPartner" type="button">+ Dodaj partnera</button></div>
+            <p>Każdy partner ma własne logo, adres strony, kraj wiadomości i przypisanie do paska. Przypisanie do konkretnego kraju i paska ma pierwszeństwo. Loga partnerów przypisane do tego samego miejsca zmieniają się wraz z wiadomościami. „Wszystkie” uzupełnia paski bez osobnego przypisania.</p>
+            <div id="partnerPlan" aria-live="polite"></div><p id="partnerDiagnostics"></p><div id="partnerList"></div>
             <p>Kliknij logo na pasku lub wybierz je strzałką w prawo i naciśnij OK. Strona otworzy się osobno.</p>
           </div>
           <div class="sample"><div id="preview"></div></div>
-          <p>Ustawienia reklam są na razie lokalne i nie stanowią zabezpieczonego panelu administratora.</p>
+          <p>Ustawienia partnerów są lokalne i nie stanowią zabezpieczonego panelu administratora. Loga mogą zawierać treści reklamowe. Wył. ukrywa panel partnerów. Lokalna kopia logo nie wymaga ponownego pobierania obrazu z serwera firmy.</p>
         </div>
         <div id="help" hidden>
           <div id="keys"></div>
@@ -111,7 +111,7 @@
 <script src="../lg-info/radio-finder.js?v=3"></script>
 <script src="radio.js?v=3"></script>
 <script src="international.js?v=2"></script>
-<script src="ads.js?v=2"></script>
-<script src="app.js?v=17"></script>
+<script src="partners.js?v=1"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
