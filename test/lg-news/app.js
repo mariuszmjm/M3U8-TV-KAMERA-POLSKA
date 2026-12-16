@@ -71,7 +71,7 @@ function makeRow(n,item,partnerConfig,emptySlot){
   var c=categories[n],slot=el('div','news-slot'),row=btn('',function(){if(item)openStory(n,item);},'strip c'+n);
   slot.appendChild(row);
   var badge=el('span','badge'),copy=el('span','copy'),meta=el('span','meta');
-  badge.innerHTML=icon(c.icon);badge.appendChild(el('span','',emptySlot?'LG-NEWS':c.name));row.appendChild(badge);
+  badge.innerHTML=icon(c.icon);badge.appendChild(el('span','',emptySlot?'LIBRA NEWS':c.name));row.appendChild(badge);
   if(item){
     meta.appendChild(IntlNews.flag(item.country||'PL'));
     var clock=el('span','news-clock');clock.innerHTML=icon('clock');meta.appendChild(clock);
@@ -205,7 +205,7 @@ function updateStripDiagnostics(){
   each(slots,function(slot){if(visible(slot.querySelector('.strip')))shown++;var ad=slot.querySelector('.partner-tile');if(ad){ads++;if(visible(ad))adsShown++;var img=ad.querySelector('img');if(!img||(img.complete&&img.naturalWidth>0))loaded++;}});
   var tag=$('stripCount');tag.textContent=(board.dataset.actual||'0')+'/'+(board.dataset.requested||settings.rows)+' · P '+shown+'/'+slots.length+' · R '+adsShown+'/'+expected;
   tag.title='Wiadomości / ustawienie; P – widoczne paski / utworzone; R – widoczne pola partnerów / przypisane. Wczytane grafiki: '+loaded+'/'+ads+'. Utworzone pola partnerów: '+ads+'/'+expected+'.';
-  var details=$('partnerDiagnostics');if(details)details.textContent='Wersja 18 · '+tag.textContent+' · pola partnerów '+ads+'/'+expected+' · grafiki '+loaded+'/'+ads+' · kraj '+settings.country+' · tryb '+(CentralPartners.active()?'centralny v'+CentralPartners.revision():settings.partnerMode)+'.';
+  var details=$('partnerDiagnostics');if(details)details.textContent='Wersja 20 · '+tag.textContent+' · pola partnerów '+ads+'/'+expected+' · grafiki '+loaded+'/'+ads+' · kraj '+settings.country+' · tryb '+(CentralPartners.active()?'centralny v'+CentralPartners.revision():settings.partnerMode)+'.';
 }
 function render(rows){
   var main=$('board'),active=document.activeElement,focusRow=active.closest('.news-slot')||active,focusIndex=Array.prototype.indexOf.call(main.children,focusRow),wasAd=active.classList.contains('partner-link');
