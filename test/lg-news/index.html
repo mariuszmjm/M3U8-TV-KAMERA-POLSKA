@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#090d16">
-  <title>LG-NEWS • Wiadomości i radio</title>
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=18">
+  <title>LIBRA NEWS • Wiadomości i radio</title>
+  <link rel="icon" href="libra-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20">
   <link rel="stylesheet" href="../lg-info/radio-finder.css?v=3">
   <link rel="preload" href="categories.webp" as="image">
 </head>
 <body>
 <div id="screen">
   <header>
-    <h1><img src="logo.svg" alt="">LG-NEWS</h1>
+    <h1 class="libra-brand"><img src="libra-logo.svg" alt=""><span>LIBRA NEWS</span></h1>
     <div id="status" class="status wait" role="status">Łączenie</div><span id="stripCount" aria-label="Liczba wiadomości na paskach">0/7</span>
     <button id="countryMenu" aria-label="Kraj źródła i język czytania">PL</button>
     <span class="space"></span>
@@ -24,7 +24,7 @@
       <button id="full" data-icon="expand" aria-label="Pełny ekran" title="Pełny ekran"></button>
     </div>
   </header>
-  <main id="board" aria-label="Wiadomości"></main>
+  <main id="board" aria-label="Wiadomości"><div id="libra-start"><img src="libra-logo.svg" alt=""><h2>LIBRA NEWS</h2><p>Ładowanie wiadomości…</p></div></main>
   <footer>
     <div id="player">
       <button id="play" data-icon="play" aria-label="Włącz radio" title="Włącz radio"></button>
@@ -81,7 +81,7 @@
           <button id="refresh"><i data-icon="refresh"></i>Odśwież wiadomości</button>
         </div>
         <div id="partners" hidden>
-          <p>Tryb przejściowy: wyeksportuj swoich partnerów do prywatnego panelu LG-NEWS ADMIN. Po pierwszej centralnej publikacji ta zakładka zniknie.</p><button id="exportPartners" type="button">Eksportuj partnerów do JSON</button><div id="partnerOptions"></div>
+          <p>Tryb przejściowy: wyeksportuj swoich partnerów do prywatnego panelu LIBRA NEWS ADMIN. Po pierwszej centralnej publikacji ta zakładka zniknie.</p><button id="exportPartners" type="button">Eksportuj partnerów do JSON</button><div id="partnerOptions"></div>
           <div id="demoPositions" hidden></div>
           <div id="partnerFields" hidden>
             <div class="selectbar"><h3>Partnerzy komercyjni <span id="partnerCount"></span></h3><button id="addPartner" type="button">+ Dodaj partnera</button></div>
@@ -103,7 +103,7 @@
 </div>
 <div id="radioFinder" role="dialog" aria-modal="true" aria-labelledby="rfTitle" hidden></div>
 <div id="toast" role="status" hidden></div>
-<noscript>Włącz JavaScript, aby korzystać z LG-NEWS.</noscript>
+<noscript>Włącz JavaScript, aby korzystać z LIBRA NEWS.</noscript>
 <script src="common.js?v=3"></script>
 <script src="regions.js?v=3"></script>
 <script src="news.js?v=8"></script>
@@ -113,6 +113,6 @@
 <script src="international.js?v=2"></script>
 <script src="partners.js?v=1"></script>
 <script src="central-partners.js?v=1"></script>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>
