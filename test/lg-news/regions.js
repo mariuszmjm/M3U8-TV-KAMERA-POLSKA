@@ -92,6 +92,13 @@ var Regions=(function(){
   function latest(a,b){return b[0].t-a[0].t;}
   function fetchGroup(p,budget,onProgress){
     var feeds=p.cities.map(cityFeed);
+    // Supplement city editions with established regional publishers.
+    if(p.id==='wn'){
+      feeds.push(feed('WM.pl – Gazeta Olsztyńska','wm.pl','/rss',true));
+      feeds.push(feed('Olsztyn.com.pl','www.olsztyn.com.pl','/rss',true));
+    }
+    var rmfRegions={ds:'/regiony/wroclaw',kp:'/regiony/bydgoszcz',ld:'/regiony/lodz',ma:'/regiony/krakow',mz:'/regiony/warszawa',pm:'/regiony/trojmiasto',sl:'/regiony/slask',wp:'/regiony/poznan',zp:'/regiony/szczecin',lu:'/regiony/lublin'};
+    if(rmfRegions[p.id])feeds.push(rmf(rmfRegions[p.id]));
     if(p.id==='mz'){
       var reporter=wpPosts('Miejski Reporter','miejskireporter.pl');
       // Warszawa, without Polska, Świat or sponsored posts.
