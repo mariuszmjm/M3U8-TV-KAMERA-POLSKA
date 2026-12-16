@@ -31,7 +31,7 @@ CANDIDATES=[
     {"country":"DE","source":"Tagesschau","url":"https://www.tagesschau.de/xml/rss2"},
     {"country":"PT","source":"RTP Notícias","url":"https://www.rtp.pt/noticias/rss"},
 ]
-TARGETS=("pl","en")
+TARGETS=("pl","en","de","es","pt")
 MAX_ITEMS=5
 
 def clean(value,limit):
@@ -103,7 +103,7 @@ def models():
         available=pkg.get_available_packages()
         installed={(p.from_code,p.to_code) for p in pkg.get_installed_packages()}
         # English as bridge, with a direct route if available and already installed.
-        for pair in [("en","pl"),("pl","en"),("es","en")]:
+        for pair in [("en","pl"),("pl","en"),("es","en"),("en","es"),("en","de"),("de","en"),("en","pt"),("pt","en")]:
             if pair in installed:continue
             p=next((p for p in available if (p.from_code,p.to_code)==pair),None)
             if p is None:
@@ -135,6 +135,7 @@ def main():
         rows.extend(items)
     tr=models() if rows else None
     errors=0
+    missing_engine=tr is None and bool(rows)
     for item in rows:
         prev=old_items.get(item["id"],{})
         if prev.get("title")==item["title"] and prev.get("description")==item["description"]:
@@ -154,8 +155,10 @@ def main():
     for i in range(MAX_ITEMS):
         for g in grouped:
             if i<len(g):ordered.append(g[i])
-    data={"generated_at":NOW.isoformat(),"items":ordered,"sources":report,"pending_sources":CANDIDATES,"translation_errors":errors,"translated":sum(len(x["translations"]) for x in ordered)}
+    data={"generated_at":NOW.isoformat(),"items":ordered,"sources":report,"pending_sources":CANDIDATES,"translation_errors":errors,"translation_engine_available":not missing_engine,"translated":sum(len(x["translations"]) for x in ordered)}
     out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in data.items() if k!="items"},ensure_ascii=False))
+    if rows and not data["translated"] and any(x["lang"] != "pl" for x in rows):
+        print("::warning::No translations generated; original-only bulletin")
 if __name__=="__main__":
     main()
