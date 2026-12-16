@@ -146,7 +146,7 @@ function fit(){
 function render(rows){
   var main=$('board'),active=document.activeElement,focusRow=active.closest('.ad-row')||active,focusIndex=Array.prototype.indexOf.call(main.children,focusRow),wasAd=active.classList.contains('sponsor-link');
   main.textContent='';main.className=rows.length<6?'large':rows.length>7?'dense':'';
-  rows.forEach(function(r,k){main.appendChild(makeRow(r.id,r.item,Ads.choose(settings,k,rows.length,page)));});
+  rows.forEach(function(r,k){main.appendChild(makeRow(r.id,r.item,Ads.choose(settings,k,rows.length,page,r.item&&r.item.country||settings.country)));});
   if(!rows.length){
     var errorBox=el('div','empty');
     errorBox.appendChild(el('h3','','Brak aktualnych wiadomości'));
@@ -254,6 +254,16 @@ function options(parent,title,choices,obj,key,category,change){
   });
   $(parent).appendChild(line);
 }
+function refreshAdPlan(){
+  var box=$('adPlan');if(!box)return;
+  box.textContent='';
+  var country=draft.country||'PL',plan=Ads.plan(draft,draft.rows,0);
+  box.appendChild(el('strong','','Przypisania – '+(IntlNews.countries[country]||country)));
+  var grid=el('div','ad-plan-grid');
+  plan.forEach(function(a,i){var line=el('div','ad-plan-item');line.appendChild(el('b','',String(i+1)));line.appendChild(el('span','',a?(a.name||a.slogan||a.adUrl||'Logo reklamodawcy'):'Brak reklamy'));grid.appendChild(line);});
+  box.appendChild(grid);
+  box.appendChild(el('p','advertiser-label','Podgląd dotyczy '+draft.rows+' ustawionych pasków. Gdy wiadomości jest mniej, dalsze paski nie są wyświetlane. Reklamy na tej samej pozycji mogą się zmieniać.'));
+}
 function adCard(a,index){
   var card=el('div','advertiser-card'),head=el('div','advertiser-head'),heading=el('strong','','Reklamodawca '+(index+1)+(a.name?' · '+a.name:''));
   head.appendChild(heading);card.appendChild(head);
@@ -261,38 +271,46 @@ function adCard(a,index){
     var lab=el('label','',title),input=el('input');input.type=type||'text';input.value=value||'';input.placeholder=placeholder;input.maxLength=max;input.autocomplete='off';
     input.oninput=function(){handler(this.value);};lab.appendChild(input);card.appendChild(lab);return input;
   }
-  var name=field('Nazwa reklamodawcy (tylko ustawienia)',a.name,'Nazwa firmy',100,function(v){a.name=v;heading.textContent='Reklamodawca '+(index+1)+(v?' · '+v:'');});
-  var slogan=field('Tekst reklamy (opcjonalny)',a.slogan,'Krótki slogan',42,function(v){a.slogan=v;preview();});
+  var name=field('Nazwa reklamodawcy (tylko ustawienia)',a.name,'Nazwa firmy',100,function(v){a.name=v;heading.textContent='Reklamodawca '+(index+1)+(v?' · '+v:'');refreshAdPlan();});
+  var slogan=field('Tekst reklamy (opcjonalny)',a.slogan,'Krótki slogan',42,function(v){a.slogan=v;preview();refreshAdPlan();});
   var logo=field('Adres logo lub grafiki',secure(a.logo),'https://…/logo.png',1500,function(v){a.logo=v.trim();},'url');
-  logo.onchange=function(){preview();};
-  field('Adres strony po kliknięciu',a.adUrl,'https://www.firma.pl/',1500,function(v){a.adUrl=v.trim();},'url');
+  logo.onchange=function(){preview();refreshAdPlan();};
+  field('Adres strony po kliknięciu',a.adUrl,'https://www.firma.pl/',1500,function(v){a.adUrl=v.trim();refreshAdPlan();},'url');
   var buttons=el('div','advertiser-actions');
   var file=el('input');file.type='file';file.accept='image/png,image/jpeg,image/webp';file.hidden=true;
   buttons.appendChild(btn('Wybierz plik logo',function(){file.click();}));
   buttons.appendChild(file);
-  buttons.appendChild(btn('Usuń logo',function(){a.logo='';logo.value='';preview();}));
+  buttons.appendChild(btn('Usuń logo',function(){a.logo='';logo.value='';preview();refreshAdPlan();}));
   file.onchange=function(){
     var image=this.files[0];this.value='';if(!image)return;
     if(!/^image\/(png|jpeg|webp)$/.test(image.type)||image.size>1000000)return notify('Wybierz PNG, JPG lub WebP do 1 MB.');
     var reader=new FileReader(),target=draft;
-    reader.onload=function(){if(target!==draft||target.advertisers.indexOf(a)<0)return;a.logo=reader.result;logo.value='';preview();};
+    reader.onload=function(){if(target!==draft||target.advertisers.indexOf(a)<0)return;a.logo=reader.result;logo.value='';preview();refreshAdPlan();};
     reader.onerror=function(){notify('Nie można odczytać obrazu.');};
     reader.readAsDataURL(image);
   };
   card.appendChild(buttons);
+  var countries=el('div','advertiser-slots advertiser-countries');countries.setAttribute('role','group');countries.setAttribute('aria-label','Kraj wiadomości');
+  card.appendChild(el('p','advertiser-label','Kraj wiadomości'));card.appendChild(countries);
+  function countryButtons(){
+    countries.textContent='';
+    var codes=['ALL','PL','DE','ES','PT','GB'];
+    codes.forEach(function(code){var b=btn(code==='ALL'?'Wszystkie kraje':IntlNews.countries[code],function(){a.country=code;countryButtons();refreshAdPlan();var active=countries.querySelector('[aria-pressed="true"]');if(active)active.focus();},a.country===code?'active':'');b.setAttribute('aria-pressed',String(a.country===code));countries.appendChild(b);});
+  }
+  countryButtons();
   var slot=el('div','advertiser-slots');slot.setAttribute('role','group');slot.setAttribute('aria-label','Przypisanie do paska');
   card.appendChild(el('p','advertiser-label','Przypisanie do paska wiadomości'));card.appendChild(slot);
   function slotButtons(){
     slot.textContent='';
     for(var i=0;i<=8;i++)(function(n){
-      var b=btn(n===0?'Wszystkie':String(n),function(){a.slot=n;slotButtons();var chosen=slot.querySelector('[aria-pressed="true"]');if(chosen)chosen.focus();},a.slot===n?'active':'');
+      var b=btn(n===0?'Wszystkie':String(n),function(){a.slot=n;slotButtons();refreshAdPlan();var chosen=slot.querySelector('[aria-pressed="true"]');if(chosen)chosen.focus();},a.slot===n?'active':'');
       b.setAttribute('aria-pressed',String(a.slot===n));if(n>draft.rows)b.title='Pasek dostępny po zwiększeniu ich liczby';
       slot.appendChild(b);
     })(i);
   }
   slotButtons();
   var bottom=el('div','advertiser-actions');
-  var toggle=btn(a.enabled?'Włączona':'Wyłączona',function(){a.enabled=!a.enabled;this.textContent=a.enabled?'Włączona':'Wyłączona';this.setAttribute('aria-pressed',String(a.enabled));this.classList.toggle('active',a.enabled);},a.enabled?'active':'');
+  var toggle=btn(a.enabled?'Włączona':'Wyłączona',function(){a.enabled=!a.enabled;this.textContent=a.enabled?'Włączona':'Wyłączona';this.setAttribute('aria-pressed',String(a.enabled));this.classList.toggle('active',a.enabled);refreshAdPlan();},a.enabled?'active':'');
   toggle.setAttribute('aria-pressed',String(a.enabled));bottom.appendChild(toggle);
   bottom.appendChild(btn('Usuń reklamodawcę',function(){draft.advertisers.splice(index,1);renderAdvertisers();$('addAdvertiser').focus();}));
   card.appendChild(bottom);
@@ -311,6 +329,7 @@ function renderAdvertisers(){
   draft.advertisers.forEach(function(a,index){$('advertiserList').appendChild(adCard(a,index));});
   $('addAdvertiser').disabled=draft.advertisers.length>=Ads.MAX;
   $('advertiserCount').textContent=draft.advertisers.length+' / '+Ads.MAX;
+  refreshAdPlan();
 }
 function updatePreview(){
   $('adFields').hidden=draft.adMode!==2;
@@ -318,6 +337,7 @@ function updatePreview(){
   $('preview').textContent='';
   if(draft.adMode===1)$('preview').appendChild(sponsor(draft,false));
   $('demoPositions').hidden=draft.adMode!==1;
+  refreshAdPlan();
 }
 function adOptions(){
   $('adOptions').textContent='';
@@ -403,7 +423,7 @@ function configure(initial){
 $('settings').onclick=configure;$('countryMenu').onclick=function(){configure('international');};
 $('addAdvertiser').onclick=function(){
   if(draft.advertisers.length>=Ads.MAX)return;
-  draft.advertisers.push(Ads.empty());renderAdvertisers();
+  draft.advertisers.push(Ads.empty(draft.country));renderAdvertisers();
   var card=$('advertiserList').lastChild;if(card)focusNode(card.querySelector('input'));
 };
 $('reset').onclick=function(){draft=Ads.normalize(IntlNews.normalize(defaults()));controls();notify('Przywrócono domyślne wartości. Zapisz, aby je zastosować.');};
@@ -415,6 +435,7 @@ $('save').onclick=function(){
   if(draft.adMode===2){
     for(var i=0;i<draft.advertisers.length;i++){
       var ad=draft.advertisers[i];ad.name=ad.name.trim();ad.slogan=ad.slogan.trim();ad.logo=ad.logo.trim();ad.adUrl=ad.adUrl.trim();
+      if(!ad.name)ad.name=ad.slogan||ad.adUrl.replace(/^https:\/\//i,'').split('/')[0]||'Reklamodawca '+(i+1);
       var problem=Ads.validate(ad);
       if(problem){pane('ad');focusNode($('advertiserList').children[i].querySelector('input'));return notify('Reklamodawca '+(i+1)+': '+problem);}
       if(ad.logo)ad.logo=Ads.logoUrl(ad.logo);
