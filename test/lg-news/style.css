@@ -348,3 +348,17 @@ label input{display:block;color:white;margin-top:.4em}
 .sponsor.custom.has-logo img{display:block;position:relative;z-index:2;opacity:1!important;filter:none!important;mix-blend-mode:normal;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;flex:0 1 auto}
 .sponsor.custom.has-logo.has-slogan img{max-height:70%}
 .sponsor.custom.has-logo .slogan{color:#20242a}
+
+/* Clickable partner logo: independent sibling link, not nested in news button. */
+#board>.ad-row{position:relative;display:flex;flex:1 1 0;min-height:0;width:100%;border-radius:.68vw}
+#board>.ad-row>.strip{flex:1 1 auto;min-width:0;margin:0}
+#board>.ad-row+*,#board>.strip+.ad-row{margin-top:1.05vh}
+.ad-row>.sponsor-link{z-index:4;text-decoration:none;border-radius:0 .68vw .68vw 0;cursor:pointer}
+.ad-row>.sponsor-link:focus{outline:3px solid #79baff!important;outline-offset:-3px!important;z-index:5!important}
+.ad-row>.sponsor-link:hover{box-shadow:inset 0 0 0 2px #79baff}
+@media(max-width:720px),(max-aspect-ratio:11/10){
+  #board>.ad-row{flex:1 0 auto;min-height:107px;border-radius:9px}
+  #board>.ad-row+*,#board>.strip+.ad-row{margin-top:7px}
+  #board>.ad-row>.strip{flex:1 0 auto}
+  .ad-row>.sponsor-link{border-radius:0 9px 9px 0}
+}
