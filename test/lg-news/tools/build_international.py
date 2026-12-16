@@ -79,6 +79,33 @@ SOURCES.extend([
     uk_org("Wales Office","office-of-the-secretary-of-state-for-wales","Regionalne","WLS"),
     uk_org("Northern Ireland Office","northern-ireland-office","Regionalne","NIR"),
 ])
+# Additional public-information and regional feeds. Only factual headlines for newly added sources.
+def public_rss(country,lang,source,category,url,domain,region=""):
+    return dict(country=country,lang=lang,source=source,category=category,url=url,domain=domain,
+        region=region,title_only=True,credit="Source / źródło: "+source+". Public information headline; automatic translation, not official.")
+SOURCES.extend([
+    public_rss("PL","pl","Urząd Regulacji Energetyki","Biznes","https://www.ure.gov.pl/dokumenty/rss/9-rss-424.rss","ure.gov.pl"),
+    public_rss("DE","de","Bawaria – Ministerstwo Spraw Wewnętrznych","Regionalne","https://www.stmi.bayern.de/news/rss/pressemitteilungen?type=9818","bayern.de","BY"),
+    public_rss("DE","de","Bawaria – Landesamt für Umwelt","Natura","https://www.lfu.bayern.de/pressemitteilungen/rss/rss.xml","bayern.de","BY"),
+    public_rss("ES","es","BOE – przepisy podatkowe","Podatki","https://www.boe.es/rss/canal_leg.php?c=128&l=l","boe.es"),
+    public_rss("ES","es","BOE – środowisko","Natura","https://www.boe.es/rss/canal_leg.php?c=119&l=l","boe.es"),
+    public_rss("ES","es","BOE – nauka i technologia","Technologie","https://www.boe.es/rss/canal_leg.php?c=129&l=l","boe.es"),
+    public_rss("ES","es","BOE – kultura","Kultura","https://www.boe.es/rss/canal_leg.php?c=107&l=l","boe.es"),
+    public_rss("ES","es","BOE – turystyka","Podróże","https://www.boe.es/rss/canal_leg.php?c=133&l=l","boe.es"),
+    pl_listing("Ministerstwo Rolnictwa","rolnictwo","wiadomosci","Natura"),
+    pl_listing("Ministerstwo Infrastruktury","infrastruktura","aktualnosci","Moto"),
+    pl_listing("Ministerstwo Nauki – aktualności","nauka","wiadomosci","Ciekawostki"),
+    pl_listing("Ministerstwo Funduszy i Polityki Regionalnej","fundusze-regiony","aktualnosci1","Biznes"),
+    pl_listing("Ministerstwo Rozwoju i Technologii","rozwoj-technologia","wiadomosci","Technologie"),
+    pl_listing("Ministerstwo Edukacji","edukacja","wiadomosci","Ciekawostki"),
+    pl_listing("Ministerstwo Rodziny i Pracy","rodzina","aktualnosci-wiadomosci","Podatki"),
+    dict(country="GB",lang="en",source="Scottish Government",category="Regionalne",region="SCT",
+         url="https://www.gov.scot/news/",domain="gov.scot",format="listing",path_prefix="/news/",title_only=True,
+         credit="Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0."),
+    dict(country="PT",lang="pt",source="Governo Regional dos Açores",category="Regionalne",region="AC",
+         url="https://portal.azores.gov.pt/web/comunicacao/rss",domain="azores.gov.pt",format="discover",title_only=True,
+         credit="Fonte: Governo Regional dos Açores. Título de informação pública, tradução não oficial."),
+])
 # General government bulletins are classified by subject rather than country alone.
 for src in SOURCES:
     if src["source"] in ("La Moncloa","GOV.UK"):
@@ -91,7 +118,7 @@ CANDIDATES=[
 TARGETS=("pl","en","de","es","pt")
 MAX_ITEMS=5
 MAX_PER_GROUP=8
-MAX_TOTAL=100
+MAX_TOTAL=150
 
 def clean(value,limit):
     s=re.sub(r"<[^>]*>"," ",str(value or ""))
@@ -151,31 +178,53 @@ def parse_listing(raw,src):
     from bs4 import BeautifulSoup
     soup=BeautifulSoup(raw,"html.parser")
     result=[]
-    date_re=re.compile(r"\b(?:\d{2}\.\d{2}\.\d{4}|\d{4}-\d{2}-\d{2})\b")
+    months={"january":1,"february":2,"march":3,"april":4,"may":5,"june":6,"july":7,"august":8,"september":9,"october":10,"november":11,"december":12,
+            "janeiro":1,"fevereiro":2,"março":3,"abril":4,"maio":5,"junho":6,"julho":7,"agosto":8,"setembro":9,"outubro":10,"novembro":11,"dezembro":12}
+    date_re=re.compile(r"\b(?:\d{1,2}\.\d{1,2}\.\d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}(?:\s+de)?\s+(?:"+"|".join(months)+r")(?:\s+de)?\s+\d{4})\b",re.I)
     prefix=src["path_prefix"]
+    def listing_date(value):
+        m=date_re.search(value or "")
+        if not m:return None
+        rawdate=m.group().lower()
+        try:
+            if "." in rawdate:return dt.datetime.strptime(rawdate,"%d.%m.%Y").replace(tzinfo=UTC)
+            if "-" in rawdate:return dt.datetime.strptime(rawdate,"%Y-%m-%d").replace(tzinfo=UTC)
+            parts=rawdate.replace(" de "," ").split()
+            return dt.datetime(int(parts[2]),months[parts[1]],int(parts[0]),tzinfo=UTC)
+        except (ValueError,KeyError,IndexError):return None
+    def article_url(a):
+        u=urljoin(src["url"],a.get("href",""))
+        p=urlsplit(u)
+        if not safe_link(u,src["domain"]) or p.query or p.fragment:return ""
+        if not (p.path.startswith(prefix) or p.path.startswith("/pt"+prefix)):return ""
+        if p.path.rstrip("/")==urlsplit(src["url"]).path.rstrip("/"):return ""
+        return u
     for a in soup.select("a[href]"):
-        link=urljoin(src["url"],a["href"])
-        path=urlsplit(link).path
-        if not safe_link(link,src["domain"]):continue
-        if not (path.startswith(prefix) or path.startswith("/pt"+prefix)):continue
-        if path.rstrip("/")==urlsplit(src["url"]).path.rstrip("/"):continue
-        if not path.rstrip("/").split("/")[-1] or "?" in link or "#" in link:continue
-        # The list date must be in the actual card, not a neighbouring article.
-        block=a
-        m=date_re.search(a.get_text(" ",strip=True))
-        if not m and a.parent and a.parent.name in ("li","article","div"):
-            siblings=a.parent.find_all("a",href=True)
-            if len({x["href"] for x in siblings})<=1:
-                block=a.parent
-                m=date_re.search(block.get_text(" ",strip=True))
-        if not m:continue
-        rawdate=m.group()
-        d=dt.datetime.strptime(rawdate,"%d.%m.%Y" if "." in rawdate else "%Y-%m-%d").replace(tzinfo=UTC)
-        title_node=a.select_one(".title,.article-title,h2,h3,h4")
+        link=article_url(a)
+        if not link:continue
+        title_node=a.select_one(".title,.article-title,.news-title,.art-title,h2,h3,h4")
         title=title_node.get_text(" ",strip=True) if title_node else a.get_text(" ",strip=True)
-        title=re.sub(date_re,"",title)
-        title=re.sub(r"\b(?:às\s*)?\d{1,2}[h:]\d{2}\b","",title)
-        title=clean(title.strip(" -–—|"),220)
+        if not title:continue
+        # A date may be a sibling of the title or inside a separate time node.
+        # Walk only a small, unambiguous card containing the same article URL.
+        d=None;block=a
+        for depth in range(5):
+            if not block or block.name in ("body","html","main","nav","section"):break
+            links={article_url(x) for x in block.select("a[href]") if article_url(x)}
+            if links-{link}:break
+            time_node=block.select_one("time[datetime], [itemprop=datePublished], .date, .published, .article-date, .news-date")
+            if time_node:
+                d=listing_date(time_node.get("datetime") or time_node.get("content") or time_node.get_text(" ",strip=True))
+            if not d:
+                text=block.get_text(" ",strip=True)
+                if len(text)<850:
+                    hits={m.group() for m in date_re.finditer(text)}
+                    if len(hits)==1:d=listing_date(next(iter(hits)))
+            if d:break
+            block=block.parent
+        if not d:continue
+        title=clean(date_re.sub("",title).strip(" -–—|"),220)
+        title=re.sub(r"\b(?:às\s*)?\d{1,2}[h:]\d{2}\b","",title).strip()
         if len(title)<12 or title.lower() in ("zobacz wszystkie","aktualności"):continue
         item=make_item(src,title,"",link,d)
         if item:result.append(item)
@@ -211,6 +260,19 @@ def fetch(src):
         if not safe_link(res.geturl(),src["domain"]):raise ValueError("Unexpected redirect")
         raw=res.read(2_000_001)
         if len(raw)>2_000_000:raise ValueError("Feed too large")
+    if src.get("format")=="discover":
+        from bs4 import BeautifulSoup
+        soup=BeautifulSoup(raw,"html.parser")
+        links=[]
+        for a in soup.select("link[type='application/rss+xml'],link[type='application/atom+xml'],a[href*='rss'],a[href*='RSS']"):
+            target=urljoin(src["url"],a.get("href",""))
+            if target!=src["url"] and safe_link(target,src["domain"]) and target not in links:links.append(target)
+        for target in links[:6]:
+            try:
+                result=fetch(dict(src,url=target,format="rss"))
+                if result:return result
+            except Exception:continue
+        raise ValueError("No current feed discovered on official RSS page")
     return parse_listing(raw,src) if src.get('format')=='listing' else parse(raw,src)
 
 def models():
