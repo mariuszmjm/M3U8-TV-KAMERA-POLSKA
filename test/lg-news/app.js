@@ -181,7 +181,8 @@ function togglePause(){
 $('pause').onclick=togglePause;$('next').onclick=function(){changePage(1);};$('prev').onclick=function(){changePage(-1);};
 function openStory(n,item){
   $('storyTitle').textContent=item.title;
-  $('description').textContent=storyDescription(item)||'Źródło nie udostępniło dodatkowego opisu. Pełną wiadomość można przeczytać u wydawcy.';
+  var detail=storyDescription({title:item.title,desc:item.detail||item.desc});
+  $('description').textContent=detail||'Źródło nie udostępniło dodatkowego opisu. Pełną wiadomość można przeczytać u wydawcy.';
   $('byline').textContent=sourceLine(item)+'  •  '+stamp(item.t);
   $('article').href=secure(item.link);
   openDialog('story',categories[n].name,categories[n].icon);
