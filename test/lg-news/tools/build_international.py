@@ -7,7 +7,8 @@ import html
 import json
 import re
 import urllib.request
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin, urlencode
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -23,7 +24,7 @@ SOURCES=[
         url="https://www.lamoncloa.gob.es/paginas/rss.aspx?tipo=2",domain="lamoncloa.gob.es",
         credit="Origen de los datos: sitio web de lamoncloa.gob.es. Ministerio de la Presidencia. https://www.lamoncloa.gob.es/paginas/es_avisolegal.aspx"),
     dict(country="DE",lang="de",source="Destatis",category="Biznes",
-        url="https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml",domain="destatis.de",
+        url="https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml?nn=241288",domain="destatis.de",
         credit="Statistisches Bundesamt (Destatis), Datenlizenz Deutschland – Namensnennung – Version 2.0. Auszug, ggf. automatisch übersetzt. https://www.destatis.de/DE/Service/Impressum/_inhalt.html"),
     dict(country="PT",lang="pt",source="INE Portugal",category="Biznes",
         url="https://www.ine.pt/ine/rssfeed_dst.jsp?",domain="ine.pt",title_only=True,
@@ -35,6 +36,53 @@ SOURCES=[
         url="https://stat.gov.pl/rss/pl/5438/8.xml",domain="stat.gov.pl",
         credit="Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/"),
 ]
+# Official public-information listings, with factual headline and direct source link.
+# No article scraping; do not copy photographs, bylines or full articles.
+def pl_listing(name,section,slug,category,region=""):
+    return dict(country="PL",lang="pl",source=name,category=category,region=region,
+        url="https://www.gov.pl/web/"+section+"/"+slug,domain="gov.pl",
+        format="listing",path_prefix="/web/"+section+"/",title_only=True,
+        credit="Źródło: "+name+" (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.")
+SOURCES.extend([
+    pl_listing("Kancelaria Premiera","premier","wydarzenia","Polska"),
+    pl_listing("Ministerstwo Cyfryzacji","cyfryzacja","wiadomosci","Technologie"),
+    pl_listing("Ministerstwo Kultury","kultura","aktualnosci","Kultura"),
+    pl_listing("Ministerstwo Sportu i Turystyki","sport","wiadomosci","Sport"),
+    pl_listing("Ministerstwo Klimatu i Środowiska","klimat","wiadomosci","Natura"),
+    pl_listing("Ministerstwo Finansów","finanse","wiadomosci","Podatki"),
+    pl_listing("Ministerstwo Nauki","nauka","komunikaty-mnisw","Ciekawostki"),
+    pl_listing("MSZ","dyplomacja","aktualnosci","Świat"),
+    pl_listing("GDDKiA","gddkia","aktualnosci-"+str(NOW.year),"Moto"),
+    pl_listing("Mazowiecki Urząd Wojewódzki","uw-mazowiecki","aktualnosci","Regionalne","mz"),
+    pl_listing("Warmińsko-Mazurski Urząd Wojewódzki","uw-warminsko-mazurski","aktualnosci","Regionalne","wn"),
+    pl_listing("Małopolski Urząd Wojewódzki","uw-malopolski","aktualnosci","Regionalne","ma"),
+    dict(country="DE",lang="de",source="Bundesregierung – Pressemitteilungen",category="Polska",
+         url="https://www.bundesregierung.de/service/rss/breg-de/1151244/feed.xml",domain="bundesregierung.de",title_only=True,auto_category=True,
+         credit="Quelle: Bundesregierung / Bundespresseamt. Amtliche Pressemitteilung, Titel, ggf. automatisch übersetzt."),
+    dict(country="PT",lang="pt",source="Governo de Portugal",category="Świat",
+         url="https://portugal.gov.pt/pt/gc25/comunicacao/noticias",domain="portugal.gov.pt",
+         format="listing",path_prefix="/gc25/comunicacao/noticias/",title_only=True,auto_category=True,
+         credit="Fonte: Governo de Portugal. Informação oficial, título e ligação; tradução automática não oficial."),
+])
+def uk_org(name,slug,category,region=""):
+    return dict(country="GB",lang="en",source=name,category=category,region=region,
+        url="https://www.gov.uk/search/news-and-communications.atom?"+urlencode({"organisations[]":slug}),domain="gov.uk",
+        credit="Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/")
+SOURCES.extend([
+    uk_org("Environment Agency","environment-agency","Natura"),
+    uk_org("Department for Culture, Media and Sport","department-for-culture-media-and-sport","Kultura"),
+    uk_org("Department for Science, Innovation and Technology","department-for-science-innovation-and-technology","Technologie"),
+    uk_org("HM Revenue & Customs","hm-revenue-customs","Podatki"),
+    uk_org("Department for Transport","department-for-transport","Moto"),
+    uk_org("Department for Business and Trade","department-for-business-and-trade","Biznes"),
+    uk_org("Scotland Office","office-of-the-secretary-of-state-for-scotland","Regionalne","SCT"),
+    uk_org("Wales Office","office-of-the-secretary-of-state-for-wales","Regionalne","WLS"),
+    uk_org("Northern Ireland Office","northern-ireland-office","Regionalne","NIR"),
+])
+# General government bulletins are classified by subject rather than country alone.
+for src in SOURCES:
+    if src["source"] in ("La Moncloa","GOV.UK"):
+        src["auto_category"]=True
 # Pending permission review, no copying or translation from these feeds yet.
 CANDIDATES=[
     {"country":"DE","source":"Tagesschau","url":"https://www.tagesschau.de/xml/rss2"},
@@ -42,6 +90,8 @@ CANDIDATES=[
 ]
 TARGETS=("pl","en","de","es","pt")
 MAX_ITEMS=5
+MAX_PER_GROUP=8
+MAX_TOTAL=100
 
 def clean(value,limit):
     s=re.sub(r"<[^>]*>"," ",str(value or ""))
@@ -69,6 +119,69 @@ def safe_link(url,domain):
     except ValueError:
         return False
 
+def classify(title,description,default):
+    text=(title+" "+description).casefold()
+    rules=[
+        ("Podatki",r"podat|fiskus|taxation|\btax\b|hmrc|impuest|tribut|steuer|fiscal|imposto"),
+        ("Sport",r"sport|olimp|olympic|fútbol|football|futebol|fußball|mistrzost|campeonat|campeon"),
+        ("Natura",r"przyrod|lasów|leśn|ogr[oó]d|forest|wildlife|nature|biodivers|naturaleza|bosque|wald|naturschutz|natureza|florest|ambiente|environment|climate|klimat"),
+        ("Kultura",r"kultur|cultur|museum|muze|museo|bibliot|library|heritage|património|patrimonio|film|teatr|theatre"),
+        ("Technologie",r"technolog|digital|cyber|digitális|cyfryzac|inteligencia artificial|künstliche intelligenz|artificial intelligence|inteligência artificial"),
+        ("Podróże",r"turyst|touris|turismo|travel|reis[e]|viaje|viagem"),
+        ("Moto",r"autostrad|samoch[oó]d|motorway|road safety|vehicle|carretera|tráfico|verkehr|autobahn|rodoviár|estrada"),
+        ("Biznes",r"gospodar|ekonom|econom|wirtschaft|business|invest|inwest|empres|unternehmen|inflation|inflacja|precios|preise"),
+        ("Ciekawostki",r"nauk|science|wissenschaft|ciencia|ciência|research|investigaci|forschung|badania"),
+    ]
+    for category,pattern in rules:
+        if re.search(pattern,text,re.I):return category
+    return default
+
+def make_item(src,title,desc,link,d):
+    if not title or not safe_link(link,src["domain"]) or not d:return None
+    if d<NOW-dt.timedelta(days=7) or d>NOW+dt.timedelta(minutes=5):return None
+    if re.search(r"third.party copyright|all rights reserved|derechos reservados|copyright.*(?:Reuters|AFP|AP)",desc,re.I):return None
+    if re.search(r"nabór na stanowisko|zamówienie publiczne|przetarg|oferta pracy|concurso público|job vacancy",title,re.I):return None
+    cat=classify(title,desc,src["category"]) if src.get("auto_category") else src["category"]
+    if cat=="Polska" and src["country"]!="PL":cat="Świat"
+    return dict(id=hashlib.sha256(link.encode()).hexdigest()[:20],country=src["country"],
+        lang=src["lang"],source=src["source"],category=cat,region=src.get("region",""),
+        title=title,description=desc,link=link,date=d.isoformat(),credit=src["credit"],translations={})
+
+def parse_listing(raw,src):
+    from bs4 import BeautifulSoup
+    soup=BeautifulSoup(raw,"html.parser")
+    result=[]
+    date_re=re.compile(r"\b(?:\d{2}\.\d{2}\.\d{4}|\d{4}-\d{2}-\d{2})\b")
+    prefix=src["path_prefix"]
+    for a in soup.select("a[href]"):
+        link=urljoin(src["url"],a["href"])
+        path=urlsplit(link).path
+        if not safe_link(link,src["domain"]):continue
+        if not (path.startswith(prefix) or path.startswith("/pt"+prefix)):continue
+        if path.rstrip("/")==urlsplit(src["url"]).path.rstrip("/"):continue
+        if not path.rstrip("/").split("/")[-1] or "?" in link or "#" in link:continue
+        # The list date must be in the actual card, not a neighbouring article.
+        block=a
+        m=date_re.search(a.get_text(" ",strip=True))
+        if not m and a.parent and a.parent.name in ("li","article","div"):
+            siblings=a.parent.find_all("a",href=True)
+            if len({x["href"] for x in siblings})<=1:
+                block=a.parent
+                m=date_re.search(block.get_text(" ",strip=True))
+        if not m:continue
+        rawdate=m.group()
+        d=dt.datetime.strptime(rawdate,"%d.%m.%Y" if "." in rawdate else "%Y-%m-%d").replace(tzinfo=UTC)
+        title_node=a.select_one(".title,.article-title,h2,h3,h4")
+        title=title_node.get_text(" ",strip=True) if title_node else a.get_text(" ",strip=True)
+        title=re.sub(date_re,"",title)
+        title=re.sub(r"\b(?:às\s*)?\d{1,2}[h:]\d{2}\b","",title)
+        title=clean(title.strip(" -–—|"),220)
+        if len(title)<12 or title.lower() in ("zobacz wszystkie","aktualności"):continue
+        item=make_item(src,title,"",link,d)
+        if item:result.append(item)
+    unique={x["id"]:x for x in result}
+    return sorted(unique.values(),key=lambda x:x["date"],reverse=True)[:MAX_ITEMS]
+
 def parse(raw,src):
     root=ET.fromstring(raw)
     def tag(e):return e.tag.rsplit("}",1)[-1]
@@ -87,12 +200,8 @@ def parse(raw,src):
         title=clean(field("title"),220)
         desc="" if src.get("title_only") else clean(field("description","summary"),360)
         d=date(field("pubDate","published","updated","date"))
-        if not title or not safe_link(link,src["domain"]) or not d:continue
-        if d<NOW-dt.timedelta(days=7) or d>NOW+dt.timedelta(minutes=5):continue
-        # Avoid third-party copyrighted material explicitly marked as such.
-        if re.search(r"third.party copyright|all rights reserved|derechos reservados|copyright.*(?:Reuters|AFP|AP)",desc,re.I):continue
-        ident=hashlib.sha256(link.encode()).hexdigest()[:20]
-        result.append(dict(id=ident,country=src["country"],lang=src["lang"],source=src["source"],category=src["category"],region=src.get("region",""),title=title,description=desc,link=link,date=d.isoformat(),credit=src["credit"],translations={}))
+        item=make_item(src,title,desc,link,d)
+        if item:result.append(item)
     unique={x["id"]:x for x in result}
     return sorted(unique.values(),key=lambda x:x["date"],reverse=True)[:MAX_ITEMS]
 
@@ -102,7 +211,7 @@ def fetch(src):
         if not safe_link(res.geturl(),src["domain"]):raise ValueError("Unexpected redirect")
         raw=res.read(2_000_001)
         if len(raw)>2_000_000:raise ValueError("Feed too large")
-    return parse(raw,src)
+    return parse_listing(raw,src) if src.get('format')=='listing' else parse(raw,src)
 
 def models():
     try:
@@ -132,21 +241,38 @@ def main():
     except (OSError,ValueError):old={}
     old_items={x["id"]:x for x in old.get("items",[])}
     rows=[];report=[]
-    for src in SOURCES:
+    def collect(src):
+        status={"source":src["source"],"country":src["country"],"category":src["category"],"region":src.get("region","")}
         try:
             items=fetch(src)
-            report.append({"source":src["source"],"country":src["country"],"region":src.get("region",""),"count":len(items)})
+            status["count"]=len(items)
         except Exception as e:
             items=[]
-            report.append({"source":src["source"],"country":src["country"],"region":src.get("region",""),"error":str(e)[:180]})
-        if not items:
-            items=[x for x in old_items.values() if x["source"]==src["source"] and (date(x["date"]) or dt.datetime.min.replace(tzinfo=UTC))>=NOW-dt.timedelta(days=7)][:MAX_ITEMS]
-        rows.extend(items)
+            status["error"]=str(e)[:180]
+        # Preserve still-current entries and translations when an endpoint temporarily fails.
+        existing=[x for x in old_items.values() if x["source"]==src["source"] and (date(x["date"]) or dt.datetime.min.replace(tzinfo=UTC))>=NOW-dt.timedelta(days=7)]
+        if src.get("auto_category"):
+            for x in existing:x["category"]=classify(x["title"],x.get("description",""),src["category"])
+        combined={x["id"]:x for x in existing}
+        combined.update({x["id"]:x for x in items})
+        return status,sorted(combined.values(),key=lambda x:x["date"],reverse=True)[:MAX_ITEMS]
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for status,items in pool.map(collect,SOURCES):
+            report.append(status)
+            rows.extend(items)
     unique={}
     for item in rows:
         if item["id"] not in unique or item.get("region"):
             unique[item["id"]]=item
-    rows=list(unique.values())
+    # Allocate the translation budget across country/category groups, not just the largest feed.
+    groups={}
+    for x in sorted(unique.values(),key=lambda x:x["date"],reverse=True):
+        group=groups.setdefault((x["country"],x["category"]),[])
+        if len(group)<MAX_PER_GROUP:group.append(x)
+    rows=[]
+    for pos in range(MAX_PER_GROUP):
+        for group in groups.values():
+            if pos<len(group) and len(rows)<MAX_TOTAL:rows.append(group[pos])
     tr=models() if rows else None
     errors=0
     missing_engine=tr is None and bool(rows)
@@ -169,7 +295,13 @@ def main():
     for i in range(max((len(g) for g in grouped),default=0)):
         for g in grouped:
             if i<len(g):ordered.append(g[i])
-    data={"generated_at":NOW.isoformat(),"items":ordered,"sources":report,"pending_sources":CANDIDATES,"translation_errors":errors,"translation_engine_available":not missing_engine,"translated":sum(len(x["translations"]) for x in ordered)}
+    coverage={}
+    for item in ordered:
+        bucket=coverage.setdefault(item["country"],{}).setdefault(item["category"],{"items":0,"languages":{}})
+        bucket["items"]+=1
+        for lang in set([item["lang"]]+list(item["translations"])):
+            bucket["languages"][lang]=bucket["languages"].get(lang,0)+1
+    data={"coverage":coverage,"generated_at":NOW.isoformat(),"items":ordered,"sources":report,"pending_sources":CANDIDATES,"translation_errors":errors,"translation_engine_available":not missing_engine,"translated":sum(len(x["translations"]) for x in ordered)}
     # Never replace a working bulletin by an empty or untranslated one after a temporary failure.
     if not ordered or (old.get("translated",0)>0 and not data["translated"]):
         raise RuntimeError("No usable international bulletin; preserve previous data")
