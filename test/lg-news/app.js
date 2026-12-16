@@ -46,7 +46,8 @@ function sponsor(config,interactive){
     if(config.logo){
       area.classList.add('has-logo');if(config.slogan)area.classList.add('has-slogan');
       var img=el('img');img.alt='Logo reklamowe';
-      img.onerror=function(){img.hidden=true;if(!config.slogan)area.appendChild(el('span','slogan','Brak grafiki'));};
+      img.onerror=function(){img.hidden=true;if(!config.slogan)area.appendChild(el('span','slogan',config.name||'Brak grafiki'));if(area.closest('.news-slot'))updateStripDiagnostics();};
+      img.onload=function(){if(area.closest('.news-slot'))updateStripDiagnostics();};
       img.src=Ads.logoUrl(config.logo);area.appendChild(img);
     }
     if(config.slogan)area.appendChild(el('span','slogan',config.slogan));
@@ -67,7 +68,8 @@ function storyDescription(item){
   return desc;
 }
 function makeRow(n,item,adConfig,emptySlot){
-  var c=categories[n],row=btn('',function(){if(item)openStory(n,item);},'strip c'+n);
+  var c=categories[n],slot=el('div','news-slot'),row=btn('',function(){if(item)openStory(n,item);},'strip c'+n);
+  slot.appendChild(row);
   var badge=el('span','badge'),copy=el('span','copy'),meta=el('span','meta');
   badge.innerHTML=icon(c.icon);badge.appendChild(el('span','',emptySlot?'LG-NEWS':c.name));row.appendChild(badge);
   if(item){
@@ -93,10 +95,7 @@ function makeRow(n,item,adConfig,emptySlot){
   if(adConfig){
     row.classList.add('sponsored');
     var advert=sponsor(adConfig,!!item||!!emptySlot);
-    if(advert.tagName==='A'){
-      var wrap=el('div','ad-row');wrap.appendChild(row);wrap.appendChild(advert);return wrap;
-    }
-    row.appendChild(advert);
+    slot.classList.add('with-ad');slot.appendChild(advert);
   }else if(settings.images){
     var pic=el('span','photo');
     if(n===11){
@@ -111,7 +110,7 @@ function makeRow(n,item,adConfig,emptySlot){
     }
     if(n!==11)pic.appendChild(el('span'));row.appendChild(pic);
   }else row.classList.add('noimg');
-  return row;
+  return slot;
 }
 // Fit the viewport first, then fit text into that fixed row. Never let a headline
 // or a sponsor's intrinsic image size change the height of another row.
@@ -141,10 +140,12 @@ function fit(){
   if(!height)return;
   board.setAttribute('data-strips',String(count));
   each(list,function(node,i){
-    var row=node.classList.contains('ad-row')?node.querySelector('.strip'):node;
+    var row=node.querySelector('.strip');
     if(!row||!row.classList.contains('strip'))return;
     node.style.height=height+'px';node.style.maxHeight=height+'px';node.style.marginTop=mobile&&(i>0)?gap+'px':'0px';
     node.style.top=mobile?'':(i*(height+gap))+'px';
+    row.style.height=height+'px';row.style.maxHeight=height+'px';
+    var advert=node.querySelector('.sponsor');if(advert){advert.style.height=height+'px';advert.style.maxHeight=height+'px';}
     row.classList.remove('more','fewer','summary-two','summary-one','summary-none');
     var title=row.querySelector('.title'),copy=row.querySelector('.copy'),summary=row.querySelector('.summary'),meta=row.querySelector('.meta');
     if(!title||!copy||!meta)return;
@@ -194,16 +195,25 @@ function fit(){
     inner.style.width=width+'px';inner.style.height=ph+'px';
     inner.style.top=(h-ph)/2+'px';inner.style.right=(w-width)*.33+'px';
   });
+  updateStripDiagnostics();
+}
+function updateStripDiagnostics(){
+  var board=$('board'),bounds=board.getBoundingClientRect(),slots=board.querySelectorAll('.news-slot'),shown=0,ads=0,adsShown=0,loaded=0;
+  function visible(e){if(!e)return false;var b=e.getBoundingClientRect(),style=getComputedStyle(e);return b.width>2&&b.height>2&&b.bottom>bounds.top&&b.top<bounds.bottom&&style.display!=='none'&&style.visibility!=='hidden';}
+  each(slots,function(slot){if(visible(slot.querySelector('.strip')))shown++;var ad=slot.querySelector('.sponsor');if(ad){ads++;if(visible(ad))adsShown++;var img=ad.querySelector('img');if(!img||(img.complete&&img.naturalWidth>0))loaded++;}});
+  var tag=$('stripCount');tag.textContent=(board.dataset.actual||'0')+'/'+(board.dataset.requested||settings.rows)+' · P '+shown+'/'+slots.length+' · R '+adsShown+'/'+ads;
+  tag.title='Wiadomości / ustawienie; P – widoczne paski / utworzone; R – widoczne reklamy / przypisane. Wczytane grafiki: '+loaded+'/'+ads+'.';
+  var details=$('adDiagnostics');if(details)details.textContent='Wersja 16 · '+tag.textContent+' · grafiki '+loaded+'/'+ads+' · kraj '+settings.country+'.';
 }
 function render(rows){
-  var main=$('board'),active=document.activeElement,focusRow=active.closest('.ad-row')||active,focusIndex=Array.prototype.indexOf.call(main.children,focusRow),wasAd=active.classList.contains('sponsor-link');
+  var main=$('board'),active=document.activeElement,focusRow=active.closest('.news-slot')||active,focusIndex=Array.prototype.indexOf.call(main.children,focusRow),wasAd=active.classList.contains('sponsor-link');
   var count=Math.max(4,Math.min(8,Number(settings.rows)||7));
   var actual=rows.filter(function(r){return !!r.item;}).length;
   var slots=rows.slice(0,count);
   if(slots.length){while(slots.length<count)slots.push({id:1,item:null,emptySlot:true});}
   main.textContent='';main.className=count<6?'large':count>7?'dense':'';
+  main.dataset.actual=String(actual);main.dataset.requested=String(count);
   $('stripCount').textContent=actual+'/'+count;
-  $('stripCount').title='Wiadomości: '+actual+' z '+count+' pasków. Brakujące miejsca są zarezerwowane.';
   slots.forEach(function(r,k){main.appendChild(makeRow(r.id,r.item,Ads.choose(settings,k,count,page,r.item&&r.item.country||settings.country),r.emptySlot));});
   if(!rows.length){
     var errorBox=el('div','empty');
@@ -213,7 +223,7 @@ function render(rows){
     main.appendChild(errorBox);
   }
   fit();
-  if(focusIndex>=0&&slots.length){var node=main.children[Math.min(slots.length-1,focusIndex)],target=node.classList.contains('ad-row')?(wasAd?node.querySelector('.sponsor-link'):node.querySelector('.strip')):node;if(target&&target.disabled)target=node.querySelector('.sponsor-link')||main.querySelector('.strip:not(:disabled)');focusNode(target);}
+  if(focusIndex>=0&&slots.length){var node=main.children[Math.min(slots.length-1,focusIndex)],target=node.classList.contains('news-slot')?((wasAd&&node.querySelector('.sponsor-link'))||node.querySelector('.strip')):node;if(target&&target.disabled)target=node.querySelector('.sponsor-link')||main.querySelector('.strip:not(:disabled)');focusNode(target);}
 }
 function showLoading(){
   var list=[],ids=[];
@@ -553,14 +563,14 @@ function move(code){
     if(active.offsetTop===last.offsetTop)return focusNode($('save'));
   }
   if(!modal&&(active.classList.contains('strip')||active.classList.contains('sponsor-link'))){
-    var wrapper=active.closest('.ad-row'),isAd=active.classList.contains('sponsor-link');
+    var wrapper=active.closest('.news-slot'),isAd=active.classList.contains('sponsor-link');
     if(!vertical){
-      if(wrapper&&sign>0&&!isAd)return focusNode(wrapper.querySelector('.sponsor-link'));
+      if(wrapper&&sign>0&&!isAd&&wrapper.querySelector('.sponsor-link'))return focusNode(wrapper.querySelector('.sponsor-link'));
       if(wrapper&&sign<0&&isAd)return focusNode(wrapper.querySelector('.strip'));
       return changePage(sign);
     }
     var boardRow=wrapper||active,sibling=sign<0?boardRow.previousElementSibling:boardRow.nextElementSibling,target=null;
-    while(sibling){target=sibling.classList.contains('ad-row')?(sibling.querySelector(isAd?'.sponsor-link':'.strip:not(:disabled)')||sibling.querySelector('.sponsor-link')||sibling.querySelector('.strip:not(:disabled)')):sibling;if(target&&!target.disabled)break;target=null;sibling=sign<0?sibling.previousElementSibling:sibling.nextElementSibling;}
+    while(sibling){target=sibling.classList.contains('news-slot')?(sibling.querySelector(isAd?'.sponsor-link':'.strip:not(:disabled)')||sibling.querySelector('.sponsor-link')||sibling.querySelector('.strip:not(:disabled)')):sibling;if(target&&!target.disabled)break;target=null;sibling=sign<0?sibling.previousElementSibling:sibling.nextElementSibling;}
     return focusNode(target||$(sign<0?'settings':'play'));
   }
   if(modal==='story'&&vertical&&$('story').scrollHeight>$('story').clientHeight){
