@@ -97,6 +97,7 @@ function freshTime(t){return t> Date.now()-7*86400000&&t<Date.now()+300000;}
 var News=(function(){
   var cache=stored('lg-news.feeds.1',{}),lastRead=0,refreshing=false,fresh=0,complete=false,refreshAgain=false;
   function rows(n){
+    if(typeof IntlNews!=='undefined'&&!IntlNews.nativeMode(settings))return IntlNews.rows(n,settings);
     if(n===REGIONAL)return Regions.rows();
     var entry=cache[n];
     if(!entry||!Array.isArray(entry.items))return [];
@@ -106,6 +107,7 @@ var News=(function(){
     return categories.filter(function(c,i){return settings.weights[i]&&rows(i).length;}).length;
   }
   function cached(n,item){
+    if(item&&item.international)return false;
     if(n===REGIONAL)return Regions.cached(item);
     return cache[n]&&Date.now()-cache[n].at>16*60000;
   }
@@ -116,7 +118,7 @@ var News=(function(){
     $('status').textContent=state;
     var when=lastRead?' Ostatni udany odczyt '+stamp(lastRead)+'.':'';
     var regions=settings.weights[REGIONAL]?' Województwa z wiadomościami '+Regions.count()+' z '+settings.regions.length+'.':'';
-    $('refreshInfo').textContent='Dostępne kategorie '+countNow+' z '+settings.weights.filter(Boolean).length+'.'+regions+' Odświeżanie co 10 minut.'+when;
+    $('refreshInfo').textContent=IntlNews.nativeMode(settings)?'Dostępne kategorie '+countNow+' z '+settings.weights.filter(Boolean).length+'.'+regions+' Odświeżanie co 10 minut.'+when:IntlNews.info(settings);
     $('refresh').disabled=refreshing;
   }
   // Rotate publishers and mix results instead of always choosing the first working feed.
@@ -183,21 +185,23 @@ var News=(function(){
         },1600);
       }
     }
-    var jobs=categories.map(function(c,n){
+    var native=IntlNews.nativeMode(settings);
+    var jobs=native?categories.map(function(c,n){
       if(!settings.weights[n])return Promise.resolve();
       var job=n===REGIONAL?Regions.refresh(progress):fetchOne(n);
       return job.then(function(ok){
         if(!ok)return;
         done++;lastRead=Date.now();progress();
       });
-    });
+    }):[IntlNews.refresh().then(function(ok){if(ok){done=1;lastRead=Date.now();}})];
     Promise.all(jobs).then(function(){
       clearTimeout(partialTimer);refreshing=false;fresh=done;status();complete=true;
-      if(fresh)saveLocal('lg-news.feeds.1',cache,true);
+      if(fresh&&native)saveLocal('lg-news.feeds.1',cache,true);
       if((!before||!boardPages.length||manual||(first&&done&&!page))&&(!paused||!boardPages.length)&&!modal) rebuildBoard();
       else if(manual||!before||!boardPages.length) needBoard=true;
       if(refreshAgain){var reason=refreshAgain;refreshAgain=false;refresh(reason);return;}
-      if(settings.weights[REGIONAL]&&Regions.count()<settings.regions.length){
+      if(!native){if(manual===true)notify(IntlNews.info(settings));}
+      else if(settings.weights[REGIONAL]&&Regions.count()<settings.regions.length){
         notify('Wiadomości regionalne są dostępne dla '+Regions.count()+' z '+settings.regions.length+' województw.');
       }else if(manual===true)notify(done?'Odświeżono '+done+' z '+settings.weights.filter(Boolean).length+' kategorii.':'Nie udało się odświeżyć wiadomości.');
     });
