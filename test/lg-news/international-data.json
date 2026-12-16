@@ -1,5 +1,137 @@
 {
-  "generated_at": "2026-12-16T08:19:41.385744+00:00",
+  "coverage": {
+    "PL": {
+      "Biznes": {
+        "items": 5,
+        "languages": {
+          "pl": 5,
+          "es": 5,
+          "de": 5,
+          "pt": 5,
+          "en": 5
+        }
+      }
+    },
+    "DE": {
+      "Biznes": {
+        "items": 5,
+        "languages": {
+          "pl": 5,
+          "es": 5,
+          "de": 5,
+          "pt": 5,
+          "en": 5
+        }
+      },
+      "Świat": {
+        "items": 4,
+        "languages": {
+          "pl": 4,
+          "es": 4,
+          "de": 4,
+          "pt": 4,
+          "en": 4
+        }
+      },
+      "Kultura": {
+        "items": 1,
+        "languages": {
+          "pl": 1,
+          "es": 1,
+          "de": 1,
+          "pt": 1,
+          "en": 1
+        }
+      }
+    },
+    "ES": {
+      "Regionalne": {
+        "items": 5,
+        "languages": {
+          "pl": 5,
+          "es": 5,
+          "de": 5,
+          "pt": 5,
+          "en": 5
+        }
+      },
+      "Moto": {
+        "items": 1,
+        "languages": {
+          "pl": 1,
+          "es": 1,
+          "de": 1,
+          "pt": 1,
+          "en": 1
+        }
+      },
+      "Świat": {
+        "items": 3,
+        "languages": {
+          "pl": 3,
+          "es": 3,
+          "de": 3,
+          "pt": 3,
+          "en": 3
+        }
+      }
+    },
+    "PT": {
+      "Biznes": {
+        "items": 5,
+        "languages": {
+          "pl": 5,
+          "es": 5,
+          "de": 5,
+          "pt": 5,
+          "en": 5
+        }
+      }
+    },
+    "GB": {
+      "Świat": {
+        "items": 4,
+        "languages": {
+          "pl": 4,
+          "es": 4,
+          "de": 4,
+          "pt": 4,
+          "en": 4
+        }
+      },
+      "Natura": {
+        "items": 4,
+        "languages": {
+          "pl": 4,
+          "es": 4,
+          "de": 4,
+          "pt": 4,
+          "en": 4
+        }
+      },
+      "Moto": {
+        "items": 5,
+        "languages": {
+          "pl": 5,
+          "es": 5,
+          "de": 5,
+          "pt": 5,
+          "en": 5
+        }
+      },
+      "Podatki": {
+        "items": 2,
+        "languages": {
+          "pl": 2,
+          "es": 2,
+          "de": 2,
+          "pt": 2,
+          "en": 2
+        }
+      }
+    }
+  },
+  "generated_at": "2026-12-16T08:46:24.170012+00:00",
   "items": [
     {
       "id": "8daf59566065bfaf837b",
@@ -7,6 +139,7 @@
       "lang": "pl",
       "source": "Główny Urząd Statystyczny",
       "category": "Biznes",
+      "region": "",
       "title": "Obroty towarowe handlu zagranicznego ogółem i według krajów w styczniu-październiku 2026 r.",
       "description": "Obroty towarowe handlu zagranicznego w styczniu–październiku 2026 r. wyniosły w cenach bieżących 1 420,0 mld PLN w eksporcie oraz 1 457,6 mld PLN w imporcie. Ujemne saldo ukształtowało się na poziomie 37,6 mld PLN. W porównaniu z analogicznym okresem 2025 r. eksport wzrósł o 8,7%, a import o 9,8%.",
       "link": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/handel/obroty-towarowe-handlu-zagranicznego-ogolem-i-wedlug-krajow-w-styczniu-pazdzierniku-2026-r-,1,171.html",
@@ -16,6 +149,204 @@
         "en": {
           "title": "Foreign trade turnover in total and by countries in January-October 2026.",
           "description": "Foreign trade turnover in January–October 2026 amounted to PLN 1 40.0 billion in exports and PLN 1 457.6 billion in imports. The negative balance reached the level of PLN 37.6 billion. Compared to the corresponding period of 2025, exports increased by 8.7% and imports by 9.8%."
+        },
+        "de": {
+          "title": "Außenhandelsumsatz insgesamt und nach Ländern im Januar-Oktober 2026.",
+          "description": "Der Außenhandelsumsatz im Zeitraum Januar bis Oktober 2026 belief sich auf 1 40,0 Mrd. PLN Exporte und 1 457,6 Mrd. PLN Importe. Der negative Saldo erreichte 37,6 Mrd. PLN. Im Vergleich zum entsprechenden Zeitraum 2025 stiegen die Exporte um 8,7% und die Importe um 9,8%."
+        },
+        "es": {
+          "title": "Cambio de divisas en total y por países en enero-octubre 2026.",
+          "description": "La facturación del comercio exterior en enero–octubre 2026 ascendió a 1.400 millones de PLN en exportaciones y 1 457.600 millones de PLN en importaciones. El saldo negativo alcanzó el nivel de 37,6 millones de PLN. En comparación con el período correspondiente de 2025, las exportaciones aumentaron en un 8,7% y las importaciones en un 9,8%."
+        },
+        "pt": {
+          "title": "Volume de negócios do comércio externo no total e por países em janeiro-outubro de 2026.",
+          "description": "O volume de negócios do comércio externo em Janeiro-Outubro de 2026 ascendia a 1 40,0 mil milhões de PLN em exportações e 1 457,6 mil milhões de PLN em importações. O saldo negativo atingiu o nível de 37,6 bilhões de PLN. Em comparação com o período correspondente de 2025, as exportações aumentaram 8,7% e as importações 9,8%."
+        }
+      }
+    },
+    {
+      "id": "3bf92ccbe9393c2df6a5",
+      "country": "DE",
+      "lang": "de",
+      "source": "Destatis",
+      "category": "Biznes",
+      "region": "",
+      "title": "Gender Pay Gap 2026 leicht gesunken: Frauen verdienen 15 % weniger als Männer",
+      "description": "Frauen haben im Jahr 2026 in Deutschland pro Stunde durchschnittlich 15 % weniger verdient als Männer. Wie das Statistische Bundesamt (Destatis) mitteilt, erhielten Frauen nach der EU-weit einheitlichen Abgrenzung mit 23,80 Euro einen um 4,12 Euro geringeren durchschnittlichen Bruttostundenverdienst als Männer (27,92 Euro). Im Vergleich zum Vorjahr sank der…",
+      "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_438_621.html",
+      "date": "2026-12-16T07:00:00+00:00",
+      "credit": "Statistisches Bundesamt (Destatis), Datenlizenz Deutschland – Namensnennung – Version 2.0. Auszug, ggf. automatisch übersetzt. https://www.destatis.de/DE/Service/Impressum/_inhalt.html",
+      "translations": {
+        "pl": {
+          "title": "Płeć Wypłata Gap 2026 Lekko zdegradowany: Kobiety zarabiają 15% mniej niż mężczyźni",
+          "description": "W Niemczech w 2026 r. kobiety zarabiały średnio o 15% mniej na godzinę niż mężczyźni. Według Federalnego Urzędu Statystycznego (Destivatis) kobiety otrzymały średnio o 4,12 euro niższe zarobki godzinowe brutto niż mężczyźni (27,92 euro) z 23,80 euro. W porównaniu do poprzedniego roku..."
+        },
+        "en": {
+          "title": "Gender Pay Gap 2026 Slightly Declined: Women Earn 15% Less Than Men",
+          "description": "In Germany in 2026, women earned an average of 15% less per hour than men. According to the Federal Statistical Office (Destatis), women received a 4.12 euro lower average gross hourly earnings than men (27.92 euros) with 23.80 euros. Compared to the previous year, the..."
+        },
+        "es": {
+          "title": "Gender Pay Gap 2026 Slightly Declined: Women Earn 15% Less Than Men",
+          "description": "En Alemania en 2026, las mujeres ganaron un promedio de 15% menos por hora que los hombres. Según la Oficina Federal de Estadística (Destatis), las mujeres recibieron un promedio de ingresos por hora más bajos de 4,12 euros que los hombres (27,92 euros) con 23,80 euros. Comparado con el año anterior, el..."
+        },
+        "pt": {
+          "title": "Sexo Paga Gap 2026 Ligeiramente Declinado: As mulheres ganham 15% Menos do que os homens",
+          "description": "Na Alemanha, em 2026, as mulheres ganhavam em média 15% menos por hora do que os homens. De acordo com o Serviço Federal de Estatística (Destatis), as mulheres receberam 4,12 euros de salário horário bruto médio inferior ao dos homens (27,92 euros) com 23,80 euros. Comparado com o ano anterior, o..."
+        }
+      }
+    },
+    {
+      "id": "6a8c276ae5b785a8ab50",
+      "country": "ES",
+      "lang": "es",
+      "source": "Open Data Euskadi",
+      "category": "Regionalne",
+      "region": "PV",
+      "title": "Las becas BEINT cumplen 40 años habiendo formado 2.260 jóvenes en internacionalización",
+      "description": "Las becas BEINT cumplen 40 años habiendo formado 2.260 jóvenes en internacionalización",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/las-becas-beint-cumplen-40-anos-habiendo-formado-2-260-jovenes-internacionalizacion/",
+      "date": "2026-12-15T19:18:57+00:00",
+      "credit": "Fuente: Open Data Euskadi / Gobierno Vasco. Extracto y traducción automática, sin carácter oficial. https://opendata.euskadi.eus/catalogo/-/noticias-y-notas-de-prensa-que-se-publican-en-la-red-de-portales-de-euskadieus/",
+      "translations": {
+        "pl": {
+          "title": "Dotacje BEINT kończą się 40 rokiem życia z 2260 szkoleniami dla młodzieży w zakresie internacjonalizacji",
+          "description": "Dotacje BEINT kończą się 40 rokiem życia z 2260 szkoleniami dla młodzieży w zakresie internacjonalizacji"
+        },
+        "en": {
+          "title": "The BEINT grants turn 40 with 2,260 youth training in internationalisation",
+          "description": "The BEINT grants turn 40 with 2,260 youth training in internationalisation"
+        },
+        "de": {
+          "title": "Die BEINT-Stipendien drehen 40 mit 2.260 Jugendausbildung in Internationalisierung",
+          "description": "Die BEINT-Stipendien drehen 40 mit 2.260 Jugendausbildung in Internationalisierung"
+        },
+        "pt": {
+          "title": "O BEINT concede 40 anos com 2.260 formação de jovens em internacionalização",
+          "description": "O BEINT concede 40 anos com 2.260 formação de jovens em internacionalização"
+        }
+      }
+    },
+    {
+      "id": "84c2ba18d85811ff624a",
+      "country": "PT",
+      "lang": "pt",
+      "source": "INE Portugal",
+      "category": "Biznes",
+      "region": "",
+      "title": "Em 2025 o Índice de Bem-estar alcançou o valor mais elevado",
+      "description": "",
+      "link": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770296999&DESTAQUESmodo=2&xlang=pt",
+      "date": "2026-12-15T11:00:00+00:00",
+      "credit": "Fonte: Instituto Nacional de Estatística, I.P. – Portugal. Informação estatística, CC BY 4.0. Título, eventualmente traduzido. https://creativecommons.org/licenses/by/4.0/",
+      "translations": {
+        "pl": {
+          "title": "W 2025 roku wskaźnik Wellness osiągnął najwyższą wartość",
+          "description": ""
+        },
+        "en": {
+          "title": "In 2025 the Wellness Index reached the highest value",
+          "description": ""
+        },
+        "de": {
+          "title": "2025 erreichte der Wellness Index den höchsten Wert",
+          "description": ""
+        },
+        "es": {
+          "title": "En 2025 el índice de bienestar alcanzó el valor más alto",
+          "description": ""
+        }
+      }
+    },
+    {
+      "id": "9cc1f29a693f521d690b",
+      "country": "GB",
+      "lang": "en",
+      "source": "GOV.UK",
+      "category": "Świat",
+      "region": "",
+      "title": "PM’s 10-year plan for Britain to set out major change in housing policy - starting with neglected homes to be handed back to communities",
+      "description": "Neglected houses will be turned back into decent family homes, as part of a major intervention on housing expected in the 10-year plan. The plan will ensure dilapidated high streets and places that look run down are properly…",
+      "link": "https://www.gov.uk/government/news/pms-10-year-plan-for-britain-to-set-out-major-change-in-housing-policy-starting-with-neglected-homes-to-be-handed-back-to-communities",
+      "date": "2026-12-16T07:14:43+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "10-letni plan Premiera dla Wielkiej Brytanii dotyczący wprowadzenia istotnych zmian w polityce mieszkaniowej - począwszy od zaniedbanych domów, które zostaną przekazane społecznościom",
+          "description": "Zaniedbane domy zostaną przekształcone z powrotem w przyzwoite domy rodzinne, w ramach poważnej interwencji w sprawie mieszkań, oczekiwanej w planie 10-letnim. Plan zapewni zniszczone wysokie ulice i miejsca, które wyglądają run down są prawidłowo..."
+        },
+        "de": {
+          "title": "Der 10-Jahres-Plan für Großbritannien, große Veränderungen in der Wohnungspolitik vorzunehmen - beginnend mit vernachlässigten Häusern, die an die Gemeinden zurückgegeben werden sollen",
+          "description": "Vernachlässigte Häuser werden wieder in anständige Familienhäuser umgewandelt, als Teil einer großen Intervention in Bezug auf Wohnraum, die im 10-Jahres-Plan erwartet wird. Der Plan wird sicherstellen, dass baufällige Hauptstraßen und Orte, die heruntergekommen aussehen, richtig sind ..."
+        },
+        "es": {
+          "title": "Plan de 10 años para Gran Bretaña para establecer un cambio importante en la política de vivienda - comenzando con hogares descuidados para ser devueltos a las comunidades",
+          "description": "Las casas abandonadas se convertirán en hogares familiares decentes, como parte de una importante intervención sobre la vivienda prevista en el plan de 10 años. El plan asegurará que las calles y los lugares descompuestos que miran hacia abajo son correctamente..."
+        },
+        "pt": {
+          "title": "Plano de 10 anos da PM para a Grã-Bretanha definir uma grande mudança na política de habitação - começando com casas negligenciadas a serem devolvidas às comunidades",
+          "description": "As casas negligenciadas serão transformadas de volta em casas familiares decentes, como parte de uma grande intervenção na habitação prevista no plano de 10 anos. O plano assegurará que as ruas altas e os lugares que parecem degradados sejam..."
+        }
+      }
+    },
+    {
+      "id": "50652158aabda18b86de",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Główny Urząd Statystyczny",
+      "category": "Biznes",
+      "region": "",
+      "title": "Produkcja usług we wrześniu 2026 r.",
+      "description": "Według danych wstępnych we wrześniu 2026 r. produkcja usług była o 8,4% wyższa niż przed rokiem (wówczas odnotowano jej wzrost o 6,4%), a w porównaniu z sierpniem 2026 r. wzrosła o 8,2%.",
+      "link": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/handel/produkcja-uslug-we-wrzesniu-2026-r-,23,21.html",
+      "date": "2026-12-15T12:00:00+00:00",
+      "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
+      "translations": {
+        "en": {
+          "title": "Production of services in September 2026",
+          "description": "According to preliminary data in September 2026, the production of services was 8.4% higher than the previous year (it was then reported to increase by 6.4%) and increased by 8.2% compared to August 2026."
+        },
+        "de": {
+          "title": "Produktion von Dienstleistungen im September 2026",
+          "description": "Nach vorläufigen Daten im September 2026 war die Produktion von Dienstleistungen 8,4% höher als im Vorjahr (es wurde dann berichtet, um 6,4% zu erhöhen) und stieg um 8,2% im Vergleich zum August 2026."
+        },
+        "es": {
+          "title": "Producción de servicios en septiembre de 2026",
+          "description": "Según datos preliminares en septiembre de 2026, la producción de servicios fue de un 8,4% mayor que el año anterior (se informó que aumentó un 6,4%) y aumentó un 8,2% en comparación con agosto de 2026."
+        },
+        "pt": {
+          "title": "Produção de serviços em setembro de 2026",
+          "description": "De acordo com dados preliminares em setembro de 2026, a produção de serviços foi 8,4% maior do que no ano anterior (reportou-se então um aumento de 6,4%) e aumentou 8,2% em relação a agosto de 2026."
+        }
+      }
+    },
+    {
+      "id": "a533cae61e0741ccb7a8",
+      "country": "DE",
+      "lang": "de",
+      "source": "Bundesregierung – Pressemitteilungen",
+      "category": "Świat",
+      "region": "",
+      "title": "3,3 Millionen Euro für das Palais Schaumburg – Staatsminister Weimer: „Wir schaffen ein ‚Haus der Kanzler‘ als Lern- und Erinnerungsort der Demokratie“",
+      "description": "",
+      "link": "https://www.bundesregierung.de/breg-de/aktuelles/3-3-millionen-euro-fuer-das-palais-schaumburg-staatsminister-weimer-wir-schaffen-ein-haus-der-kanzler-als-lern-und-erinnerungsort-der-demokratie--2466414",
+      "date": "2026-12-15T09:14:17+00:00",
+      "credit": "Quelle: Bundesregierung / Bundespresseamt. Amtliche Pressemitteilung, Titel, ggf. automatisch übersetzt.",
+      "translations": {
+        "pl": {
+          "title": "3.3 mln euro dla Palais Schaumburg - Ministra Stanu Weimer: \"Tworzymy\" Dom Kanclerzy \"jako miejsce nauki i pamięci o demokracji\"",
+          "description": ""
+        },
+        "en": {
+          "title": "3.3 million euros for Palais Schaumburg – Minister of State Weimer: “We are creating a ‘House of Chancellors’ as a place of learning and remembrance for democracy”",
+          "description": ""
+        },
+        "es": {
+          "title": "3.3 millones de euros para el Palais Schaumburg – Ministro de Estado Weimer: “Estamos creando una “Casa de Cancilleres” como lugar de aprendizaje y recuerdo para la democracia”",
+          "description": ""
+        },
+        "pt": {
+          "title": "3,3 milhões de euros para o Palais Schaumburg – Ministro de Estado Weimer: “Estamos a criar uma “Casa dos Chanceleres” como local de aprendizagem e de recordação da democracia”",
+          "description": ""
         }
       }
     },
@@ -24,7 +355,8 @@
       "country": "ES",
       "lang": "es",
       "source": "La Moncloa",
-      "category": "Świat",
+      "category": "Moto",
+      "region": "",
       "title": "Tráfico realizará más de 30.000 controles diarios de alcohol y drogas ante la proximidad de las fiestas navideñas",
       "description": "Lunes 14 de diciembre de 2026 Nueve de cada diez positivos se detectan en controles preventivos, lo que confirma la eficacia de estos dispositivos para retirar de la circulación a conductores que ponen en riesgo su vida y la de otros usuarios de la vía.",
       "link": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/Paginas/2026/141226-campana-control-alcohol-drogas.aspx?qfr=2",
@@ -38,42 +370,138 @@
         "en": {
           "title": "Traffic will conduct more than 30,000 daily checks of alcohol and drugs as Christmas parties come close",
           "description": "Monday, 14 December 2026 Nine out of every ten positive are found in preventive checks, confirming the efficacy of these devices to remove from circulation drivers that put their lives and other users at risk."
+        },
+        "de": {
+          "title": "Der Verkehr wird mehr als 30.000 tägliche Kontrollen von Alkohol und Drogen durchführen, wenn Weihnachtsfeiern nahe kommen",
+          "description": "Montag, 14. Dezember 2026 Neun von zehn Positiven werden in präventiven Kontrollen gefunden, die die Wirksamkeit dieser Geräte bestätigen, um Fahrer, die ihr Leben und andere Benutzer gefährden, aus dem Verkehr zu ziehen."
+        },
+        "pt": {
+          "title": "Tráfego realizará mais de 30.000 verificações diárias de álcool e drogas à medida que as festas de Natal se aproximam",
+          "description": "Segunda-feira, 14 de Dezembro de 2026 Nove em cada dez positivos são encontrados em verificações preventivas, confirmando a eficácia desses dispositivos para remover os condutores de circulação que colocam suas vidas e outros usuários em risco."
         }
       }
     },
     {
-      "id": "9cc1f29a693f521d690b",
+      "id": "47c5751c94c655c8b110",
+      "country": "PT",
+      "lang": "pt",
+      "source": "INE Portugal",
+      "category": "Biznes",
+      "region": "",
+      "title": "Mais consultas médicas e cirurgias nos hospitais portugueses em 2025",
+      "description": "",
+      "link": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=772069951&DESTAQUESmodo=2&xlang=pt",
+      "date": "2026-12-14T11:00:00+00:00",
+      "credit": "Fonte: Instituto Nacional de Estatística, I.P. – Portugal. Informação estatística, CC BY 4.0. Título, eventualmente traduzido. https://creativecommons.org/licenses/by/4.0/",
+      "translations": {
+        "pl": {
+          "title": "Więcej konsultacji i operacji medycznych w portugalskich szpitalach w 2025 r.",
+          "description": ""
+        },
+        "en": {
+          "title": "More medical consultations and surgeries in Portuguese hospitals in 2025",
+          "description": ""
+        },
+        "de": {
+          "title": "Mehr medizinische Konsultationen und Operationen in portugiesischen Krankenhäusern im Jahr 2025",
+          "description": ""
+        },
+        "es": {
+          "title": "Más consultas médicas y cirugías en hospitales portugueses en 2025",
+          "description": ""
+        }
+      }
+    },
+    {
+      "id": "adbc6d1484915d44b7bf",
       "country": "GB",
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Świat",
-      "title": "PM’s 10-year plan for Britain to set out major change in housing policy - starting with neglected homes to be handed back to communities",
-      "description": "Neglected houses will be turned back into decent family homes, as part of a major intervention on housing expected in the 10-year plan. The plan will ensure dilapidated high streets and places that look run down are properly…",
-      "link": "https://www.gov.uk/government/news/pms-10-year-plan-for-britain-to-set-out-major-change-in-housing-policy-starting-with-neglected-homes-to-be-handed-back-to-communities",
-      "date": "2026-12-16T07:14:43+00:00",
+      "category": "Natura",
+      "region": "",
+      "title": "New “Super” Nature Reserve opens in ‘Bunyan’s Backyard’",
+      "description": "The new \"super\" reserve puts wildlife-rich landscapes on the doorstep of over 750,000 people around Luton",
+      "link": "https://www.gov.uk/government/news/new-super-nature-reserve-opens-in-bunyans-backyard",
+      "date": "2026-12-16T00:01:01+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "translations": {
         "pl": {
-          "title": "10-letni plan Premiera dla Wielkiej Brytanii dotyczący wprowadzenia istotnych zmian w polityce mieszkaniowej - począwszy od zaniedbanych domów, które zostaną przekazane społecznościom",
-          "description": "Zaniedbane domy zostaną przekształcone z powrotem w przyzwoite domy rodzinne, w ramach poważnej interwencji w sprawie mieszkań, oczekiwanej w planie 10-letnim. Plan zapewni zniszczone wysokie ulice i miejsca, które wyglądają run down są prawidłowo..."
+          "title": "Nowy \"Super\" Rezerwa Przyrody otwiera się w 'Bunyan' s Backyard '",
+          "description": "Nowy rezerwat \"super\" stawia bogate w dzikie życie krajobrazy na progu ponad 750 000 ludzi wokół Luton"
+        },
+        "de": {
+          "title": "Neues \"Super\" Nature Reserve eröffnet in \"Bunyan's Backyard\"",
+          "description": "Das neue \"Super\" -Reservat bringt wildtierreiche Landschaften vor die Haustür von über 750.000 Menschen in Luton"
+        },
+        "es": {
+          "title": "Nueva Reserva Natural “Super” se abre en el patio trasero de ‘Bunyan’",
+          "description": "La nueva reserva \"super\" pone paisajes ricos en fauna en la puerta de más de 750.000 personas alrededor de Luton"
+        },
+        "pt": {
+          "title": "Nova reserva natural “Super” abre no quintal de Bunyan",
+          "description": "A nova reserva \"super\" coloca paisagens ricas em vida selvagem na porta de mais de 750.000 pessoas em torno de Luton"
         }
       }
     },
     {
-      "id": "50652158aabda18b86de",
+      "id": "c45b59b86c1058637cb9",
       "country": "PL",
       "lang": "pl",
       "source": "Główny Urząd Statystyczny",
       "category": "Biznes",
-      "title": "Produkcja usług we wrześniu 2026 r.",
-      "description": "Według danych wstępnych we wrześniu 2026 r. produkcja usług była o 8,4% wyższa niż przed rokiem (wówczas odnotowano jej wzrost o 6,4%), a w porównaniu z sierpniem 2026 r. wzrosła o 8,2%.",
-      "link": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/handel/produkcja-uslug-we-wrzesniu-2026-r-,23,21.html",
+      "region": "",
+      "title": "Ekonomiczne aspekty ochrony środowiska 2026",
+      "description": "Publikacja zawiera informacje o zakresie i formach funkcjonowania ekonomicznych narzędzi i środków w przedsięwzięciach na rzecz ochrony środowiska i gospodarki wodnej, jak również informacje na temat rachunków ekonomicznych środowiska, stanowiących system statystyczny łączący informacje dotyczące gospodarki i środowiska.",
+      "link": "https://stat.gov.pl/obszary-tematyczne/srodowisko-energia/srodowisko/ekonomiczne-aspekty-ochrony-srodowiska-2026,14,8.html",
       "date": "2026-12-15T12:00:00+00:00",
       "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
       "translations": {
         "en": {
-          "title": "Production of services in September 2026",
-          "description": "According to preliminary data in September 2026, the production of services was 8.4% higher than the previous year (it was then reported to increase by 6.4%) and increased by 8.2% compared to August 2026."
+          "title": "Environmental economic aspects 2026",
+          "description": "The publication contains information on the scope and forms of economic functioning of tools and measures in environmental and water management projects, as well as information on environmental economic accounts, which are a statistical system combining economic and environmental information."
+        },
+        "de": {
+          "title": "Umweltökonomische Aspekte 2026",
+          "description": "Die Publikation enthält Informationen über den Umfang und die Formen der wirtschaftlichen Funktionsweise von Instrumenten und Maßnahmen in Umwelt- und Wassermanagementprojekten sowie Informationen über umweltökonomische Gesamtrechnungen, die ein statistisches System darstellen, das Wirtschafts- und Umweltinformationen kombiniert."
+        },
+        "es": {
+          "title": "Aspectos económicos ambientales 2026",
+          "description": "La publicación contiene información sobre el alcance y las formas de funcionamiento económico de los instrumentos y medidas en los proyectos de ordenación ambiental y del agua, así como información sobre las cuentas económicas ambientales, que son un sistema estadístico que combina información económica y ambiental."
+        },
+        "pt": {
+          "title": "Aspectos económicos ambientais 2026",
+          "description": "A publicação contém informações sobre o âmbito e as formas de funcionamento económico dos instrumentos e medidas em projectos de gestão ambiental e hídrica, bem como informações sobre contas económicas ambientais, que constituem um sistema estatístico que combina informação económica e ambiental."
+        }
+      }
+    },
+    {
+      "id": "65700843390bb9b6b0d8",
+      "country": "DE",
+      "lang": "de",
+      "source": "Bundesregierung – Pressemitteilungen",
+      "category": "Kultura",
+      "region": "",
+      "title": "Kulturbauten-Initiative: 16,7 Millionen Euro für Kulturbauten von nationaler Bedeutung – Staatsminister Weimer: „Zukunft braucht Herkunft. Wir investieren in die kulturellen Gehäuse unserer Identität“",
+      "description": "",
+      "link": "https://www.bundesregierung.de/breg-de/aktuelles/kulturbauten-initiative-16-7-millionen-euro-fuer-kulturbauten-von-nationaler-bedeutung-staatsminister-weimer-zukunft-braucht-herkunft-wir-investieren-in-die-kulturellen-gehaeuse-unserer-identitaet--2466212",
+      "date": "2026-12-14T12:01:40+00:00",
+      "credit": "Quelle: Bundesregierung / Bundespresseamt. Amtliche Pressemitteilung, Titel, ggf. automatisch übersetzt.",
+      "translations": {
+        "pl": {
+          "title": "Inicjatywa na rzecz budynków kulturalnych: 16,7 mln euro dla budynków kulturalnych o znaczeniu krajowym - Minister Stanu Weimer: Przyszłe potrzeby pochodzenia. Inwestujemy w kulturalne mieszkanie naszej tożsamości",
+          "description": ""
+        },
+        "en": {
+          "title": "Cultural buildings initiative: 16.7 million euros for cultural buildings of national importance – Minister of State Weimer: The future needs origin. We invest in the cultural housing of our identity",
+          "description": ""
+        },
+        "es": {
+          "title": "Iniciativa de edificios culturales: 16,7 millones de euros para edificios culturales de importancia nacional – Ministro de Estado Weimer: El futuro necesita origen. Invertimos en la vivienda cultural de nuestra identidad",
+          "description": ""
+        },
+        "pt": {
+          "title": "Iniciativa edifícios culturais: 16,7 milhões de euros para edifícios culturais de importância nacional – Ministro de Estado Weimer: O futuro precisa de origem. Investimos na habitação cultural da nossa identidade",
+          "description": ""
         }
       }
     },
@@ -83,6 +511,7 @@
       "lang": "es",
       "source": "La Moncloa",
       "category": "Świat",
+      "region": "",
       "title": "La Unión Europea apoya con 82,7 millones de euros la atención a las personas migrantes llegadas a Ceuta durante este verano",
       "description": "Lunes 14 de diciembre de 2026 La ayuda de emergencia (EMAS), concedida en el marco del Fondo de Asilo, Migración e Integración (FAMI), se ejecuta desde el pasado julio y contará con una duración de un año.",
       "link": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/Paginas/2026/141226-ue-atencion-ceuta.aspx?qfr=2",
@@ -96,42 +525,293 @@
         "en": {
           "title": "The European Union supports with 82.7 million euro care for migrants arriving at Ceuta this summer",
           "description": "Monday, 14 December 2026 The emergency assistance (EMAS), granted under the asylum, migration and integration fund (FAMI), has been implemented since last July and will have a duration of one year."
+        },
+        "de": {
+          "title": "Die Europäische Union unterstützt mit 82,7 Millionen Euro die Betreuung von Migranten, die diesen Sommer in Ceuta ankommen",
+          "description": "Montag, 14. Dezember 2026 Die im Rahmen des Asyl-, Migrations- und Integrationsfonds (FAMI) gewährte Soforthilfe (EMAS) wird seit Juli letzten Jahres durchgeführt und hat eine Laufzeit von einem Jahr."
+        },
+        "pt": {
+          "title": "A União Europeia apoia com 82,7 milhões de euros de assistência aos migrantes que chegam a Ceuta este Verão",
+          "description": "Segunda-feira, 14 de Dezembro de 2026 A assistência de emergência (EMAS), concedida ao abrigo do Fundo de asilo, migração e integração (FAMI), foi executada desde Julho último e terá uma duração de um ano."
         }
       }
     },
     {
-      "id": "f160803214507a4cd283",
+      "id": "ffafde6a3f74ccd9631a",
+      "country": "PT",
+      "lang": "pt",
+      "source": "INE Portugal",
+      "category": "Biznes",
+      "region": "",
+      "title": "Movimento de passageiros nos aeroportos aumentou 1,2%",
+      "description": "",
+      "link": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=707280077&DESTAQUESmodo=2&xlang=pt",
+      "date": "2026-12-14T11:00:00+00:00",
+      "credit": "Fonte: Instituto Nacional de Estatística, I.P. – Portugal. Informação estatística, CC BY 4.0. Título, eventualmente traduzido. https://creativecommons.org/licenses/by/4.0/",
+      "translations": {
+        "pl": {
+          "title": "Ruch pasażerów w portach lotniczych wzrósł o 1,2%",
+          "description": ""
+        },
+        "en": {
+          "title": "Passenger movement at airports increased by 1.2%",
+          "description": ""
+        },
+        "de": {
+          "title": "Passagierbewegungen auf Flughäfen um 1,2 % gestiegen",
+          "description": ""
+        },
+        "es": {
+          "title": "El movimiento de pasajeros en los aeropuertos aumentó un 1,2%",
+          "description": ""
+        }
+      }
+    },
+    {
+      "id": "0d8a0d46583ccf6faade",
       "country": "GB",
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
-      "title": "DCMS Secretary of State clears BT-TalkTalk deal to protect lives and vital services",
-      "description": "The DCMS Secretary of State has cleared BT's acquisition of TalkTalk to protect lives, public services and critical national infrastructure.",
-      "link": "https://www.gov.uk/government/news/dcms-secretary-of-state-clears-bt-talktalk-deal-to-protect-lives-and-vital-services",
-      "date": "2026-12-16T07:00:00+00:00",
+      "source": "Department for Transport",
+      "category": "Moto",
+      "region": "",
+      "title": "Russian shadow fleet vessel SMYRTOS",
+      "description": "An update on detention of the Russian shadow fleet vessel SMYRTOS.",
+      "link": "https://www.gov.uk/government/speeches/russian-shadow-fleet-vessel-smyrtos",
+      "date": "2026-12-15T16:07:54+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "translations": {
         "pl": {
-          "title": "DCMS sekretarz stanu oczyszcza BT- TalkTalk umowy w celu ochrony życia i podstawowych usług",
-          "description": "Sekretarz Stanu DCMS zatwierdził przejęcie przez BT TalkTalk w celu ochrony życia, usług publicznych i krytycznej infrastruktury krajowej."
+          "title": "Statek rosyjskiej floty cieni SMYRTOS",
+          "description": "Data urodzenia: ok."
+        },
+        "de": {
+          "title": "Russisches Schattenflottenschiff SMYRTOS",
+          "description": "Ein Update zur Festnahme des russischen Schattenflottenschiffes SMYRTOS."
+        },
+        "es": {
+          "title": "Nave rusa flota de sombras SMYRTOS",
+          "description": "Una actualización de la detención del buque de flotas rusas SMYRTOS."
+        },
+        "pt": {
+          "title": "Navio da frota russa sombra SMYRTOS",
+          "description": "Informações sobre a detenção do navio da frota-sombra russa Smyrtos."
         }
       }
     },
     {
-      "id": "c45b59b86c1058637cb9",
+      "id": "85c0ed1a15726048e40a",
       "country": "PL",
       "lang": "pl",
       "source": "Główny Urząd Statystyczny",
       "category": "Biznes",
-      "title": "Ekonomiczne aspekty ochrony środowiska 2026",
-      "description": "Publikacja zawiera informacje o zakresie i formach funkcjonowania ekonomicznych narzędzi i środków w przedsięwzięciach na rzecz ochrony środowiska i gospodarki wodnej, jak również informacje na temat rachunków ekonomicznych środowiska, stanowiących system statystyczny łączący informacje dotyczące gospodarki i środowiska.",
-      "link": "https://stat.gov.pl/obszary-tematyczne/srodowisko-energia/srodowisko/ekonomiczne-aspekty-ochrony-srodowiska-2026,14,8.html",
-      "date": "2026-12-15T12:00:00+00:00",
+      "region": "",
+      "title": "Wskaźniki cen towarów i usług konsumpcyjnych w listopadzie 2026 r.",
+      "description": "Ceny towarów i usług konsumpcyjnych w listopadzie 2026 r. wzrosły o 3,1% w porównaniu z analogicznym miesiącem ub. roku (przy wzroście cen usług o 5,3% i towarów o 2,3%). W stosunku do poprzedniego miesiąca ceny towarów i usług spadły o 0,2% (w tym towarów o 0,5%, natomiast ceny usług wzrosły o 0,4%).",
+      "link": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-w-listopadzie-2026-r-,2,181.html",
+      "date": "2026-12-15T09:00:00+00:00",
       "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
       "translations": {
         "en": {
-          "title": "Environmental economic aspects 2026",
-          "description": "The publication contains information on the scope and forms of economic functioning of tools and measures in environmental and water management projects, as well as information on environmental economic accounts, which are a statistical system combining economic and environmental information."
+          "title": "Price indices of consumer goods and services in November 2026",
+          "description": "Prices of consumer goods and services in November 2026 increased by 3.1% compared to the same month of the year (with an increase in the prices of services by 5.3% and goods by 2.3%). Compared to the previous month, prices of goods and services fell by 0.2% (including goods by 0.5%, while prices of services increased by 0.4%)."
+        },
+        "de": {
+          "title": "Preisindizes für Konsumgüter und Dienstleistungen im November 2026",
+          "description": "Die Preise für Konsumgüter und Dienstleistungen stiegen im November 2026 im Vergleich zum gleichen Monat um 3,1% (mit einem Anstieg der Preise für Dienstleistungen um 5,3% und Waren um 2,3%). Im Vergleich zum Vormonat fielen die Preise für Waren und Dienstleistungen um 0,2% (einschließlich Waren um 0,5%, während die Preise für Dienstleistungen um 0,4%) stiegen."
+        },
+        "es": {
+          "title": "Índices de precios de bienes y servicios de consumo en noviembre 2026",
+          "description": "Los precios de los bienes y servicios de consumo en noviembre de 2026 aumentaron un 3,1% en comparación con el mismo mes del año (con un aumento de los precios de los servicios en un 5,3% y los bienes en un 2,3%). En comparación con el mes anterior, los precios de los bienes y servicios disminuyeron en un 0,2% (incluyendo los bienes en un 0,5%, mientras que los precios de los servicios aumentaron en un 0,4%)."
+        },
+        "pt": {
+          "title": "Índices de preços de bens e serviços de consumo em novembro de 2026",
+          "description": "Os preços dos bens e serviços de consumo em novembro de 2026 aumentaram 3,1% em relação ao mesmo mês do ano (com um aumento de 5,3% nos preços dos serviços e 2,3% nos bens). Em comparação com o mês anterior, os preços dos bens e serviços diminuíram 0,2% (incluindo os bens 0,5%, enquanto os preços dos serviços aumentaram 0,4%)."
+        }
+      }
+    },
+    {
+      "id": "713329cef1d5dcaf92d4",
+      "country": "DE",
+      "lang": "de",
+      "source": "Destatis",
+      "category": "Biznes",
+      "region": "",
+      "title": "Rund 12 Kilogramm weniger Haushaltsabfälle pro Kopf im Jahr 2025",
+      "description": "Im Jahr 2025 ist das Aufkommen an Haushaltsabfällen in Deutschland nach vorläufigen Ergebnissen des Statistischen Bundesamtes (Destatis) im Vergleich zu 2024 um 2,6 % oder rund 1,0 Millionen Tonnen auf 36,8 Millionen Tonnen gesunken. Damit näherte sich das Haushaltsabfallaufkommen wieder dem Niveau des Jahres 2023 (36,7 Millionen Tonnen). Seinen Höchststand…",
+      "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_440_321.html",
+      "date": "2026-12-16T07:00:00+00:00",
+      "credit": "Statistisches Bundesamt (Destatis), Datenlizenz Deutschland – Namensnennung – Version 2.0. Auszug, ggf. automatisch übersetzt. https://www.destatis.de/DE/Service/Impressum/_inhalt.html",
+      "translations": {
+        "pl": {
+          "title": "Około 12 kilogramów mniej odpadów domowych na mieszkańca w 2025 r.",
+          "description": "W 2025 r., zgodnie ze wstępnymi wynikami Federalnego Urzędu Statystycznego (Destivatis), produkcja odpadów domowych w Niemczech spadła o 2,6% w porównaniu z 2024 r., czyli około 1,0 mln ton do 36,8 mln ton. Dzięki temu odpady gospodarstw domowych powróciły do poziomu 2023 r. (36,7 mln ton). Jego najwyższy poziom..."
+        },
+        "en": {
+          "title": "Around 12 kilograms less household waste per capita in 2025",
+          "description": "In 2025, according to preliminary results of the Federal Statistical Office (Destatis), the generation of household waste in Germany fell by 2.6% compared to 2024, or around 1.0 million tonnes to 36.8 million tonnes. This brought household waste back to the level of 2023 (36.7 million tonnes). His highest level..."
+        },
+        "es": {
+          "title": "Alrededor de 12 kilogramos menos residuos domésticos per cápita en 2025",
+          "description": "En 2025, según los resultados preliminares de la Oficina Federal de Estadística (Destatis), la generación de residuos domésticos en Alemania disminuyó un 2,6% en comparación con 2024, o alrededor de 1.0 millones de toneladas a 36,8 millones de toneladas. Esto trajo los desechos domésticos al nivel de 2023 (36,7 millones de toneladas). Su nivel más alto..."
+        },
+        "pt": {
+          "title": "Cerca de 12 kg menos resíduos domésticos per capita em 2025",
+          "description": "Em 2025, de acordo com os resultados preliminares do Serviço Federal de Estatística (Destatis), a geração de resíduos domésticos na Alemanha diminuiu 2,6% em comparação com 2024, ou cerca de 1,0 milhão de toneladas para 36,8 milhões de toneladas. Isto trouxe os resíduos domésticos de volta ao nível de 2023 (36,7 milhões de toneladas). O seu nível mais alto..."
+        }
+      }
+    },
+    {
+      "id": "387b4a9c3e7be41b43a0",
+      "country": "ES",
+      "lang": "es",
+      "source": "Open Data Euskadi",
+      "category": "Regionalne",
+      "region": "PV",
+      "title": "La Biblioteca Municipal de Legazpi pone en marcha un taller de cómic para jóvenes",
+      "description": "Sobre todo habrá sesiones prácticas acompañadas de la ilustradora Olaia Benito",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2027/biblioteca-municipal-legazpi-pone-marcha-taller-comic-jovenes/",
+      "date": "2026-12-15T18:38:50+00:00",
+      "credit": "Fuente: Open Data Euskadi / Gobierno Vasco. Extracto y traducción automática, sin carácter oficial. https://opendata.euskadi.eus/catalogo/-/noticias-y-notas-de-prensa-que-se-publican-en-la-red-de-portales-de-euskadieus/",
+      "translations": {
+        "pl": {
+          "title": "Biblioteka Miejska Legazpi organizuje warsztaty komiksów dla młodzieży",
+          "description": "Przede wszystkim odbędzie się praktyczne sesje z ilustratorem Olaia Benito"
+        },
+        "en": {
+          "title": "The Municipal Library of Legazpi sets up a workshop of comics for youth",
+          "description": "First and foremost there will be practical sessions with an illustrator Olaia Benito"
+        },
+        "de": {
+          "title": "Die Stadtbibliothek von Legazpi richtet einen Comic-Workshop für Jugendliche ein",
+          "description": "In erster Linie wird es praktische Sitzungen mit einer Illustratorin Olaia Benito geben"
+        },
+        "pt": {
+          "title": "A Biblioteca Municipal de Legazpi cria uma oficina de quadrinhos para jovens",
+          "description": "Em primeiro lugar, haverá sessões práticas com uma ilustradora Olaia Benito"
+        }
+      }
+    },
+    {
+      "id": "a59e2fb73d6486b15a43",
+      "country": "PT",
+      "lang": "pt",
+      "source": "INE Portugal",
+      "category": "Biznes",
+      "region": "",
+      "title": "Taxa de variação homóloga do IPC diminuiu para 3,4%",
+      "description": "",
+      "link": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770570355&DESTAQUESmodo=2&xlang=pt",
+      "date": "2026-12-14T11:00:00+00:00",
+      "credit": "Fonte: Instituto Nacional de Estatística, I.P. – Portugal. Informação estatística, CC BY 4.0. Título, eventualmente traduzido. https://creativecommons.org/licenses/by/4.0/",
+      "translations": {
+        "pl": {
+          "title": "Roczny współczynnik zmienności CPI spadł do 3,4%",
+          "description": ""
+        },
+        "en": {
+          "title": "Annual CPI variation rate decreased to 3.4%",
+          "description": ""
+        },
+        "de": {
+          "title": "Jährliche CPI-Variationsrate sank auf 3,4%",
+          "description": ""
+        },
+        "es": {
+          "title": "La tasa anual de variación del IPC disminuyó a 3,4%",
+          "description": ""
+        }
+      }
+    },
+    {
+      "id": "10bc0e0e27f1c7373a07",
+      "country": "GB",
+      "lang": "en",
+      "source": "HM Revenue & Customs",
+      "category": "Podatki",
+      "region": "",
+      "title": "Working over Christmas? Check your pay",
+      "description": "Seasonal workers on short-term contracts are being reminded to check they’re getting the correct pay over the Christmas period.",
+      "link": "https://www.gov.uk/government/news/working-over-christmas-check-your-pay--2",
+      "date": "2026-12-14T11:29:32+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "Pracujesz w święta? Sprawdź swoją wypłatę.",
+          "description": "Sezonowi pracownicy na krótkoterminowych umowach są przypominani, aby sprawdzić, że otrzymują właściwe wynagrodzenie w okresie Bożego Narodzenia."
+        },
+        "de": {
+          "title": "Über Weihnachten arbeiten? Überprüfen Sie Ihren Lohn",
+          "description": "Saisonarbeiter mit kurzfristigen Verträgen werden daran erinnert, zu überprüfen, ob sie während der Weihnachtszeit die richtige Bezahlung erhalten."
+        },
+        "es": {
+          "title": "¿Trabajando en Navidad? Revisa tu pago",
+          "description": "Se recuerda a los trabajadores estacionales en contratos a corto plazo para comprobar que están recibiendo el pago correcto durante el período de Navidad."
+        },
+        "pt": {
+          "title": "A trabalhar no Natal? Verifique o seu pagamento",
+          "description": "Trabalhadores sazonais em contratos de curto prazo estão sendo lembrados para verificar que eles estão recebendo o pagamento correto durante o período de Natal."
+        }
+      }
+    },
+    {
+      "id": "bc9953a382f09716d462",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Główny Urząd Statystyczny",
+      "category": "Biznes",
+      "region": "",
+      "title": "Wykonujący pracę wyłącznie na podstawie umów cywilnoprawnych w Polsce w czerwcu 2026 r.",
+      "description": "W ostatnim dniu czerwca 2026 r. pracę wyłącznie na podstawie umów zlecenia i pokrewnych wykonywało w Polsce 1546,6 tys. osób, tj. o 6,6% (o 95,3 tys. osób) więcej niż 30 czerwca 2025 r. W porównaniu do 31 marca 2026 r. ich liczba zwiększyła się o 4,7% (o 69,8 tys. osób).",
+      "link": "https://stat.gov.pl/statystyki-eksperymentalne/kapital-ludzki/wykonujacy-prace-wylacznie-na-podstawie-umow-cywilnoprawnych-w-polsce-w-czerwcu-2026-r-,16,14.html",
+      "date": "2026-12-14T08:30:00+00:00",
+      "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
+      "translations": {
+        "en": {
+          "title": "Performing work exclusively on the basis of civil law contracts in Poland in June 2026.",
+          "description": "On the last day of June 2026, work exclusively on the basis of contract and related contracts performed 1546.6 thousand people in Poland, i.e. by 6.6% (by 95.3 thousand people) more than 30 June 2025. Compared to 31 March 2026, their number increased by 4.7% (by 69.8,000 people)."
+        },
+        "de": {
+          "title": "Durchführung von Arbeiten ausschließlich auf der Grundlage von zivilrechtlichen Verträgen in Polen im Juni 2026.",
+          "description": "Am letzten Tag des Junis 2026 verrichtete die Arbeit ausschließlich auf der Grundlage von Verträgen und verwandten Verträgen 1546,6 Tausend Menschen in Polen, d.h. um 6,6% (um 95,3 Tausend Menschen) mehr als am 30. Juni 2025. Im Vergleich zum 31. März 2026 stieg ihre Zahl um 4,7% (um 69,8.000 Menschen)."
+        },
+        "es": {
+          "title": "Realizar trabajos exclusivamente sobre la base de contratos de derecho civil en Polonia en junio de 2026.",
+          "description": "En el último día de junio de 2026, trabajar exclusivamente sobre la base de contratos y contratos conexos realizó 1546,6 mil personas en Polonia, es decir, un 6,6% (en 95,3 mil personas) más del 30 de junio de 2025. En comparación con el 31 de marzo de 2026, su número aumentó en un 4,7% (por 69,8.000 personas)."
+        },
+        "pt": {
+          "title": "Realização de trabalhos exclusivamente com base em contratos de direito civil na Polónia em junho de 2026.",
+          "description": "No último dia de junho de 2026, trabalho exclusivamente com base em contratos e contratos relacionados realizado 1546.6 mil pessoas na Polônia, ou seja, por 6,6% (por 95.3 mil pessoas) mais de 30 junho 2025. Em comparação com 31 de março de 2026, seu número aumentou 4,7% (em 69,8.000 pessoas)."
+        }
+      }
+    },
+    {
+      "id": "1486a5c8f79d487bd6ff",
+      "country": "DE",
+      "lang": "de",
+      "source": "Bundesregierung – Pressemitteilungen",
+      "category": "Świat",
+      "region": "",
+      "title": "Wettbewerb für das Denkmal für die polnischen Opfer des Zweiten Weltkriegs und der deutschen Besatzung in Polen von 1939 bis 1945 entschieden",
+      "description": "",
+      "link": "https://www.bundesregierung.de/breg-de/aktuelles/wettbewerb-fuer-das-denkmal-fuer-die-polnischen-opfer-des-zweiten-weltkriegs-und-der-deutschen-besatzung-in-polen-von-1939-bis-1945-entschieden-2466126",
+      "date": "2026-12-11T16:10:01+00:00",
+      "credit": "Quelle: Bundesregierung / Bundespresseamt. Amtliche Pressemitteilung, Titel, ggf. automatisch übersetzt.",
+      "translations": {
+        "pl": {
+          "title": "Konkurs na pomnik polskich ofiar II wojny światowej i okupacji niemieckiej w Polsce w latach 1939-1945 zdecydował",
+          "description": ""
+        },
+        "en": {
+          "title": "Competition for the memorial to the Polish victims of the Second World War and the German occupation in Poland from 1939 to 1945 decided",
+          "description": ""
+        },
+        "es": {
+          "title": "La competencia por el memorial a las víctimas polacas de la Segunda Guerra Mundial y la ocupación alemana en Polonia de 1939 a 1945 decidió",
+          "description": ""
+        },
+        "pt": {
+          "title": "Competição para o memorial às vítimas polonesas da Segunda Guerra Mundial e da ocupação alemã na Polônia de 1939 a 1945 decidiu",
+          "description": ""
         }
       }
     },
@@ -141,6 +821,7 @@
       "lang": "es",
       "source": "La Moncloa",
       "category": "Świat",
+      "region": "",
       "title": "La moratoria para circular con un VMP sin certificación finaliza el 22 de enero",
       "description": "Jueves 10 de diciembre de 2026 A partir de esa fecha, todos los vehículos de movilidad personal (VMP) sin certificar no podrán circular y podrán ser requisados por las policías locales para su desguace.",
       "link": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/Paginas/2026/101226-moratoria-vmp-dgt.aspx?qfr=2",
@@ -154,42 +835,200 @@
         "en": {
           "title": "The moratorium to move with an uncertified VMP ends on January 22",
           "description": "Thursday, 10 December 2026 From that date, all uncertified personal mobility vehicles (VMP) cannot be moved and may be requested by local police for disposal."
+        },
+        "de": {
+          "title": "Das Moratorium für den Umzug mit einem nicht zertifizierten VMP endet am 22. Januar",
+          "description": "Donnerstag, 10. Dezember 2026 Ab diesem Datum können alle nicht zertifizierten Personenmobilitätsfahrzeuge (VMP) nicht mehr bewegt werden und können von der örtlichen Polizei zur Entsorgung angefordert werden."
+        },
+        "pt": {
+          "title": "A moratória para se mover com um VMP não certificado termina em 22 de janeiro",
+          "description": "Quinta-feira, 10 de dezembro de 2026 A partir dessa data, todos os veículos de mobilidade pessoal não certificados (VMP) não podem ser movidos e podem ser solicitados pela polícia local para eliminação."
         }
       }
     },
     {
-      "id": "5b7c34ffaa260cf6d7a6",
+      "id": "68159929eca9ddf40b0c",
+      "country": "PT",
+      "lang": "pt",
+      "source": "INE Portugal",
+      "category": "Biznes",
+      "region": "",
+      "title": "Produção na Construção cresceu 0,9%",
+      "description": "",
+      "link": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=770285548&DESTAQUESmodo=2&xlang=pt",
+      "date": "2026-12-14T11:00:00+00:00",
+      "credit": "Fonte: Instituto Nacional de Estatística, I.P. – Portugal. Informação estatística, CC BY 4.0. Título, eventualmente traduzido. https://creativecommons.org/licenses/by/4.0/",
+      "translations": {
+        "pl": {
+          "title": "Produkcja budowlana wzrosła o 0,9%",
+          "description": ""
+        },
+        "en": {
+          "title": "Construction production grew 0.9%",
+          "description": ""
+        },
+        "de": {
+          "title": "Bauproduktion stieg um 0,9%",
+          "description": ""
+        },
+        "es": {
+          "title": "La producción de construcción creció 0,9%",
+          "description": ""
+        }
+      }
+    },
+    {
+      "id": "f160803214507a4cd283",
       "country": "GB",
       "lang": "en",
       "source": "GOV.UK",
       "category": "Świat",
-      "title": "Flu hit hospitals to get £30 million boost",
-      "description": "Flu hit hospitals to get £30 million boost as Health Secretary takes action to get patients home safely.",
-      "link": "https://www.gov.uk/government/news/flu-hit-hospitals-to-get-30-million-boost",
-      "date": "2026-12-16T00:01:01+00:00",
+      "region": "",
+      "title": "DCMS Secretary of State clears BT-TalkTalk deal to protect lives and vital services",
+      "description": "The DCMS Secretary of State has cleared BT's acquisition of TalkTalk to protect lives, public services and critical national infrastructure.",
+      "link": "https://www.gov.uk/government/news/dcms-secretary-of-state-clears-bt-talktalk-deal-to-protect-lives-and-vital-services",
+      "date": "2026-12-16T07:00:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "translations": {
         "pl": {
-          "title": "Flu uderzył szpitale, aby uzyskać 30 milionów funtów wzrost",
-          "description": "Flu uderzyło w szpitale, aby uzyskać 30 milionów funtów podwyżki, ponieważ Sekretarz Zdrowia podejmuje działania, aby sprowadzić pacjentów bezpiecznie do domu."
+          "title": "DCMS sekretarz stanu oczyszcza BT- TalkTalk umowy w celu ochrony życia i podstawowych usług",
+          "description": "Sekretarz Stanu DCMS zatwierdził przejęcie przez BT TalkTalk w celu ochrony życia, usług publicznych i krytycznej infrastruktury krajowej."
+        },
+        "de": {
+          "title": "DCMS-Außenminister räumt BT-TalkTalk-Deal zum Schutz von Leben und lebenswichtigen Dienstleistungen ein",
+          "description": "Der DCMS-Außenminister hat die Übernahme von TalkTalk durch BT genehmigt, um Leben, öffentliche Dienste und kritische nationale Infrastruktur zu schützen."
+        },
+        "es": {
+          "title": "DCMS Secretary of State despeja el acuerdo BT-Talk para proteger vidas y servicios vitales",
+          "description": "El Secretario de Estado del DCMS ha aclarado la adquisición de TalkTalk de BT para proteger vidas, servicios públicos e infraestructura nacional crítica."
+        },
+        "pt": {
+          "title": "DCMS Secretário de Estado autoriza acordo BT-TalkTalk para proteger vidas e serviços vitais",
+          "description": "O Secretário de Estado do DCMS autorizou a aquisição da TalkTalk pela BT para proteger vidas, serviços públicos e infraestrutura nacional crítica."
         }
       }
     },
     {
-      "id": "85c0ed1a15726048e40a",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Główny Urząd Statystyczny",
+      "id": "8d62fadd2eb8c97cbd5f",
+      "country": "DE",
+      "lang": "de",
+      "source": "Destatis",
       "category": "Biznes",
-      "title": "Wskaźniki cen towarów i usług konsumpcyjnych w listopadzie 2026 r.",
-      "description": "Ceny towarów i usług konsumpcyjnych w listopadzie 2026 r. wzrosły o 3,1% w porównaniu z analogicznym miesiącem ub. roku (przy wzroście cen usług o 5,3% i towarów o 2,3%). W stosunku do poprzedniego miesiąca ceny towarów i usług spadły o 0,2% (w tym towarów o 0,5%, natomiast ceny usług wzrosły o 0,4%).",
-      "link": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/wskazniki-cen-towarow-i-uslug-konsumpcyjnych-w-listopadzie-2026-r-,2,181.html",
-      "date": "2026-12-15T09:00:00+00:00",
-      "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
+      "region": "",
+      "title": "0,6 % mehr Pensionärinnen und Pensionäre im öffentlichen Dienst im Jahr 2026",
+      "description": "Am 1. Januar 2026 gab es 1 427 200 Pensionärinnen und Pensionäre des öffentlichen Dienstes nach dem deutschen Beamten- und Soldatenversorgungsrecht. Wie das Statistische Bundesamt (Destatis) mitteilt, waren das 0,6 % oder 8 500 mehr als ein Jahr zuvor. Zusätzlich bezogen 382 000 Hinterbliebene Versorgungsleistungen (0,0 % oder -100). Dabei sank die Zahl der…",
+      "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_439_742.html",
+      "date": "2026-12-16T07:00:00+00:00",
+      "credit": "Statistisches Bundesamt (Destatis), Datenlizenz Deutschland – Namensnennung – Version 2.0. Auszug, ggf. automatisch übersetzt. https://www.destatis.de/DE/Service/Impressum/_inhalt.html",
       "translations": {
+        "pl": {
+          "title": "0,6% więcej urzędników państwowych w 2026 r.",
+          "description": "W dniu 1 stycznia 2026 r. na mocy niemieckiego prawa cywilnego i żołnierskiego było 1427,200 emerytów służby cywilnej. Według Federalnego Urzędu Statystycznego (Destivatis) było to 0,6% lub 8,500 więcej niż rok wcześniej. Dodatkowo 32000 osób przeżyło (0,0% lub -100). Numer..."
+        },
         "en": {
-          "title": "Price indices of consumer goods and services in November 2026",
-          "description": "Prices of consumer goods and services in November 2026 increased by 3.1% compared to the same month of the year (with an increase in the prices of services by 5.3% and goods by 2.3%). Compared to the previous month, prices of goods and services fell by 0.2% (including goods by 0.5%, while prices of services increased by 0.4%)."
+          "title": "0.6% more civil servants in 2026",
+          "description": "On 1 January 2026, there were 1,427,200 civil service pensioners under German civil servant and soldier law. According to the Federal Statistical Office (Destatis), this was 0.6% or 8,500 more than a year earlier. In addition, 382,000 survivors received benefits (0.0% or -100). The number of..."
+        },
+        "es": {
+          "title": "0,6% más funcionarios públicos en 2026",
+          "description": "El 1o de enero de 2026 había 1.427.200 jubilados de la administración pública en virtud de la legislación de los funcionarios públicos alemanes y los soldados. Según la Oficina Federal de Estadística (Destatis), esto fue de 0,6% o 8.500 más de un año antes. Además, 382.000 sobrevivientes recibieron prestaciones (0,0% o -100). El número de..."
+        },
+        "pt": {
+          "title": "0,6% mais funcionários públicos em 2026",
+          "description": "Em 1 de janeiro de 2026, havia 1.427.200 pensionistas do serviço público sob o governo alemão. De acordo com o Serviço de Estatística Federal (Destatis), este valor foi de 0,6% ou 8.500 mais de um ano antes. Além disso, 382.000 sobreviventes receberam benefícios (0,0% ou -100). O número de..."
+        }
+      }
+    },
+    {
+      "id": "566847569909c9751d61",
+      "country": "ES",
+      "lang": "es",
+      "source": "Open Data Euskadi",
+      "category": "Regionalne",
+      "region": "PV",
+      "title": "Euskadi reivindica en Pamplona el papel estratégico de los territorios transfronterizos en la construcción europea",
+      "description": "Euskadi reivindica en Pamplona el papel estratégico de los territorios transfronterizos en la construcción europea",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/euskadi-reivindica-pamplona-papel-estrategico-territorios-transfronterizos-construccion-europea/",
+      "date": "2026-12-15T17:46:20+00:00",
+      "credit": "Fuente: Open Data Euskadi / Gobierno Vasco. Extracto y traducción automática, sin carácter oficial. https://opendata.euskadi.eus/catalogo/-/noticias-y-notas-de-prensa-que-se-publican-en-la-red-de-portales-de-euskadieus/",
+      "translations": {
+        "pl": {
+          "title": "Euskadi twierdzi w pamplona strategiczną rolę terytoriów transgranicznych w budownictwie europejskim",
+          "description": "Euskadi twierdzi w pamplona strategiczną rolę terytoriów transgranicznych w budownictwie europejskim"
+        },
+        "en": {
+          "title": "Euskadi claims at pamplona the strategic role of cross border territories in European construction",
+          "description": "Euskadi claims at pamplona the strategic role of cross border territories in European construction"
+        },
+        "de": {
+          "title": "Euskadi behauptet bei pamplona die strategische Rolle der Grenzgebiete im europäischen Aufbauwerk",
+          "description": "Euskadi behauptet bei pamplona die strategische Rolle der Grenzgebiete im europäischen Aufbauwerk"
+        },
+        "pt": {
+          "title": "Euskadi afirma em Pamplona o papel estratégico dos territórios transfronteiriços na construção europeia",
+          "description": "Euskadi afirma em Pamplona o papel estratégico dos territórios transfronteiriços na construção europeia"
+        }
+      }
+    },
+    {
+      "id": "1bdb4cf7f32af97fa646",
+      "country": "GB",
+      "lang": "en",
+      "source": "Environment Agency",
+      "category": "Natura",
+      "region": "",
+      "title": "Environment Agency investigates Bradford waste dumping",
+      "description": "The Environment Agency has launched an investigation into the illegal dumping of waste in an industrial unit in Bradford.",
+      "link": "https://www.gov.uk/government/news/environment-agency-investigates-bradford-waste-dumping",
+      "date": "2026-12-10T16:54:35+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "Agencja Środowiska bada dumping odpadów Bradford",
+          "description": "Agencja Środowiska wszczęła dochodzenie w sprawie nielegalnego składowania odpadów w jednostce przemysłowej w Bradford."
+        },
+        "de": {
+          "title": "Umweltbehörde untersucht Bradford Mülldeponie",
+          "description": "Die Umweltbehörde hat eine Untersuchung über die illegale Entsorgung von Abfällen in einer Industrieeinheit in Bradford eingeleitet."
+        },
+        "es": {
+          "title": "Environment Agency investigates Bradford waste dumping",
+          "description": "The Environment Agency has launched an investigation into the illegal dumping of waste in an industrial unit in Bradford."
+        },
+        "pt": {
+          "title": "Agência do Ambiente investiga despejo de resíduos Bradford",
+          "description": "A Agência do Ambiente lançou uma investigação sobre o despejo ilegal de resíduos numa unidade industrial em Bradford."
+        }
+      }
+    },
+    {
+      "id": "614d3e662186663f0a4b",
+      "country": "DE",
+      "lang": "de",
+      "source": "Bundesregierung – Pressemitteilungen",
+      "category": "Świat",
+      "region": "",
+      "title": "Bundeskanzler Merz gratuliert dem Premierminister des Staates Israel, Gadi Eisenkot",
+      "description": "",
+      "link": "https://www.bundesregierung.de/breg-de/aktuelles/bundeskanzler-merz-gratuliert-dem-premierminister-des-staates-israel-gadi-eisenkot-2466124",
+      "date": "2026-12-11T15:55:00+00:00",
+      "credit": "Quelle: Bundesregierung / Bundespresseamt. Amtliche Pressemitteilung, Titel, ggf. automatisch übersetzt.",
+      "translations": {
+        "pl": {
+          "title": "Kanclerz federalny Merz gratuluje Gadiemu Eisenkot, premierowi państwa Izrael",
+          "description": ""
+        },
+        "en": {
+          "title": "Federal Chancellor Merz congratulates Gadi Eisenkot, Prime Minister of the State of Israel",
+          "description": ""
+        },
+        "es": {
+          "title": "El Canciller Federal Merz felicita a Gadi Eisenkot, Primer Ministro del Estado de Israel",
+          "description": ""
+        },
+        "pt": {
+          "title": "Chanceler Federal Merz felicita Gadi Eisenkot, Primeiro-Ministro do Estado de Israel",
+          "description": ""
         }
       }
     },
@@ -212,42 +1051,324 @@
         "en": {
           "title": "Equality condemns femicide for gender violence by a woman in Barcelona Province",
           "description": "Wednesday 9 December 2026 The number of women killed as a result of violence with their partners and partners in Spain stands at 52 in 2026 and at 1,393 since 2003."
+        },
+        "de": {
+          "title": "Gleichstellung verurteilt Frauenmord wegen geschlechtsspezifischer Gewalt durch eine Frau in der Provinz Barcelona",
+          "description": "Mittwoch, 9. Dezember 2026 Die Zahl der Frauen, die als Folge von Gewalt mit ihren Partnern und Partnern in Spanien getötet wurden, liegt 2026 bei 52 und seit 2003 bei 1.393."
+        },
+        "pt": {
+          "title": "Igualdade condena femicídio por violência de gênero por uma mulher na província de Barcelona",
+          "description": "Quarta-feira 9 dezembro 2026 O número de mulheres mortas em consequência da violência com os seus parceiros e parceiros em Espanha situa-se em 52 em 2026 e em 1.393 desde 2003."
         }
       }
     },
     {
-      "id": "adbc6d1484915d44b7bf",
+      "id": "aadb30b0af6f1b42a0fe",
+      "country": "GB",
+      "lang": "en",
+      "source": "Department for Transport",
+      "category": "Moto",
+      "region": "",
+      "title": "Passenger protections boosted in taxi and private hire vehicle licensing shake-up",
+      "description": "Reforming taxi and PHV licensing for good by improving consistency and raising standards across England.",
+      "link": "https://www.gov.uk/government/news/passenger-protections-boosted-in-taxi-and-private-hire-vehicle-licensing-shake-up",
+      "date": "2026-12-15T00:01:00+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "Ochrona pasażerów wzmocniona w taxi i prywatnego wynajmu pojazdu licencjonowania shake- up",
+          "description": "Reformowanie taksówek i licencji PHV na dobre poprzez poprawę spójności i podniesienie standardów w całej Anglii."
+        },
+        "de": {
+          "title": "Fahrgastschutz in Taxi und private Mietfahrzeug Lizenzierung Shake-up verstärkt",
+          "description": "Reform der Taxi- und PHV-Lizenzierung für immer durch Verbesserung der Konsistenz und Anhebung der Standards in ganz England."
+        },
+        "es": {
+          "title": "Protecciones de pasajeros aumentadas en taxi y licencias de vehículos de alquiler privados",
+          "description": "Reforming taxi and PHV licensing for good by improving consistency and raising standards across England."
+        },
+        "pt": {
+          "title": "Proteções de passageiros reforçadas em trem de licenciamento de veículos de aluguel de táxi e privado",
+          "description": "Reformar o licenciamento de táxi e PHV para o bem, melhorando a consistência e elevando os padrões em toda a Inglaterra."
+        }
+      }
+    },
+    {
+      "id": "56f93e0c892f6d50fe1b",
+      "country": "DE",
+      "lang": "de",
+      "source": "Destatis",
+      "category": "Biznes",
+      "region": "",
+      "title": "25 Jahre Euro-Bargeld: Einführung führte nicht zu deutlichen Preissteigerungen",
+      "description": "Vor fast 25 Jahren wurden Euro-Münzen und Euro-Scheine als gemeinsame Währung in zwölf Mitgliedstaaten der Europäischen Union (EU) eingeführt, nachdem der Euro als Buchgeld bereits 1999 eingeführt worden war. In der Öffentlichkeit spielte auch die gefühlte Teuerung durch die Euro-Bargeldeinführung eine Rolle. Die Verbraucherpreise waren im Jahr 2002 nach…",
+      "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_N087_61.html",
+      "date": "2026-12-15T07:00:00+00:00",
+      "credit": "Statistisches Bundesamt (Destatis), Datenlizenz Deutschland – Namensnennung – Version 2.0. Auszug, ggf. automatisch übersetzt. https://www.destatis.de/DE/Service/Impressum/_inhalt.html",
+      "translations": {
+        "pl": {
+          "title": "25 lat gotówki euro: wprowadzenie nie doprowadziło do znacznego wzrostu cen",
+          "description": "Prawie 25 lat temu monety euro i banknoty euro zostały wprowadzone jako wspólna waluta w dwunastu państwach członkowskich Unii Europejskiej (UE), po tym jak euro zostało już wprowadzone jako pieniądz księgowy w 1999 r. Opinia publiczna również odegrała rolę w postrzeganej inflacji spowodowanej wprowadzeniem gotówki euro. Ceny konsumpcyjne były w 2002 roku po..."
+        },
+        "en": {
+          "title": "25 years of euro cash: introduction did not lead to significant price increases",
+          "description": "Almost 25 years ago, euro coins and euro banknotes were introduced as a common currency in twelve Member States of the European Union (EU), after the euro had already been introduced as book money in 1999. Public opinion also played a role in the perceived inflation caused by the introduction of euro cash. Consumer prices were in 2002 after..."
+        },
+        "es": {
+          "title": "25 años de efectivo en euros: la introducción no dio lugar a aumentos significativos de precios",
+          "description": "Hace casi 25 años, las monedas de euro y los billetes de euro fueron introducidos como moneda común en doce Estados miembros de la Unión Europea (UE), después de que el euro ya se había introducido como dinero de libros en 1999. La opinión pública también desempeñó un papel en la inflación percibida causada por la introducción del efectivo en euros. Los precios del consumidor fueron en 2002 después..."
+        },
+        "pt": {
+          "title": "25 anos de numerário em euros: introdução não levou a aumentos de preços significativos",
+          "description": "Há quase 25 anos, as moedas de euro e as notas de euro foram introduzidas como moeda comum em doze Estados-Membros da União Europeia (UE), depois de o euro já ter sido introduzido como moeda escritural em 1999. A opinião pública também desempenhou um papel na percepção da inflação causada pela introdução do euro em numerário. Os preços no consumidor foram em 2002..."
+        }
+      }
+    },
+    {
+      "id": "83376813d6f791aa4992",
+      "country": "ES",
+      "lang": "es",
+      "source": "Open Data Euskadi",
+      "category": "Regionalne",
+      "region": "PV",
+      "title": "El Consejo Interreligioso de Euskadi queda constituido y echa a andar tras su primera reunión",
+      "description": "El Consejo Interreligioso de Euskadi queda constituido y echa a andar tras su primera reunión",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/el-consejo-interreligioso-euskadi-queda-constituido-y-echa-andar-su-primera-reunion/",
+      "date": "2026-12-15T17:45:17+00:00",
+      "credit": "Fuente: Open Data Euskadi / Gobierno Vasco. Extracto y traducción automática, sin carácter oficial. https://opendata.euskadi.eus/catalogo/-/noticias-y-notas-de-prensa-que-se-publican-en-la-red-de-portales-de-euskadieus/",
+      "translations": {
+        "pl": {
+          "title": "Rada międzyreligijna Euskadi została utworzona i utworzona po jej pierwszym spotkaniu",
+          "description": "Rada międzyreligijna Euskadi została utworzona i utworzona po jej pierwszym spotkaniu"
+        },
+        "en": {
+          "title": "The Euskadi interreligious council was established and set up after its first meeting",
+          "description": "The Euskadi interreligious council was established and set up after its first meeting"
+        },
+        "de": {
+          "title": "Der interreligiöse Rat von Euskadi wurde nach seiner ersten Sitzung gegründet und eingerichtet.",
+          "description": "Der interreligiöse Rat von Euskadi wurde nach seiner ersten Sitzung gegründet und eingerichtet."
+        },
+        "pt": {
+          "title": "O conselho inter-religioso Euskadi foi criado e criado após a sua primeira reunião",
+          "description": "O conselho inter-religioso Euskadi foi criado e criado após a sua primeira reunião"
+        }
+      }
+    },
+    {
+      "id": "6a5160f8dc5595e193b1",
+      "country": "GB",
+      "lang": "en",
+      "source": "HM Revenue & Customs",
+      "category": "Podatki",
+      "region": "",
+      "title": "Have you had a new baby this Christmas? Don’t miss out on your Child Benefit",
+      "description": "New parents encouraged to claim Child Benefit now to get payments in time for Christmas.",
+      "link": "https://www.gov.uk/government/news/have-you-had-a-new-baby-this-christmas-dont-miss-out-on-your-child-benefit",
+      "date": "2026-12-09T10:13:50+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "Urodziłaś nowe dziecko w te święta? Nie przegap na zasiłku dla dzieci",
+          "description": "Nowi rodzice zachęcili do ubiegania się o zasiłek dla dzieci teraz, aby uzyskać płatności w czasie Bożego Narodzenia."
+        },
+        "de": {
+          "title": "Haben Sie dieses Weihnachten ein neues Baby bekommen? Verpassen Sie nicht Ihr Kindergeld",
+          "description": "Neue Eltern ermutigten, jetzt Kindergeld in Anspruch zu nehmen, um Zahlungen rechtzeitig zu Weihnachten zu erhalten."
+        },
+        "es": {
+          "title": "¿Has tenido un bebé nuevo esta Navidad? No te pierdas el beneficio de tu hijo",
+          "description": "Los nuevos padres alentaron a reclamar la prestación infantil ahora para obtener pagos a tiempo para Navidad."
+        },
+        "pt": {
+          "title": "Tiveste um bebé novo este Natal? Não perca seu benefício infantil",
+          "description": "Novos pais encorajaram a reivindicar o benefício da criança agora para obter pagamentos a tempo para o Natal."
+        }
+      }
+    },
+    {
+      "id": "e14ed6b4b1cdbd32bb18",
+      "country": "DE",
+      "lang": "de",
+      "source": "Bundesregierung – Pressemitteilungen",
+      "category": "Świat",
+      "region": "",
+      "title": "Bundeskanzler Merz telefoniert mit dem neu gewählten Premierminister von Israel, Gadi Eisenkot",
+      "description": "",
+      "link": "https://www.bundesregierung.de/breg-de/aktuelles/bundeskanzler-merz-telefoniert-mit-dem-neu-gewaehlten-premierminister-von-israel-gadi-eisenkot-2466122",
+      "date": "2026-12-11T14:55:00+00:00",
+      "credit": "Quelle: Bundesregierung / Bundespresseamt. Amtliche Pressemitteilung, Titel, ggf. automatisch übersetzt.",
+      "translations": {
+        "pl": {
+          "title": "Nowo wybrany premier Izraela Gadi Eisenkot",
+          "description": ""
+        },
+        "en": {
+          "title": "Federal Chancellor Merz phones newly elected Prime Minister of Israel Gadi Eisenkot",
+          "description": ""
+        },
+        "es": {
+          "title": "Canciller federal Merz teléfonos recién elegido Primer Ministro de Israel Gadi Eisenkot",
+          "description": ""
+        },
+        "pt": {
+          "title": "Chanceler Federal Merz telefona ao recém-eleito Primeiro-Ministro de Israel Gadi Eisenkot",
+          "description": ""
+        }
+      }
+    },
+    {
+      "id": "8a8866a31e961639cfea",
+      "country": "ES",
+      "lang": "es",
+      "source": "Open Data Euskadi",
+      "category": "Regionalne",
+      "region": "PV",
+      "title": "Desarticulada una red investigada por accesos a un sistema portuario y narcotráfico",
+      "description": "Los accesos investigados a la red interna de un puerto español se produjeron antes del operativo policial de comienzos de diciembre de 2026, aunque no se ha precisado cuándo empezaron ni cuánto tiempo se mantuvieron. Según la Policía Nacional, el...",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/desarticulada-red-investigada-accesos-sistema-portuario-y-narcotrafico/",
+      "date": "2026-12-15T17:00:26+00:00",
+      "credit": "Fuente: Open Data Euskadi / Gobierno Vasco. Extracto y traducción automática, sin carácter oficial. https://opendata.euskadi.eus/catalogo/-/noticias-y-notas-de-prensa-que-se-publican-en-la-red-de-portales-de-euskadieus/",
+      "translations": {
+        "pl": {
+          "title": "Rozwiązywanie sieci przez dostęp do systemu portowego i handel narkotykami",
+          "description": "Po operacjach policyjnych na początku grudnia 2026 r. nastąpiła wewnętrzna sieć hiszpańskiego portu, ale została ona zamknięta od samego początku i jak długo pozostały. Według policji krajowej..."
+        },
+        "en": {
+          "title": "Untied a network investigated by access to a port system and drug trafficking",
+          "description": "The police operations at the beginning of December 2026 have been followed by an internal network of a Spanish port but have been closed as soon as they started and how long they remained. According to the National Police, the..."
+        },
+        "de": {
+          "title": "Ungebundenes Netzwerk untersucht durch Zugang zu einem Hafensystem und Drogenhandel",
+          "description": "Die Polizeioperationen Anfang Dezember 2026 wurden von einem internen Netzwerk eines spanischen Hafens gefolgt, wurden jedoch geschlossen, sobald sie begannen und wie lange sie blieben. Nach Angaben der Nationalpolizei ist die..."
+        },
+        "pt": {
+          "title": "Desamarrar uma rede investigada pelo acesso a um sistema portuário e ao tráfico de droga",
+          "description": "As operações policiais no início de dezembro de 2026 foram seguidas por uma rede interna de um porto espanhol, mas foram fechadas assim que começaram e quanto tempo permaneceram. De acordo com a Polícia Nacional, o..."
+        }
+      }
+    },
+    {
+      "id": "5b7c34ffaa260cf6d7a6",
       "country": "GB",
       "lang": "en",
       "source": "GOV.UK",
       "category": "Świat",
-      "title": "New “Super” Nature Reserve opens in ‘Bunyan’s Backyard’",
-      "description": "The new \"super\" reserve puts wildlife-rich landscapes on the doorstep of over 750,000 people around Luton",
-      "link": "https://www.gov.uk/government/news/new-super-nature-reserve-opens-in-bunyans-backyard",
+      "region": "",
+      "title": "Flu hit hospitals to get £30 million boost",
+      "description": "Flu hit hospitals to get £30 million boost as Health Secretary takes action to get patients home safely.",
+      "link": "https://www.gov.uk/government/news/flu-hit-hospitals-to-get-30-million-boost",
       "date": "2026-12-16T00:01:01+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "translations": {
         "pl": {
-          "title": "Nowy \"Super\" Rezerwa Przyrody otwiera się w 'Bunyan' s Backyard '",
-          "description": "Nowy rezerwat \"super\" stawia bogate w dzikie życie krajobrazy na progu ponad 750 000 ludzi wokół Luton"
+          "title": "Flu uderzył szpitale, aby uzyskać 30 milionów funtów wzrost",
+          "description": "Flu uderzyło w szpitale, aby uzyskać 30 milionów funtów podwyżki, ponieważ Sekretarz Zdrowia podejmuje działania, aby sprowadzić pacjentów bezpiecznie do domu."
+        },
+        "de": {
+          "title": "Grippe getroffen Krankenhäuser zu bekommen £30 Millionen boost",
+          "description": "Grippe traf Krankenhäuser, um £ 30 Millionen Schub zu bekommen, da Gesundheitsminister Maßnahmen ergreift, um Patienten sicher nach Hause zu bringen."
+        },
+        "es": {
+          "title": "Los hospitales de Flu hit para conseguir 30 millones de libras",
+          "description": "Los hospitales de Flu hit para conseguir 30 millones de libras a medida que el Secretario de Salud toma acción para llevar a los pacientes a casa con seguridad."
+        },
+        "pt": {
+          "title": "Gripe atingiu hospitais para obter 30 milhões de libras",
+          "description": "Gripe atingiu hospitais para obter £ 30 milhões de aumento como Secretário de Saúde toma medidas para levar os pacientes para casa em segurança."
         }
       }
     },
     {
-      "id": "bc9953a382f09716d462",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Główny Urząd Statystyczny",
+      "id": "538ba894ee05fd5cdf12",
+      "country": "DE",
+      "lang": "de",
+      "source": "Destatis",
       "category": "Biznes",
-      "title": "Wykonujący pracę wyłącznie na podstawie umów cywilnoprawnych w Polsce w czerwcu 2026 r.",
-      "description": "W ostatnim dniu czerwca 2026 r. pracę wyłącznie na podstawie umów zlecenia i pokrewnych wykonywało w Polsce 1546,6 tys. osób, tj. o 6,6% (o 95,3 tys. osób) więcej niż 30 czerwca 2025 r. W porównaniu do 31 marca 2026 r. ich liczba zwiększyła się o 4,7% (o 69,8 tys. osób).",
-      "link": "https://stat.gov.pl/statystyki-eksperymentalne/kapital-ludzki/wykonujacy-prace-wylacznie-na-podstawie-umow-cywilnoprawnych-w-polsce-w-czerwcu-2026-r-,16,14.html",
-      "date": "2026-12-14T08:30:00+00:00",
-      "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
+      "region": "",
+      "title": "30 % der Großeltern betreuen regelmäßig ihre Enkelkinder",
+      "description": "Viele Großeltern beteiligen sich an der Betreuung ihrer Enkelkinder – und das nicht nur in den Ferien oder an Feiertagen. 30 % der Großeltern im Alter bis 74 Jahre betreuen regelmäßig ihre Enkelkinder unter 15 Jahren, wie das Statistische Bundesamt (Destatis) auf Basis der Arbeitskräfteerhebung 2025 mitteilt. Dabei handelt es sich um mehrere Stunden pro…",
+      "link": "https://www.destatis.de/DE/Presse/Pressemitteilungen/Zahl-der-Woche/2026/PD26_51_p002.html",
+      "date": "2026-12-15T07:00:00+00:00",
+      "credit": "Statistisches Bundesamt (Destatis), Datenlizenz Deutschland – Namensnennung – Version 2.0. Auszug, ggf. automatisch übersetzt. https://www.destatis.de/DE/Service/Impressum/_inhalt.html",
       "translations": {
+        "pl": {
+          "title": "30% dziadków regularnie opiekuje się wnukami",
+          "description": "Wielu dziadków bierze udział w opiece nad wnukami - i nie tylko w czasie wakacji lub świąt publicznych. 30% dziadków poniżej 74 roku życia regularnie opiekuje się wnukami poniżej 15 roku życia, według Federalnego Urzędu Statystycznego (Destatis) na podstawie badania siły roboczej nr 2025. To kilka godzin na..."
+        },
         "en": {
-          "title": "Performing work exclusively on the basis of civil law contracts in Poland in June 2026.",
-          "description": "On the last day of June 2026, work exclusively on the basis of contract and related contracts performed 1546.6 thousand people in Poland, i.e. by 6.6% (by 95.3 thousand people) more than 30 June 2025. Compared to 31 March 2026, their number increased by 4.7% (by 69.8,000 people)."
+          "title": "30% of grandparents regularly look after their grandchildren",
+          "description": "Many grandparents take part in the care of their grandchildren – and not only during holidays or public holidays. 30% of grandparents under the age of 74 regularly look after their grandchildren under the age of 15, according to the Federal Statistical Office (Destatis) on the basis of the labour force survey 2025. These are several hours per..."
+        },
+        "es": {
+          "title": "30% de los abuelos cuidan regularmente a sus nietos",
+          "description": "Muchos abuelos participan en el cuidado de sus nietos – y no sólo durante vacaciones o vacaciones públicas. El 30% de los abuelos menores de 74 años atienden regularmente a sus nietos menores de 15 años, según la Oficina Federal de Estadística (Destatis) sobre la base de la encuesta de la fuerza laboral 2025. Estas son varias horas por..."
+        },
+        "pt": {
+          "title": "30% dos avós cuidam regularmente dos netos",
+          "description": "Muitos avós tomam parte no cuidado de seus netos – e não só durante feriados ou feriados. 30% dos avós com menos de 74 anos cuidam regularmente dos netos com menos de 15 anos, segundo o Serviço Federal de Estatística (Destatis), com base no inquérito às forças de trabalho 2025. São várias horas por..."
+        }
+      }
+    },
+    {
+      "id": "7d5957dd283061ef67a0",
+      "country": "GB",
+      "lang": "en",
+      "source": "Environment Agency",
+      "category": "Natura",
+      "region": "",
+      "title": "Environment Agency suspends Romsey waste site permit",
+      "description": "Site inspections found that the operators were storing significantly more waste than allowed",
+      "link": "https://www.gov.uk/government/news/environment-agency-suspends-romsey-waste-site-permit",
+      "date": "2026-12-09T14:42:41+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "Agencja Środowiska zawiesza pozwolenie na odpady Romsey",
+          "description": "Inspekcje na miejscu wykazały, że operatorzy składowali znacznie więcej odpadów niż dozwolony"
+        },
+        "de": {
+          "title": "Umweltbehörde suspendiert Romsey Mülldeponie Genehmigung",
+          "description": "Vor-Ort-Inspektionen ergaben, dass die Betreiber deutlich mehr Abfall lagern als erlaubt"
+        },
+        "es": {
+          "title": "Environment Agency suspends Romsey waste site permit",
+          "description": "Las inspecciones del sitio encontraron que los operadores estaban almacenando significativamente más residuos de lo permitido"
+        },
+        "pt": {
+          "title": "Agência do Ambiente suspende autorização de aterros de Romsey",
+          "description": "As inspecções no local revelaram que os operadores armazenavam significativamente mais resíduos do que os autorizados"
+        }
+      }
+    },
+    {
+      "id": "9863182849656ba48de2",
+      "country": "GB",
+      "lang": "en",
+      "source": "Department for Transport",
+      "category": "Moto",
+      "region": "",
+      "title": "Transfer of Great Western Railway ’s services into public ownership",
+      "description": "Announces that Great Western Railway’s (GWR) services came into public ownership 13 December 2027.",
+      "link": "https://www.gov.uk/government/speeches/transfer-of-great-western-railway-s-services-into-public-ownership",
+      "date": "2026-12-14T14:13:48+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "Przeniesienie usług Great Western Railway na własność publiczną",
+          "description": "W dniu 13 grudnia 2027 r."
+        },
+        "de": {
+          "title": "Übertragung der Leistungen der Great Western Railway in öffentliches Eigentum",
+          "description": "Gibt bekannt, dass die Dienste der Great Western Railway (GWR) am 13. Dezember 2027 in öffentliches Eigentum übernommen wurden."
+        },
+        "es": {
+          "title": "Transferencia de los servicios de Great Western Railway a la propiedad pública",
+          "description": "Anuncia que los servicios de Great Western Railway (GWR) entraron en propiedad pública el 13 de diciembre de 2027."
+        },
+        "pt": {
+          "title": "Transferência dos serviços da Great Western Railway para a propriedade pública",
+          "description": "Anuncia que os serviços da Great Western Railway (GWR) entraram em propriedade pública 13 de dezembro de 2027."
         }
       }
     },
@@ -257,6 +1378,7 @@
       "lang": "en",
       "source": "GOV.UK",
       "category": "Świat",
+      "region": "",
       "title": "New online service cuts paperwork for families after a loved one dies",
       "description": "A new online service will cut paperwork for bereaved families updating property records after a loved one dies.",
       "link": "https://www.gov.uk/government/news/new-online-service-cuts-paperwork-for-families-after-a-loved-one-dies",
@@ -266,6 +1388,111 @@
         "pl": {
           "title": "Nowe usługi online cięcia papierkowej dla rodzin po bliskich umiera",
           "description": "Nowa usługa online wytnie papierkową robotę dla pogrążonych w żałobie rodzin aktualizujących zapisy nieruchomości po śmierci ukochanej osoby."
+        },
+        "de": {
+          "title": "Neuer Online-Service schneidet Papierkram für Familien nach dem Tod eines geliebten Menschen",
+          "description": "Ein neuer Online-Service wird den Papierkram für Hinterbliebene reduzieren, die Eigentumsakten aktualisieren, nachdem ein geliebter Mensch gestorben ist."
+        },
+        "es": {
+          "title": "Nuevo servicio online corta papeleo para familias después de que un ser querido muere",
+          "description": "Un nuevo servicio en línea cortará el papeleo para las familias arraigadas actualizando los registros de propiedades después de que un ser querido muera."
+        },
+        "pt": {
+          "title": "Novo serviço online corta papelada para famílias depois que um ente querido morre",
+          "description": "Um novo serviço online cortará papelada para famílias enlutadas atualizando registros de propriedades depois que um ente querido morrer."
+        }
+      }
+    },
+    {
+      "id": "9a2fabf3f66afd569461",
+      "country": "GB",
+      "lang": "en",
+      "source": "Environment Agency",
+      "category": "Natura",
+      "region": "",
+      "title": "New £25k white-clawed crayfish quarantine facility in Tyne & Wear",
+      "description": "A new crayfish quarantine facility has been built by the Environment Agency at WWT Washington.",
+      "link": "https://www.gov.uk/government/news/new-25k-white-clawed-crayfish-quarantine-facility-in-tyne-wear",
+      "date": "2026-12-09T11:29:28+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "Nowa stacja kwarantanny dla ryb białych w Tyne & Wear 25k",
+          "description": "Agencja Ochrony Środowiska w WWT Washington wybudowała nowy ośrodek kwarantanny dla raków."
+        },
+        "de": {
+          "title": "Neue £ 25k Weißkrallenkrebs Quarantäneeinrichtung in Tyne & Wear",
+          "description": "Eine neue Krebs-Quarantäne-Anlage wurde von der Umwelt-Agentur bei WWT Washington gebaut."
+        },
+        "es": {
+          "title": "Nueva instalación de cuarentena de cangrejo blanco de 25k libras en Tyne & Wear",
+          "description": "La Agencia de Medio Ambiente de WWT Washington ha construido una nueva instalación de cuarentena de cangrejos."
+        },
+        "pt": {
+          "title": "Nova instalação de quarentena de lagostins de 25k em Tyne & Wear",
+          "description": "Uma nova instalação de quarentena de lagostins foi construída pela Agência do Ambiente na WWT Washington."
+        }
+      }
+    },
+    {
+      "id": "9a91d459180d29949422",
+      "country": "GB",
+      "lang": "en",
+      "source": "Department for Transport",
+      "category": "Moto",
+      "region": "",
+      "title": "Platform for change: Great Western Railway moves into public ownership",
+      "description": "From this Sunday (13 December), Great Western Railway's services will be in public ownership, putting another essential service back under public control.",
+      "link": "https://www.gov.uk/government/news/platform-for-change-great-western-railway-moves-into-public-ownership",
+      "date": "2026-12-11T17:22:27+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "Platforma zmian: Great Western Railway przenosi się na własność publiczną",
+          "description": "Począwszy od tej niedzieli (13 grudnia), usługi Great Western Railway będą własnością publiczną, co sprawi, że kolejna niezbędna usługa będzie ponownie podlegać kontroli publicznej."
+        },
+        "de": {
+          "title": "Plattform für den Wandel: Great Western Railway zieht in öffentliches Eigentum um",
+          "description": "Ab diesem Sonntag (13. Dezember) werden die Dienste der Great Western Railway in öffentlichem Besitz sein und einen weiteren wichtigen Dienst wieder unter öffentliche Kontrolle stellen."
+        },
+        "es": {
+          "title": "Plataforma de cambio: Gran Ferrocarril Occidental se mueve hacia la propiedad pública",
+          "description": "Desde este domingo (13 de diciembre), los servicios de Great Western Railway estarán en propiedad pública, poniendo otro servicio esencial bajo control público."
+        },
+        "pt": {
+          "title": "Plataforma para a mudança: Great Western Railway move-se para a propriedade pública",
+          "description": "A partir deste domingo (13 de dezembro), os serviços da Great Western Railway serão propriedade pública, colocando outro serviço essencial sob controle público."
+        }
+      }
+    },
+    {
+      "id": "57822e8e487e22944ae4",
+      "country": "GB",
+      "lang": "en",
+      "source": "Department for Transport",
+      "category": "Moto",
+      "region": "",
+      "title": "Platform for change: Great Western Railway moves into public ownership with satellite wifi and more seats to improve journeys",
+      "description": "Great Western Railway comes into public ownership, with more reliable satellite-enabled wifi and 22,000 extra seats a week for passengers.",
+      "link": "https://www.gov.uk/government/news/platform-for-change-great-western-railway-moves-into-public-ownership-with-satellite-wifi-and-more-seats-to-improve-journeys",
+      "date": "2026-12-11T13:03:26+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "translations": {
+        "pl": {
+          "title": "Platforma na rzecz zmian: Great Western Railway przenosi się do własności publicznej z satelitarnym wifi i więcej miejsc w celu poprawy podróży",
+          "description": "Great Western Railway wchodzi w posiadanie publiczne, z bardziej niezawodnym satellite-włączone wifi i 22,000 dodatkowych miejsc tygodniowo dla pasażerów."
+        },
+        "de": {
+          "title": "Plattform für den Wandel: Great Western Railway zieht mit Satelliten-WLAN und mehr Sitzplätzen in öffentliches Eigentum um, um die Fahrten zu verbessern",
+          "description": "Die Great Western Railway kommt in öffentliches Eigentum, mit zuverlässigerem satellitengestütztem WLAN und 22.000 zusätzlichen Sitzplätzen pro Woche für Passagiere."
+        },
+        "es": {
+          "title": "Plataforma de cambio: Gran Ferrocarril Occidental se traslada a la propiedad pública con wifi vía satélite y más asientos para mejorar los viajes",
+          "description": "Great Western Railway entra en propiedad pública, con wifi más fiable y 22.000 asientos adicionales por semana para pasajeros."
+        },
+        "pt": {
+          "title": "Plataforma para a mudança: Great Western Railway move-se para a propriedade pública com wi-fi de satélite e mais lugares para melhorar as viagens",
+          "description": "A Great Western Railway é propriedade pública, com Wi-Fi mais confiável e 22.000 lugares extras por semana para passageiros."
         }
       }
     }
@@ -273,15 +1500,206 @@
   "sources": [
     {
       "source": "GOV.UK",
+      "country": "GB",
+      "category": "Świat",
+      "region": "",
       "count": 5
     },
     {
       "source": "La Moncloa",
-      "count": 4
+      "country": "ES",
+      "category": "Świat",
+      "region": "",
+      "count": 3
+    },
+    {
+      "source": "Destatis",
+      "country": "DE",
+      "category": "Biznes",
+      "region": "",
+      "count": 5
+    },
+    {
+      "source": "INE Portugal",
+      "country": "PT",
+      "category": "Biznes",
+      "region": "",
+      "count": 5
+    },
+    {
+      "source": "Open Data Euskadi",
+      "country": "ES",
+      "category": "Regionalne",
+      "region": "PV",
+      "count": 5
     },
     {
       "source": "Główny Urząd Statystyczny",
+      "country": "PL",
+      "category": "Biznes",
+      "region": "",
       "count": 5
+    },
+    {
+      "source": "Kancelaria Premiera",
+      "country": "PL",
+      "category": "Polska",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Ministerstwo Cyfryzacji",
+      "country": "PL",
+      "category": "Technologie",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Ministerstwo Kultury",
+      "country": "PL",
+      "category": "Kultura",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Ministerstwo Sportu i Turystyki",
+      "country": "PL",
+      "category": "Sport",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Ministerstwo Klimatu i Środowiska",
+      "country": "PL",
+      "category": "Natura",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Ministerstwo Finansów",
+      "country": "PL",
+      "category": "Podatki",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Ministerstwo Nauki",
+      "country": "PL",
+      "category": "Ciekawostki",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "MSZ",
+      "country": "PL",
+      "category": "Świat",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "GDDKiA",
+      "country": "PL",
+      "category": "Moto",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Mazowiecki Urząd Wojewódzki",
+      "country": "PL",
+      "category": "Regionalne",
+      "region": "mz",
+      "count": 0
+    },
+    {
+      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
+      "country": "PL",
+      "category": "Regionalne",
+      "region": "wn",
+      "count": 0
+    },
+    {
+      "source": "Małopolski Urząd Wojewódzki",
+      "country": "PL",
+      "category": "Regionalne",
+      "region": "ma",
+      "count": 0
+    },
+    {
+      "source": "Bundesregierung – Pressemitteilungen",
+      "country": "DE",
+      "category": "Polska",
+      "region": "",
+      "count": 5
+    },
+    {
+      "source": "Governo de Portugal",
+      "country": "PT",
+      "category": "Świat",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Environment Agency",
+      "country": "GB",
+      "category": "Natura",
+      "region": "",
+      "count": 3
+    },
+    {
+      "source": "Department for Culture, Media and Sport",
+      "country": "GB",
+      "category": "Kultura",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Department for Science, Innovation and Technology",
+      "country": "GB",
+      "category": "Technologie",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "HM Revenue & Customs",
+      "country": "GB",
+      "category": "Podatki",
+      "region": "",
+      "count": 2
+    },
+    {
+      "source": "Department for Transport",
+      "country": "GB",
+      "category": "Moto",
+      "region": "",
+      "count": 5
+    },
+    {
+      "source": "Department for Business and Trade",
+      "country": "GB",
+      "category": "Biznes",
+      "region": "",
+      "count": 0
+    },
+    {
+      "source": "Scotland Office",
+      "country": "GB",
+      "category": "Regionalne",
+      "region": "SCT",
+      "count": 0
+    },
+    {
+      "source": "Wales Office",
+      "country": "GB",
+      "category": "Regionalne",
+      "region": "WLS",
+      "count": 0
+    },
+    {
+      "source": "Northern Ireland Office",
+      "country": "GB",
+      "category": "Regionalne",
+      "region": "NIR",
+      "count": 0
     }
   ],
   "pending_sources": [
@@ -297,5 +1715,6 @@
     }
   ],
   "translation_errors": 0,
-  "translated": 18
+  "translation_engine_available": true,
+  "translated": 176
 }
