@@ -319,3 +319,25 @@ label input{display:block;color:white;margin-top:.4em}
 .c11{--tone:#36935e;--light:#a0e3a5;--dark:#20583a}
 .photo.nature{background:radial-gradient(ellipse at 75% 25%,#557a45,transparent 70%),linear-gradient(120deg,#263e35,#162e25);display:flex;align-items:center;justify-content:center}
 .photo.nature>svg{width:55%;height:80%;color:#b0d1a2;opacity:.65;stroke-width:1.1}
+
+/* International mode – TV-friendly controls and source flags. */
+#countryMenu{margin-left:1.05vw;font-size:.95vw;padding:0 .65em;white-space:nowrap;display:inline-flex;align-items:center}
+.country-flag{display:inline-block;width:1.55em;height:1.02em;min-width:1.55em;border:1px solid #8794ab;border-radius:2px;vertical-align:middle;flex:none;margin-right:.45em}
+.flag-PL{background:linear-gradient(#fff 50%,#dc143c 50%)}
+.flag-DE{background:linear-gradient(#111 33.3%,#d00 33.3%,#d00 66.6%,#ffce00 66.6%)}
+.flag-ES{background:linear-gradient(#aa151b 25%,#f1bf00 25%,#f1bf00 75%,#aa151b 75%)}
+.flag-PT{background:linear-gradient(90deg,#046a38 40%,#da291c 40%)}
+.flag-GB{background:linear-gradient(90deg,transparent 42%,#c8102e 42%,#c8102e 58%,transparent 58%),linear-gradient(transparent 36%,#c8102e 36%,#c8102e 64%,transparent 64%),linear-gradient(90deg,transparent 32%,white 32%,white 68%,transparent 68%),linear-gradient(transparent 22%,white 22%,white 78%,transparent 78%),#012169}
+.news-clock{display:inline-flex;flex:none}.lang-mark{white-space:nowrap;color:#c3d6ef}
+#countryChoices,#languageChoices{display:flex;flex-wrap:wrap;margin:.4em -.25em 1em}
+#countryChoices button,#languageChoices button{margin:.25em;padding:0 .8em;min-width:7em}
+#countryChoices button[aria-pressed=true],#languageChoices button[aria-pressed=true]{background:#365b82;border-color:#96c6ef;color:white}
+#internationalInfo,#storyCredit{font-size:.85em;color:#acb7cb}
+#originalBlock{border-top:1px solid var(--edge);margin-top:1em;padding-top:.7em}
+#originalToggle{align-self:flex-start;margin-top:.7em}
+.sponsor.custom img{max-height:90%;max-width:100%;object-fit:contain}
+.sponsor.custom img+.slogan{margin-top:.25em}
+.sponsor.custom:has(.slogan) img{max-height:68%}
+#adOptions .field{flex-wrap:wrap}
+#adOptions .field>button{margin-top:.2em;margin-bottom:.2em}
+@media(max-width:720px),(max-aspect-ratio:11/10){#countryMenu{font-size:12px;margin-left:6px;padding:0 .45em}#countryChoices button,#languageChoices button{min-width:0}#config .tabs{flex-wrap:wrap}#config .tabs button{flex:1 0 30%;font-size:12px}#regionCountry{white-space:normal}}
