@@ -511,3 +511,11 @@ label input{display:block;color:white;margin-top:.4em}
 .photo.themed{background:radial-gradient(ellipse at 75% 25%,var(--tone),transparent 82%),linear-gradient(120deg,#1b263b,var(--dark));align-items:center;justify-content:center}
 .photo.themed>svg{width:53%;height:78%;color:var(--light);opacity:.85;stroke-width:1.25}
 @media(max-width:720px),(max-aspect-ratio:11/10){#choices .topic-group{margin-top:1.1em}.c12 .badge span,.c14 .badge span,.c18 .badge span,.c20 .badge span{font-size:1em}}
+
+/* New publisher-country flags, independent of reading language. */
+.flag-US{position:relative;background:repeating-linear-gradient(#b22234 0%,#b22234 7.692%,white 7.692%,white 15.384%)}
+.flag-US:before{content:'✦';position:absolute;left:0;top:0;width:42%;height:54%;background:#3c3b6e;color:white;font-size:.55em;line-height:1;text-align:center}
+.flag-FR{background:linear-gradient(90deg,#0055a4 33.333%,white 33.333%,white 66.667%,#ef4135 66.667%)}
+.flag-RU{background:linear-gradient(white 33.333%,#0039a6 33.333%,#0039a6 66.667%,#d52b1e 66.667%)}
+.flag-CN{position:relative;background:#de2910}
+.flag-CN:before{content:'★';position:absolute;color:#ffde00;left:9%;top:3%;font-size:.65em;line-height:1}
