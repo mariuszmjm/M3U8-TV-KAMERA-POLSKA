@@ -10,6 +10,11 @@ function polsat(scope){return feed('Polsat News','www.polsatnews.pl','/rss/'+sco
 function rmf(path){return feed('RMF24','www.rmf24.pl',path+'/feed',true);}
 function interia(name,sub,path){return feed(name,sub+'.interia.pl',path||'/feed',true);}
 function dgp(){var src=feed('Dziennik Gazeta Prawna','www.gazetaprawna.pl','/.feed',true);src.allowSubdomains=true;src.taxOnly=true;return src;}
+function natureFeed(name,host,path,filtered){
+  var src=feed(name,host,path,true);
+  src.natureOnly=!!filtered;
+  return src;
+}
 var categories=[
   {name:'Polska',icon:'pl',feeds:[polsat('polska'),wp('WP Wiadomości','wiadomosci'),interia('Interia Wydarzenia','wydarzenia','/kraj/feed'),rmf('/fakty/polska'),feed('Onet Wiadomości','wiadomosci.onet.pl','/.feed',true)]},
   {name:'Świat',icon:'world',feeds:[{source:'Deutsche Welle',domain:'dw.com',url:'https://rss.dw.com/rdf/rss-pol-all'},polsat('swiat'),rmf('/fakty/swiat')]},
@@ -21,10 +26,11 @@ var categories=[
   {name:'Moto',icon:'moto',feeds:[wp('WP Moto','moto'),feed('Autokult','autokult.pl','/rss.xml'),interia('Interia Motoryzacja','motoryzacja')]},
   {name:'Podatki',icon:'tax',feeds:[feed('Prawo.pl','www.prawo.pl','/rss/podatki.xml',true),wpPosts('PIT.pl','www.pit.pl'),feed('Infor','ksiegowosc.infor.pl','/.feed',true),dgp(),feed('ZUS','www.zus.pl','/o-zus/aktualnosci/-/asset_publisher/aktualnosci/rss',true),feed('ZUS – wyjaśnienia','www.zus.pl','/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezace-wyjasnienia-komorek-merytorycznych/rss',true)]},
   {name:'Ciekawostki',icon:'idea',feeds:[feed('Focus','www.focus.pl','/feed/nauka',true),feed('Nauka w Polsce','naukawpolsce.pl','/rss.xml',true),rmf('/nauka'),feed('Kopalnia Wiedzy','kopalniawiedzy.pl','/rss.xml',true)]},
-  {name:'Regionalne',icon:'mapPin',feeds:[]}
+  {name:'Regionalne',icon:'mapPin',feeds:[]},
+  {name:'Natura',icon:'leaf',feeds:[natureFeed('Zielony Ogródek','zielonyogrodek.pl','/atom.xml',true),natureFeed('Deccoria','deccoria.pl','/feed',true),natureFeed('Lasy Państwowe','www.lasy.gov.pl','/rss.xml',true),natureFeed('Ogród – Dziennik.pl','ogrod.dziennik.pl','/.feed',false),natureFeed('National Geographic Polska','www.national-geographic.pl','/rss',true),natureFeed('PTOP Salamandra','www.salamandra.org.pl','/feed/',true)]}
 ];
 // Keep the numeric identifiers of existing topics unchanged in storage.
-var topicOrder=[0,1,2,REGIONAL,3,8,9,4,5,6,7];
+var topicOrder=[0,1,2,REGIONAL,3,8,9,11,4,5,6,7];
 function plain(s,limit){
   var raw=String(s||'').slice(0,8000).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
   var box=el('textarea');
@@ -72,6 +78,13 @@ function newsItems(raw,src){
     if(src.source==='WP Wiadomości'&&!/polsk|premier|minister|tusk|sejm|senat|wojewód|gmin[iyae]|powiecie|policja|warszaw|krakow|wrocław|poznań|gdańsk|złotych|łód[zź]|lubli[nń]|szczecin/i.test(title+' '+a.description))return;
     if(src.source==='PIT.pl'&&!/fiskus|podatk|podat[eę]|skarb[oó]|danin|rozlicze|ulgi|ulga|\b(vat|pit|cit|pcc|ksef)\b/i.test(title+' '+a.description))return;
     if(src.taxOnly&&!/podat|fiskus|skarb[oó]|ksi[eę]g|rachunk|sk[łl]adk|zasi[łl]|emerytur|wynagrodze|kodeks pracy|prawo pracy|urlop|ksef|\b(vat|pit|cit|pcc|zus|ppk|kadr)\b/i.test(title+' '+a.description))return;
+    if(src.natureOnly){
+      var natureText=title+' '+plain(a.description,550);
+      if(!/przyrod|las(?:y|u|ach|em|ów|ek|ie|\b)|leśn|drzew|krzew|ogr[oó]d|ogrod|warzyw|roślin|roslin|zio[łl]|zielar|kompost|gleb|bioróżnorod|ptak|zwierz|ssak|owad|pszczo|grzyb|nasion|kwiat|sadzeni|upraw|ekosystem|rezerwat|park narod|natur|ekolog|zrównoważ|ściółk|łąk|balkon|parapet/i.test(natureText))return;
+    }
+    if(src.natureOnly||src.source==='Ogród – Dziennik.pl'){
+      if(/nabór|rekrutacj|przetarg|zamówieni[ae]|oferta pracy|black friday|promocj|kupimy|cudown[ay]|detoks|oczyszczanie organizmu|zamiast lek[óo]w|leczy raka|wyleczy|odchudza/i.test(title))return;
+    }
     if(src.source==='Nauka w Polsce'){a.description='';a.content='';}
     seen[title]=true;
     var desc=plain(a.description,1000).replace(/\s*\[…\]$/,'…');
