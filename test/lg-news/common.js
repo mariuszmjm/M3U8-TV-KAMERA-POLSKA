@@ -14,6 +14,7 @@ function btn(txt,fn,cls){
 }
 function label(e,text){ e.title=text; e.setAttribute('aria-label',text); }
 var icons={
+  leaf:'M20 3C8 2 3 8 5 15c2 6 12 6 15-12ZM3 21 15 9M9 15V9m0 6h6',
   tax:'<path d="M5 22V2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2zM9 15l6-6"/><circle cx="9.5" cy="9.4" r=".65"/><circle cx="14.5" cy="14.6" r=".65"/>',
   idea:'M9 18h6m-5 3.5h4M9 15c0-2-3.5-3.3-3.5-7.1a6.5 6.5 0 0 1 13 0C18.5 11.7 15 13 15 15zM12 15v-5l-2-2m2 2 2-2',
   mapPin:'<path d="M20 10c0 5.4-8 12-8 12s-8-6.6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.85"/>',
