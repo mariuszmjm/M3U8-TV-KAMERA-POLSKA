@@ -56,7 +56,7 @@ jobs:
                               const board=document.querySelector('#board').getBoundingClientRect();
                               const slots=[...document.querySelectorAll('#board>.news-slot')].map(e=>{
                                   const r=e.getBoundingClientRect(),b=e.querySelector('.strip').getBoundingClientRect(),a=e.querySelector('.sponsor-link'),ar=a&&a.getBoundingClientRect();
-                                  return {top:r.top,bottom:r.bottom,height:r.height,newsHeight:b.height,ad:a&&a.href,adHeight:ar&&ar.height};
+                                  const m=e.querySelector('.media-panel').getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,newsHeight:b.height,newsRight:b.right,mediaLeft:m.left,mediaWidth:m.width,slotWidth:r.width,ad:a&&a.href,adHeight:ar&&ar.height,adWidth:ar&&ar.width};
                               });
                               return {board:{top:board.top,bottom:board.bottom},slots,diagnostics:document.querySelector('#stripCount').textContent};
                           }""")
@@ -66,11 +66,12 @@ jobs:
                           assert len(result['slots'])==count,(tag,result)
                           for i,slot in enumerate(result['slots']):
                               assert slot['height']>20 and abs(slot['height']-slot['newsHeight'])<2,(tag,slot)
+                              assert abs(slot['newsRight']-slot['mediaLeft'])<2 and slot['mediaWidth']>40,(tag,slot)
                               assert slot['top']>=result['board']['top']-2 and slot['bottom']<=result['board']['bottom']+2,(tag,slot,result['board'])
                               if i:assert slot['top']>=result['slots'][i-1]['bottom']-1,(tag,slot)
                               if i+1 in (2,4):
                                   assert slot['ad']=='https://example.org/'+country+str(i+1),(tag,slot)
-                                  assert abs(slot['adHeight']-slot['height'])<2,(tag,slot)
+                                  assert abs(slot['adHeight']-slot['height'])<2 and abs(slot['adWidth']-slot['mediaWidth'])<3,(tag,slot)
                               else:assert not slot['ad'],(tag,slot)
                           assert not errors,(tag,errors)
                           print(tag,result['diagnostics'],'PASS',flush=True)
