@@ -92,11 +92,12 @@ function makeRow(n,item,adConfig,emptySlot){
     copy.appendChild(el('span','summary',summary));
   }
   copy.appendChild(meta);row.appendChild(copy);
+  // The right-hand field is a sibling of the news button, not an overlay.
+  var media=el('div','media-panel');slot.appendChild(media);
   if(adConfig){
-    row.classList.add('sponsored');
-    var advert=sponsor(adConfig,!!item||!!emptySlot);
-    slot.classList.add('with-ad');slot.appendChild(advert);
+    slot.classList.add('has-media');media.appendChild(sponsor(adConfig,!!item||!!emptySlot));
   }else if(settings.images){
+    slot.classList.add('has-media');
     var pic=el('span','photo');
     if(n===11){
       pic.classList.add('nature');
@@ -108,8 +109,9 @@ function makeRow(n,item,adConfig,emptySlot){
       pic.style.setProperty('--x',n%2?'99.55%':'0.45%');
       pic.style.setProperty('--y',(.18+Math.floor(n/2)*33.21)+'%');
     }
-    if(n!==11)pic.appendChild(el('span'));row.appendChild(pic);
-  }else row.classList.add('noimg');
+    if(n!==11)pic.appendChild(el('span'));media.appendChild(pic);
+    if(item){media.onclick=function(){openStory(n,item);};media.style.cursor='pointer';}
+  }else{media.hidden=true;row.classList.add('noimg');}
   return slot;
 }
 // Fit the viewport first, then fit text into that fixed row. Never let a headline
@@ -145,7 +147,7 @@ function fit(){
     node.style.height=height+'px';node.style.maxHeight=height+'px';node.style.marginTop=mobile&&(i>0)?gap+'px':'0px';
     node.style.top=mobile?'':(i*(height+gap))+'px';
     row.style.height=height+'px';row.style.maxHeight=height+'px';
-    var advert=node.querySelector('.sponsor');if(advert){advert.style.height=height+'px';advert.style.maxHeight=height+'px';}
+    var media=node.querySelector('.media-panel');if(media){media.style.height=height+'px';media.style.maxHeight=height+'px';}
     row.classList.remove('more','fewer','summary-two','summary-one','summary-none');
     var title=row.querySelector('.title'),copy=row.querySelector('.copy'),summary=row.querySelector('.summary'),meta=row.querySelector('.meta');
     if(!title||!copy||!meta)return;
@@ -187,7 +189,7 @@ function fit(){
         else{summary.style.webkitLineClamp=String(leadLines);summary.style.maxHeight=(leadLines*summaryLine)+'px';}
       }
     }
-    var photo=row.querySelector('.photo');
+    var photo=node.querySelector('.photo');
     if(!photo||photo.classList.contains('nature'))return;
     var w=photo.offsetWidth,h=photo.offsetHeight,inner=photo.firstChild;
     if(!inner||!w||!h)return;
@@ -198,12 +200,12 @@ function fit(){
   updateStripDiagnostics();
 }
 function updateStripDiagnostics(){
-  var board=$('board'),bounds=board.getBoundingClientRect(),slots=board.querySelectorAll('.news-slot'),shown=0,ads=0,adsShown=0,loaded=0;
+  var board=$('board'),bounds=board.getBoundingClientRect(),slots=board.querySelectorAll('.news-slot'),shown=0,ads=0,adsShown=0,loaded=0,expected=Number(board.dataset.expectedAds)||0;
   function visible(e){if(!e)return false;var b=e.getBoundingClientRect(),style=getComputedStyle(e);return b.width>2&&b.height>2&&b.bottom>bounds.top&&b.top<bounds.bottom&&style.display!=='none'&&style.visibility!=='hidden';}
   each(slots,function(slot){if(visible(slot.querySelector('.strip')))shown++;var ad=slot.querySelector('.sponsor');if(ad){ads++;if(visible(ad))adsShown++;var img=ad.querySelector('img');if(!img||(img.complete&&img.naturalWidth>0))loaded++;}});
-  var tag=$('stripCount');tag.textContent=(board.dataset.actual||'0')+'/'+(board.dataset.requested||settings.rows)+' · P '+shown+'/'+slots.length+' · R '+adsShown+'/'+ads;
-  tag.title='Wiadomości / ustawienie; P – widoczne paski / utworzone; R – widoczne reklamy / przypisane. Wczytane grafiki: '+loaded+'/'+ads+'.';
-  var details=$('adDiagnostics');if(details)details.textContent='Wersja 16 · '+tag.textContent+' · grafiki '+loaded+'/'+ads+' · kraj '+settings.country+'.';
+  var tag=$('stripCount');tag.textContent=(board.dataset.actual||'0')+'/'+(board.dataset.requested||settings.rows)+' · P '+shown+'/'+slots.length+' · R '+adsShown+'/'+expected;
+  tag.title='Wiadomości / ustawienie; P – widoczne paski / utworzone; R – widoczne reklamy / przypisane. Wczytane grafiki: '+loaded+'/'+ads+'. Utworzone pola partnerów: '+ads+'/'+expected+'.';
+  var details=$('adDiagnostics');if(details)details.textContent='Wersja 17 · '+tag.textContent+' · pola partnerów '+ads+'/'+expected+' · grafiki '+loaded+'/'+ads+' · kraj '+settings.country+' · tryb '+settings.adMode+'.';
 }
 function render(rows){
   var main=$('board'),active=document.activeElement,focusRow=active.closest('.news-slot')||active,focusIndex=Array.prototype.indexOf.call(main.children,focusRow),wasAd=active.classList.contains('sponsor-link');
@@ -214,7 +216,9 @@ function render(rows){
   main.textContent='';main.className=count<6?'large':count>7?'dense':'';
   main.dataset.actual=String(actual);main.dataset.requested=String(count);
   $('stripCount').textContent=actual+'/'+count;
-  slots.forEach(function(r,k){main.appendChild(makeRow(r.id,r.item,Ads.choose(settings,k,count,page,r.item&&r.item.country||settings.country),r.emptySlot));});
+  var expectedAds=0;
+  slots.forEach(function(r,k){var selected=Ads.choose(settings,k,count,page,r.item&&r.item.country||settings.country);if(selected)expectedAds++;main.appendChild(makeRow(r.id,r.item,selected,r.emptySlot));});
+  main.dataset.expectedAds=String(expectedAds);
   if(!rows.length){
     var errorBox=el('div','empty');
     errorBox.appendChild(el('h3','','Brak aktualnych wiadomości'));
