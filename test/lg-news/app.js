@@ -1,7 +1,7 @@
 'use strict';
 var prefKey='lg-news.preferences.1';
 function defaults(){
-  return {weights:[2,2,2,2,2,2,2,0,2,2,2,2],regions:regionKeys.slice(),rows:7,delay:25,images:true,adMode:1,adIndex:3,slogan:'',logo:''};
+  return {weights:[2,2,2,2,2,2,2,0,2,2,2,2],regions:regionKeys.slice(),country:'PL',readLang:'pl',foreignRegions:{},rows:7,delay:25,images:true,adMode:1,adIndex:3,slogan:'',logo:''};
 }
 function preferences(){
   var saved=stored(prefKey,{}),config=defaults();
@@ -13,7 +13,7 @@ function preferences(){
   var regions=regionKeys.filter(function(key){return !Array.isArray(saved.regions)||saved.regions.indexOf(key)>=0;});
   if(!weights.some(Boolean))weights=config.weights;
   if(!regions.length&&weights[REGIONAL])regions=regionKeys.slice();
-  return Object.assign(config,saved,{weights:weights,regions:regions});
+  return IntlNews.normalize(Object.assign(config,saved,{weights:weights,regions:regions}));
 }
 var settings=preferences(),draft,modal='',returnTo,paused=false,needBoard=false;
 var rotation,boardPages=[],page=-1,rotTimer,idleUntil=0;
@@ -33,13 +33,14 @@ function tick(){
 }
 function sponsor(config){
   var area=el('span','sponsor');
-  area.appendChild(el('small','','Reklama'));
   if(config.adMode===1){
+    area.appendChild(el('small','','Reklama'));
     area.classList.add('demo');
     var logo=el('strong');
     logo.innerHTML='<svg viewBox="0 0 42 36" aria-hidden="true"><g fill="none" stroke-width="4" transform="rotate(-32 21 18)"><ellipse cx="21" cy="18" rx="20" ry="9" stroke="#55d9ff"/><ellipse cx="21" cy="18" rx="10" ry="17" stroke="#fff"/></g></svg>orbita';
     area.appendChild(logo);
   }else{
+    area.classList.add('custom');area.setAttribute('aria-label','Logo partnera');
     if(config.logo){
       var img=el('img');img.alt='Logo reklamowe';
       img.onerror=function(){img.hidden=true;if(!config.slogan)area.appendChild(el('span','slogan','Brak grafiki'));};
@@ -50,7 +51,7 @@ function sponsor(config){
   return area;
 }
 function sourceLine(item){
-  return (item.province?item.province+' • ':'')+item.source;
+  return (IntlNews.countries[item.country||'PL']||'')+' • '+(item.province?item.province+' • ':'')+item.source+' • '+IntlNews.mark(item);
 }
 function storyDescription(item){
   var desc=String(item.desc||'').trim();
@@ -67,11 +68,13 @@ function makeRow(n,item,hasAd){
   var badge=el('span','badge'),copy=el('span','copy'),meta=el('span','meta');
   badge.innerHTML=icon(c.icon);badge.appendChild(el('span','',c.name));row.appendChild(badge);
   if(item){
-    meta.innerHTML=icon('clock');
+    meta.appendChild(IntlNews.flag(item.country||'PL'));
+    var clock=el('span','news-clock');clock.innerHTML=icon('clock');meta.appendChild(clock);
     meta.appendChild(el('span','',stamp(item.t)));meta.appendChild(el('b'));if(item.province){
       meta.appendChild(el('span','province',item.province));meta.appendChild(el('b','sourceDot'));
     }
     meta.appendChild(el('span','publisher',item.source));
+    if(item.readLang&&item.readLang!==item.lang){meta.appendChild(el('b'));meta.appendChild(el('span','lang-mark',IntlNews.mark(item)));}
     if(News.cached(n,item))meta.appendChild(el('span','cached','Z pamięci'));
     row.setAttribute('aria-label',c.name+' • '+item.title+' • '+sourceLine(item)+' • '+stamp(item.t));
   }else{
@@ -135,11 +138,11 @@ function fit(){
 function render(rows){
   var main=$('board'),focusIndex=Array.prototype.indexOf.call(main.children,document.activeElement);
   main.textContent='';main.className=rows.length<6?'large':rows.length>7?'dense':'';
-  rows.forEach(function(r,k){main.appendChild(makeRow(r.id,r.item,settings.adMode&&k===Math.min(rows.length,settings.adIndex)-1));});
+  rows.forEach(function(r,k){main.appendChild(makeRow(r.id,r.item,settings.adMode&&(settings.adIndex===0||k===Math.min(rows.length,settings.adIndex)-1)));});
   if(!rows.length){
     var errorBox=el('div','empty');
     errorBox.appendChild(el('h3','','Brak aktualnych wiadomości'));
-    errorBox.appendChild(el('p','',News.busy()?'Pobieranie wiadomości…':'Sprawdź połączenie z internetem lub włącz więcej kategorii.'));
+    errorBox.appendChild(el('p','',News.busy()?'Pobieranie wiadomości…':IntlNews.nativeMode(settings)?'Sprawdź połączenie z internetem lub włącz więcej kategorii.':IntlNews.info(settings)+' Wybierz inny kraj lub język, jeśli baza jest pusta.'));
     errorBox.appendChild(btn('Spróbuj ponownie',function(){News.refresh(true);},'primary'));
     main.appendChild(errorBox);
   }
@@ -188,10 +191,14 @@ function openStory(n,item){
   $('description').textContent=detail||'Źródło nie udostępniło dodatkowego opisu. Pełną wiadomość można przeczytać u wydawcy.';
   $('byline').textContent=sourceLine(item)+'  •  '+stamp(item.t);
   $('article').href=secure(item.link);
+  $('originalBlock').hidden=true;$('originalToggle').hidden=!(item.originalTitle&&item.readLang!==item.lang);
+  $('originalToggle').textContent='Pokaż oryginał';$('originalTitle').textContent=item.originalTitle||'';$('originalText').textContent=item.originalDesc||'';
+  $('storyCredit').textContent=item.credit||'';$('storyCredit').hidden=!item.credit;
   openDialog('story',categories[n].name,categories[n].icon);
   $('heading').className='c'+n;$('story').scrollTop=0;
   $('back').focus();
 }
+$('originalToggle').onclick=function(){var block=$('originalBlock');block.hidden=!block.hidden;this.textContent=block.hidden?'Pokaż oryginał':'Ukryj oryginał';};
 // Some TV browsers convert the remote Back key directly to browser navigation.
 var localEntry=false;
 window.addEventListener('popstate',function(){
@@ -248,33 +255,33 @@ function updatePreview(){
 function adOptions(){
   $('adOptions').textContent='';
   options('adOptions','Rodzaj',[['Wył.',0],['Przykład',1],['Własna',2]],draft,'adMode',undefined,updatePreview);
-  var positions=[];
+  var positions=[['Wszystkie',0]];
   for(var i=1;i<=draft.rows;i++)positions.push([String(i),i]);
   options('adOptions','Numer paska',positions,draft,'adIndex');
   updatePreview();
 }
 function updateSelection(){
-  var count=draft.regions.length;
-  $('regionCount').textContent=count+' z '+provinces.length;
-  $('regionHint').textContent=!draft.weights[REGIONAL]?'Kategoria Regionalne jest wyłączona. Wybór województwa ją włączy.':
-    count?'Na pasku Regionalne zobaczysz na zmianę wiadomości z wybranych województw.':'Zaznacz województwo lub wyłącz Regionalne w zakładce Kategorie.';
+  var selected=IntlNews.selection(draft),count=selected.length;
+  $('regionCountry').textContent=IntlNews.countries[draft.country];
+  $('regionCount').textContent=count+' z '+IntlNews.regions(draft.country).length;
+  $('regionHint').textContent=!draft.weights[REGIONAL]?'Kategoria Regionalne jest wyłączona. Wybór regionu ją włączy.':count?(IntlNews.nativeMode(draft)?'Wiadomości z wybranych województw.':'Wiadomości z wybranych regionów, jeżeli są dostępne w bazie i w wybranym języku. '+IntlNews.info(draft)):'Zaznacz region lub wyłącz kategorię Regionalne.';
   each($('regionList').children,function(b){
-    b.setAttribute('aria-pressed',String(draft.regions.indexOf(b.dataset.region)>=0));
+    b.setAttribute('aria-pressed',String(selected.indexOf(b.dataset.region)>=0));
   });
   $('regionLink').textContent='Regiony ('+count+')';
 }
 function setRegions(keys){
-  draft.regions=regionKeys.filter(function(id){return keys.indexOf(id)>=0;});
-  if(draft.regions.length&&!draft.weights[REGIONAL]){
+  IntlNews.setSelection(draft,IntlNews.keys(draft.country).filter(function(id){return keys.indexOf(id)>=0;}));
+  if(IntlNews.selection(draft).length&&!draft.weights[REGIONAL]){
     $('choices').children[REGIONAL].children[3].click();
   }
   updateSelection();
 }
 function regionControls(){
   $('regionList').textContent='';
-  provinces.forEach(function(p){
+  IntlNews.regions(draft.country).forEach(function(p){
     var b=btn('',function(){
-      var keys=draft.regions.slice(),k=keys.indexOf(p.id);
+      var keys=IntlNews.selection(draft).slice(),k=keys.indexOf(p.id);
       if(k<0)keys.push(p.id);else keys.splice(k,1);
       setRegions(keys);
     },'region');
@@ -287,8 +294,15 @@ function regionControls(){
   });
   updateSelection();
 }
-$('allRegions').onclick=function(){setRegions(regionKeys);};
+$('allRegions').onclick=function(){setRegions(IntlNews.keys(draft.country));};
 $('noRegions').onclick=function(){setRegions([]);};
+function internationalControls(){
+  $('countryChoices').textContent='';$('languageChoices').textContent='';
+  function pick(id,values,key){Object.keys(values).forEach(function(k){var b=btn(values[k],function(){draft[key]=k;internationalControls();regionControls();var selectedBtn=$(id).querySelector('[aria-pressed="true"]');if(selectedBtn)selectedBtn.focus();},draft[key]===k?'active':'');b.setAttribute('aria-pressed',String(draft[key]===k));if(key==='country')b.insertBefore(IntlNews.flag(k),b.firstChild);$(id).appendChild(b);});}
+  pick('countryChoices',IntlNews.countries,'country');pick('languageChoices',IntlNews.languages,'readLang');
+  $('internationalInfo').textContent=IntlNews.nativeMode(draft)?'Polskie źródła na żywo, jak dotychczas.':IntlNews.info(draft);
+}
+function updateCountryHeader(){var b=$('countryMenu');b.textContent='';b.appendChild(IntlNews.flag(settings.country));b.appendChild(document.createTextNode(' '+(settings.readLang==='original'?'ORYG':settings.readLang.toUpperCase())));b.title=IntlNews.countries[settings.country]+' / '+IntlNews.languages[settings.readLang];}
 function controls(){
   $('choices').textContent='';$('appearance').textContent='';
   categories.forEach(function(c,n){
@@ -299,7 +313,7 @@ function controls(){
   });
   link.id='regionLink';link.setAttribute('aria-label','Wybierz województwa');
   $('choices').children[REGIONAL].firstChild.appendChild(link);
-  regionControls();
+  internationalControls();regionControls();
   options('appearance','Liczba pasków',[4,5,6,7,8].map(function(x){return [String(x),x];}),draft,'rows',undefined,function(){
     draft.adIndex=Math.min(draft.rows,draft.adIndex);adOptions();
   });
@@ -314,11 +328,11 @@ function pane(id){
   $('config').querySelector('.scroll').scrollTop=0;
 }
 each($('config').querySelectorAll('[data-pane]'),function(b){b.onclick=function(){pane(b.dataset.pane);};});
-function configure(){
-  draft=JSON.parse(JSON.stringify(settings));controls();pane('topics');
-  openDialog('config','Ustawienia','settings');document.querySelector('[data-pane="topics"]').focus();
+function configure(initial){
+  var first=typeof initial==='string'?initial:'topics';draft=JSON.parse(JSON.stringify(settings));controls();pane(first);
+  openDialog('config','Ustawienia','settings');document.querySelector('[data-pane="'+first+'"]').focus();
 }
-$('settings').onclick=configure;
+$('settings').onclick=configure;$('countryMenu').onclick=function(){configure('international');};
 $('slogan').oninput=function(){draft.slogan=this.value.trim();updatePreview();};
 $('imageUrl').onchange=function(){draft.logo=secure(this.value.trim());updatePreview();};
 $('loadLogo').onclick=function(){$('imageFile').click();};
@@ -334,11 +348,11 @@ $('imageFile').onchange=function(){
   reader.readAsDataURL(file);
 };
 $('deleteLogo').onclick=function(){draft.logo='';$('imageUrl').value='';updatePreview();};
-$('reset').onclick=function(){draft=defaults();controls();notify('Przywrócono domyślne wartości. Zapisz, aby je zastosować.');};
+$('reset').onclick=function(){draft=IntlNews.normalize(defaults());controls();notify('Przywrócono domyślne wartości. Zapisz, aby je zastosować.');};
 $('save').onclick=function(){
   if(!draft.weights.some(Boolean)){pane('topics');return notify('Włącz przynajmniej jedną kategorię.');}
-  if(draft.weights[REGIONAL]&&!draft.regions.length){
-    pane('regions');focusNode($('regionList').firstChild);return notify('Zaznacz przynajmniej jedno województwo lub wyłącz kategorię Regionalne.');
+  if(draft.weights[REGIONAL]&&!IntlNews.selection(draft).length){
+    pane('regions');focusNode($('regionList').firstChild);return notify('Zaznacz przynajmniej jeden region lub wyłącz kategorię Regionalne.');
   }
   if(draft.adMode===2){
     var input=$('imageUrl').value.trim();
@@ -350,10 +364,12 @@ $('save').onclick=function(){
   }
   var previous=settings;
   settings=draft;
-  var regionChange=settings.weights[REGIONAL]&&(!previous.weights[REGIONAL]||previous.regions.join()!==settings.regions.join());
+  var internationalChange=previous.country!==settings.country||previous.readLang!==settings.readLang;
+  var regionChange=settings.weights[REGIONAL]&&(!previous.weights[REGIONAL]||IntlNews.selection(previous).join()!==IntlNews.selection(settings).join());
+  updateCountryHeader();
   var missing=settings.weights.some(function(w,i){return w&&!News.rows(i).length;});
   saveLocal(prefKey,settings);closeDialog();
-  if(missing||regionChange)News.refresh('preferences');
+  if(missing||regionChange||internationalChange)News.refresh('preferences');
   rebuildBoard();News.status();
 };
 $('refresh').onclick=function(){News.refresh(true);};
@@ -472,7 +488,7 @@ window.addEventListener('resize',fit);
 window.addEventListener('online',function(){News.refresh(false);});
 window.addEventListener('offline',News.status);
 if(document.fonts)document.fonts.ready.then(fit);
-tick();setInterval(tick,1000);
+updateCountryHeader();tick();setInterval(tick,1000);
 rotation=new Rotation();
 if(News.count())rebuildBoard();else showLoading();
 News.refresh(false);
