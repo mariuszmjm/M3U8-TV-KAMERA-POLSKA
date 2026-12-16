@@ -1,7 +1,7 @@
 'use strict';
 // Local commercial partner registry. No authentication or shared production data.
 var Partners=(function(){
-  var MAX=24,COUNTRIES=['ALL','PL','DE','ES','PT','GB'];
+  var MAX=24,COUNTRIES=['ALL','PL','DE','ES','PT','GB','US','FR','RU','CN'];
   function str(v,n){return typeof v==='string'?v.slice(0,n):'';}
   function countryCode(v){v=String(v||'ALL').toUpperCase();return COUNTRIES.indexOf(v)>=0?v:'ALL';}
   function empty(country){return {name:'',slogan:'',logo:'',website:'',slot:0,country:countryCode(country),enabled:true};}
