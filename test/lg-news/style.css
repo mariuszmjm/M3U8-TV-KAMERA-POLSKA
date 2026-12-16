@@ -362,3 +362,19 @@ label input{display:block;color:white;margin-top:.4em}
   #board>.ad-row>.strip{flex:1 0 auto}
   .ad-row>.sponsor-link{border-radius:0 9px 9px 0}
 }
+
+/* Local advertiser registry – separate records and image previews. */
+#advertiserList{display:block}
+.advertiser-card{position:relative;margin:1em 0;padding:1em;border:1px solid #3c4b60;border-radius:.65em;background:#172132}
+.advertiser-head{display:flex;align-items:center;justify-content:space-between;color:#edf3ff}
+.advertiser-card label{margin-top:.7em}
+.advertiser-card label input{width:100%;min-width:0}
+.advertiser-actions,.advertiser-slots{display:flex;flex-wrap:wrap;margin:.6em -.2em 0}
+.advertiser-actions button,.advertiser-slots button{margin:.2em;padding:0 .7em;min-width:2.4em;font-size:.9em}
+.advertiser-card button.active,.advertiser-card button[aria-pressed=true]{background:#365b82;border-color:#96c6ef;color:white}
+.advertiser-label{font-size:.9em;color:#bac8dc;margin:.9em 0 0}
+.advertiser-preview{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:6em;overflow:hidden;border:1px solid #354359;border-radius:.5em;margin-top:.7em;color:#a6b4c7}
+.advertiser-preview .sponsor{width:100%;border:0}
+#demoPositions[hidden],#adFields[hidden],.sample[hidden]{display:none}
+#demoPositions .field{flex-wrap:wrap}
+#demoPositions .field button{min-width:3em;margin-top:.2em;margin-bottom:.2em}
