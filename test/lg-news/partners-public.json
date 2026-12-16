@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "active": true,
-  "revision": 2,
-  "updatedAt": "2026-12-16T18:47:11.260Z",
+  "revision": 3,
+  "updatedAt": "2026-12-16T18:51:28.980Z",
   "partnerMode": 2,
   "partners": [
     {
       "name": "ADIUTOR",
-      "slogan": "",
+      "slogan": "Biuro Powierniczo-Księgowe",
       "logo": "https://www.adiutor.pl/app/uploads/2025/10/Adiutor-logo-simple.svg",
       "website": "https://www.adiutor.pl/",
       "country": "PL",
@@ -32,8 +32,8 @@
       "enabled": true
     },
     {
-      "name": "Piekarnia Cukiernia",
-      "slogan": "",
+      "name": "Putka",
+      "slogan": "Piekarnia Cukiernia",
       "logo": "https://www.putka.pl/app/themes/putka2025/assets/img/svg/desktop-logo.svg",
       "website": "https://www.putka.pl/",
       "country": "PL",
@@ -46,7 +46,7 @@
     },
     {
       "name": "Hala Wola",
-      "slogan": "",
+      "slogan": "Jesteśmy z Wami od 1980 r.",
       "logo": "https://halawola.com.pl/wp-content/uploads/2023/10/Logo_Hala_WOLA_2023.svg",
       "website": "https://halawola.com.pl/",
       "country": "PL",
