@@ -378,3 +378,15 @@ label input{display:block;color:white;margin-top:.4em}
 #demoPositions[hidden],#adFields[hidden],.sample[hidden]{display:none}
 #demoPositions .field{flex-wrap:wrap}
 #demoPositions .field button{min-width:3em;margin-top:.2em;margin-bottom:.2em}
+
+/* Keep advertiser regions measurable on older webOS flexbox implementations. */
+#board>.ad-row{align-items:stretch}
+#board>.ad-row>.strip{height:100%;width:100%;flex:1 1 0}
+#board .ad-row>.sponsor-link{position:absolute;top:0;right:0;bottom:0;height:100%;min-height:0;visibility:visible;opacity:1;pointer-events:auto}
+.advertiser-countries button{min-width:5.5em}
+#adPlan{background:#121c2c;border:1px solid #3c4b60;border-radius:.65em;padding:.8em;margin:.8em 0}
+.ad-plan-grid{display:flex;flex-wrap:wrap;margin:.4em -.3em}
+.ad-plan-item{display:flex;align-items:center;width:50%;min-width:0;padding:.3em}
+.ad-plan-item b{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.75em;height:1.75em;border-radius:.35em;background:#34465e;color:white;margin-right:.45em}
+.ad-plan-item span{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:.86em;color:#d4dfef}
+@media(max-width:720px),(max-aspect-ratio:11/10){#board>.ad-row>.strip{height:auto;flex:1 0 auto}.ad-plan-item{width:100%}}
