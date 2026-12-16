@@ -390,3 +390,29 @@ label input{display:block;color:white;margin-top:.4em}
 .ad-plan-item b{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.75em;height:1.75em;border-radius:.35em;background:#34465e;color:white;margin-right:.45em}
 .ad-plan-item span{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:.86em;color:#d4dfef}
 @media(max-width:720px),(max-aspect-ratio:11/10){#board>.ad-row>.strip{height:auto;flex:1 0 auto}.ad-plan-item{width:100%}}
+
+/* Fixed-height viewport layout: all visible news and sponsored rows share the
+   same height. Text is line-clamped inside the row, not used to size it. */
+#board.fixed-strips{min-height:0;overflow:hidden}
+#board.fixed-strips>.strip,#board.fixed-strips>.ad-row{flex:0 0 auto;min-height:0;max-width:100%;overflow:hidden}
+#board.fixed-strips>.ad-row>.strip{height:100%;max-height:100%;min-height:0;flex:1 1 0;align-self:stretch}
+#board.fixed-strips .copy{min-height:0;overflow:hidden;justify-content:center;align-self:center}
+#board.fixed-strips .title,#board.fixed-strips .summary{flex:none;min-height:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;overflow-wrap:break-word;text-wrap:normal}
+#board.fixed-strips .meta{flex:0 0 auto;min-width:0;min-height:0;overflow:hidden;flex-wrap:nowrap;white-space:nowrap}
+#board.fixed-strips .meta>*{min-width:0;flex-shrink:0}
+#board.fixed-strips .meta .publisher,#board.fixed-strips .meta .province{min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#board.fixed-strips .meta .publisher{flex-basis:auto}
+#board.fixed-strips .meta .lang-mark{flex-shrink:0}
+#board.fixed-strips .badge{min-height:0;overflow:hidden}
+#board.fixed-strips .sponsor{max-height:100%}
+#board.fixed-strips .sponsor img{min-height:0;max-height:100%}
+#board.fixed-strips .sponsor.has-slogan img{max-height:70%}
+#board.fixed-strips .sponsor .slogan{max-height:32%;-webkit-line-clamp:1}
+#board.fixed-strips[data-strips="8"] .sponsor.demo strong{font-size:1.35em}
+@media(max-width:720px),(max-aspect-ratio:11/10){
+  #board.fixed-strips{overflow:visible}
+  #board.fixed-strips>.strip,#board.fixed-strips>.ad-row>.strip{padding:6px 12px;min-height:0}
+  #board.fixed-strips .badge{height:16px}
+  #board.fixed-strips .copy,#board.fixed-strips .noimg.sponsored .copy{margin-top:5px}
+  #board.fixed-strips .meta .publisher{margin-top:0;flex-basis:auto}
+}
