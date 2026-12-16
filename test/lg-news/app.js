@@ -113,34 +113,80 @@ function makeRow(n,item,adConfig){
   }else row.classList.add('noimg');
   return row;
 }
+// Fit the viewport first, then fit text into that fixed row. Never let a headline
+// or a sponsor's intrinsic image size change the height of another row.
+function rowHeightPlan(available,count,gap){
+  return Math.max(0,Math.floor((available-gap*(count-1))/count));
+}
+function textLinePlan(available,titleLine,summaryLine,maxTitle,maxSummary,hasSummary){
+  var title=Math.min(maxTitle,Math.max(0,Math.floor(available/titleLine)));
+  if(title===0)return {title:0,summary:0};
+  // Keep at least a one-line lead where a headline and a lead can both fit.
+  if(hasSummary&&title>1&&available-title*titleLine<summaryLine&&available-titleLine>=summaryLine)title=1;
+  return {title:title,summary:hasSummary?Math.min(maxSummary,Math.max(0,Math.floor((available-title*titleLine)/summaryLine))):0};
+}
 function fit(){
-  var list=$('board').children;
-  each(list,function(node){
+  var board=$('board'),list=board.children;
+  var mobile=window.matchMedia('(max-width:720px),(max-aspect-ratio:11/10)').matches;
+  var count=Math.max(4,Math.min(8,Number(settings.rows)||7));
+  var gap=mobile?7:Math.max(4,Math.floor(window.innerHeight*(count===8?.0065:.0105)));
+  var available=board.clientHeight;
+  var height=mobile?(count===8?102:count===7?112:126):rowHeightPlan(available,count,gap);
+  if(!height)return;
+  board.classList.add('fixed-strips');
+  board.setAttribute('data-strips',String(count));
+  each(list,function(node,i){
     var row=node.classList.contains('ad-row')?node.querySelector('.strip'):node;
     if(!row||!row.classList.contains('strip'))return;
+    node.style.height=height+'px';node.style.maxHeight=height+'px';node.style.marginTop=(i?gap:0)+'px';
     row.classList.remove('more','fewer','summary-two','summary-one','summary-none');
-    var t=row.querySelector('.title'),copy=row.querySelector('.copy');
-    var mobile=window.matchMedia('(max-width:720px),(max-aspect-ratio:11/10)').matches;
-    if(!mobile){
-      if(row.classList.contains('with-summary')){
-        var fits=function(){return copy.clientHeight+3<=row.clientHeight;};
-        // Prefer readable type and two or three lines of lead; preserve the source line.
-        if(!fits())row.classList.add('summary-two');
-        if(!fits())row.classList.add('more');
-        if(!fits())row.classList.add('fewer');
-        if(!fits())row.classList.add('summary-one');
-        if(!fits())row.classList.add('summary-none');
-      }else{
-        if(t.scrollHeight>t.clientHeight+1||row.clientHeight<copy.clientHeight+row.clientHeight*.18)row.classList.add('more');
-        if(row.clientHeight<copy.clientHeight+4)row.classList.add('fewer');
+    var title=row.querySelector('.title'),copy=row.querySelector('.copy'),summary=row.querySelector('.summary'),meta=row.querySelector('.meta');
+    if(!title||!copy||!meta)return;
+    // Reset on resize; use pixel budgets, not the content's preferred height.
+    [title,summary,meta].forEach(function(e){if(!e)return;e.style.fontSize='';e.style.lineHeight='';e.style.maxHeight='';e.style.webkitLineClamp='';e.style.display='';e.style.marginTop='';});
+    copy.style.maxHeight='';copy.style.height='';
+    if(!row.classList.contains('loading')){
+      var padding=mobile?8:Math.max(4,Math.floor(height*.06));
+      var badge=mobile?row.querySelector('.badge'):null;
+      var budget=Math.max(0,height-2*padding-(badge?badge.offsetHeight+5:0));
+      var baseTitle=parseFloat(getComputedStyle(title).fontSize)||16;
+      var baseMeta=parseFloat(getComputedStyle(meta).fontSize)||12;
+      var baseSummary=summary?(parseFloat(getComputedStyle(summary).fontSize)||13):0;
+      var titleSize=Math.min(baseTitle,Math.max(11,Math.floor(height*(count===8?.30:.34))));
+      var metaSize=Math.min(baseMeta,Math.max(9,Math.floor(height*.19)));
+      var summarySize=summary?Math.min(baseSummary,Math.max(10,Math.floor(height*.21))):0;
+      var titleLine=Math.ceil(titleSize*1.16),metaLine=Math.ceil(metaSize*1.12),summaryLine=Math.ceil(summarySize*1.2);
+      var metaGap=2,leadGap=summary?2:0;
+      // Preserve source and headline even on an unusually short desktop window.
+      if(budget<metaLine+metaGap+titleLine){
+        metaSize=Math.max(8,Math.min(metaSize,Math.floor(budget*.32)));
+        titleSize=Math.max(9,Math.min(titleSize,Math.floor((budget-metaSize-2)/1.16)));
+        titleLine=Math.ceil(titleSize*1.16);metaLine=Math.ceil(metaSize*1.12);
+      }
+      copy.style.maxHeight=budget+'px';
+      title.style.fontSize=titleSize+'px';title.style.lineHeight=titleLine+'px';
+      meta.style.fontSize=metaSize+'px';meta.style.lineHeight=metaLine+'px';meta.style.maxHeight=metaLine+'px';meta.style.marginTop=metaGap+'px';
+      var textBudget=Math.max(0,budget-metaLine-metaGap);
+      if(summary){summary.style.fontSize=summarySize+'px';summary.style.lineHeight=summaryLine+'px';summary.style.marginTop=leadGap+'px';}
+      var plan=textLinePlan(Math.max(0,textBudget-(summary?leadGap:0)),titleLine,summaryLine||1,2,count===8?1:3,!!summary);
+      var lines=Math.max(1,plan.title);
+      title.style.webkitLineClamp=String(lines);title.style.maxHeight=Math.min(textBudget,lines*titleLine)+'px';
+      // Short titles may need only one line; spend any remaining room on the lead.
+      if(summary){
+        var used=Math.min(lines*titleLine,title.offsetHeight||lines*titleLine);
+        var room=Math.max(0,textBudget-used-leadGap);
+        var leadLines=Math.min(count===8?1:3,Math.floor(room/summaryLine));
+        if(leadLines<1){summary.style.display='none';}
+        else{summary.style.webkitLineClamp=String(leadLines);summary.style.maxHeight=(leadLines*summaryLine)+'px';}
       }
     }
     var photo=row.querySelector('.photo');
     if(!photo||photo.classList.contains('nature'))return;
     var w=photo.offsetWidth,h=photo.offsetHeight,inner=photo.firstChild;
-    var width=Math.max(w,2*h),height=width/2;
-    inner.style.width=width+'px';inner.style.height=height+'px';
-    inner.style.top=(h-height)/2+'px';inner.style.right=(w-width)*.33+'px';
+    if(!inner||!w||!h)return;
+    var width=Math.max(w,2*h),ph=width/2;
+    inner.style.width=width+'px';inner.style.height=ph+'px';
+    inner.style.top=(h-ph)/2+'px';inner.style.right=(w-width)*.33+'px';
   });
 }
 function render(rows){
