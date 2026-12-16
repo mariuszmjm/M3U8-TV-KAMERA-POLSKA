@@ -1,8 +1,61 @@
 {
   "schema": 1,
-  "active": false,
-  "revision": 0,
-  "updatedAt": null,
-  "partnerMode": 0,
-  "partners": []
+  "active": true,
+  "revision": 1,
+  "updatedAt": "2026-12-16T18:39:20.246Z",
+  "partnerMode": 2,
+  "partners": [
+    {
+      "name": "ADIUTOR",
+      "slogan": "",
+      "logo": "https://www.adiutor.pl/app/uploads/2025/10/Adiutor-logo-simple.svg",
+      "website": "https://www.adiutor.pl/",
+      "country": "PL",
+      "slot": 1,
+      "category": -1,
+      "weight": 1,
+      "start": "",
+      "end": "",
+      "enabled": true
+    },
+    {
+      "name": "Majonezy Kętrzyńskie",
+      "slogan": "",
+      "logo": "https://ketrzynski.pl/wp-content/uploads/2023/06/logo_ketrzynski_small.png",
+      "website": "https://ketrzynski.pl/",
+      "country": "PL",
+      "slot": 2,
+      "category": -1,
+      "weight": 1,
+      "start": "",
+      "end": "",
+      "enabled": true
+    },
+    {
+      "name": "Piekarnia Cukiernia",
+      "slogan": "",
+      "logo": "https://www.putka.pl/app/themes/putka2025/assets/img/svg/desktop-logo.svg",
+      "website": "https://www.putka.pl/",
+      "country": "PL",
+      "slot": 3,
+      "category": -1,
+      "weight": 1,
+      "start": "",
+      "end": "",
+      "enabled": true
+    },
+    {
+      "name": "Hala Wola",
+      "slogan": "",
+      "logo": "https://halawola.com.pl/wp-content/uploads/2023/10/Logo_Hala_WOLA_2023.svg",
+      "website": "https://halawola.com.pl/",
+      "country": "PL",
+      "slot": 4,
+      "category": -1,
+      "weight": 1,
+      "start": "",
+      "end": "",
+      "enabled": true
+    }
+  ]
 }
