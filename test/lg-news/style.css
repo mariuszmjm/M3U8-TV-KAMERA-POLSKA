@@ -474,3 +474,22 @@ label input{display:block;color:white;margin-top:.4em}
 #board .media-panel .partner-tile.has-logo{background:#fff}
 #board .media-panel .partner-tile.has-logo img{max-width:100%;max-height:100%;object-fit:contain}
 .partner-actions button{white-space:normal;min-height:2.55em;height:auto;padding:.45em .7em}
+
+/* LIBRA NEWS – restrained gold/navy brand; retain board and footer geometry. */
+#screen>header h1.libra-brand{transform:none;white-space:nowrap;flex:none;font-size:2.1vw;font-weight:800;letter-spacing:-.025em;color:#f4dfaa}
+#screen>header h1.libra-brand img{display:block;width:6.4vh;height:6.4vh;max-width:4.7vw;max-height:4.7vw;object-fit:contain;transform:none;margin:0 .32em 0 0;border-radius:50%}
+.libra-brand span{line-height:1.04}
+#libra-start{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:180px;color:#eddbab;gap:12px}
+#libra-start img{width:128px;height:128px;max-width:30vw;max-height:30vw;object-fit:contain;border-radius:50%}
+#libra-start p{color:#aab8cb;font-size:.95em}
+@media(min-aspect-ratio:19/10){#screen>header h1.libra-brand{font-size:3.75vh}}
+@media(max-aspect-ratio:3/2){#screen>header h1.libra-brand{font-size:2.45vw}}
+@media(max-width:720px),(max-aspect-ratio:11/10){
+  #screen>header h1.libra-brand{font-size:4vw;letter-spacing:-.025em}
+  #screen>header h1.libra-brand span{white-space:normal;max-width:4.5em}
+  #screen>header h1.libra-brand img{width:32px;height:32px;max-width:none;max-height:none;margin-right:5px}
+  #screen>header .status{font-size:10px;margin-left:6px;max-width:14vw}
+  #screen>header #stripCount{white-space:normal;max-width:13vw;line-height:1.15;font-size:9px}
+  #screen>header #clock{margin:0 1.4vw}
+  #screen>header .top-tools{padding-left:0}
+}
