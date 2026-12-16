@@ -207,7 +207,7 @@ function updateStripDiagnostics(){
   each(slots,function(slot){if(visible(slot.querySelector('.strip')))shown++;var ad=slot.querySelector('.partner-tile');if(ad){ads++;if(visible(ad))adsShown++;var img=ad.querySelector('img');if(!img||(img.complete&&img.naturalWidth>0))loaded++;}});
   var tag=$('stripCount');tag.textContent=(board.dataset.actual||'0')+'/'+(board.dataset.requested||settings.rows)+' · P '+shown+'/'+slots.length+' · R '+adsShown+'/'+expected;
   tag.title='Wiadomości / ustawienie; P – widoczne paski / utworzone; R – widoczne pola partnerów / przypisane. Wczytane grafiki: '+loaded+'/'+ads+'. Utworzone pola partnerów: '+ads+'/'+expected+'.';
-  var details=$('partnerDiagnostics');if(details)details.textContent='Wersja 22 · '+tag.textContent+' · pola partnerów '+ads+'/'+expected+' · grafiki '+loaded+'/'+ads+' · kraj '+settings.country+' · tryb '+(CentralPartners.active()?'centralny v'+CentralPartners.revision():settings.partnerMode)+'.';
+  var details=$('partnerDiagnostics');if(details)details.textContent='Wersja 23 · '+tag.textContent+' · pola partnerów '+ads+'/'+expected+' · grafiki '+loaded+'/'+ads+' · kraj '+settings.country+' · tryb '+(CentralPartners.active()?'centralny v'+CentralPartners.revision():settings.partnerMode)+'.';
 }
 function render(rows){
   var main=$('board'),active=document.activeElement,focusRow=active.closest('.news-slot')||active,focusIndex=Array.prototype.indexOf.call(main.children,focusRow),wasAd=active.classList.contains('partner-link');
@@ -609,6 +609,10 @@ function move(code){
   if(modal==='story'&&vertical&&$('story').scrollHeight>$('story').clientHeight){
     var old=$('story').scrollTop;$('story').scrollTop+=sign*70;
     if($('story').scrollTop!==old)return;
+  }
+  if(modal==='config'&&$('legal')&&!$('legal').hidden&&vertical&&active.dataset.pane==='legal'){
+    var legalScroll=$('legal').parentNode,legalTop=legalScroll.scrollTop;
+    legalScroll.scrollTop+=sign*80;if(legalScroll.scrollTop!==legalTop)return;
   }
   if(modal==='config'&&!$('help').hidden&&vertical){
     var help=$('help').parentNode,top=help.scrollTop;

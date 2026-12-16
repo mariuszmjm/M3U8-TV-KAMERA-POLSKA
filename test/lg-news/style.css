@@ -519,3 +519,9 @@ label input{display:block;color:white;margin-top:.4em}
 .flag-RU{background:linear-gradient(white 33.333%,#0039a6 33.333%,#0039a6 66.667%,#d52b1e 66.667%)}
 .flag-CN{position:relative;background:#de2910}
 .flag-CN:before{content:'★';position:absolute;color:#ffde00;left:9%;top:3%;font-size:.65em;line-height:1}
+
+/* Legal information: wrap settings tabs and keep links readable on TV. */
+#config .tabs{flex-wrap:wrap}
+#legal a{color:#b9dcff;text-decoration:underline;overflow-wrap:break-word}
+#legal a:focus{outline:2px solid var(--accent);outline-offset:3px}
+#legal h3{margin-top:1em}
