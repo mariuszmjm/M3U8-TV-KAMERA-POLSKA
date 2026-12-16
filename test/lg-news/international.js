@@ -58,11 +58,21 @@ var IntlNews=(function(){
   function refresh(){if(active)return active;active=get('international-data.json?t='+Date.now(),12000).catch(function(){return get('../lg-news-international/data.json?t='+Date.now(),12000);}).then(function(raw){
     var d=JSON.parse(raw);if(!Array.isArray(d.items))throw Error('Invalid data');data=d;saveLocal('lg-news.international.data.1',d,true);return true;
   }).catch(function(){return false;}).then(function(ok){active=null;return ok;});return active;}
+  function availability(config,country){
+    var c=Object.assign({},config,{country:country});
+    if(nativeMode(c))return null;
+    return items(c).length;
+  }
+  function coverage(config){
+    var counts=Object.create(null);
+    categories.forEach(function(c,n){var count=rows(n,config).length;if(count)counts[c.name]=count;});
+    return Object.keys(counts).map(function(k){return k+': '+counts[k];}).join(' · ');
+  }
   function info(config){
     var count=items(config).length,raw=(data&&data.items||[]).filter(function(i){return i.country===config.country&&freshTime(Date.parse(i.date));}).length;
     return countries[config.country]+' · '+languages[config.readLang]+' · '+count+' wiadomości w wybranym języku'+(raw>count?' (pominięto '+(raw-count)+' bez tłumaczenia)':'')+'. '+(data?'Baza: '+String(data.generated_at||'').slice(0,16).replace('T',' ')+' UTC.':'Oczekiwanie na bazę tłumaczeń.')+' Regiony z danymi: '+countRegions(config)+' z '+selection(config).length+'.';
   }
   function flag(country){var e=el('span','country-flag flag-'+country);e.setAttribute('aria-label',countries[country]||country);e.title=countries[country]||country;return e;}
   function mark(item){var src=item.lang||'pl',dest=item.readLang||src;return src.toUpperCase()+(src!==dest?' → '+dest.toUpperCase():'');}
-  return {countries:countries,languages:languages,regions:regions,keys:keys,normalize:normalize,nativeMode:nativeMode,selection:selection,setSelection:setSelection,rows:rows,countRegions:countRegions,refresh:refresh,info:info,flag:flag,mark:mark};
+  return {countries:countries,languages:languages,regions:regions,keys:keys,normalize:normalize,nativeMode:nativeMode,selection:selection,setSelection:setSelection,rows:rows,countRegions:countRegions,refresh:refresh,info:info,availability:availability,coverage:coverage,flag:flag,mark:mark};
 })();
