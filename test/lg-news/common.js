@@ -14,6 +14,17 @@ function btn(txt,fn,cls){
 }
 function label(e,text){ e.title=text; e.setAttribute('aria-label',text); }
 var icons={
+  social:'M3 4h13v10H8l-5 4zm7 12h6l5 4V8h-3',
+  television:'M3 6h18v13H3zM8 3l4 3 4-3M8 22h8',
+  orbit:'<ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="5"/><circle cx="20" cy="5" r="2"/>',
+  telescope:'M3 10l15-7 3 6-15 7zM11 14l-4 8m5-9 5 9',
+  robot:'M4 8h16v13H4zM12 8V3m-2 0h4M8 13h1m6 0h1M8 17h8M2 12v5m20-5v5',
+  health:'M12 21S2 15 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13zM4 11h4l2-4 3 8 2-4h5',
+  history:'M2 8l10-6 10 6zM4 10v9m5-9v9m6-9v9m5-9v9M2 22h20M3 19h18',
+  positive:'<circle cx="12" cy="12" r="10"/><path d="M7 15q5 5 10 0M8 8v1m8-1v1"/>',
+  law:'M12 3v18M4 6h16M4 6l-3 9h6zM20 6l-3 9h6zM7 21h10',
+  spark:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5zM20 2v4m-2-2h4',
+
   leaf:'M20 3C8 2 3 8 5 15c2 6 12 6 15-12ZM3 21 15 9M9 15V9m0 6h6',
   tax:'<path d="M5 22V2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2zM9 15l6-6"/><circle cx="9.5" cy="9.4" r=".65"/><circle cx="14.5" cy="14.6" r=".65"/>',
   idea:'M9 18h6m-5 3.5h4M9 15c0-2-3.5-3.3-3.5-7.1a6.5 6.5 0 0 1 13 0C18.5 11.7 15 13 15 15zM12 15v-5l-2-2m2 2 2-2',
