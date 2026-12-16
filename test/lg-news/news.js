@@ -7,17 +7,20 @@ function feed(source,host,path,convert){
 }
 function wp(name,sub){return feed(name,sub+'.wp.pl','/rss.xml');}
 function polsat(scope){return feed('Polsat News','www.polsatnews.pl','/rss/'+scope+'.xml',true);}
+function rmf(path){return feed('RMF24','www.rmf24.pl',path+'/feed',true);}
+function interia(name,sub,path){return feed(name,sub+'.interia.pl',path||'/feed',true);}
+function dgp(){var src=feed('Dziennik Gazeta Prawna','www.gazetaprawna.pl','/.feed',true);src.allowSubdomains=true;src.taxOnly=true;return src;}
 var categories=[
-  {name:'Polska',icon:'pl',feeds:[polsat('polska'),wp('WP Wiadomości','wiadomosci')]},
-  {name:'Świat',icon:'world',feeds:[{source:'Deutsche Welle',domain:'dw.com',url:'https://rss.dw.com/rdf/rss-pol-all'},polsat('swiat')]},
-  {name:'Biznes',icon:'business',feeds:[feed('Money.pl','www.money.pl','/rss/rss.xml'),polsat('biznes')]},
-  {name:'Sport',icon:'sport',feeds:[feed('Polsat Sport','www.polsatsport.pl','/rss/wszystkie.xml',true),feed('Sportowy24','sportowy24.pl','/rss/')]},
-  {name:'Technologie',icon:'tech',feeds:[feed('WP Tech','tech.wp.pl','/rss/aktualnosci'),feed('CHIP','www.chip.pl','/feed',true),polsat('technologie')]},
-  {name:'Kultura',icon:'culture',feeds:[wp('WP Kultura','kultura'),polsat('kultura')]},
-  {name:'Podróże',icon:'travel',feeds:[wp('WP Turystyka','turystyka'),feed('WP Turystyka','turystyka.wp.pl','/rss.xml',true)]},
-  {name:'Moto',icon:'moto',feeds:[wp('WP Moto','moto'),feed('Autokult','autokult.pl','/rss.xml')]},
-  {name:'Podatki',icon:'tax',feeds:[feed('Prawo.pl','www.prawo.pl','/rss/podatki.xml',true),wpPosts('PIT.pl','www.pit.pl'),feed('Infor','ksiegowosc.infor.pl','/.feed',true)]},
-  {name:'Ciekawostki',icon:'idea',feeds:[feed('Focus','www.focus.pl','/feed/nauka',true),feed('Nauka w Polsce','naukawpolsce.pl','/rss.xml',true)]},
+  {name:'Polska',icon:'pl',feeds:[polsat('polska'),wp('WP Wiadomości','wiadomosci'),interia('Interia Wydarzenia','wydarzenia','/kraj/feed'),rmf('/fakty/polska'),feed('Onet Wiadomości','wiadomosci.onet.pl','/.feed',true)]},
+  {name:'Świat',icon:'world',feeds:[{source:'Deutsche Welle',domain:'dw.com',url:'https://rss.dw.com/rdf/rss-pol-all'},polsat('swiat'),rmf('/fakty/swiat')]},
+  {name:'Biznes',icon:'business',feeds:[feed('Money.pl','www.money.pl','/rss/rss.xml'),polsat('biznes'),interia('Interia Biznes','biznes'),feed('Bankier.pl','www.bankier.pl','/rss/wiadomosci.xml',true),rmf('/ekonomia')]},
+  {name:'Sport',icon:'sport',feeds:[feed('Polsat Sport','www.polsatsport.pl','/rss/wszystkie.xml',true),feed('Sportowy24','sportowy24.pl','/rss/'),interia('Interia Sport','sport'),rmf('/sport')]},
+  {name:'Technologie',icon:'tech',feeds:[feed('WP Tech','tech.wp.pl','/rss/aktualnosci'),feed('CHIP','www.chip.pl','/feed',true),polsat('technologie'),interia('Geekweek','geekweek')]},
+  {name:'Kultura',icon:'culture',feeds:[wp('WP Kultura','kultura'),polsat('kultura'),rmf('/kultura')]},
+  {name:'Podróże',icon:'travel',feeds:[wp('WP Turystyka','turystyka'),feed('WP Turystyka','turystyka.wp.pl','/rss.xml',true),feed('Podróże bez ości','podrozebezosci.pl','/feed/',true)]},
+  {name:'Moto',icon:'moto',feeds:[wp('WP Moto','moto'),feed('Autokult','autokult.pl','/rss.xml'),interia('Interia Motoryzacja','motoryzacja')]},
+  {name:'Podatki',icon:'tax',feeds:[feed('Prawo.pl','www.prawo.pl','/rss/podatki.xml',true),wpPosts('PIT.pl','www.pit.pl'),feed('Infor','ksiegowosc.infor.pl','/.feed',true),dgp(),feed('ZUS','www.zus.pl','/o-zus/aktualnosci/-/asset_publisher/aktualnosci/rss',true),feed('ZUS – wyjaśnienia','www.zus.pl','/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezace-wyjasnienia-komorek-merytorycznych/rss',true)]},
+  {name:'Ciekawostki',icon:'idea',feeds:[feed('Focus','www.focus.pl','/feed/nauka',true),feed('Nauka w Polsce','naukawpolsce.pl','/rss.xml',true),rmf('/nauka'),feed('Kopalnia Wiedzy','kopalniawiedzy.pl','/rss.xml',true)]},
   {name:'Regionalne',icon:'mapPin',feeds:[]}
 ];
 // Keep the numeric identifiers of existing topics unchanged in storage.
@@ -51,7 +54,7 @@ function newsItems(raw,src){
     });
   }else if(src.json){
     var obj=JSON.parse(raw);
-    if(obj.status==='ok') rows=obj.items;
+    if(obj.status==='ok'&&Array.isArray(obj.items)) rows=obj.items;
   }else{
     var xml=new DOMParser().parseFromString(raw,'application/xml');
     each(xml.getElementsByTagName('item'),function(item){
@@ -60,12 +63,15 @@ function newsItems(raw,src){
     });
   }
   rows.forEach(function(a){
-    var t=Date.parse(src.json?String(a.pubDate).replace(' ','T')+'Z':a.pubDate);
+    var date=String(a.pubDate||'');
+    if(src.json&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(date))date=date.replace(' ','T')+'Z';
+    var t=Date.parse(date);
     var link=secure(a.link),host=link.split('/')[2],title=plain(a.title,250);
-    if(!title||!link||!freshTime(t)||seen[title]||!(host===src.domain||host==='www.'+src.domain))return;
+    if(!title||!link||!freshTime(t)||seen[title]||!(host===src.domain||host==='www.'+src.domain||(src.allowSubdomains&&host&&host.slice(-(src.domain.length+1))==='.'+src.domain)))return;
     if(/materiał (sponsorowany|partnera)|lokowanie produktu|kupon bukmacherski/i.test(title)) return;
     if(src.source==='WP Wiadomości'&&!/polsk|premier|minister|tusk|sejm|senat|wojewód|gmin[iyae]|powiecie|policja|warszaw|krakow|wrocław|poznań|gdańsk|złotych|łód[zź]|lubli[nń]|szczecin/i.test(title+' '+a.description))return;
     if(src.source==='PIT.pl'&&!/fiskus|podatk|podat[eę]|skarb[oó]|danin|rozlicze|ulgi|ulga|\b(vat|pit|cit|pcc|ksef)\b/i.test(title+' '+a.description))return;
+    if(src.taxOnly&&!/podat|fiskus|skarb[oó]|ksi[eę]g|rachunk|sk[łl]adk|zasi[łl]|emerytur|wynagrodze|kodeks pracy|prawo pracy|urlop|ksef|\b(vat|pit|cit|pcc|zus|ppk|kadr)\b/i.test(title+' '+a.description))return;
     if(src.source==='Nauka w Polsce'){a.description='';a.content='';}
     seen[title]=true;
     var desc=plain(a.description,1000).replace(/\s*\[…\]$/,'…');
@@ -100,16 +106,55 @@ var News=(function(){
     $('refreshInfo').textContent='Dostępne kategorie '+countNow+' z '+settings.weights.filter(Boolean).length+'.'+regions+' Odświeżanie co 10 minut.'+when;
     $('refresh').disabled=refreshing;
   }
-  function fetchOne(n,k){
-    var src=categories[n].feeds[k];
-    if(!src)return Promise.resolve(false);
-    return get(src.url,6000).then(function(raw){
-      var items=newsItems(raw,src);
-      if(!items.length)throw Error('Pusty kanał');
-      cache[n]={items:items,at:Date.now()};
-      lastRead=Date.now();
-      return true;
-    }).catch(function(){return fetchOne(n,k+1);});
+  // Rotate publishers and mix results instead of always choosing the first working feed.
+  function fetchOne(n){
+    var feeds=categories[n].feeds;
+    if(!feeds.length)return Promise.resolve(false);
+    var old=cache[n]||{},start=(Number(old.next)||0)%feeds.length;
+    var attempts=0,groups=[],freshSources=Object.create(null),limit=Math.min(3,feeds.length);
+    function finish(){
+      if(!groups.length){
+        // Keep the previous usable cache, but rotate away from an unavailable feed.
+        if(cache[n])cache[n].next=(start+attempts)%feeds.length;
+        return false;
+      }
+      var seen=Object.create(null),out=[],oldBySource=Object.create(null);
+      (old.items||[]).forEach(function(it){
+        if(!it||!it.source||freshSources[it.source]||!freshTime(it.t)||!secure(it.link))return;
+        if(!oldBySource[it.source])oldBySource[it.source]=[];
+        if(oldBySource[it.source].length<6)oldBySource[it.source].push(it);
+      });
+      Object.keys(oldBySource).forEach(function(source){groups.push(oldBySource[source]);});
+      // One headline from each publisher in turn; recent items first within each publisher.
+      groups.forEach(function(g){g.sort(function(a,b){return b.t-a.t;});});
+      groups.sort(function(a,b){return b[0].t-a[0].t;});
+      var more=true;
+      while(more&&out.length<24){
+        more=false;
+        groups.forEach(function(g){
+          while(g.length&&out.length<24){
+            var it=g.shift(),key=String(it.title||'').toLowerCase().replace(/\s+/g,' ').trim();
+            if(!key||seen[key]||seen[it.link])continue;
+            seen[key]=true;seen[it.link]=true;out.push(it);more=true;break;
+          }
+        });
+      }
+      cache[n]={items:out,at:Date.now(),next:(start+attempts)%feeds.length};
+      lastRead=Date.now();return true;
+    }
+    function next(){
+      if(groups.length>=2||attempts>=limit)return finish();
+      var src=feeds[(start+attempts++)%feeds.length];
+      return get(src.url,6000).then(function(raw){
+        var items=newsItems(raw,src);
+        if(items.length){
+          if(!freshSources[src.source]){
+            groups.push(items.slice(0,8));freshSources[src.source]=true;
+          }
+        }
+      }).catch(function(){/* Try the next publisher. */}).then(next);
+    }
+    return Promise.resolve().then(next);
   }
   function refresh(manual){
     if(refreshing){if(manual)refreshAgain=manual;return;}
@@ -127,7 +172,7 @@ var News=(function(){
     }
     var jobs=categories.map(function(c,n){
       if(!settings.weights[n])return Promise.resolve();
-      var job=n===REGIONAL?Regions.refresh(progress):fetchOne(n,0);
+      var job=n===REGIONAL?Regions.refresh(progress):fetchOne(n);
       return job.then(function(ok){
         if(!ok)return;
         done++;lastRead=Date.now();progress();
