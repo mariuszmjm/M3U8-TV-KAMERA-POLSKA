@@ -287,3 +287,30 @@ label input{display:block;color:white;margin-top:.4em}
   .regionName small{display:block}
   #config .tabs button{font-size:3.15vw}
 }
+
+/* LG-NEWS: publisher lead on the board, expanded reading view. */
+.strip .summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;line-height:1.17;color:#d0d9e8;font-size:.98vw;font-weight:450;margin-top:.18em;flex:none}
+.strip.with-summary .title{flex:none}
+.strip.with-summary .meta{flex:none}
+#board .with-summary .title{font-size:1.46vw;line-height:1.15}
+#board .with-summary .meta{font-size:.90vw;margin-top:.22em}
+#board.large .with-summary .title{font-size:1.75vw}
+#board.large .with-summary .summary{font-size:1.12vw}
+#board.dense .with-summary .title{font-size:1.32vw}
+#board.dense .with-summary .summary{font-size:.91vw}
+#board.dense .with-summary .meta{font-size:.84vw}
+#board .with-summary.more .title{font-size:1.28vw}
+#board .with-summary.more .summary{font-size:.90vw}
+#board .with-summary.more .meta{font-size:.84vw}
+#board .summary-two .summary{-webkit-line-clamp:2}
+#board .with-summary.fewer .title{-webkit-line-clamp:1}
+#board .summary-one .summary{-webkit-line-clamp:1}
+#board .summary-none .summary{display:none}
+#dialog.story-dialog{width:62em}
+#description{font-size:1.18em;line-height:1.6;overflow-wrap:break-word}
+@media(max-width:720px),(max-aspect-ratio:11/10){
+  #board .with-summary .title,#board.large .with-summary .title,#board.dense .with-summary .title,#board .with-summary.more .title{font-size:16px;line-height:1.22;-webkit-line-clamp:3}
+  #board .with-summary .summary,#board.large .with-summary .summary,#board.dense .with-summary .summary,#board .with-summary.more .summary{display:-webkit-box;-webkit-line-clamp:3;font-size:13px;line-height:1.35;margin-top:5px}
+  #board .with-summary .meta,#board.dense .with-summary .meta,#board .with-summary.more .meta{font-size:12px;margin-top:6px}
+  #description{font-size:1.1em}
+}
