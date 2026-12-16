@@ -106,6 +106,33 @@ SOURCES.extend([
          url="https://portal.azores.gov.pt/web/comunicacao/rss",domain="azores.gov.pt",format="discover",title_only=True,
          credit="Fonte: Governo Regional dos Açores. Título de informação pública, tradução não oficial."),
 ])
+# New themes: public-sector headline feeds, with subject-specific filters.
+SOURCES.extend([
+    pl_listing("Ministerstwo Zdrowia","zdrowie","aktualnosci","Zdrowie i życie"),
+    pl_listing("Ministerstwo Sprawiedliwości","sprawiedliwosc","aktualnosci","Prawo i społeczeństwo"),
+    pl_listing("Komitet do Spraw Pożytku Publicznego","pozytek","aktualnosci","Dobre wiadomości"),
+    pl_listing("Ministerstwo Cyfryzacji – społeczeństwo cyfrowe","cyfryzacja","wiadomosci","Media społecznościowe"),
+    pl_listing("Ministerstwo Kultury – dziedzictwo","kultura","aktualnosci","Historia i tajemnice"),
+    pl_listing("Ministerstwo Nauki – odkrycia","nauka","wiadomosci","Nauka i kosmos"),
+    dict(public_rss("PL","pl","POLSA","Nauka i kosmos","https://polsa.gov.pl/feed/","polsa.gov.pl"),auto_category=True),
+    uk_org("UK Space Agency","uk-space-agency","Nauka i kosmos"),
+    uk_org("Department of Health and Social Care","department-of-health-and-social-care","Zdrowie i życie"),
+    uk_org("Ministry of Justice","ministry-of-justice","Prawo i społeczeństwo"),
+    uk_org("UK Research and Innovation","uk-research-and-innovation","Nauka i kosmos"),
+    uk_org("Charity Commission","charity-commission","Dobre wiadomości"),
+    uk_org("Ofcom","ofcom","Media i IPTV"),
+    dict(public_rss("DE","de","Robert Koch-Institut","Zdrowie i życie","https://www.rki.de/DE/Aktuelles/Neuigkeiten-und-Presse/Newsletter-und-RSS-Feeds/newsletter-und-rss-feeds-node.html","rki.de"),format="discover"),
+    dict(public_rss("DE","de","Research in Germany","Nauka i kosmos","https://www.research-in-germany.org/Footer/rss-newsfeed.html","research-in-germany.org"),format="discover",auto_category=True),
+    dict(public_rss("PT","pt","Direção-Geral da Saúde","Zdrowie i życie","https://www.dgs.pt/paginas-de-sistema/rss.aspx","dgs.pt"),format="discover"),
+])
+# Shared-source variants must be classified from actual headlines, not from arbitrary labels.
+for src in SOURCES:
+    if src["source"] in ("Ministerstwo Cyfryzacji – społeczeństwo cyfrowe","Ministerstwo Kultury – dziedzictwo","Komitet do Spraw Pożytku Publicznego","Charity Commission","Ofcom"):
+        src["auto_category"]=True
+        src["only_category"]=src["category"]
+    if src["source"] in ("UK Research and Innovation","UK Space Agency","Ministerstwo Nauki – odkrycia"):
+        src["auto_category"]=True
+
 # General government bulletins are classified by subject rather than country alone.
 for src in SOURCES:
     if src["source"] in ("La Moncloa","GOV.UK"):
@@ -115,10 +142,11 @@ CANDIDATES=[
     {"country":"DE","source":"Tagesschau","url":"https://www.tagesschau.de/xml/rss2"},
     {"country":"PT","source":"RTP Notícias","url":"https://www.rtp.pt/noticias/rss"},
 ]
+NEW_CATEGORIES={"Media społecznościowe","Media i IPTV","Nie z tej ziemi","Nauka i kosmos","Świat jutra","Zdrowie i życie","Historia i tajemnice","Dobre wiadomości","Prawo i społeczeństwo","Inspiracje"}
 TARGETS=("pl","en","de","es","pt")
 MAX_ITEMS=5
 MAX_PER_GROUP=8
-MAX_TOTAL=150
+MAX_TOTAL=220
 
 def clean(value,limit):
     s=re.sub(r"<[^>]*>"," ",str(value or ""))
@@ -150,6 +178,16 @@ def classify(title,description,default):
     text=(title+" "+description).casefold()
     rules=[
         ("Podatki",r"podat|fiskus|taxation|\btax\b|hmrc|impuest|tribut|steuer|fiscal|imposto"),
+        ("Media społecznościowe",r"social media|social network|media społecznościow|facebook|instagram|tiktok|reddit|bluesky|soziale medien|soziale netzwerk|redes sociales|redes sociais"),
+        ("Media i IPTV",r"\biptv\b|streaming|telewiz|television|televisión|televisão|fernsehen|broadcast|rundfunk|audiovisual|audiovisuell|vod\b"),
+        ("Nie z tej ziemi",r"\bufo\b|\buap\b|niewyjaśnion|unexplained phenomen|unidentified aerial|unbekannte flug|fenómeno inexplic|fenómenos inexplic|anomalous phenomen"),
+        ("Historia i tajemnice",r"archeolog|archaeolog|archäolog|arqueolog|starożyt|ancient civilisation|ancient civilization|wykopalisk"),
+        ("Nauka i kosmos",r"kosmos|kosmicz|astronom|telescope|teleskop|telescop|space agency|raumfahrt|satellit|satelit|exploración espacial|exploração espacial|wissenschaft|science|ciencia|ciência|research|nauk"),
+        ("Zdrowie i życie",r"zdrow|medyc|chorob|pacjent|health|medical|disease|patient|gesundheit|medizin|krankheit|salud|saúde|enfermedad|doença"),
+        ("Świat jutra",r"sztuczn[ae] inteligenc|artificial intelligence|inteligencia artificial|künstliche intelligenz|inteligência artificial|robot|quantum comput|komputer kwant|quantencomput|fusion energy|fuzja jądrow"),
+        ("Dobre wiadomości",r"wolontariusz roku|volunteer of the year|uratowan|rescued|saved lives|award winner|nagrodzon|laureat|prémio|premiado|ausgezeichnet"),
+        ("Prawo i społeczeństwo",r"prawo pracy|kodeks pracy|labour law|employment law|labor law|arbeitsrecht|derecho laboral|direito do trabalho|ministerstwo sprawiedliwości|court ruling|orzeczeni|gerichtsurteil|sentencia judicial"),
+        ("Inspiracje",r"wynalaz|invention|erfindung|invenção|invención|prototype|prototyp|prototipo|innovative solution|innowacyjne rozwiązan"),
         ("Sport",r"sport|olimp|olympic|fútbol|football|futebol|fußball|mistrzost|campeonat|campeon"),
         ("Natura",r"przyrod|lasów|leśn|ogr[oó]d|forest|wildlife|nature|biodivers|naturaleza|bosque|wald|naturschutz|natureza|florest|ambiente|environment|climate|klimat"),
         ("Kultura",r"kultur|cultur|museum|muze|museo|bibliot|library|heritage|património|patrimonio|film|teatr|theatre"),
@@ -168,7 +206,8 @@ def make_item(src,title,desc,link,d):
     if d<NOW-dt.timedelta(days=7) or d>NOW+dt.timedelta(minutes=5):return None
     if re.search(r"third.party copyright|all rights reserved|derechos reservados|copyright.*(?:Reuters|AFP|AP)",desc,re.I):return None
     if re.search(r"nabór na stanowisko|zamówienie publiczne|przetarg|oferta pracy|concurso público|job vacancy",title,re.I):return None
-    cat=classify(title,desc,src["category"]) if src.get("auto_category") else src["category"]
+    cat=classify(title,desc,"" if src.get("only_category") else src["category"]) if src.get("auto_category") else src["category"]
+    if src.get("only_category") and cat!=src["only_category"]:return None
     if cat=="Polska" and src["country"]!="PL":cat="Świat"
     return dict(id=hashlib.sha256(link.encode()).hexdigest()[:20],country=src["country"],
         lang=src["lang"],source=src["source"],category=cat,region=src.get("region",""),
@@ -314,7 +353,8 @@ def main():
         # Preserve still-current entries and translations when an endpoint temporarily fails.
         existing=[x for x in old_items.values() if x["source"]==src["source"] and (date(x["date"]) or dt.datetime.min.replace(tzinfo=UTC))>=NOW-dt.timedelta(days=7)]
         if src.get("auto_category"):
-            for x in existing:x["category"]=classify(x["title"],x.get("description",""),src["category"])
+            existing=[dict(x,category=classify(x["title"],x.get("description",""),"" if src.get("only_category") else src["category"])) for x in existing]
+            if src.get("only_category"):existing=[x for x in existing if x["category"]==src["only_category"]]
         combined={x["id"]:x for x in existing}
         combined.update({x["id"]:x for x in items})
         return status,sorted(combined.values(),key=lambda x:x["date"],reverse=True)[:MAX_ITEMS]
@@ -324,7 +364,7 @@ def main():
             rows.extend(items)
     unique={}
     for item in rows:
-        if item["id"] not in unique or item.get("region"):
+        if item["id"] not in unique or item.get("region") or (item["category"] in NEW_CATEGORIES and unique[item["id"]]["category"] not in NEW_CATEGORIES):
             unique[item["id"]]=item
     # Allocate the translation budget across country/category groups, not just the largest feed.
     groups={}
