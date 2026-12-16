@@ -55,7 +55,7 @@ jobs:
                           result=page.evaluate("""() => {
                               const board=document.querySelector('#board').getBoundingClientRect();
                               const slots=[...document.querySelectorAll('#board>.news-slot')].map(e=>{
-                                  const r=e.getBoundingClientRect(),b=e.querySelector('.strip').getBoundingClientRect(),a=e.querySelector('.sponsor-link'),ar=a&&a.getBoundingClientRect();
+                                  const r=e.getBoundingClientRect(),b=e.querySelector('.strip').getBoundingClientRect(),a=e.querySelector('.partner-link'),ar=a&&a.getBoundingClientRect();
                                   const m=e.querySelector('.media-panel').getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,newsHeight:b.height,newsRight:b.right,mediaLeft:m.left,mediaWidth:m.width,slotWidth:r.width,ad:a&&a.href,adHeight:ar&&ar.height,adWidth:ar&&ar.width};
                               });
                               return {board:{top:board.top,bottom:board.bottom},slots,diagnostics:document.querySelector('#stripCount').textContent};
@@ -73,6 +73,10 @@ jobs:
                                   assert slot['ad']=='https://example.org/'+country+str(i+1),(tag,slot)
                                   assert abs(slot['adHeight']-slot['height'])<2 and abs(slot['adWidth']-slot['mediaWidth'])<3,(tag,slot)
                               else:assert not slot['ad'],(tag,slot)
+                          page.evaluate("document.getElementById('settings').click()")
+                          page.locator('[data-pane="partners"]').click()
+                          page.wait_for_function("document.querySelectorAll('#partnerList .partner-card').length === 4")
+                          assert page.locator('#partnerList').get_by_text('Zapisz logo lokalnie',exact=True).count()==4,tag
                           assert not errors,(tag,errors)
                           print(tag,result['diagnostics'],'PASS',flush=True)
                           page.close()
