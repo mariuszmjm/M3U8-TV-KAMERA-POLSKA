@@ -42,6 +42,7 @@ function sponsor(config){
   }else{
     area.classList.add('custom');area.setAttribute('aria-label','Logo partnera');
     if(config.logo){
+      area.classList.add('has-logo');if(config.slogan)area.classList.add('has-slogan');
       var img=el('img');img.alt='Logo reklamowe';
       img.onerror=function(){img.hidden=true;if(!config.slogan)area.appendChild(el('span','slogan','Brak grafiki'));};
       img.src=config.logo;area.appendChild(img);
