@@ -298,9 +298,9 @@ $('allRegions').onclick=function(){setRegions(IntlNews.keys(draft.country));};
 $('noRegions').onclick=function(){setRegions([]);};
 function internationalControls(){
   $('countryChoices').textContent='';$('languageChoices').textContent='';
-  function pick(id,values,key){Object.keys(values).forEach(function(k){var b=btn(values[k],function(){draft[key]=k;internationalControls();regionControls();var selectedBtn=$(id).querySelector('[aria-pressed="true"]');if(selectedBtn)selectedBtn.focus();},draft[key]===k?'active':'');b.setAttribute('aria-pressed',String(draft[key]===k));if(key==='country')b.insertBefore(IntlNews.flag(k),b.firstChild);$(id).appendChild(b);});}
+  function pick(id,values,key){Object.keys(values).forEach(function(k){var count=key==='country'?IntlNews.availability(draft,k):null;var caption=values[k]+(count===null?'':(' ('+count+')'));var b=btn(caption,function(){draft[key]=k;internationalControls();regionControls();var selectedBtn=$(id).querySelector('[aria-pressed="true"]');if(selectedBtn)selectedBtn.focus();},draft[key]===k?'active':'');b.setAttribute('aria-pressed',String(draft[key]===k));if(key==='country')b.insertBefore(IntlNews.flag(k),b.firstChild);$(id).appendChild(b);});}
   pick('countryChoices',IntlNews.countries,'country');pick('languageChoices',IntlNews.languages,'readLang');
-  $('internationalInfo').textContent=IntlNews.nativeMode(draft)?'Polskie źródła na żywo, jak dotychczas.':IntlNews.info(draft);
+  $('internationalInfo').textContent=IntlNews.nativeMode(draft)?'Polskie źródła na żywo, jak dotychczas.':IntlNews.info(draft)+' Kategorie z danymi: '+(IntlNews.coverage(draft)||'brak')+'. Liczby przy krajach dotyczą wybranego języka.';
 }
 function updateCountryHeader(){var b=$('countryMenu');b.textContent='';b.appendChild(IntlNews.flag(settings.country));b.appendChild(document.createTextNode(' '+(settings.readLang==='original'?'ORYG':settings.readLang.toUpperCase())));b.title=IntlNews.countries[settings.country]+' / '+IntlNews.languages[settings.readLang];}
 function controls(){
