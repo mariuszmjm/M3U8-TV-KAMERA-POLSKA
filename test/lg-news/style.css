@@ -314,3 +314,8 @@ label input{display:block;color:white;margin-top:.4em}
   #board .with-summary .meta,#board.dense .with-summary .meta,#board .with-summary.more .meta{font-size:12px;margin-top:6px}
   #description{font-size:1.1em}
 }
+
+/* Nature category */
+.c11{--tone:#36935e;--light:#a0e3a5;--dark:#20583a}
+.photo.nature{background:radial-gradient(ellipse at 75% 25%,#557a45,transparent 70%),linear-gradient(120deg,#263e35,#162e25);display:flex;align-items:center;justify-content:center}
+.photo.nature>svg{width:55%;height:80%;color:#b0d1a2;opacity:.65;stroke-width:1.1}
