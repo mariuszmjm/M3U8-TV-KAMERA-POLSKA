@@ -1,0 +1,85 @@
+name: LG-NEWS - browser layout regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lg-news-layout-test.yml'
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Check real browser geometry, ad links and independent country assignment
+        run: |
+          python - <<'PY'
+          import json, threading, base64, datetime
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          root=Path('test/lg-news')
+          server=ThreadingHTTPServer(('127.0.0.1',8765),SimpleHTTPRequestHandler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          data=json.loads((root/'international-data.json').read_text())
+          now=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          for item in data['items']:item['date']=now
+          out=Path('layout-test');out.mkdir(exist_ok=True)
+          # A locally embedded PNG removes remote image availability from layout tests.
+          logo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
+          with sync_playwright() as p:
+              browser=p.chromium.launch()
+              for size in [(1920,1080),(1280,720),(1366,768),(390,844)]:
+                  for count in (4,8):
+                      for country in ('PL','DE'):
+                          settings={'country':country,'readLang':'en','rows':count,'weights':[2]*12,'delay':60,'adMode':2,'images':True,'advertisers':[
+                              {'name':c+str(slot),'country':c,'slot':slot,'logo':logo,'slogan':c+str(slot),'adUrl':'https://example.org/'+c+str(slot),'enabled':True}
+                              for c in ('PL','DE') for slot in (2,4)]}
+                          page=browser.new_page(viewport={'width':size[0],'height':size[1]})
+                          errors=[]
+                          page.on('pageerror',lambda error: errors.append(str(error)))
+                          page.route('**/*',lambda route: route.continue_() if route.request.url.startswith('http://127.0.0.1:8765/') else route.abort())
+                          page.route('**/international-data.json*',lambda route:route.fulfill(json=data))
+                          page.add_init_script("localStorage.setItem('lg-news.preferences.1',"+json.dumps(json.dumps(settings))+");localStorage.setItem('lg-news.international.data.1',"+json.dumps(json.dumps(data))+");")
+                          page.goto('http://127.0.0.1:8765/test/lg-news/',wait_until='domcontentloaded')
+                          page.wait_for_function("document.querySelectorAll('#board > .news-slot').length === "+str(count),timeout=15000)
+                          page.wait_for_timeout(650)
+                          result=page.evaluate("""() => {
+                              const board=document.querySelector('#board').getBoundingClientRect();
+                              const slots=[...document.querySelectorAll('#board>.news-slot')].map(e=>{
+                                  const r=e.getBoundingClientRect(),b=e.querySelector('.strip').getBoundingClientRect(),a=e.querySelector('.sponsor-link'),ar=a&&a.getBoundingClientRect();
+                                  return {top:r.top,bottom:r.bottom,height:r.height,newsHeight:b.height,ad:a&&a.href,adHeight:ar&&ar.height};
+                              });
+                              return {board:{top:board.top,bottom:board.bottom},slots,diagnostics:document.querySelector('#stripCount').textContent};
+                          }""")
+                          tag=f'{size[0]}x{size[1]}-{country}-{count}'
+                          (out/(tag+'.json')).write_text(json.dumps(result,indent=2))
+                          page.screenshot(path=str(out/(tag+'.png')),full_page=True)
+                          assert len(result['slots'])==count,(tag,result)
+                          for i,slot in enumerate(result['slots']):
+                              assert slot['height']>20 and abs(slot['height']-slot['newsHeight'])<2,(tag,slot)
+                              assert slot['top']>=result['board']['top']-2 and slot['bottom']<=result['board']['bottom']+2,(tag,slot,result['board'])
+                              if i:assert slot['top']>=result['slots'][i-1]['bottom']-1,(tag,slot)
+                              if i+1 in (2,4):
+                                  assert slot['ad']=='https://example.org/'+country+str(i+1),(tag,slot)
+                                  assert abs(slot['adHeight']-slot['height'])<2,(tag,slot)
+                              else:assert not slot['ad'],(tag,slot)
+                          assert not errors,(tag,errors)
+                          print(tag,result['diagnostics'],'PASS',flush=True)
+                          page.close()
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-test
+          path: layout-test/
+          retention-days: 7
