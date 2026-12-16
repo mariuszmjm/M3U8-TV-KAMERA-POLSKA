@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#090d16">
   <title>LG-NEWS • Wiadomości i radio</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="stylesheet" href="../lg-info/radio-finder.css?v=3">
   <link rel="preload" href="categories.webp" as="image">
 </head>
@@ -16,6 +16,7 @@
   <header>
     <h1><img src="logo.svg" alt="">LG-NEWS</h1>
     <div id="status" class="status wait" role="status">Łączenie</div>
+    <button id="countryMenu" aria-label="Kraj źródła i język czytania">PL</button>
     <span class="space"></span>
     <span id="today"></span><time id="clock"></time>
     <div class="top-tools">
@@ -48,22 +49,30 @@
       <h3 id="storyTitle"></h3>
       <div id="byline"></div>
       <p id="description"></p>
+      <button id="originalToggle" hidden>Pokaż oryginał</button>
+      <div id="originalBlock" hidden><h3 id="originalTitle"></h3><p id="originalText"></p></div>
+      <p id="storyCredit" hidden></p>
       <div class="actions"><a id="article" class="button primary" href="#" rel="noopener noreferrer" target="_blank">Czytaj u źródła<i data-icon="external"></i></a><button id="back">Wróć do pasków</button></div>
     </section>
     <section id="config" hidden>
-      <nav class="tabs" aria-label="Ustawienia"><button data-pane="topics">Kategorie</button><button data-pane="regions">Regiony</button><button data-pane="display">Ekran</button><button data-pane="ad">Reklama</button><button data-pane="help">Pilot</button></nav>
+      <nav class="tabs" aria-label="Ustawienia"><button data-pane="topics">Kategorie</button><button data-pane="international">Kraj / język</button><button data-pane="regions">Regiony</button><button data-pane="display">Ekran</button><button data-pane="ad">Reklama</button><button data-pane="help">Pilot</button></nav>
       <div class="scroll">
         <div id="topics">
           <p>„Często” oznacza dwa razy więcej wiadomości, a „Rzadko” o połowę mniej.</p>
           <div id="choices"></div>
         </div>
+        <div id="international" hidden>
+          <h3>Kraj źródłowy</h3><div id="countryChoices" role="group" aria-label="Kraj źródłowy"></div>
+          <h3>Język wiadomości</h3><div id="languageChoices" role="group" aria-label="Język czytania"></div>
+          <p id="internationalInfo"></p><p>Flaga oznacza kraj wydawcy. Wiadomości bez tłumaczenia na wybrany język są pomijane. Dostępność zagranicznych źródeł i regionów jest na razie ograniczona.</p>
+        </div>
         <div id="regions" hidden>
           <div class="selectbar">
-            <h3>Województwa <span id="regionCount" role="status"></span></h3>
+            <h3>Regiony – <span id="regionCountry"></span> <span id="regionCount" role="status"></span></h3>
             <button id="allRegions">Zaznacz wszystkie</button>
             <button id="noRegions">Odznacz wszystkie</button>
           </div>
-          <div id="regionList" role="group" aria-label="Wybór województw"></div>
+          <div id="regionList" role="group" aria-label="Wybór regionów"></div>
           <p id="regionHint"></p>
         </div>
         <div id="display" hidden>
@@ -79,7 +88,7 @@
             <div class="buttons"><button id="loadLogo"><i data-icon="image"></i>Wybierz plik</button><input hidden type="file" id="imageFile" accept="image/png,image/jpeg,image/webp"><button id="deleteLogo">Usuń grafikę</button></div>
           </div>
           <div class="sample"><div id="preview"></div></div>
-          <p>Reklama i ustawienia są zapisywane tylko w tej przeglądarce.</p>
+          <p>Ustawienia reklam są na razie lokalne i nie stanowią zabezpieczonego panelu administratora.</p>
         </div>
         <div id="help" hidden>
           <div id="keys"></div>
@@ -95,10 +104,11 @@
 <noscript>Włącz JavaScript, aby korzystać z LG-NEWS.</noscript>
 <script src="common.js?v=3"></script>
 <script src="regions.js?v=3"></script>
-<script src="news.js?v=6"></script>
+<script src="news.js?v=7"></script>
 <script src="../lg-info/radio-catalog.js?v=3"></script>
 <script src="../lg-info/radio-finder.js?v=3"></script>
 <script src="radio.js?v=3"></script>
-<script src="app.js?v=6"></script>
+<script src="international.js?v=1"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
