@@ -427,3 +427,25 @@ label input{display:block;color:white;margin-top:.4em}
 #board.fixed-strips .empty-slot .meta{display:none}
 #stripCount{font-size:.78em;color:#aab8cb;white-space:nowrap;margin-left:.65em;font-variant-numeric:tabular-nums}
 @media(max-width:720px),(max-aspect-ratio:11/10){#board.fixed-strips:not(.viewport-strips){display:block;flex:0 0 auto;overflow:visible}#board.fixed-strips:not(.viewport-strips)>.strip,#board.fixed-strips:not(.viewport-strips)>.ad-row{position:relative;display:flex;width:100%;min-height:0}#board.fixed-strips:not(.viewport-strips) .strip{display:block}#stripCount{font-size:11px}}
+
+/* One identical outer slot for EVERY row, regardless of ads.
+   Explicit top/right/bottom/left rather than inset or nested flex sizing for webOS 4. */
+#board .news-slot{position:relative;display:block;width:100%;min-height:0;overflow:hidden;border-radius:.68vw;flex:none}
+#board.viewport-strips>.news-slot{position:absolute;left:0;right:0;margin:0}
+#board .news-slot>.strip{position:absolute;display:flex;left:0;top:0;right:0;bottom:0;width:100%;height:100%;margin:0;min-height:0;max-height:100%;flex:none;box-sizing:border-box}
+#board .news-slot>.sponsor{position:absolute;top:0;right:0;bottom:0;left:auto;display:flex;height:100%;min-height:0;max-height:100%;z-index:5;visibility:visible;opacity:1;border-radius:0 .68vw .68vw 0}
+#board .news-slot>.sponsor-link{cursor:pointer;text-decoration:none}
+#board .news-slot>.sponsor-link:focus{outline:3px solid #79baff!important;outline-offset:-3px!important}
+#board .news-slot>.strip:focus{outline-offset:-3px!important;z-index:2}
+#board .news-slot.with-ad .copy{margin-right:16vw}
+#board .news-slot .sponsor.has-logo img{max-width:100%;max-height:100%;width:auto;height:auto;min-height:0;object-fit:contain}
+#board .news-slot .sponsor.has-slogan img{max-height:70%}
+#stripCount{font-size:.70em;margin-left:.45em}
+#adDiagnostics{font-size:.85em;color:#aab8cb}
+@media(max-width:720px),(max-aspect-ratio:11/10){
+  #board.fixed-strips:not(.viewport-strips)>.news-slot{position:relative;display:block;border-radius:9px}
+  #board .news-slot>.strip{display:block;padding:6px 12px}
+  #board .news-slot.with-ad .copy{margin-right:23vw}
+  #board .news-slot>.sponsor{border-radius:0 9px 9px 0}
+  #stripCount{font-size:10px}
+}
