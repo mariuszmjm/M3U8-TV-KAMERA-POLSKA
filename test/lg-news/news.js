@@ -113,7 +113,7 @@ var News=(function(){
   }
   function status(){
     var countNow=count(),live=fresh>0&&Date.now()-lastRead<16*60000&&navigator.onLine!==false&&settings.weights.some(function(w,i){return w&&rows(i).length&&!cached(i);});
-    var state=(!countNow&&refreshing)?'Łączenie':(!countNow?'Brak danych':live?'Na żywo':'Z pamięci');
+    var state=(!countNow&&refreshing)?'Łączenie':(!countNow?'Brak danych':!IntlNews.nativeMode(settings)?'Baza tłum.':live?'Na żywo':'Z pamięci');
     $('status').className='status'+(state==='Na żywo'?'':' wait');
     $('status').textContent=state;
     var when=lastRead?' Ostatni udany odczyt '+stamp(lastRead)+'.':'';
