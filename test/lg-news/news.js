@@ -58,7 +58,7 @@ function newsItems(raw,src){
     if(src.source==='PIT.pl'&&!/fiskus|podatk|podat[eę]|skarb[oó]|danin|rozlicze|ulgi|ulga|\b(vat|pit|cit|pcc|ksef)\b/i.test(title+' '+a.description))return;
     if(src.source==='Nauka w Polsce')a.description='';
     seen[title]=true;
-    list.push({title:title,source:src.source,t:t,link:link,desc:plain(a.description,550).replace(/\s*\[…\]$/,'…')});
+    list.push({title:title,source:src.source,t:t,link:link,desc:plain(a.description,1000).replace(/\s*\[…\]$/,'…')});
   });
   return list.sort(function(a,b){return b.t-a.t;}).slice(0,18);
 }
