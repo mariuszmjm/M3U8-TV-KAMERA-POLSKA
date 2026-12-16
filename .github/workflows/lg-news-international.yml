@@ -16,7 +16,7 @@ concurrency:
 jobs:
   translate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,9 +27,38 @@ jobs:
       - name: Syntax check
         run: python -m py_compile test/lg-news/tools/build_international.py
       - name: Install translation engine
-        run: python -m pip install argostranslate==1.11.0
+        run: python -m pip install argostranslate==1.11.0 beautifulsoup4
+      - name: Cache translation models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/argos-translate
+            ~/.cache/argos-translate
+          key: lg-news-argos-models-v1
       - name: Build international bulletin
         run: python test/lg-news/tools/build_international.py
+      - name: Report country and category coverage
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d=json.load(open('test/lg-news/international-data.json'))
+          print('## International coverage')
+          print('Articles:',len(d['items']),'Translations:',d['translated'])
+          print('| Country | Category | Articles | Languages |')
+          print('|---|---|---:|---|')
+          for c,groups in d.get('coverage',{}).items():
+              for g,v in groups.items():
+                  print('|',c,'|',g,'|',v['items'],'|',', '.join(k+': '+str(n) for k,n in sorted(v['languages'].items())),'|')
+          print('\n### Source checks')
+          for v in d.get('sources',[]):
+              print('-',v['source'],':',v.get('count',v.get('error','unknown')))
+          PY
+      - name: Retain generated bulletin for diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: international-bulletin
+          path: test/lg-news/international-data.json
+          retention-days: 7
       - name: Publish international data only
         run: |
           git config user.name "github-actions[bot]"
