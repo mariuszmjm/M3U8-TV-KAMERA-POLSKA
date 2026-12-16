@@ -19,7 +19,9 @@ jobs:
       - run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Check real browser geometry, ad links and independent country assignment
+      - name: Check generator syntax
+        run: python -m py_compile test/lg-news/tools/build_international.py
+      - name: Check real browser geometry, central partners and all thematic groups
         run: |
           python - <<'PY'
           import json, threading, base64, datetime
@@ -48,10 +50,13 @@ jobs:
                           page.on('pageerror',lambda error: errors.append(str(error)))
                           page.route('**/*',lambda route: route.continue_() if route.request.url.startswith('http://127.0.0.1:8765/') else route.abort())
                           page.route('**/international-data.json*',lambda route:route.fulfill(json=data))
+                          central={'schema':1,'active':True,'revision':1,'partnerMode':2,'partners':[dict(a,website=a['adUrl'],category=-1,start='',end='',weight=1) for a in settings['advertisers']]}
+                          page.route('**/partners-public.json*',lambda route:route.fulfill(json=central))
                           page.add_init_script("localStorage.setItem('lg-news.preferences.1',"+json.dumps(json.dumps(settings))+");localStorage.setItem('lg-news.international.data.1',"+json.dumps(json.dumps(data))+");")
                           page.goto('http://127.0.0.1:8765/test/lg-news/',wait_until='domcontentloaded')
                           page.wait_for_function("document.querySelectorAll('#board > .news-slot').length === "+str(count),timeout=15000)
-                          page.wait_for_timeout(650)
+                          page.wait_for_function("CentralPartners.active() && document.querySelectorAll('#board .partner-link').length === 2",timeout=15000)
+                          page.wait_for_timeout(350)
                           result=page.evaluate("""() => {
                               const board=document.querySelector('#board').getBoundingClientRect();
                               const slots=[...document.querySelectorAll('#board>.news-slot')].map(e=>{
@@ -74,9 +79,12 @@ jobs:
                                   assert abs(slot['adHeight']-slot['height'])<2 and abs(slot['adWidth']-slot['mediaWidth'])<3,(tag,slot)
                               else:assert not slot['ad'],(tag,slot)
                           page.evaluate("document.getElementById('settings').click()")
-                          page.locator('[data-pane="partners"]').click()
-                          page.wait_for_function("document.querySelectorAll('#partnerList .partner-card').length === 4")
-                          assert page.locator('#partnerList').get_by_text('Zapisz logo lokalnie',exact=True).count()==4,tag
+                          page.locator('[data-pane="topics"]').click()
+                          page.wait_for_function("document.querySelectorAll('#choices .field').length === 22")
+                          assert page.locator('#choices .topic-group').count()==4,tag
+                          assert not page.locator('[data-pane="partners"]').is_visible(),tag
+                          assert page.evaluate("categories.length===22 && topicOrder.length===22 && draft.weights.length===22 && draft.weights.slice(12).every(function(x){return x===1})"),tag
+                          assert page.evaluate("categories.every(function(c){return !!icons[c.icon]})"),tag
                           assert not errors,(tag,errors)
                           print(tag,result['diagnostics'],'PASS',flush=True)
                           page.close()
