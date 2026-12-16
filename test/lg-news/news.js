@@ -30,6 +30,16 @@ function plain(s,limit){
   }
   return raw.length>limit?raw.slice(0,limit-1).replace(/\s+\S*$/,'')+'…':raw;
 }
+// Longer reading lead only from content actually supplied by the feed.
+function readingLead(description,content,title){
+  var short=plain(description,1000).replace(/\s*\[…\]$/,'…');
+  var rich=plain(String(content||'').replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' '),1200);
+  if(!rich||rich===title||rich.length<=short.length+40)return short;
+  // Do not concatenate repeated leads or invent missing details.
+  var normalizedShort=short.replace(/[.…\s]+$/,'').toLowerCase();
+  if(normalizedShort&&rich.toLowerCase().indexOf(normalizedShort)===0)return rich;
+  return rich.length>=short.length+100?rich:short;
+}
 function newsItems(raw,src){
   var rows=[],list=[],seen={};
   if(src.wordpress){
@@ -46,7 +56,7 @@ function newsItems(raw,src){
     var xml=new DOMParser().parseFromString(raw,'application/xml');
     each(xml.getElementsByTagName('item'),function(item){
       function field(key){var n=item.getElementsByTagName(key)[0];return n?n.textContent.trim():'';}
-      rows.push({title:field('title'),link:field('link'),description:field('description'),pubDate:field('pubDate')||field('dc:date')});
+      rows.push({title:field('title'),link:field('link'),description:field('description'),content:field('content:encoded')||field('content'),pubDate:field('pubDate')||field('dc:date')});
     });
   }
   rows.forEach(function(a){
@@ -56,9 +66,11 @@ function newsItems(raw,src){
     if(/materiał (sponsorowany|partnera)|lokowanie produktu|kupon bukmacherski/i.test(title)) return;
     if(src.source==='WP Wiadomości'&&!/polsk|premier|minister|tusk|sejm|senat|wojewód|gmin[iyae]|powiecie|policja|warszaw|krakow|wrocław|poznań|gdańsk|złotych|łód[zź]|lubli[nń]|szczecin/i.test(title+' '+a.description))return;
     if(src.source==='PIT.pl'&&!/fiskus|podatk|podat[eę]|skarb[oó]|danin|rozlicze|ulgi|ulga|\b(vat|pit|cit|pcc|ksef)\b/i.test(title+' '+a.description))return;
-    if(src.source==='Nauka w Polsce')a.description='';
+    if(src.source==='Nauka w Polsce'){a.description='';a.content='';}
     seen[title]=true;
-    list.push({title:title,source:src.source,t:t,link:link,desc:plain(a.description,1000).replace(/\s*\[…\]$/,'…')});
+    var desc=plain(a.description,1000).replace(/\s*\[…\]$/,'…');
+    var detail=readingLead(a.description,a.content||a['content:encoded'],title);
+    list.push({title:title,source:src.source,t:t,link:link,desc:desc,detail:detail});
   });
   return list.sort(function(a,b){return b.t-a.t;}).slice(0,18);
 }
