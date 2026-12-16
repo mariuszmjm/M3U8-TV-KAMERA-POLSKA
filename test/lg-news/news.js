@@ -15,6 +15,11 @@ function natureFeed(name,host,path,filtered){
   src.natureOnly=!!filtered;
   return src;
 }
+
+// New thematic feeds use publisher headlines and direct links; narrow broad feeds by subject.
+function themeFeed(name,host,path,pattern){
+  var src=feed(name,host,path,true);src.theme=pattern||'';src.titleOnly=true;return src;
+}
 var categories=[
   {name:'Polska',icon:'pl',feeds:[polsat('polska'),wp('WP Wiadomości','wiadomosci'),interia('Interia Wydarzenia','wydarzenia','/kraj/feed'),rmf('/fakty/polska'),feed('Onet Wiadomości','wiadomosci.onet.pl','/.feed',true)]},
   {name:'Świat',icon:'world',feeds:[{source:'Deutsche Welle',domain:'dw.com',url:'https://rss.dw.com/rdf/rss-pol-all'},polsat('swiat'),rmf('/fakty/swiat')]},
@@ -27,10 +32,22 @@ var categories=[
   {name:'Podatki',icon:'tax',feeds:[feed('Prawo.pl','www.prawo.pl','/rss/podatki.xml',true),wpPosts('PIT.pl','www.pit.pl'),feed('Infor','ksiegowosc.infor.pl','/.feed',true),dgp(),feed('ZUS','www.zus.pl','/o-zus/aktualnosci/-/asset_publisher/aktualnosci/rss',true),feed('ZUS – wyjaśnienia','www.zus.pl','/baza-wiedzy/biezace-wyjasnienia-komorek-merytorycznych/-/asset_publisher/biezace-wyjasnienia-komorek-merytorycznych/rss',true)]},
   {name:'Ciekawostki',icon:'idea',feeds:[feed('Focus','www.focus.pl','/feed/nauka',true),feed('Nauka w Polsce','naukawpolsce.pl','/rss.xml',true),rmf('/nauka'),feed('Kopalnia Wiedzy','kopalniawiedzy.pl','/rss.xml',true)]},
   {name:'Regionalne',icon:'mapPin',feeds:[]},
-  {name:'Natura',icon:'leaf',feeds:[natureFeed('Zielony Ogródek','zielonyogrodek.pl','/atom.xml',true),natureFeed('Deccoria','deccoria.pl','/feed',true),natureFeed('Lasy Państwowe','www.lasy.gov.pl','/rss.xml',true),natureFeed('Ogród – Dziennik.pl','ogrod.dziennik.pl','/.feed',false),natureFeed('National Geographic Polska','www.national-geographic.pl','/rss',true),natureFeed('PTOP Salamandra','www.salamandra.org.pl','/feed/',true)]}
+  {name:'Natura',icon:'leaf',feeds:[natureFeed('Zielony Ogródek','zielonyogrodek.pl','/atom.xml',true),natureFeed('Deccoria','deccoria.pl','/feed',true),natureFeed('Lasy Państwowe','www.lasy.gov.pl','/rss.xml',true),natureFeed('Ogród – Dziennik.pl','ogrod.dziennik.pl','/.feed',false),natureFeed('National Geographic Polska','www.national-geographic.pl','/rss',true),natureFeed('PTOP Salamandra','www.salamandra.org.pl','/feed/',true)]},
+  {name:'Media społecznościowe',icon:'social',feeds:[themeFeed('Wirtualne Media','www.wirtualnemedia.pl','/rss/aktualnosci','facebook|instagram|tiktok|youtube|social media|społecznościow|threads|reddit|influencer|linkedin|bluesky|snapchat'),themeFeed('CHIP','www.chip.pl','/feed','facebook|instagram|tiktok|youtube|społecznościow|threads|reddit|bluesky')]},
+  {name:'Media i IPTV',icon:'television',feeds:[themeFeed('SAT Kurier','satkurier.pl','/rssfeed/'),themeFeed('Wirtualne Media','www.wirtualnemedia.pl','/rss/aktualnosci','telewiz|iptv|streaming|kanał|platform|radio|vod|satelit|dvb')]},
+  {name:'Nie z tej ziemi',icon:'orbit',feeds:[themeFeed('Kopalnia Wiedzy','kopalniawiedzy.pl','/rss.xml','tajemnic|zagadk|niezwyk|niewyjaśn|anomali|ufo|uap|nietypow'),themeFeed('Nauka w Polsce','naukawpolsce.pl','/rss.xml','tajemnic|zagadk|niezwyk|niewyjaśn|anomali|nietypow')]},
+  {name:'Nauka i kosmos',icon:'telescope',feeds:[themeFeed('Nauka w Polsce','naukawpolsce.pl','/rss.xml'),themeFeed('Kopalnia Wiedzy','kopalniawiedzy.pl','/rss.xml'),themeFeed('POLSA','polsa.gov.pl','/feed/')]},
+  {name:'Świat jutra',icon:'robot',feeds:[themeFeed('CHIP','www.chip.pl','/feed','sztuczn|robot|kwant|fuzj|wodor|autonomicz|\\bai\\b|przyszłoś'),themeFeed('Nauka w Polsce','naukawpolsce.pl','/rss.xml','sztuczn|robot|kwant|fuzj|wodor|autonomicz|\\bai\\b|innowac')]},
+  {name:'Zdrowie i życie',icon:'health',feeds:[themeFeed('Nauka w Polsce','naukawpolsce.pl','/rss.xml','zdrow|medyc|chorob|pacjent|szczep|terapi|sen|lecz|żywien'),themeFeed('Kopalnia Wiedzy','kopalniawiedzy.pl','/rss.xml','zdrow|medyc|chorob|pacjent|szczep|terapi|sen|lecz|żywien')]},
+  {name:'Historia i tajemnice',icon:'history',feeds:[themeFeed('Nauka w Polsce','naukawpolsce.pl','/rss.xml','archeolog|histori|wykopalisk|starożyt|średniowiecz|zabyt|dawnych'),themeFeed('Kopalnia Wiedzy','kopalniawiedzy.pl','/rss.xml','archeolog|histori|wykopalisk|starożyt|średniowiecz|zabyt')]},
+  {name:'Dobre wiadomości',icon:'positive',feeds:[themeFeed('Nauka w Polsce','naukawpolsce.pl','/rss.xml','nagrod|laureat|wyróżnien|sukces|uratowan|wolontari|pomogli'),themeFeed('RMF24','www.rmf24.pl','/fakty/polska/feed','uratowan|uratowali|wolontari|odznaczon|sukces|pomogli|nagrodzon')]},
+  {name:'Prawo i społeczeństwo',icon:'law',feeds:[themeFeed('Prawo.pl','www.prawo.pl','/rss/prawo.xml'),themeFeed('ZUS','www.zus.pl','/o-zus/aktualnosci/-/asset_publisher/aktualnosci/rss'),themeFeed('RMF24','www.rmf24.pl','/fakty/polska/feed','prawo pracy|kodeks|ustaw|orzeczeni|emerytur|świadczen')]},
+  {name:'Inspiracje',icon:'spark',feeds:[themeFeed('Nauka w Polsce','naukawpolsce.pl','/rss.xml','wynalaz|innowac|prototyp|pomysł|rozwiązani|projekt'),themeFeed('CHIP','www.chip.pl','/feed','wynalaz|innowac|prototyp|pomysł|rozwiązani')]
+  }
 ];
 // Keep the numeric identifiers of existing topics unchanged in storage.
-var topicOrder=[0,1,2,REGIONAL,3,8,9,11,4,5,6,7];
+var topicGroups=[{name:'Wiadomości ogólne',ids:[0,1,10,2,8,20]},{name:'Cywilizacja i przyszłość',ids:[4,15,16,12,13]},{name:'Odkrywanie świata',ids:[11,6,9,14,18]},{name:'Życie i zainteresowania',ids:[3,7,5,17,19,21]}];
+var topicOrder=[0,1,2,REGIONAL,3,8,9,11,4,5,6,7,12,13,14,15,16,17,18,19,20,21];
 function plain(s,limit){
   var raw=String(s||'').slice(0,8000).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
   var box=el('textarea');
@@ -85,7 +102,8 @@ function newsItems(raw,src){
     if(src.natureOnly||src.source==='Ogród – Dziennik.pl'){
       if(/nabór|rekrutacj|przetarg|zamówieni[ae]|oferta pracy|black friday|promocj|kupimy|cudown[ay]|detoks|oczyszczanie organizmu|zamiast lek[óo]w|leczy raka|wyleczy|odchudza/i.test(title))return;
     }
-    if(src.source==='Nauka w Polsce'){a.description='';a.content='';}
+    if(src.theme&&!new RegExp(src.theme,'i').test(title+' '+plain(a.description,550)))return;
+    if(src.titleOnly||src.source==='Nauka w Polsce'){a.description='';a.content='';}
     seen[title]=true;
     var desc=plain(a.description,1000).replace(/\s*\[…\]$/,'…');
     var detail=readingLead(a.description,a.content||a['content:encoded'],title);
@@ -99,9 +117,12 @@ var News=(function(){
   function rows(n){
     if(typeof IntlNews!=='undefined'&&!IntlNews.nativeMode(settings))return IntlNews.rows(n,settings);
     if(n===REGIONAL)return Regions.rows();
-    var entry=cache[n];
-    if(!entry||!Array.isArray(entry.items))return [];
-    return entry.items.filter(function(it){return it&&it.title&&freshTime(it.t)&&secure(it.link);});
+    var entry=cache[n],items=entry&&Array.isArray(entry.items)?entry.items.filter(function(it){return it&&it.title&&freshTime(it.t)&&secure(it.link);}):[];
+    if(n>=12&&typeof IntlNews!=='undefined'){
+      var seen=Object.create(null);items.forEach(function(it){seen[it.link]=true;seen[it.title.toLowerCase()]=true;});
+      IntlNews.rows(n,settings).forEach(function(it){if(!seen[it.link]&&!seen[it.title.toLowerCase()]){items.push(it);seen[it.link]=true;seen[it.title.toLowerCase()]=true;}});
+    }
+    return items;
   }
   function count(){
     return categories.filter(function(c,i){return settings.weights[i]&&rows(i).length;}).length;
@@ -194,6 +215,7 @@ var News=(function(){
         done++;lastRead=Date.now();progress();
       });
     }):[IntlNews.refresh().then(function(ok){if(ok){done=1;lastRead=Date.now();}})];
+    if(native)jobs.push(IntlNews.refresh().then(function(ok){if(ok)progress();}));
     Promise.all(jobs).then(function(){
       clearTimeout(partialTimer);refreshing=false;fresh=done;status();complete=true;
       if(fresh&&native)saveLocal('lg-news.feeds.1',cache,true);
