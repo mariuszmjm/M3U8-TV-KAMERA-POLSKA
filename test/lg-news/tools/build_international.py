@@ -150,6 +150,22 @@ SOURCES.extend([
     reviewed("FR","fr","Entreprendre Service Public / DILA","Biznes","https://www.service-public.gouv.fr/abonnements/rss/actu-actu-pro.rss","service-public.gouv.fr",
         "Entreprendre Service Public / DILA – Licence Ouverte 2.0; titre, traduction automatique non officielle. https://www.service-public.gouv.fr/P10008","Informacja urzędowa",auto_category=True),
 ])
+# 2026-12-17: supplement regional coverage with official listings.
+# Headlines and links only, with source and unofficial-translation attribution.
+SOURCES.extend([
+    pl_listing("Dolnośląski Urząd Wojewódzki","dolnoslaski-uw","aktualnosci2","Regionalne","ds"),
+    pl_listing("Świętokrzyski Urząd Wojewódzki","uw-swietokrzyski","aktualnosci","Regionalne","sk"),
+    pl_listing("Podlaski Urząd Wojewódzki","uw-podlaski","wiadomosci","Regionalne","pd"),
+    pl_listing("Lubelski Urząd Wojewódzki","uw-lubelski","wiadomosci","Regionalne","lu"),
+    pl_listing("Pomorski Urząd Wojewódzki","uw-pomorski","wiadomosci","Regionalne","pm"),
+    pl_listing("Zachodniopomorski Urząd Wojewódzki","uw-zachodniopomorski","wiadomosci","Regionalne","zp"),
+    dict(uk_org("Department for Work and Pensions","department-for-work-pensions","Prawo i społeczeństwo"),title_only=True),
+    dict(uk_org("Department for Education","department-for-education","Prawo i społeczeństwo"),title_only=True),
+    dict(uk_org("Natural England","natural-england","Natura"),title_only=True),
+    dict(uk_org("Food Standards Agency","food-standards-agency","Zdrowie i życie"),title_only=True),
+    reviewed("US","en","U.S. Bureau of Labor Statistics","Biznes","https://www.bls.gov/feed/bls_latest.rss","bls.gov",
+        "U.S. Bureau of Labor Statistics (BLS), public domain except third-party material. Headline, automatic translation; https://www.bls.gov/opub/copyright-information.htm","Instytucja publiczna"),
+])
 # Russia and China are visible in the selector, but unreviewed sources cannot
 # enter the published corpus. The country rollout is intentionally staged.
 
@@ -394,8 +410,9 @@ def main():
     # Allocate the translation budget across country/category groups, not just the largest feed.
     groups={}
     for x in sorted(unique.values(),key=lambda x:x["date"],reverse=True):
-        group=groups.setdefault((x["country"],x["category"]),[])
-        if len(group)<MAX_PER_GROUP:group.append(x)
+        group=groups.setdefault((x["country"],x["category"],x.get("region","") if x["category"]=="Regionalne" else ""),[])
+        limit=3 if x["category"]=="Regionalne" and x.get("region") else MAX_PER_GROUP
+        if len(group)<limit:group.append(x)
     rows=[]
     for pos in range(MAX_PER_GROUP):
         for group in groups.values():

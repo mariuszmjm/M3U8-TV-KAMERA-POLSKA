@@ -116,13 +116,27 @@ var News=(function(){
   var cache=stored('lg-news.feeds.1',{}),lastRead=0,refreshing=false,fresh=0,complete=false,refreshAgain=false;
   function rows(n){
     if(typeof IntlNews!=='undefined'&&!IntlNews.nativeMode(settings))return IntlNews.rows(n,settings);
-    if(n===REGIONAL)return Regions.rows();
+    if(n===REGIONAL){
+      var local=Regions.rows(),official=typeof IntlNews!=='undefined'?IntlNews.rows(n,settings):[],groups=Object.create(null),seen=Object.create(null);
+      local.concat(official).forEach(function(it){
+        var title=it.title.toLowerCase();
+        if(seen[it.link]||seen[title])return;
+        seen[it.link]=seen[title]=true;
+        (groups[it.region]||(groups[it.region]=[])).push(it);
+      });
+      var keys=settings.regions,merged=[],more=true;
+      while(more){more=false;keys.forEach(function(k){if(groups[k]&&groups[k].length){merged.push(groups[k].shift());more=true;}});}
+      return merged;
+    }
     var entry=cache[n],items=entry&&Array.isArray(entry.items)?entry.items.filter(function(it){return it&&it.title&&freshTime(it.t)&&secure(it.link);}):[];
     if(n>=12&&typeof IntlNews!=='undefined'){
       var seen=Object.create(null);items.forEach(function(it){seen[it.link]=true;seen[it.title.toLowerCase()]=true;});
       IntlNews.rows(n,settings).forEach(function(it){if(!seen[it.link]&&!seen[it.title.toLowerCase()]){items.push(it);seen[it.link]=true;seen[it.title.toLowerCase()]=true;}});
     }
     return items;
+  }
+  function regionalCount(){
+    var seen=Object.create(null);rows(REGIONAL).forEach(function(it){if(it.region)seen[it.region]=true;});return Object.keys(seen).length;
   }
   function count(){
     return categories.filter(function(c,i){return settings.weights[i]&&rows(i).length;}).length;
@@ -138,7 +152,7 @@ var News=(function(){
     $('status').className='status'+(state==='Na żywo'?'':' wait');
     $('status').textContent=state;
     var when=lastRead?' Ostatni udany odczyt '+stamp(lastRead)+'.':'';
-    var regions=settings.weights[REGIONAL]?' Województwa z wiadomościami '+Regions.count()+' z '+settings.regions.length+'.':'';
+    var regions=settings.weights[REGIONAL]?' Województwa z wiadomościami '+regionalCount()+' z '+settings.regions.length+'.':'';
     $('refreshInfo').textContent=IntlNews.nativeMode(settings)?'Dostępne kategorie '+countNow+' z '+settings.weights.filter(Boolean).length+'.'+regions+' Odświeżanie co 10 minut.'+when:IntlNews.info(settings);
     $('refresh').disabled=refreshing;
   }
@@ -223,8 +237,8 @@ var News=(function(){
       else if(manual||!before||!boardPages.length) needBoard=true;
       if(refreshAgain){var reason=refreshAgain;refreshAgain=false;refresh(reason);return;}
       if(!native){if(manual===true)notify(IntlNews.info(settings));}
-      else if(settings.weights[REGIONAL]&&Regions.count()<settings.regions.length){
-        notify('Wiadomości regionalne są dostępne dla '+Regions.count()+' z '+settings.regions.length+' województw.');
+      else if(settings.weights[REGIONAL]&&regionalCount()<settings.regions.length){
+        notify('Wiadomości regionalne są dostępne dla '+regionalCount()+' z '+settings.regions.length+' województw.');
       }else if(manual===true)notify(done?'Odświeżono '+done+' z '+settings.weights.filter(Boolean).length+' kategorii.':'Nie udało się odświeżyć wiadomości.');
     });
   }

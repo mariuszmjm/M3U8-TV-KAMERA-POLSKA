@@ -91,7 +91,7 @@ var Regions=(function(){
   }
   function latest(a,b){return b[0].t-a[0].t;}
   function fetchGroup(p,budget,onProgress){
-    var feeds=p.cities.map(cityFeed);
+    var feeds=[];
     // Supplement city editions with established regional publishers.
     if(p.id==='wn'){
       feeds.push(feed('WM.pl – Gazeta Olsztyńska','wm.pl','/rss',true));
@@ -105,6 +105,8 @@ var Regions=(function(){
       reporter.url+='&categories=24&categories_exclude=26,27,2362';
       feeds.push(reporter);
     }
+    // Prefer established fallback feeds before local network endpoints.
+    feeds=feeds.concat(p.cities.map(cityFeed));
     var start=(cache[p.id]&&cache[p.id].next)||0;
     var limit=Math.min(budget,feeds.length),attempt=0,groups=[];
     function next(){
