@@ -128,6 +128,25 @@ function textLinePlan(available,titleLine,summaryLine,maxTitle,maxSummary,hasSum
   if(hasSummary&&title>1&&available-title*titleLine<summaryLine&&available-titleLine>=summaryLine)title=1;
   return {title:title,summary:hasSummary?Math.min(maxSummary,Math.max(0,Math.floor((available-title*titleLine)/summaryLine))):0};
 }
+// Measure the actual rendered label, including the loaded font and Polish letters.
+function fitBadge(row,mobile){
+  var badge=row.querySelector('.badge'),label=badge&&badge.querySelector('span');
+  if(!label)return;
+  label.style.fontSize='';
+  label.classList.remove('single-word');
+  if(mobile)return;
+  var single=!/\s/.test(label.textContent.trim());
+  label.classList.toggle('single-word',single);
+  var size=parseFloat(getComputedStyle(label).fontSize);
+  if(!size||!label.clientWidth)return;
+  // No split inside a word. Reduce only this label, and allow at most two lines.
+  for(var i=0;i<36;i++){
+    var line=parseFloat(getComputedStyle(label).lineHeight)||size*1.13;
+    if(label.scrollWidth<=label.clientWidth+1&&label.scrollHeight<=Math.min(badge.clientHeight,Math.ceil(line*(single?1:2))+1))break;
+    size*=.95;
+    label.style.fontSize=size.toFixed(2)+'px';
+  }
+}
 function fit(){
   var board=$('board'),list=board.children;
   var mobile=window.matchMedia('(max-width:720px),(max-aspect-ratio:11/10)').matches;
@@ -151,6 +170,7 @@ function fit(){
     row.style.height=height+'px';row.style.maxHeight=height+'px';
     var media=node.querySelector('.media-panel');if(media){media.style.height=height+'px';media.style.maxHeight=height+'px';}
     row.classList.remove('more','fewer','summary-two','summary-one','summary-none');
+    fitBadge(row,mobile);
     var title=row.querySelector('.title'),copy=row.querySelector('.copy'),summary=row.querySelector('.summary'),meta=row.querySelector('.meta');
     if(!title||!copy||!meta)return;
     // Reset on resize; use pixel budgets, not the content's preferred height.
@@ -207,7 +227,7 @@ function updateStripDiagnostics(){
   each(slots,function(slot){if(visible(slot.querySelector('.strip')))shown++;var ad=slot.querySelector('.partner-tile');if(ad){ads++;if(visible(ad))adsShown++;var img=ad.querySelector('img');if(!img||(img.complete&&img.naturalWidth>0))loaded++;}});
   var tag=$('stripCount');tag.textContent=(board.dataset.actual||'0')+'/'+(board.dataset.requested||settings.rows)+' · P '+shown+'/'+slots.length+' · R '+adsShown+'/'+expected;
   tag.title='Wiadomości / ustawienie; P – widoczne paski / utworzone; R – widoczne pola partnerów / przypisane. Wczytane grafiki: '+loaded+'/'+ads+'. Utworzone pola partnerów: '+ads+'/'+expected+'.';
-  var details=$('partnerDiagnostics');if(details)details.textContent='Wersja 23 · '+tag.textContent+' · pola partnerów '+ads+'/'+expected+' · grafiki '+loaded+'/'+ads+' · kraj '+settings.country+' · tryb '+(CentralPartners.active()?'centralny v'+CentralPartners.revision():settings.partnerMode)+'.';
+  var details=$('partnerDiagnostics');if(details)details.textContent='Wersja 25 · '+tag.textContent+' · pola partnerów '+ads+'/'+expected+' · grafiki '+loaded+'/'+ads+' · kraj '+settings.country+' · tryb '+(CentralPartners.active()?'centralny v'+CentralPartners.revision():settings.partnerMode)+'.';
 }
 function render(rows){
   var main=$('board'),active=document.activeElement,focusRow=active.closest('.news-slot')||active,focusIndex=Array.prototype.indexOf.call(main.children,focusRow),wasAd=active.classList.contains('partner-link');

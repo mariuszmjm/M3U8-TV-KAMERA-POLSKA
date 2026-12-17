@@ -530,6 +530,7 @@ label input{display:block;color:white;margin-top:.4em}
 @media (min-width:721px) and (min-aspect-ratio:111/100){
   #board .badge{flex:0 0 13vw;min-width:0;padding-right:.8vw}
   #board .badge svg{flex:0 0 2.18vw}
-  #board .badge span{min-width:0;white-space:normal;line-height:1.13;overflow-wrap:break-word}
+  #board .badge span{flex:1 1 0;min-width:0;white-space:normal;line-height:1.13;overflow-wrap:normal;word-break:normal;hyphens:none}
+  #board .badge span.single-word{white-space:nowrap}
   #board .c12 .badge span,#board .c18 .badge span,#board .c20 .badge span{font-size:.73em;letter-spacing:-.02em}
 }
