@@ -40,7 +40,7 @@ SOURCES=[
 # No article scraping; do not copy photographs, bylines or full articles.
 def pl_listing(name,section,slug,category,region=""):
     return dict(country="PL",lang="pl",source=name,category=category,region=region,
-        url="https://www.gov.pl/web/"+section+"/"+slug,domain="gov.pl",
+        url="https://www.gov.pl/web/"+section+("/"+slug if slug else ""),domain="gov.pl",
         format="listing",path_prefix="/web/"+section+"/",title_only=True,
         credit="Źródło: "+name+" (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.")
 SOURCES.extend([
@@ -166,6 +166,39 @@ SOURCES.extend([
     reviewed("US","en","U.S. Bureau of Labor Statistics","Biznes","https://www.bls.gov/feed/bls_latest.rss","bls.gov",
         "U.S. Bureau of Labor Statistics (BLS), public domain except third-party material. Headline, automatic translation; https://www.bls.gov/opub/copyright-information.htm","Instytucja publiczna"),
 ])
+# Local authorities, factual title/link only. Attribution and terms are source-specific.
+def municipal_pl(name,section,slug,region,terms):
+    prefix="/web/"+section
+    return dict(country="PL",lang="pl",source=name,category="Regionalne",region=region,
+        url="https://samorzad.gov.pl"+prefix+("/"+slug if slug else ""),
+        domain="samorzad.gov.pl",format="listing",path_prefix=prefix+"/",title_only=True,
+        credit="Źródło: "+name+". Data publikacji przy wiadomości. Informacja przetworzona przez LIBRA NEWS, ewentualnie tłumaczenie nieoficjalne. Organ nie odpowiada za dalsze wykorzystanie. "+terms,
+        publisher_type="Informacja samorządowa")
+
+SOURCES.extend([
+    municipal_pl("Starostwo Powiatowe w Lipsku","powiat-lipski","", "mz",
+        "https://samorzad.gov.pl/web/powiat-lipski/ponowne-wykorzystywanie-informacji-sektora-publicznego"),
+    municipal_pl("Urząd Gminy Fałków","gmina-falkow","", "sk",
+        "https://samorzad.gov.pl/web/gmina-falkow/otwarte-dane-i-ponowne-wykorzystywanie-informacji-sektora-publicznego"),
+    municipal_pl("Gmina Konstantynów Łódzki","gmina-konstantynow-lodzki","", "ld",
+        "https://samorzad.gov.pl/web/gmina-konstantynow-lodzki/ponowne-wykorzystywanie-informacji-sektora-publicznego"),
+    municipal_pl("Urząd Gminy Dobroń","gmina-dobron","", "ld",
+        "https://samorzad.gov.pl/web/gmina-dobron/ponowne-wykorzystywanie-informacji-sektora-publicznego"),
+    municipal_pl("Gmina Augustów","gmina-augustow","", "pd",
+        "https://samorzad.gov.pl/web/gmina-augustow/ponowne-wykorzystanie"),
+    municipal_pl("Gmina Olszanka","gmina-olszanka","", "op",
+        "https://samorzad.gov.pl/web/gmina-olszanka/ponowne-wykorzystywanie-informacji-sektora-publicznego"),
+    municipal_pl("Starostwo Powiatowe w Zambrowie","powiat-zambrowski","", "pd",
+        "https://samorzad.gov.pl/web/powiat-zambrowski/ponowne-wykorzystanie-informacji-sektora-publicznego"),
+    pl_listing("Kujawsko-Pomorski Urząd Wojewódzki","uw-kujawsko-pomorski","","Regionalne","kp"),
+    pl_listing("Lubuski Urząd Wojewódzki","uw-lubuski","","Regionalne","lb"),
+    pl_listing("Łódzki Urząd Wojewódzki","uw-lodzki","","Regionalne","ld"),
+    pl_listing("Opolski Urząd Wojewódzki","uw-opolski","","Regionalne","op"),
+    pl_listing("Podkarpacki Urząd Wojewódzki","uw-podkarpacki","","Regionalne","pk"),
+    reviewed("GB","en","Wandsworth Borough Council","Regionalne","https://www.wandsworth.gov.uk/rss/news","wandsworth.gov.uk",
+        "Wandsworth Borough Council; factual headline, automatic translation; Open Government Licence where applicable. https://www.wandsworth.gov.uk/the-council/open-data-and-transparency/using-our-data/","Informacja samorządowa",region="ENG"),
+])
+
 # Russia and China are visible in the selector, but unreviewed sources cannot
 # enter the published corpus. The country rollout is intentionally staged.
 
@@ -175,6 +208,11 @@ for src in SOURCES:
         src["auto_category"]=True
 # Pending permission review, no copying or translation from these feeds yet.
 CANDIDATES=[
+    {"country":"ES","source":"Ayuntamiento de Bilbao – Open Data Euskadi","url":"https://opendata.euskadi.eus/catalogo/-/noticias-bilbao/","region":"PV","reason":"Official municipal RSS; verify licence and actual feed response before enabling."},
+    {"country":"DE","source":"Berlin – Bezirksämter / Presseportal","url":"https://www.berlin.de/presse/hilfe/","region":"BE","reason":"Official local press releases; verify source-specific reuse and translation terms."},
+    {"country":"GB","source":"Salford City Council","url":"https://www.salford.gov.uk/contacts/rss-feeds/","region":"ENG","reason":"Official local RSS; verify licence for redistribution and translation."},
+    {"country":"PL","source":"Powiat Hajnowski","url":"https://samorzad.gov.pl/web/powiat-hajnowski/","region":"pd","reason":"Verify exact reuse conditions."},
+    {"country":"PL","source":"Powiat Wołomiński","url":"https://samorzad.gov.pl/web/powiat-wolominski/strona-glowna","region":"mz","reason":"Verify exact reuse conditions."},
     {"country":"DE","source":"Tagesschau","url":"https://www.tagesschau.de/xml/rss2"},
     {"country":"PT","source":"RTP Notícias","url":"https://www.rtp.pt/noticias/rss"},
     {"country":"RU","source":"Meduza","url":"https://meduza.io/","reason":"Only specifically licensed articles; publisher operates in Latvia. Do not treat general RSS as blanket translation permission."},

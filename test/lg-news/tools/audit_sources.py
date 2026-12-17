@@ -33,10 +33,8 @@ function section(s,a,b){
   if(i<0||j<=i)throw Error('Catalogue structure changed: '+b);
   return s.slice(i,j);
 }
-const regional=section(r,'    var feeds=p.cities.map(cityFeed);','    var start=(cache[p.id]');
 const src=section(r,'','// Skip a headline')+'\n'+section(n,'','function plain')+
-  '\nfunction auditRegional(p){\n'+regional+'\nreturn feeds;}\n'+
-  'JSON.stringify(categories.reduce(function(out,c){return out.concat(c.feeds.map(function(f){return Object.assign({category:c.name},f);}));},[]).concat(provinces.reduce(function(out,p){return out.concat(auditRegional(p).map(function(f){return Object.assign({category:"Regionalne / "+p.name,region:p.id},f);}));},[])))';
+  'JSON.stringify(categories.reduce(function(out,c){return out.concat(c.feeds.map(function(f){return Object.assign({category:c.name},f);}));},[]).concat(provinces.reduce(function(out,p){return out.concat(regionalFeeds(p).map(function(f){return Object.assign({category:"Regionalne / "+p.name,region:p.id},f);}));},[])))';
 process.stdout.write(vm.runInNewContext(src,{}, {timeout:3000}));
 """
 

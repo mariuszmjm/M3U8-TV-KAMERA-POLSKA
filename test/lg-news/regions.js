@@ -24,10 +24,22 @@ function wpPosts(name,domain,type){
   return {source:name,domain:domain.replace(/^www\./,''),wordpress:true,
     url:'https://'+domain+'/wp-json/wp/v2/'+(type||'posts')+'?per_page=8&_fields=date_gmt,link,title,excerpt'};
 }
-function cityFeed(city){
-  var plural=['Żary','Skierniewice','Suwałki','Katowice','Gliwice','Kielce','Starachowice'].indexOf(city)>=0;
-  var slug=city.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[^a-z]/g,'');
-  return wpPosts((plural?'Liczą się ':'Liczy się ')+city,(plural?'liczasie':'liczysie')+slug+'.pl','wiadomosci');
+function regionalFeeds(p){
+    var feeds=[];
+    // Supplement city editions with established regional publishers.
+    if(p.id==='wn'){
+      feeds.push(feed('WM.pl – Gazeta Olsztyńska','wm.pl','/rss',true));
+      feeds.push(feed('Olsztyn.com.pl','www.olsztyn.com.pl','/rss',true));
+    }
+    var rmfRegions={ds:'/regiony/wroclaw',ld:'/regiony/lodz',ma:'/regiony/krakow',mz:'/regiony/warszawa',pm:'/regiony/trojmiasto',wp:'/regiony/poznan',zp:'/regiony/szczecin',lu:'/regiony/lublin'};
+    if(rmfRegions[p.id])feeds.push(rmf(rmfRegions[p.id]));
+    if(p.id==='mz'){
+      var reporter=wpPosts('Miejski Reporter','miejskireporter.pl');
+      // Warszawa, without Polska, Świat or sponsored posts.
+      reporter.url+='&categories=24&categories_exclude=26,27,2362';
+      feeds.push(reporter);
+    }
+    return feeds;
 }
 // Skip a headline explicitly about a different region (local papers
 // sometimes syndicate national stories). Do not reassign the article.
@@ -55,7 +67,7 @@ function inEdition(item,p){
   return !regionKeys.some(function(id){return id!==p.id&&placeNames[id].test(title);});
 }
 var Regions=(function(){
-  var storeKey='lg-news.local.1',cache=stored(storeKey,{});
+  var storeKey='lg-news.local.2',cache=stored(storeKey,{});
   function selected(p){return settings.weights[REGIONAL]&&settings.regions.indexOf(p.id)!==-1;}
   function active(){return provinces.filter(selected);}
   function articles(p){
@@ -91,22 +103,8 @@ var Regions=(function(){
   }
   function latest(a,b){return b[0].t-a[0].t;}
   function fetchGroup(p,budget,onProgress){
-    var feeds=[];
-    // Supplement city editions with established regional publishers.
-    if(p.id==='wn'){
-      feeds.push(feed('WM.pl – Gazeta Olsztyńska','wm.pl','/rss',true));
-      feeds.push(feed('Olsztyn.com.pl','www.olsztyn.com.pl','/rss',true));
-    }
-    var rmfRegions={ds:'/regiony/wroclaw',kp:'/regiony/bydgoszcz',ld:'/regiony/lodz',ma:'/regiony/krakow',mz:'/regiony/warszawa',pm:'/regiony/trojmiasto',sl:'/regiony/slask',wp:'/regiony/poznan',zp:'/regiony/szczecin',lu:'/regiony/lublin'};
-    if(rmfRegions[p.id])feeds.push(rmf(rmfRegions[p.id]));
-    if(p.id==='mz'){
-      var reporter=wpPosts('Miejski Reporter','miejskireporter.pl');
-      // Warszawa, without Polska, Świat or sponsored posts.
-      reporter.url+='&categories=24&categories_exclude=26,27,2362';
-      feeds.push(reporter);
-    }
-    // Prefer established fallback feeds before local network endpoints.
-    feeds=feeds.concat(p.cities.map(cityFeed));
+    var feeds=regionalFeeds(p);
+    if(!feeds.length)return Promise.resolve(false);
     var start=(cache[p.id]&&cache[p.id].next)||0;
     var limit=Math.min(budget,feeds.length),attempt=0,groups=[];
     function next(){

@@ -17,7 +17,7 @@ W **Ustawieniach → Kategorie** możesz zmieniać częstotliwość dla 11 grup 
 
 W **Ustawieniach → Regiony** domyślnie zaznaczone są wszystkie województwa. Aby wybrać kilka, użyj „Odznacz wszystkie”, zaznacz województwa przyciskiem OK i wybierz „Zapisz ustawienia”. Aby wyłączyć wiadomości lokalne, w zakładce Kategorie wybierz „Wył.” przy Regionalnych.
 
-Na paskach pojawiają się kolejno wiadomości z wybranych województw, o ile są dostępne. Wydanie lokalne określa województwo, a filtr pomija nagłówki wyraźnie wskazujące na inny region. Część artykułów może dotyczyć kilku miejsc. Lista źródeł obejmuje 48 wydań sieci „Liczy się” i „Liczą się” oraz warszawski dział Miejskiego Reportera. Przy dużej liczbie wybranych województw aplikacja zmienia pobierane wydania przy kolejnych odświeżeniach. Przy problemach z połączeniem korzysta z pamięci ostatnich odczytów, uwzględniając bieżący wybór województw.
+Na paskach pojawiają się kolejno wiadomości z wybranych województw, o ile są dostępne. Wydanie lokalne określa województwo, a filtr pomija nagłówki wyraźnie wskazujące na inny region. Część artykułów może dotyczyć kilku miejsc. Źródła regionalne obejmują serwisy samorządowe i urzędowe w bazie tłumaczeń oraz dotychczasowe regionalne kanały uzupełniające. Wyłączono sieć Liczy się/Liczą się. Przy dużej liczbie wybranych województw aplikacja zmienia pobierane wydania przy kolejnych odświeżeniach. Przy problemach z połączeniem korzysta z pamięci ostatnich odczytów, uwzględniając bieżący wybór województw.
 
 ## Dane
 
@@ -37,3 +37,7 @@ Możesz wpisać nazwę, gatunek i język (np. „jazz” i „english”), wybra
 Przycisk **Dodaj / importuj** przyjmuje adres HTTPS lub plik JSON i pozwala zapisać stacje w ulubionych LG-NEWS. Zakładka **Moje stacje** pokazuje listę zapisaną w LG-INFO. Obie aplikacje korzystają ze wspólnych plików `radio-finder.js`, `radio-catalog.js` i `radio-finder.css` z katalogu `../lg-info/`.
 
 Krój Inter jest dołączony na licencji [SIL Open Font License 1.1](ofl.txt).
+
+## Aktualizacja katalogu źródeł
+
+Priorytetem są oficjalne portale gmin, powiatów, miast i regionów, z weryfikacją prawa do ponownego użycia i tłumaczenia. Kandydaci bez ustalonych warunków nie są aktywowani. Kontrola techniczna krajowych kanałów RSS działa codziennie; proces międzynarodowy weryfikuje źródła i odświeża bazę co sześć godzin. Przegląd nowych źródeł jest zaplanowany co dwa dni. Usunięto 48 adresów Liczy się/Liczą się oraz wyczyszczono logicznie ich lokalną pamięć podręczną.
