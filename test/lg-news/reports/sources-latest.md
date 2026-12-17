@@ -1,10 +1,10 @@
 # LG-NEWS – kontrola źródeł
 
-Kontrola UTC: 2026-12-16T07:44:48+00:00
+Kontrola UTC: 2026-12-17T07:25:25+00:00
 
-Liczba wpisów: 101. Dostępne (OK/SHORT): 47.
+Liczba wpisów: 79. Dostępne (OK/SHORT): 74.
 
-Statusy: HTTP: 50, OK: 30, SHORT: 17, STALE: 4.
+Statusy: OK: 45, SHORT: 29, STALE: 5.
 
 OK = aktualny kanał z CORS; SHORT = działa, ale krótkie opisy; CORS = brak dostępu z przeglądarki; STALE = stare; EMPTY = brak pasujących; HTTP/ERROR = błąd.
 
@@ -14,104 +14,82 @@ Kontrola HTTP/CORS z serwera GitHub i przybliżone metryki RSS – nie test fizy
 
 | Kategoria | Źródło | Status | Świeże | Mediana opisu / szczegółu (znaki) | Duplikaty | Seria błędów | Uwagi |
 |---|---|---|---:|---:|---:|---:|---|
-| Polska | Polsat News | OK | 10 | 317 / 317 |  |  |  |
-| Polska | WP Wiadomości | OK | 15 | 304 / 304 |  |  |  |
+| Polska | Polsat News | OK | 10 | 274 / 274 |  |  |  |
+| Polska | WP Wiadomości | OK | 15 | 285 / 285 |  |  |  |
 | Polska | Interia Wydarzenia | SHORT | 10 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
-| Polska | RMF24 | SHORT | 10 | 0 / 78 |  |  | Mediana opisu poniżej 100 znaków |
-| Polska | Onet Wiadomości | OK | 10 | 224 / 224 |  |  |  |
+| Polska | RMF24 | SHORT | 10 | 0 / 69 |  |  | Mediana opisu poniżej 100 znaków |
+| Polska | Onet Wiadomości | OK | 10 | 330 / 330 |  |  |  |
 | Świat | Deutsche Welle | OK | 32 | 178 / 178 |  |  |  |
-| Świat | Polsat News | OK | 10 | 336 / 336 |  |  |  |
-| Świat | RMF24 | SHORT | 10 | 0 / 72 |  |  | Mediana opisu poniżej 100 znaków |
-| Biznes | Money.pl | OK | 15 | 253 / 253 |  |  |  |
-| Biznes | Polsat News | OK | 1 | 387 / 387 |  |  |  |
-| Biznes | Interia Biznes | OK | 10 | 241 / 241 |  |  |  |
-| Biznes | Bankier.pl | STALE |  | 0 / 0 |  | 1 | Brak kwalifikujących się wiadomości z ostatnich 7 dni |
-| Biznes | RMF24 | SHORT | 10 | 0 / 58 |  |  | Mediana opisu poniżej 100 znaków |
-| Sport | Polsat Sport | OK | 10 | 270 / 270 |  |  |  |
-| Sport | Sportowy24 | OK | 6 | 358 / 358 |  |  |  |
-| Sport | Interia Sport | OK | 10 | 396 / 396 |  |  |  |
-| Sport | RMF24 | SHORT | 10 | 0 / 68 |  |  | Mediana opisu poniżej 100 znaków |
-| Technologie | WP Tech | OK | 15 | 257 / 257 |  |  |  |
-| Technologie | CHIP | OK | 10 | 390 / 390 |  |  |  |
-| Technologie | Polsat News | OK | 2 | 302 / 302 |  |  |  |
-| Technologie | Geekweek | OK | 10 | 338 / 338 |  |  |  |
-| Kultura | WP Kultura | OK | 15 | 289 / 289 |  |  |  |
-| Kultura | Polsat News | STALE |  | 0 / 0 |  | 1 | Brak kwalifikujących się wiadomości z ostatnich 7 dni |
-| Kultura | RMF24 | SHORT | 10 | 0 / 70 |  |  | Mediana opisu poniżej 100 znaków |
-| Podróże | WP Turystyka | OK | 15 | 275 / 275 |  |  |  |
-| Podróże | WP Turystyka | OK | 10 | 288 / 288 | 10 |  |  |
-| Podróże | Podróże bez ości | STALE |  | 0 / 0 |  | 1 | Brak kwalifikujących się wiadomości z ostatnich 7 dni |
-| Moto | WP Moto | OK | 12 | 273 / 273 |  |  |  |
-| Moto | Autokult | OK | 13 | 251 / 251 |  |  |  |
-| Moto | Interia Motoryzacja | OK | 10 | 338 / 338 |  |  |  |
-| Podatki | Prawo.pl | OK | 10 | 455 / 455 |  |  |  |
-| Podatki | PIT.pl | OK | 8 | 300 / 300 |  |  |  |
-| Podatki | Infor | OK | 10 | 345 / 345 |  |  |  |
-| Podatki | Dziennik Gazeta Prawna | OK | 1 | 408 / 408 |  |  |  |
+| Świat | Polsat News | OK | 10 | 307 / 307 |  |  |  |
+| Świat | RMF24 | SHORT | 10 | 0 / 77 |  |  | Mediana opisu poniżej 100 znaków |
+| Biznes | Money.pl | OK | 15 | 109 / 109 |  |  |  |
+| Biznes | Polsat News | STALE |  | 0 / 0 |  | 1 | Brak kwalifikujących się wiadomości z ostatnich 7 dni |
+| Biznes | Interia Biznes | OK | 10 | 239 / 239 |  |  |  |
+| Biznes | Bankier.pl | STALE |  | 0 / 0 |  | 2 | Brak kwalifikujących się wiadomości z ostatnich 7 dni |
+| Biznes | RMF24 | SHORT | 10 | 0 / 63 |  |  | Mediana opisu poniżej 100 znaków |
+| Sport | Polsat Sport | OK | 10 | 187 / 187 |  |  |  |
+| Sport | Sportowy24 | OK | 6 | 287 / 287 |  |  |  |
+| Sport | Interia Sport | OK | 10 | 410 / 410 |  |  |  |
+| Sport | RMF24 | SHORT | 10 | 0 / 70 |  |  | Mediana opisu poniżej 100 znaków |
+| Technologie | WP Tech | OK | 15 | 290 / 290 |  |  |  |
+| Technologie | CHIP | OK | 10 | 386 / 386 |  |  |  |
+| Technologie | Polsat News | OK | 1 | 219 / 219 |  |  |  |
+| Technologie | Geekweek | OK | 10 | 356 / 356 |  |  |  |
+| Kultura | WP Kultura | OK | 15 | 248 / 248 |  |  |  |
+| Kultura | Polsat News | STALE |  | 0 / 0 |  | 2 | Brak kwalifikujących się wiadomości z ostatnich 7 dni |
+| Kultura | RMF24 | SHORT | 10 | 0 / 68 |  |  | Mediana opisu poniżej 100 znaków |
+| Podróże | WP Turystyka | OK | 15 | 301 / 301 |  |  |  |
+| Podróże | WP Turystyka | OK | 10 | 312 / 312 | 10 |  |  |
+| Podróże | Podróże bez ości | STALE |  | 0 / 0 |  | 2 | Brak kwalifikujących się wiadomości z ostatnich 7 dni |
+| Moto | WP Moto | OK | 15 | 268 / 268 |  |  |  |
+| Moto | Autokult | OK | 12 | 261 / 261 |  |  |  |
+| Moto | Interia Motoryzacja | OK | 10 | 333 / 333 |  |  |  |
+| Podatki | Prawo.pl | OK | 10 | 356 / 356 |  |  |  |
+| Podatki | PIT.pl | OK | 8 | 272 / 272 |  |  |  |
+| Podatki | Infor | OK | 10 | 380 / 380 |  |  |  |
+| Podatki | Dziennik Gazeta Prawna | OK | 4 | 293 / 293 |  |  |  |
 | Podatki | ZUS | SHORT | 2 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
-| Podatki | ZUS – wyjaśnienia | STALE |  | 0 / 0 |  | 1 | Brak kwalifikujących się wiadomości z ostatnich 7 dni |
-| Ciekawostki | Focus | OK | 10 | 418 / 418 |  |  |  |
+| Podatki | ZUS – wyjaśnienia | SHORT | 1 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Ciekawostki | Focus | OK | 10 | 403 / 403 |  |  |  |
 | Ciekawostki | Nauka w Polsce | SHORT | 9 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
-| Ciekawostki | RMF24 | SHORT | 10 | 0 / 69 |  |  | Mediana opisu poniżej 100 znaków |
-| Ciekawostki | Kopalnia Wiedzy | OK | 10 | 340 / 340 |  |  |  |
-| Regionalne / Dolnośląskie | Liczy się Wrocław | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Dolnośląskie | Liczy się Legnica | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Dolnośląskie | Liczy się Jelenia Góra | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
+| Ciekawostki | RMF24 | SHORT | 10 | 0 / 73 |  |  | Mediana opisu poniżej 100 znaków |
+| Ciekawostki | Kopalnia Wiedzy | OK | 10 | 314 / 314 |  |  |  |
+| Natura | Zielony Ogródek | OK | 10 | 334 / 334 |  |  |  |
+| Natura | Deccoria | OK | 10 | 287 / 287 |  |  |  |
+| Natura | Lasy Państwowe | SHORT | 10 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Natura | Ogród – Dziennik.pl | OK | 6 | 336 / 336 |  |  |  |
+| Natura | National Geographic Polska | OK | 10 | 308 / 1200 |  |  |  |
+| Natura | PTOP Salamandra | OK | 1 | 254 / 1200 |  |  |  |
+| Media społecznościowe | Wirtualne Media | OK | 10 | 265 / 265 |  |  |  |
+| Media społecznościowe | CHIP | OK | 10 | 386 / 386 |  |  |  |
+| Media i IPTV | SAT Kurier | OK | 10 | 262 / 262 |  |  |  |
+| Media i IPTV | Wirtualne Media | OK | 10 | 265 / 265 |  |  |  |
+| Nie z tej ziemi | Kopalnia Wiedzy | OK | 10 | 314 / 314 |  |  |  |
+| Nie z tej ziemi | Nauka w Polsce | SHORT | 10 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Nauka i kosmos | Nauka w Polsce | SHORT | 10 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Nauka i kosmos | Kopalnia Wiedzy | OK | 10 | 314 / 314 |  |  |  |
+| Nauka i kosmos | POLSA | OK | 2 | 450 / 1200 |  |  |  |
+| Świat jutra | CHIP | OK | 10 | 386 / 386 |  |  |  |
+| Świat jutra | Nauka w Polsce | SHORT | 10 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Zdrowie i życie | Nauka w Polsce | SHORT | 10 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Zdrowie i życie | Kopalnia Wiedzy | OK | 10 | 314 / 314 |  |  |  |
+| Historia i tajemnice | Nauka w Polsce | SHORT | 4 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Historia i tajemnice | Kopalnia Wiedzy | OK | 10 | 314 / 314 |  |  |  |
+| Dobre wiadomości | Nauka w Polsce | SHORT | 3 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Dobre wiadomości | RMF24 | SHORT | 10 | 0 / 69 |  |  | Mediana opisu poniżej 100 znaków |
+| Prawo i społeczeństwo | Nauka w Polsce – prawo | SHORT | 3 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Prawo i społeczeństwo | ZUS | SHORT | 2 | 0 / 0 |  |  | Mediana opisu poniżej 100 znaków |
+| Prawo i społeczeństwo | RMF24 | SHORT | 10 | 0 / 69 |  |  | Mediana opisu poniżej 100 znaków |
+| Inspiracje | Nauka w Polsce | STALE |  | 0 / 0 |  | 1 | Brak kwalifikujących się wiadomości z ostatnich 7 dni |
+| Inspiracje | CHIP | OK | 10 | 386 / 386 |  |  |  |
 | Regionalne / Dolnośląskie | RMF24 | SHORT | 6 | 0 / 78 |  |  | Mediana opisu poniżej 100 znaków |
-| Regionalne / Kujawsko-pomorskie | Liczy się Bydgoszcz | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Kujawsko-pomorskie | Liczy się Toruń | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Kujawsko-pomorskie | Liczy się Włocławek | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Kujawsko-pomorskie | RMF24 | HTTP |  | 0 / 0 |  | 1 | HTTP 422; bezpośredni RSS: {"error": "HTTP Error 404: Not Found"} |
-| Regionalne / Lubelskie | Liczy się Lublin | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Lubelskie | Liczy się Chełm | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Lubelskie | Liczy się Zamość | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Lubelskie | RMF24 | SHORT | 10 | 0 / 71 |  |  | Mediana opisu poniżej 100 znaków |
-| Regionalne / Lubuskie | Liczy się Zielona Góra | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Lubuskie | Liczy się Gorzów | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Lubuskie | Liczą się Żary | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Łódzkie | Liczy się Łódź | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Łódzkie | Liczy się Piotrków | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Łódzkie | Liczą się Skierniewice | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Łódzkie | RMF24 | SHORT | 5 | 0 / 73 |  |  | Mediana opisu poniżej 100 znaków |
-| Regionalne / Małopolskie | Liczy się Kraków | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Małopolskie | Liczy się Tarnów | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Małopolskie | Liczy się Nowy Sącz | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Małopolskie | RMF24 | SHORT | 10 | 0 / 76 |  |  | Mediana opisu poniżej 100 znaków |
-| Regionalne / Mazowieckie | Liczy się Warszawa | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Mazowieckie | Liczy się Płock | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Mazowieckie | Liczy się Radom | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Mazowieckie | RMF24 | SHORT | 10 | 0 / 62 |  |  | Mediana opisu poniżej 100 znaków |
-| Regionalne / Mazowieckie | Miejski Reporter | OK | 8 | 410 / 410 |  |  |  |
-| Regionalne / Opolskie | Liczy się Opole | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Opolskie | Liczy się Kędzierzyn | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Opolskie | Liczy się Nysa | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Podkarpackie | Liczy się Rzeszów | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Podkarpackie | Liczy się Przemyśl | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Podkarpackie | Liczy się Krosno | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Podlaskie | Liczy się Białystok | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Podlaskie | Liczą się Suwałki | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Podlaskie | Liczy się Łomża | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Pomorskie | Liczy się Gdańsk | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Pomorskie | Liczy się Gdynia | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Pomorskie | Liczy się Słupsk | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Pomorskie | RMF24 | SHORT | 9 | 0 / 64 |  |  | Mediana opisu poniżej 100 znaków |
-| Regionalne / Śląskie | Liczą się Katowice | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Śląskie | Liczą się Gliwice | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Śląskie | Liczy się Częstochowa | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Śląskie | RMF24 | HTTP |  | 0 / 0 |  | 1 | HTTP 422; bezpośredni RSS: {"error": "HTTP Error 404: Not Found"} |
-| Regionalne / Świętokrzyskie | Liczą się Kielce | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Świętokrzyskie | Liczą się Starachowice | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Świętokrzyskie | Liczy się Ostrowiec | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Warmińsko-mazurskie | Liczy się Olsztyn | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Warmińsko-mazurskie | Liczy się Elbląg | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Warmińsko-mazurskie | Liczy się Ełk | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
+| Regionalne / Lubelskie | RMF24 | SHORT | 10 | 0 / 80 |  |  | Mediana opisu poniżej 100 znaków |
+| Regionalne / Łódzkie | RMF24 | SHORT | 6 | 0 / 68 |  |  | Mediana opisu poniżej 100 znaków |
+| Regionalne / Małopolskie | RMF24 | SHORT | 10 | 0 / 65 |  |  | Mediana opisu poniżej 100 znaków |
+| Regionalne / Mazowieckie | RMF24 | SHORT | 10 | 0 / 63 |  |  | Mediana opisu poniżej 100 znaków |
+| Regionalne / Mazowieckie | Miejski Reporter | OK | 8 | 414 / 414 |  |  |  |
+| Regionalne / Pomorskie | RMF24 | SHORT | 10 | 0 / 62 |  |  | Mediana opisu poniżej 100 znaków |
 | Regionalne / Warmińsko-mazurskie | WM.pl – Gazeta Olsztyńska | OK | 10 | 442 / 442 |  |  |  |
-| Regionalne / Warmińsko-mazurskie | Olsztyn.com.pl | OK | 10 | 404 / 404 |  |  |  |
-| Regionalne / Wielkopolskie | Liczy się Poznań | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Wielkopolskie | Liczy się Kalisz | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Wielkopolskie | Liczy się Gniezno | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Wielkopolskie | RMF24 | SHORT | 7 | 0 / 70 |  |  | Mediana opisu poniżej 100 znaków |
-| Regionalne / Zachodniopomorskie | Liczy się Szczecin | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Zachodniopomorskie | Liczy się Koszalin | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Zachodniopomorskie | Liczy się Stargard | HTTP |  | 0 / 0 |  | 1 | HTTP 403 |
-| Regionalne / Zachodniopomorskie | RMF24 | SHORT | 9 | 0 / 66 |  |  | Mediana opisu poniżej 100 znaków |
+| Regionalne / Warmińsko-mazurskie | Olsztyn.com.pl | OK | 10 | 338 / 338 |  |  |  |
+| Regionalne / Wielkopolskie | RMF24 | SHORT | 6 | 0 / 72 |  |  | Mediana opisu poniżej 100 znaków |
+| Regionalne / Zachodniopomorskie | RMF24 | SHORT | 10 | 0 / 66 |  |  | Mediana opisu poniżej 100 znaków |
