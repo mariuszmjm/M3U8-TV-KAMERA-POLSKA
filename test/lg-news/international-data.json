@@ -11,143 +11,143 @@
         "items": 2,
         "languages": {
           "pl": 2,
+          "ru": 1,
+          "pt": 1,
           "es": 1,
           "de": 1,
-          "ru": 1,
-          "en": 1,
-          "zh": 1,
           "fr": 1,
-          "pt": 1
+          "zh": 1,
+          "en": 1
         }
       },
       "Technologie": {
         "items": 8,
         "languages": {
           "pl": 8,
-          "es": 3,
-          "de": 3,
-          "ru": 3,
-          "en": 3,
-          "zh": 3,
-          "fr": 3,
-          "pt": 3
+          "ru": 1,
+          "pt": 1,
+          "es": 1,
+          "de": 1,
+          "fr": 1,
+          "zh": 1,
+          "en": 1
         }
       },
       "Kultura": {
         "items": 5,
         "languages": {
           "pl": 5,
+          "ru": 1,
+          "pt": 1,
           "es": 1,
           "de": 1,
-          "ru": 1,
-          "en": 1,
-          "zh": 1,
           "fr": 1,
-          "pt": 1
+          "zh": 1,
+          "en": 1
         }
       },
       "Sport": {
         "items": 4,
         "languages": {
           "pl": 4,
+          "ru": 3,
+          "pt": 3,
           "es": 3,
           "de": 3,
-          "ru": 3,
-          "en": 3,
-          "zh": 3,
           "fr": 3,
-          "pt": 3
+          "zh": 3,
+          "en": 3
         }
       },
       "Natura": {
         "items": 8,
         "languages": {
           "pl": 8,
+          "ru": 2,
+          "pt": 2,
           "es": 2,
           "de": 2,
-          "ru": 2,
-          "en": 2,
-          "zh": 2,
           "fr": 2,
-          "pt": 2
+          "zh": 2,
+          "en": 2
         }
       },
       "Podatki": {
         "items": 6,
         "languages": {
           "pl": 6,
+          "ru": 4,
+          "pt": 4,
           "es": 4,
           "de": 4,
-          "ru": 4,
-          "en": 4,
-          "zh": 4,
           "fr": 4,
-          "pt": 4
+          "zh": 4,
+          "en": 4
         }
       },
       "Moto": {
         "items": 8,
         "languages": {
           "pl": 8,
+          "ru": 4,
+          "pt": 4,
           "es": 4,
           "de": 4,
-          "ru": 4,
-          "en": 4,
-          "zh": 4,
           "fr": 4,
-          "pt": 4
+          "zh": 4,
+          "en": 4
         }
       },
       "Regionalne": {
         "items": 31,
         "languages": {
           "pl": 31,
+          "ru": 13,
+          "pt": 13,
           "es": 13,
           "de": 13,
-          "ru": 13,
-          "en": 13,
-          "zh": 13,
           "fr": 13,
-          "pt": 13
+          "zh": 13,
+          "en": 13
         }
       },
       "Nauka i kosmos": {
         "items": 8,
         "languages": {
           "pl": 8,
+          "ru": 6,
+          "pt": 6,
           "es": 6,
           "de": 6,
-          "ru": 6,
-          "en": 6,
-          "zh": 6,
           "fr": 6,
-          "pt": 6
+          "zh": 6,
+          "en": 6
         }
       },
       "Ciekawostki": {
         "items": 8,
         "languages": {
           "pl": 8,
+          "ru": 6,
+          "pt": 6,
           "es": 6,
           "de": 6,
-          "ru": 6,
-          "en": 6,
-          "zh": 6,
           "fr": 6,
-          "pt": 6
+          "zh": 6,
+          "en": 6
         }
       },
       "Prawo i społeczeństwo": {
         "items": 5,
         "languages": {
           "pl": 5,
+          "ru": 1,
+          "pt": 1,
           "es": 1,
           "de": 1,
-          "ru": 1,
-          "en": 1,
-          "zh": 1,
           "fr": 1,
-          "pt": 1
+          "zh": 1,
+          "en": 1
         }
       },
       "Dobre wiadomości": {
@@ -160,13 +160,13 @@
         "items": 5,
         "languages": {
           "pl": 5,
+          "ru": 1,
+          "pt": 1,
           "es": 1,
           "de": 1,
-          "ru": 1,
-          "en": 1,
-          "zh": 1,
           "fr": 1,
-          "pt": 1
+          "zh": 1,
+          "en": 1
         }
       }
     },
@@ -181,13 +181,13 @@
         "items": 3,
         "languages": {
           "de": 3,
-          "es": 2,
           "ru": 2,
-          "en": 2,
-          "zh": 2,
+          "pt": 2,
           "pl": 2,
+          "es": 2,
           "fr": 2,
-          "pt": 2
+          "zh": 2,
+          "en": 2
         }
       },
       "Biznes": {
@@ -200,13 +200,13 @@
         "items": 2,
         "languages": {
           "de": 2,
-          "es": 1,
           "ru": 1,
-          "en": 1,
-          "zh": 1,
+          "pt": 1,
           "pl": 1,
+          "es": 1,
           "fr": 1,
-          "pt": 1
+          "zh": 1,
+          "en": 1
         }
       }
     },
@@ -221,78 +221,78 @@
         "items": 5,
         "languages": {
           "es": 5,
-          "de": 2,
           "ru": 2,
-          "en": 2,
-          "zh": 2,
+          "pt": 2,
           "pl": 2,
+          "de": 2,
           "fr": 2,
-          "pt": 2
+          "zh": 2,
+          "en": 2
         }
       },
       "Technologie": {
         "items": 3,
         "languages": {
           "es": 3,
-          "de": 1,
           "ru": 1,
-          "en": 1,
-          "zh": 1,
+          "pt": 1,
           "pl": 1,
+          "de": 1,
           "fr": 1,
-          "pt": 1
+          "zh": 1,
+          "en": 1
         }
       },
       "Moto": {
         "items": 2,
         "languages": {
           "es": 2,
-          "de": 1,
           "ru": 1,
-          "en": 1,
-          "zh": 1,
+          "pt": 1,
           "pl": 1,
+          "de": 1,
           "fr": 1,
-          "pt": 1
+          "zh": 1,
+          "en": 1
         }
       },
       "Podatki": {
         "items": 4,
         "languages": {
           "es": 4,
-          "de": 3,
           "ru": 3,
-          "en": 3,
-          "zh": 3,
+          "pt": 3,
           "pl": 3,
+          "de": 3,
           "fr": 3,
-          "pt": 3
+          "zh": 3,
+          "en": 3
         }
       },
       "Kultura": {
         "items": 2,
         "languages": {
-          "es": 2,
-          "de": 2,
           "ru": 2,
-          "en": 2,
-          "zh": 2,
+          "pt": 2,
+          "es": 2,
           "pl": 2,
+          "de": 2,
           "fr": 2,
-          "pt": 2
+          "zh": 2,
+          "en": 2
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "es": 2,
-          "de": 2,
           "ru": 2,
-          "en": 2,
-          "zh": 2,
+          "pt": 2,
+          "es": 2,
           "pl": 2,
+          "de": 2,
           "fr": 2,
-          "pt": 2
+          "zh": 2,
+          "en": 2
         }
       }
     },
@@ -317,56 +317,56 @@
           "en": 4
         }
       },
-      "Regionalne": {
-        "items": 9,
-        "languages": {
-          "en": 9,
-          "es": 2,
-          "de": 2,
-          "ru": 2,
-          "zh": 2,
-          "pl": 2,
-          "fr": 2,
-          "pt": 2
-        }
-      },
       "Prawo i społeczeństwo": {
         "items": 8,
         "languages": {
           "en": 8,
-          "es": 3,
-          "de": 3,
-          "ru": 3,
-          "zh": 3,
-          "pl": 3,
-          "fr": 3,
-          "pt": 3
+          "ru": 2,
+          "pt": 2,
+          "pl": 2,
+          "es": 2,
+          "de": 2,
+          "fr": 2,
+          "zh": 2
+        }
+      },
+      "Regionalne": {
+        "items": 9,
+        "languages": {
+          "en": 9,
+          "ru": 2,
+          "pt": 2,
+          "pl": 2,
+          "es": 2,
+          "de": 2,
+          "fr": 2,
+          "zh": 2
         }
       },
       "Moto": {
         "items": 5,
         "languages": {
           "en": 5,
+          "ru": 3,
+          "pt": 3,
+          "pl": 3,
           "es": 3,
           "de": 3,
-          "ru": 3,
-          "zh": 3,
-          "pl": 3,
           "fr": 3,
-          "pt": 3
+          "zh": 3
         }
       },
       "Zdrowie i życie": {
         "items": 7,
         "languages": {
           "en": 7,
+          "ru": 3,
+          "pt": 3,
+          "pl": 3,
           "es": 3,
           "de": 3,
-          "ru": 3,
-          "zh": 3,
-          "pl": 3,
           "fr": 3,
-          "pt": 3
+          "zh": 3
         }
       },
       "Nauka i kosmos": {
@@ -378,27 +378,27 @@
       "Natura": {
         "items": 2,
         "languages": {
+          "ru": 2,
+          "pt": 2,
+          "pl": 2,
           "es": 2,
           "de": 2,
-          "ru": 2,
-          "en": 2,
-          "zh": 2,
-          "pl": 2,
           "fr": 2,
-          "pt": 2
+          "zh": 2,
+          "en": 2
         }
       },
       "Podatki": {
         "items": 2,
         "languages": {
+          "ru": 2,
+          "pt": 2,
+          "pl": 2,
           "es": 2,
           "de": 2,
-          "ru": 2,
-          "en": 2,
-          "zh": 2,
-          "pl": 2,
           "fr": 2,
-          "pt": 2
+          "zh": 2,
+          "en": 2
         }
       }
     },
@@ -407,26 +407,26 @@
         "items": 8,
         "languages": {
           "en": 8,
+          "ru": 1,
+          "pt": 1,
+          "pl": 1,
           "es": 1,
           "de": 1,
-          "ru": 1,
-          "zh": 1,
-          "pl": 1,
           "fr": 1,
-          "pt": 1
+          "zh": 1
         }
       },
       "Technologie": {
         "items": 1,
         "languages": {
+          "ru": 1,
+          "pt": 1,
+          "pl": 1,
           "es": 1,
           "de": 1,
-          "ru": 1,
-          "en": 1,
-          "zh": 1,
-          "pl": 1,
           "fr": 1,
-          "pt": 1
+          "zh": 1,
+          "en": 1
         }
       }
     },
@@ -434,32 +434,32 @@
       "Prawo i społeczeństwo": {
         "items": 5,
         "languages": {
+          "ru": 5,
+          "pt": 5,
+          "pl": 5,
           "es": 5,
           "de": 5,
-          "ru": 5,
-          "en": 5,
-          "zh": 5,
-          "pl": 5,
           "fr": 5,
-          "pt": 5
+          "zh": 5,
+          "en": 5
         }
       },
       "Biznes": {
         "items": 2,
         "languages": {
           "fr": 2,
+          "ru": 1,
+          "pt": 1,
+          "pl": 1,
           "es": 1,
           "de": 1,
-          "ru": 1,
-          "en": 1,
           "zh": 1,
-          "pl": 1,
-          "pt": 1
+          "en": 1
         }
       }
     }
   },
-  "generated_at": "2026-12-18T16:55:19.712398+00:00",
+  "generated_at": "2026-12-18T21:19:26.732000+00:00",
   "items": [
     {
       "id": "aae48a20aea1147e5f69",
@@ -522,31 +522,31 @@
       "translations": {}
     },
     {
-      "id": "4b5c9c5254e72b125378",
+      "id": "ea0498d00f04c92fd6ef",
       "country": "GB",
       "lang": "en",
       "source": "GOV.UK",
       "category": "Świat",
       "region": "",
-      "title": "Web Filing closes on 18 January 2027",
-      "description": "The Web filing service will be retired on the morning of 18 January 2027. The contingency filing service will be available from 4 January 2027.",
-      "link": "https://www.gov.uk/government/news/new-digital-patents-services-have-launched",
-      "date": "2026-12-18T16:40:31+00:00",
+      "title": "This resolution provides clarity on the timeline for UNIFIL’s withdrawal: UK Explanation of Vote at the UN Security Council",
+      "description": "UK Explanation of Vote delivered by Ambassador Sarah MacIntosh, UK Permanent Representative to the UN, following the UN Security Council vote on UNIFIL.",
+      "link": "https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council",
+      "date": "2026-12-18T18:12:35+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
-      "id": "657c5aabdd0e1f0646a4",
+      "id": "6f4687eb996688edbc24",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "NASA Announces New Awards for 11 Innovative Aerospace Concepts",
+      "title": "NASA-Supported Mission to Test Cryogenic Propellant Technologies",
       "description": "",
-      "link": "https://www.nasa.gov/directorates/stmd/niac/nasa-announces-new-awards-for-11-innovative-aerospace-concepts/",
-      "date": "2026-12-18T15:42:24+00:00",
+      "link": "https://www.nasa.gov/directorates/rtmd/nasa-supported-mission-to-test-cryogenic-propellant-technologies/",
+      "date": "2026-12-18T20:21:49+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -656,16 +656,16 @@
       "translations": {}
     },
     {
-      "id": "88a0acd4406c3f8534d2",
+      "id": "67c2537104d19dc04a06",
       "country": "GB",
       "lang": "en",
-      "source": "Northern Ireland Office",
-      "category": "Regionalne",
-      "region": "NIR",
-      "title": "Rebuilding industrial strength: Tech, defence and skilled jobs for Northern Ireland at the heart of PM's 10-year plan",
-      "description": "Northern Ireland will be home to one of four new semiconductor manufacturing clusters, as part of the Prime Minister's 10-year national plan.",
-      "link": "https://www.gov.uk/government/news/rebuildingindustrial-strength-tech-defence-and-skilled-jobs-for-northern-ireland-at-the-heart-of-pms-10-year-plan",
-      "date": "2026-12-18T15:54:00+00:00",
+      "source": "Ministry of Justice",
+      "category": "Prawo i społeczeństwo",
+      "region": "",
+      "title": "Conviction data by nationality: fact sheet",
+      "description": "Details on the publication of conviction data by nationality, why it is being released and how the figures should be interpreted.",
+      "link": "https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet",
+      "date": "2026-12-18T18:10:59+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -790,31 +790,31 @@
       "translations": {}
     },
     {
-      "id": "937999c54b8c332e7f35",
+      "id": "88a0acd4406c3f8534d2",
       "country": "GB",
       "lang": "en",
-      "source": "Department for Work and Pensions",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "Temporary disruption to some DWP online services",
-      "description": "",
-      "link": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
-      "date": "2026-12-18T13:05:37+00:00",
+      "source": "Northern Ireland Office",
+      "category": "Regionalne",
+      "region": "NIR",
+      "title": "Rebuilding industrial strength: Tech, defence and skilled jobs for Northern Ireland at the heart of PM's 10-year plan",
+      "description": "Northern Ireland will be home to one of four new semiconductor manufacturing clusters, as part of the Prime Minister's 10-year national plan.",
+      "link": "https://www.gov.uk/government/news/rebuildingindustrial-strength-tech-defence-and-skilled-jobs-for-northern-ireland-at-the-heart-of-pms-10-year-plan",
+      "date": "2026-12-18T15:54:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
-      "id": "7130fc2768d7a5fb6ee6",
+      "id": "52ebae2a3a561380b96a",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "Venus Atmosphere and Cloud Particle Sample Return for Astrobiology",
+      "title": "NASA Takes Quantum Communications to Skies",
       "description": "",
-      "link": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/venus-atmosphere-and-cloud-particle-sample-return-for-astrobiology-2/",
-      "date": "2026-12-18T15:27:54+00:00",
+      "link": "https://www.nasa.gov/aeronautics/quantum-communications-first/",
+      "date": "2026-12-18T19:22:10+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -901,7 +901,7 @@
       "category": "Moto",
       "region": "",
       "title": "Tráfico prevé 24 millones de desplazamientos por carretera durante las Navidades",
-      "description": "Jueves 17 de diciembre de 2026 El dispositivo especial empezará a las 15 horas del viernes, día 18, y se mantendrá hasta la medianoche del 6 de enero. La operación se desarrollará en tres fases, coincidiendo con las festividades de Navidad, Año Nuevo y Reyes.",
+      "description": "Jueves 17 de diciembre de 2026 El dispositivo especial empieza a las 15 horas del viernes día 18 y se mantendrá hasta la medianoche del 6 de enero. La operación se desarrollará en tres fases, coincidiendo con las festividades de Navidad, Año Nuevo y Reyes.",
       "link": "https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/interior/Paginas/2026/171226-operacion-especial-navidad.aspx?qfr=2",
       "date": "2026-12-17T13:00:00+00:00",
       "credit": "Origen de los datos: sitio web de lamoncloa.gob.es. Ministerio de la Presidencia. https://www.lamoncloa.gob.es/paginas/es_avisolegal.aspx",
@@ -939,16 +939,16 @@
       "translations": {}
     },
     {
-      "id": "4412bb3a4c6d6a16555c",
+      "id": "280f9e69dd10cc38d7b9",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "The Ribbon: Structure Free Sail for Solar Polar Observation",
+      "title": "Space Station Festivities",
       "description": "",
-      "link": "https://www.nasa.gov/directorates/stmd/niac/niac-studies/the-ribbon-structure-free-sail-for-solar-polar-observation-2/",
-      "date": "2026-12-18T15:26:35+00:00",
+      "link": "https://www.nasa.gov/image-article/space-station-festivities/",
+      "date": "2026-12-18T17:10:13+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -1058,31 +1058,31 @@
       "translations": {}
     },
     {
-      "id": "b8106f9c296aecc11047",
+      "id": "6e399820aa824da3b0a6",
       "country": "GB",
       "lang": "en",
-      "source": "Wandsworth Borough Council",
+      "source": "Scottish Government",
       "category": "Regionalne",
-      "region": "ENG",
-      "title": "Recycle your real Christmas tree for free: drop it off or get it collected",
+      "region": "SCT",
+      "title": "More support for alcohol and drugs recovery",
       "description": "",
-      "link": "https://www.wandsworth.gov.uk/news/news-december-2026/free-christmas-tree-recycling-service-2026/",
+      "link": "https://www.gov.scot/news/more-support-for-alcohol-and-drugs-recovery/",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Wandsworth Borough Council; factual headline, automatic translation; Open Government Licence where applicable. https://www.wandsworth.gov.uk/the-council/open-data-and-transparency/using-our-data/",
-      "publisher_type": "Informacja samorządowa",
+      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
-      "id": "eea2c8231eba3bf3da9f",
+      "id": "f0fc7e3dd2a16d8298b3",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "Mars Aerial and Ground Global Intelligent Explorer (MAGGIE)",
+      "title": "NASA’s Dragonfly Gears Up to Probe Titan, Element by Element",
       "description": "",
-      "link": "https://www.nasa.gov/directorates/stmd/niac/mars-aerial-and-ground-global-intelligent-explorer-maggie/",
-      "date": "2026-12-18T15:23:15+00:00",
+      "link": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+      "date": "2026-12-18T16:56:28+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -1250,31 +1250,31 @@
       "translations": {}
     },
     {
-      "id": "5cafebb990eaed7174cf",
+      "id": "b8106f9c296aecc11047",
       "country": "GB",
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
-      "region": "",
-      "title": "2027 rate published as government saves from off-patent medicines",
-      "description": "Government publishes the 2027 VPAG payment rate for branded medicines.",
-      "link": "https://www.gov.uk/government/news/2027-rate-published-as-government-saves-from-off-patent-medicines",
-      "date": "2026-12-17T17:59:00+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "publisher_type": "Informacja publiczna",
+      "source": "Wandsworth Borough Council",
+      "category": "Regionalne",
+      "region": "ENG",
+      "title": "Recycle your real Christmas tree for free: drop it off or get it collected",
+      "description": "",
+      "link": "https://www.wandsworth.gov.uk/news/news-december-2026/free-christmas-tree-recycling-service-2026/",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Wandsworth Borough Council; factual headline, automatic translation; Open Government Licence where applicable. https://www.wandsworth.gov.uk/the-council/open-data-and-transparency/using-our-data/",
+      "publisher_type": "Informacja samorządowa",
       "translations": {}
     },
     {
-      "id": "8b299a6c2de048f1c52b",
+      "id": "605d7ccd3ae8cc67e293",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "LEAP: Legged Exploration Across the Plume",
+      "title": "EIC: Earth Science Technology Office",
       "description": "",
-      "link": "https://www.nasa.gov/directorates/stmd/niac/leap-legged-exploration-across-the-plume-2/",
-      "date": "2026-12-18T15:22:51+00:00",
+      "link": "https://science.nasa.gov/svs/eic-earth-science-technology-office/",
+      "date": "2026-12-18T16:00:00+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -1413,16 +1413,16 @@
       "translations": {}
     },
     {
-      "id": "b5098a3957fa20804569",
+      "id": "5cafebb990eaed7174cf",
       "country": "GB",
       "lang": "en",
-      "source": "UK Space Agency",
-      "category": "Nauka i kosmos",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "How we protected the UK and space in November 2026",
-      "description": "This report was issued in December 2026 and covers the time period 1 November 2026 to 30 November 2026 inclusive.",
-      "link": "https://www.gov.uk/government/news/how-we-protected-the-uk-and-space-in-november-2026",
-      "date": "2026-12-17T15:25:14+00:00",
+      "title": "2027 rate published as government saves from off-patent medicines",
+      "description": "Government publishes the 2027 VPAG payment rate for branded medicines.",
+      "link": "https://www.gov.uk/government/news/2027-rate-published-as-government-saves-from-off-patent-medicines",
+      "date": "2026-12-17T17:59:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1576,48 +1576,19 @@
       "translations": {}
     },
     {
-      "id": "9814d12bd81273f1dd8a",
+      "id": "b5098a3957fa20804569",
       "country": "GB",
       "lang": "en",
-      "source": "Scottish Government",
-      "category": "Regionalne",
-      "region": "SCT",
-      "title": "Strengthening secure care",
-      "description": "",
-      "link": "https://www.gov.scot/news/strengthening-secure-care/",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "source": "UK Space Agency",
+      "category": "Nauka i kosmos",
+      "region": "",
+      "title": "How we protected the UK and space in November 2026",
+      "description": "This report was issued in December 2026 and covers the time period 1 November 2026 to 30 November 2026 inclusive.",
+      "link": "https://www.gov.uk/government/news/how-we-protected-the-uk-and-space-in-november-2026",
+      "date": "2026-12-17T15:25:14+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
-      "translations": {
-        "pl": {
-          "title": "Wzmocnienie bezpiecznej opieki",
-          "description": ""
-        },
-        "de": {
-          "title": "Sichere Pflege stärken",
-          "description": ""
-        },
-        "es": {
-          "title": "Fortalecimiento de la atención segura",
-          "description": ""
-        },
-        "pt": {
-          "title": "Fortalecer o cuidado seguro",
-          "description": ""
-        },
-        "fr": {
-          "title": "Renforcement de la sécurité des soins",
-          "description": ""
-        },
-        "ru": {
-          "title": "Укрепление безопасного ухода",
-          "description": ""
-        },
-        "zh": {
-          "title": "加强安全护理",
-          "description": ""
-        }
-      }
+      "translations": {}
     },
     {
       "id": "c4d014868ec43569f18c",
@@ -1960,16 +1931,16 @@
       }
     },
     {
-      "id": "c69490af4ac07298dc29",
+      "id": "9e43fd9ec9216527e207",
       "country": "GB",
       "lang": "en",
       "source": "GOV.UK",
       "category": "Świat",
       "region": "",
-      "title": "£100,000 fine for South Staffordshire Water",
-      "description": "Water drained illegally from underground sources in Cambridgeshire could have filled 4 million baths",
-      "link": "https://www.gov.uk/government/news/100000-fine-for-south-staffordshire-water",
-      "date": "2026-12-18T16:11:32+00:00",
+      "title": "New crackdown on criminal gangs exploiting ports to smuggle drugs",
+      "description": "New G7 agreement targets corrupt port workers, shipping fraud and the criminal profits fuelling international drug trafficking",
+      "link": "https://www.gov.uk/government/news/new-crackdown-on-criminal-gangs-exploiting-ports-to-smuggle-drugs",
+      "date": "2026-12-18T17:30:40+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2049,16 +2020,16 @@
       }
     },
     {
-      "id": "e2d5bc8e909d804c8c3e",
+      "id": "937999c54b8c332e7f35",
       "country": "GB",
       "lang": "en",
-      "source": "Northern Ireland Office",
-      "category": "Regionalne",
-      "region": "NIR",
-      "title": "Secretary of State announces appointment to the Equality Commission for Northern Ireland",
-      "description": "The Secretary of State for Northern Ireland, the Right Honourable Sir Chris Bryant MP, has announced the appointment of one Commissioner (Emma Hutchinson) to the Equality Commission for Northern Ireland with effect from 1 Ja…",
-      "link": "https://www.gov.uk/government/news/secretary-of-state-announces-appointment-to-the-equality-commission-for-northern-ireland--2",
-      "date": "2026-12-18T12:00:03+00:00",
+      "source": "Department for Work and Pensions",
+      "category": "Prawo i społeczeństwo",
+      "region": "",
+      "title": "Temporary disruption to some DWP online services",
+      "description": "",
+      "link": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+      "date": "2026-12-18T13:05:37+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2138,16 +2109,16 @@
       }
     },
     {
-      "id": "a5035c9a3b10cc4bd022",
+      "id": "e2d5bc8e909d804c8c3e",
       "country": "GB",
       "lang": "en",
-      "source": "Ministry of Justice",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "MOJ circular: Sexual offences against children under 16",
-      "description": "This circular gives details of 3 new sexual offences against children under 16 introduced by the Crime and Policing Act 2026.",
-      "link": "https://www.gov.uk/government/publications/moj-circular-sexual-offences-against-children-under-16",
-      "date": "2026-12-18T09:00:00+00:00",
+      "source": "Northern Ireland Office",
+      "category": "Regionalne",
+      "region": "NIR",
+      "title": "Secretary of State announces appointment to the Equality Commission for Northern Ireland",
+      "description": "The Secretary of State for Northern Ireland, the Right Honourable Sir Chris Bryant MP, has announced the appointment of one Commissioner (Emma Hutchinson) to the Equality Commission for Northern Ireland with effect from 1 Ja…",
+      "link": "https://www.gov.uk/government/news/secretary-of-state-announces-appointment-to-the-equality-commission-for-northern-ireland--2",
+      "date": "2026-12-18T12:00:03+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2257,18 +2228,18 @@
       "translations": {}
     },
     {
-      "id": "eb26910c9d6bdfbb13e8",
+      "id": "23e030d3e6044b47b9fc",
       "country": "GB",
       "lang": "en",
-      "source": "Wandsworth Borough Council",
+      "source": "Scottish Government",
       "category": "Regionalne",
-      "region": "ENG",
-      "title": "Statement from the Leader of Wandsworth Council",
+      "region": "SCT",
+      "title": "400,000th Baby Box delivered",
       "description": "",
-      "link": "https://www.wandsworth.gov.uk/news/news-december-2026/statement-from-the-leader-of-wandsworth-council/",
+      "link": "https://www.gov.scot/news/400-000th-baby-box-delivered/",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Wandsworth Borough Council; factual headline, automatic translation; Open Government Licence where applicable. https://www.wandsworth.gov.uk/the-council/open-data-and-transparency/using-our-data/",
-      "publisher_type": "Informacja samorządowa",
+      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
@@ -2302,18 +2273,18 @@
       "translations": {}
     },
     {
-      "id": "79942e1d7a19677301a9",
+      "id": "eb26910c9d6bdfbb13e8",
       "country": "GB",
       "lang": "en",
-      "source": "Food Standards Agency",
-      "category": "Zdrowie i życie",
-      "region": "",
-      "title": "New appointments to the Food Standards Agency Board",
+      "source": "Wandsworth Borough Council",
+      "category": "Regionalne",
+      "region": "ENG",
+      "title": "Statement from the Leader of Wandsworth Council",
       "description": "",
-      "link": "https://www.gov.uk/government/news/new-appointments-to-the-food-standards-agency-board",
-      "date": "2026-12-17T16:41:22+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "publisher_type": "Informacja publiczna",
+      "link": "https://www.wandsworth.gov.uk/news/news-december-2026/statement-from-the-leader-of-wandsworth-council/",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Wandsworth Borough Council; factual headline, automatic translation; Open Government Licence where applicable. https://www.wandsworth.gov.uk/the-council/open-data-and-transparency/using-our-data/",
+      "publisher_type": "Informacja samorządowa",
       "translations": {}
     },
     {
@@ -2376,16 +2347,16 @@
       }
     },
     {
-      "id": "9fee3379ca58d1f9de60",
+      "id": "79942e1d7a19677301a9",
       "country": "GB",
       "lang": "en",
-      "source": "UK Research and Innovation",
-      "category": "Nauka i kosmos",
+      "source": "Food Standards Agency",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "New medicines could reach patients faster as Prime Minister puts AI to work on drug discovery",
-      "description": "New package brings together the UK's world-class strengths in life sciences and AI to help speed up drug discovery",
-      "link": "https://www.gov.uk/government/news/new-medicines-could-reach-patients-faster-as-prime-minister-puts-ai-to-work-on-drug-discovery",
-      "date": "2026-12-17T14:02:49+00:00",
+      "title": "New appointments to the Food Standards Agency Board",
+      "description": "",
+      "link": "https://www.gov.uk/government/news/new-appointments-to-the-food-standards-agency-board",
+      "date": "2026-12-17T16:41:22+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2450,17 +2421,17 @@
       }
     },
     {
-      "id": "5a25fdf91403889181b7",
+      "id": "9fee3379ca58d1f9de60",
       "country": "GB",
       "lang": "en",
-      "source": "Scottish Government",
-      "category": "Regionalne",
-      "region": "SCT",
-      "title": "Better skills planning for people, jobs and growth",
-      "description": "",
-      "link": "https://www.gov.scot/news/better-skills-planning-for-people-jobs-and-growth/",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "source": "UK Research and Innovation",
+      "category": "Nauka i kosmos",
+      "region": "",
+      "title": "New medicines could reach patients faster as Prime Minister puts AI to work on drug discovery",
+      "description": "New package brings together the UK's world-class strengths in life sciences and AI to help speed up drug discovery",
+      "link": "https://www.gov.uk/government/news/new-medicines-could-reach-patients-faster-as-prime-minister-puts-ai-to-work-on-drug-discovery",
+      "date": "2026-12-17T14:02:49+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2730,16 +2701,16 @@
       }
     },
     {
-      "id": "06026912273dafc48d02",
+      "id": "4b5c9c5254e72b125378",
       "country": "GB",
       "lang": "en",
       "source": "GOV.UK",
       "category": "Świat",
       "region": "",
-      "title": "Mexico joins the International Coalition to End Violence Against Women and Girls",
-      "description": "Mexico becomes the tenth country to join the Coalition, a UK Government-led initiative to accelerate global action against gender-based violence.",
-      "link": "https://www.gov.uk/government/news/mexico-joins-the-international-coalition-to-end-violence-against-women-and-girls",
-      "date": "2026-12-18T16:05:30+00:00",
+      "title": "Web Filing closes on 18 January 2027",
+      "description": "The Web filing service will be retired on the morning of 18 January 2027. The contingency filing service will be available from 4 January 2027.",
+      "link": "https://www.gov.uk/government/news/new-digital-patents-services-have-launched",
+      "date": "2026-12-18T16:40:31+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2760,48 +2731,19 @@
       "translations": {}
     },
     {
-      "id": "c706ae428c7321482906",
+      "id": "a5035c9a3b10cc4bd022",
       "country": "GB",
       "lang": "en",
-      "source": "Northern Ireland Office",
-      "category": "Regionalne",
-      "region": "NIR",
-      "title": "Secretary of State appoints new members to the Parades Commission",
-      "description": "As set out in his Written Ministerial Statement of 10 December 2026, The Secretary of State for Northern Ireland, the Right Honourable Sir Chris Bryant MP, has announced the appointment of a new Chair and two members to the …",
-      "link": "https://www.gov.uk/government/news/secretary-of-state-appoints-new-members-to-the-parades-commission",
-      "date": "2026-12-16T11:39:56+00:00",
+      "source": "Ministry of Justice",
+      "category": "Prawo i społeczeństwo",
+      "region": "",
+      "title": "MOJ circular: Sexual offences against children under 16",
+      "description": "This circular gives details of 3 new sexual offences against children under 16 introduced by the Crime and Policing Act 2026.",
+      "link": "https://www.gov.uk/government/publications/moj-circular-sexual-offences-against-children-under-16",
+      "date": "2026-12-18T09:00:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
-      "translations": {
-        "pl": {
-          "title": "Sekretarz Stanu mianuje nowych członków Komisji Paradów",
-          "description": "Zgodnie ze swoim pisemnym oświadczeniem ministerialnym z dnia 10 grudnia 2026 r."
-        },
-        "de": {
-          "title": "Staatssekretär ernennt neue Mitglieder in die Paradenkommission",
-          "description": "Wie in seiner schriftlichen Ministererklärung vom 10. Dezember 2026 dargelegt, hat der nordirische Staatssekretär, der rechte Abgeordnete Sir Chris Bryant, die Ernennung eines neuen Vorsitzenden und zweier Mitglieder der ..."
-        },
-        "es": {
-          "title": "Secretario de Estado nombra nuevos miembros a la Comisión de Parados",
-          "description": "Como se establece en su Declaración Ministerial escrita del 10 de diciembre de 2026, el Secretario de Estado para Irlanda del Norte, el Honorable Sir Chris Bryant MP, ha anunciado el nombramiento de un nuevo Presidente y dos miembros para el ..."
-        },
-        "pt": {
-          "title": "Secretário de Estado nomeia novos membros para a Comissão das Paradas",
-          "description": "Conforme estabelecido na sua Declaração Ministerial Escrita de 10 de Dezembro de 2026, o Secretário de Estado da Irlanda do Norte, o Deputado Chris Bryant, anunciou a nomeação de um novo Presidente e de dois membros para o ..."
-        },
-        "fr": {
-          "title": "Le Secrétaire d'État nomme de nouveaux membres à la Commission des Parades",
-          "description": "Comme il est indiqué dans sa déclaration ministérielle écrite du 10 décembre 2026, le secrétaire d'État à l'Irlande du Nord, le très honorable Sir Chris Bryant, a annoncé la nomination d'un nouveau président et de deux membres ..."
-        },
-        "ru": {
-          "title": "Госсекретарь назначает новых членов в Комиссию по парадам",
-          "description": "Как указано в его письменном заявлении на уровне министров от 10 декабря 2026 года, госсекретарь Северной Ирландии, достопочтенный сэр Крис Брайант, объявил о назначении нового председателя и двух членов парламента."
-        },
-        "zh": {
-          "title": "国务秘书任命游行委员会新成员",
-          "description": "如2026年12月10日部长书面声明所述,北爱尔兰国务秘书、尊敬的克里斯·布赖恩特爵士议员宣布任命一名新主席和两名成员。"
-        }
-      }
+      "translations": {}
     },
     {
       "id": "a523d9ad74efc6389971",
@@ -2848,19 +2790,48 @@
       }
     },
     {
-      "id": "5f9a48d3944910a030d5",
+      "id": "c706ae428c7321482906",
       "country": "GB",
       "lang": "en",
-      "source": "Ministry of Justice",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "Jade's Law introduced to protect children from killer parents' control",
-      "description": "Children whose mother or father is killed by their other parent will be better protected from further trauma and abuse under Jade's Law, which comes into force today.",
-      "link": "https://www.gov.uk/government/news/jades-law-introduced-to-protect-children-from-killer-parents-control",
-      "date": "2026-12-17T22:30:01+00:00",
+      "source": "Northern Ireland Office",
+      "category": "Regionalne",
+      "region": "NIR",
+      "title": "Secretary of State appoints new members to the Parades Commission",
+      "description": "As set out in his Written Ministerial Statement of 10 December 2026, The Secretary of State for Northern Ireland, the Right Honourable Sir Chris Bryant MP, has announced the appointment of a new Chair and two members to the …",
+      "link": "https://www.gov.uk/government/news/secretary-of-state-appoints-new-members-to-the-parades-commission",
+      "date": "2026-12-16T11:39:56+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
-      "translations": {}
+      "translations": {
+        "pl": {
+          "title": "Sekretarz Stanu mianuje nowych członków Komisji Paradów",
+          "description": "Zgodnie ze swoim pisemnym oświadczeniem ministerialnym z dnia 10 grudnia 2026 r."
+        },
+        "de": {
+          "title": "Staatssekretär ernennt neue Mitglieder in die Paradenkommission",
+          "description": "Wie in seiner schriftlichen Ministererklärung vom 10. Dezember 2026 dargelegt, hat der nordirische Staatssekretär, der rechte Abgeordnete Sir Chris Bryant, die Ernennung eines neuen Vorsitzenden und zweier Mitglieder der ..."
+        },
+        "es": {
+          "title": "Secretario de Estado nombra nuevos miembros a la Comisión de Parados",
+          "description": "Como se establece en su Declaración Ministerial escrita del 10 de diciembre de 2026, el Secretario de Estado para Irlanda del Norte, el Honorable Sir Chris Bryant MP, ha anunciado el nombramiento de un nuevo Presidente y dos miembros para el ..."
+        },
+        "pt": {
+          "title": "Secretário de Estado nomeia novos membros para a Comissão das Paradas",
+          "description": "Conforme estabelecido na sua Declaração Ministerial Escrita de 10 de Dezembro de 2026, o Secretário de Estado da Irlanda do Norte, o Deputado Chris Bryant, anunciou a nomeação de um novo Presidente e de dois membros para o ..."
+        },
+        "fr": {
+          "title": "Le Secrétaire d'État nomme de nouveaux membres à la Commission des Parades",
+          "description": "Comme il est indiqué dans sa déclaration ministérielle écrite du 10 décembre 2026, le secrétaire d'État à l'Irlande du Nord, le très honorable Sir Chris Bryant, a annoncé la nomination d'un nouveau président et de deux membres ..."
+        },
+        "ru": {
+          "title": "Госсекретарь назначает новых членов в Комиссию по парадам",
+          "description": "Как указано в его письменном заявлении на уровне министров от 10 декабря 2026 года, госсекретарь Северной Ирландии, достопочтенный сэр Крис Брайант, объявил о назначении нового председателя и двух членов парламента."
+        },
+        "zh": {
+          "title": "国务秘书任命游行委员会新成员",
+          "description": "如2026年12月10日部长书面声明所述,北爱尔兰国务秘书、尊敬的克里斯·布赖恩特爵士议员宣布任命一名新主席和两名成员。"
+        }
+      }
     },
     {
       "id": "72cb510b3a90e8632761",
@@ -2966,19 +2937,48 @@
       "translations": {}
     },
     {
-      "id": "2df3dc3be667def021f3",
+      "id": "9814d12bd81273f1dd8a",
       "country": "GB",
       "lang": "en",
-      "source": "Wandsworth Borough Council",
+      "source": "Scottish Government",
       "category": "Regionalne",
-      "region": "ENG",
-      "title": "Shop local for last minute Christmas gifts and food",
+      "region": "SCT",
+      "title": "Strengthening secure care",
       "description": "",
-      "link": "https://www.wandsworth.gov.uk/news/news-december-2026/shop-local-for-last-minute-christmas-gifts-and-food/",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Wandsworth Borough Council; factual headline, automatic translation; Open Government Licence where applicable. https://www.wandsworth.gov.uk/the-council/open-data-and-transparency/using-our-data/",
-      "publisher_type": "Informacja samorządowa",
-      "translations": {}
+      "link": "https://www.gov.scot/news/strengthening-secure-care/",
+      "date": "2026-12-17T00:00:00+00:00",
+      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "pl": {
+          "title": "Wzmocnienie bezpiecznej opieki",
+          "description": ""
+        },
+        "de": {
+          "title": "Sichere Pflege stärken",
+          "description": ""
+        },
+        "es": {
+          "title": "Fortalecimiento de la atención segura",
+          "description": ""
+        },
+        "pt": {
+          "title": "Fortalecer o cuidado seguro",
+          "description": ""
+        },
+        "fr": {
+          "title": "Renforcement de la sécurité des soins",
+          "description": ""
+        },
+        "ru": {
+          "title": "Укрепление безопасного ухода",
+          "description": ""
+        },
+        "zh": {
+          "title": "加强安全护理",
+          "description": ""
+        }
+      }
     },
     {
       "id": "6fca37b45251f5afa2ea",
@@ -3025,18 +3025,18 @@
       }
     },
     {
-      "id": "bc55c668b087ef4f959c",
+      "id": "2df3dc3be667def021f3",
       "country": "GB",
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
-      "region": "",
-      "title": "Young people urged to get free MenB jab as deadline extended",
-      "description": "Ministers have agreed the extension in England to give eligible young people more time to get vaccinated over the holidays and when they return to university.",
-      "link": "https://www.gov.uk/government/news/young-people-urged-to-get-free-menb-jab-as-deadline-extended",
-      "date": "2026-12-17T13:06:00+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "publisher_type": "Informacja publiczna",
+      "source": "Wandsworth Borough Council",
+      "category": "Regionalne",
+      "region": "ENG",
+      "title": "Shop local for last minute Christmas gifts and food",
+      "description": "",
+      "link": "https://www.wandsworth.gov.uk/news/news-december-2026/shop-local-for-last-minute-christmas-gifts-and-food/",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Wandsworth Borough Council; factual headline, automatic translation; Open Government Licence where applicable. https://www.wandsworth.gov.uk/the-council/open-data-and-transparency/using-our-data/",
+      "publisher_type": "Informacja samorządowa",
       "translations": {}
     },
     {
@@ -3055,17 +3055,17 @@
       "translations": {}
     },
     {
-      "id": "f0c45a74ee0af434b325",
+      "id": "bc55c668b087ef4f959c",
       "country": "GB",
       "lang": "en",
-      "source": "Scottish Government",
-      "category": "Regionalne",
-      "region": "SCT",
-      "title": "2027-28 Budget Bill published",
-      "description": "",
-      "link": "https://www.gov.scot/news/2027-28-budget-bill-published/",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
+      "region": "",
+      "title": "Young people urged to get free MenB jab as deadline extended",
+      "description": "Ministers have agreed the extension in England to give eligible young people more time to get vaccinated over the holidays and when they return to university.",
+      "link": "https://www.gov.uk/government/news/young-people-urged-to-get-free-menb-jab-as-deadline-extended",
+      "date": "2026-12-17T13:06:00+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -3085,16 +3085,16 @@
       "translations": {}
     },
     {
-      "id": "2ad86a7c89b09a8dcbee",
+      "id": "c69490af4ac07298dc29",
       "country": "GB",
       "lang": "en",
       "source": "GOV.UK",
       "category": "Świat",
       "region": "",
-      "title": "IAGCI invites tenders to evaluate selected Home Office country information products",
-      "description": "Potential reviewers of country of origin information on Nigeria, the Horn of Africa, and gangs and organised criminal groups in Latin America and the Caribbean are invited to submit expressions of interest by 22 January 2027.",
-      "link": "https://www.gov.uk/government/news/iagci-invites-tenders-to-evaluate-selected-home-office-country-information-products",
-      "date": "2026-12-18T15:41:00+00:00",
+      "title": "£100,000 fine for South Staffordshire Water",
+      "description": "Water drained illegally from underground sources in Cambridgeshire could have filled 4 million baths",
+      "link": "https://www.gov.uk/government/news/100000-fine-for-south-staffordshire-water",
+      "date": "2026-12-18T16:11:32+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -3144,15 +3144,15 @@
       }
     },
     {
-      "id": "7370266ef63990e10111",
+      "id": "5f9a48d3944910a030d5",
       "country": "GB",
       "lang": "en",
-      "source": "Department for Work and Pensions",
+      "source": "Ministry of Justice",
       "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Reclaiming childhood: Young people at heart of Government's Plan for Britain",
-      "description": "",
-      "link": "https://www.gov.uk/government/news/reclaiming-childhood-young-people-at-heart-of-governments-plan-for-britain",
+      "title": "Jade's Law introduced to protect children from killer parents' control",
+      "description": "Children whose mother or father is killed by their other parent will be better protected from further trauma and abuse under Jade's Law, which comes into force today.",
+      "link": "https://www.gov.uk/government/news/jades-law-introduced-to-protect-children-from-killer-parents-control",
       "date": "2026-12-17T22:30:01+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
@@ -3292,16 +3292,16 @@
       "translations": {}
     },
     {
-      "id": "05640ecb21ae5f0917ae",
+      "id": "7370266ef63990e10111",
       "country": "GB",
       "lang": "en",
-      "source": "Ministry of Justice",
+      "source": "Department for Work and Pensions",
       "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Major Review of the Judicial Salary Structure: Correspondence from SSRB",
-      "description": "Correspondence from Chair of SSRB’s Judicial Sub-Committee, Mark Emerton, and SSRB Chair, Lea Paterson, during the Major Review of the Judicial Salary Structure.",
-      "link": "https://www.gov.uk/government/publications/major-review-of-the-judicial-salary-structure-correspondence-from-ssrb",
-      "date": "2026-12-17T16:43:46+00:00",
+      "title": "Reclaiming childhood: Young people at heart of Government's Plan for Britain",
+      "description": "",
+      "link": "https://www.gov.uk/government/news/reclaiming-childhood-young-people-at-heart-of-governments-plan-for-britain",
+      "date": "2026-12-17T22:30:01+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -3498,48 +3498,19 @@
       }
     },
     {
-      "id": "722e6912405f73790386",
+      "id": "05640ecb21ae5f0917ae",
       "country": "GB",
       "lang": "en",
-      "source": "Department for Education",
+      "source": "Ministry of Justice",
       "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Revised notice to improve: TEC Partnership",
-      "description": "",
-      "link": "https://www.gov.uk/government/publications/notice-to-improve-tec-partnership",
-      "date": "2026-12-16T16:00:01+00:00",
+      "title": "Major Review of the Judicial Salary Structure: Correspondence from SSRB",
+      "description": "Correspondence from Chair of SSRB’s Judicial Sub-Committee, Mark Emerton, and SSRB Chair, Lea Paterson, during the Major Review of the Judicial Salary Structure.",
+      "link": "https://www.gov.uk/government/publications/major-review-of-the-judicial-salary-structure-correspondence-from-ssrb",
+      "date": "2026-12-17T16:43:46+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
-      "translations": {
-        "pl": {
-          "title": "Zmienione zawiadomienie o poprawie: partnerstwo TEC",
-          "description": ""
-        },
-        "de": {
-          "title": "Überarbeitete Bekanntmachung zur Verbesserung: TEC Partnership",
-          "description": ""
-        },
-        "es": {
-          "title": "Aviso revisado para mejorar: TEC Partnership",
-          "description": ""
-        },
-        "pt": {
-          "title": "Comunicação revista para melhorar: Parceria TCE",
-          "description": ""
-        },
-        "fr": {
-          "title": "Avis révisé pour améliorer: Partenariat TEC",
-          "description": ""
-        },
-        "ru": {
-          "title": "Пересмотренное уведомление об улучшении: Партнерство TEC",
-          "description": ""
-        },
-        "zh": {
-          "title": "经修订的改进通知:技术执行委员会伙伴关系",
-          "description": ""
-        }
-      }
+      "translations": {}
     },
     {
       "id": "9b6271e7c51141588d6f",
@@ -3587,45 +3558,45 @@
       "translations": {}
     },
     {
-      "id": "f15f78266675fca18822",
+      "id": "722e6912405f73790386",
       "country": "GB",
       "lang": "en",
       "source": "Department for Education",
       "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "DfE Update 16 December 2026",
+      "title": "Revised notice to improve: TEC Partnership",
       "description": "",
-      "link": "https://www.gov.uk/government/publications/dfe-update-16-december-2026",
-      "date": "2026-12-16T14:00:05+00:00",
+      "link": "https://www.gov.uk/government/publications/notice-to-improve-tec-partnership",
+      "date": "2026-12-16T16:00:01+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "DfE Aktualizacja 16 grudnia 2026",
+          "title": "Zmienione zawiadomienie o poprawie: partnerstwo TEC",
           "description": ""
         },
         "de": {
-          "title": "DfE Update 16. Dezember 2026",
+          "title": "Überarbeitete Bekanntmachung zur Verbesserung: TEC Partnership",
           "description": ""
         },
         "es": {
-          "title": "DfE Update 16 December 2026",
+          "title": "Aviso revisado para mejorar: TEC Partnership",
           "description": ""
         },
         "pt": {
-          "title": "Atualização DfE 16 de dezembro de 2026",
+          "title": "Comunicação revista para melhorar: Parceria TCE",
           "description": ""
         },
         "fr": {
-          "title": "16 décembre 2026",
+          "title": "Avis révisé pour améliorer: Partenariat TEC",
           "description": ""
         },
         "ru": {
-          "title": "Обновление DfE 16 декабря 2026",
+          "title": "Пересмотренное уведомление об улучшении: Партнерство TEC",
           "description": ""
         },
         "zh": {
-          "title": "DfE 更新 2026年12月16日",
+          "title": "经修订的改进通知:技术执行委员会伙伴关系",
           "description": ""
         }
       }
@@ -3763,46 +3734,46 @@
       }
     },
     {
-      "id": "292ef25af8430e9c006d",
+      "id": "f15f78266675fca18822",
       "country": "GB",
       "lang": "en",
-      "source": "Ministry of Justice",
+      "source": "Department for Education",
       "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Workers to get faster justice under landmark proposals to reform employment tribunal system",
-      "description": "Consultation launched to create a more flexible, proportionate and accessible Employment Tribunal system.",
-      "link": "https://www.gov.uk/government/news/workers-to-get-faster-justice-under-landmark-proposals-to-reform-employment-tribunal-system",
-      "date": "2026-12-16T11:04:27+00:00",
+      "title": "DfE Update 16 December 2026",
+      "description": "",
+      "link": "https://www.gov.uk/government/publications/dfe-update-16-december-2026",
+      "date": "2026-12-16T14:00:05+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Pracownicy w celu uzyskania szybszej sprawiedliwości w ramach przełomowych propozycji reformy systemu trybunału pracy",
-          "description": "Rozpoczęto konsultacje mające na celu stworzenie bardziej elastycznego, proporcjonalnego i dostępnego systemu trybunału pracy."
+          "title": "DfE Aktualizacja 16 grudnia 2026",
+          "description": ""
         },
         "de": {
-          "title": "Arbeitnehmer wollen schneller Gerechtigkeit unter wegweisenden Vorschlägen zur Reform des Arbeitsgerichtssystems",
-          "description": "Konsultation zur Schaffung eines flexibleren, verhältnismäßigeren und zugänglicheren Systems des Arbeitsgerichts."
+          "title": "DfE Update 16. Dezember 2026",
+          "description": ""
         },
         "es": {
-          "title": "Los trabajadores obtienen una justicia más rápida bajo propuestas históricas para reformar el sistema de tribunales de empleo",
-          "description": "Se inició una consulta para crear un sistema más flexible, proporcional y accesible del Tribunal de Empleo."
+          "title": "DfE Update 16 December 2026",
+          "description": ""
         },
         "pt": {
-          "title": "Trabalhadores para obter justiça mais rápida no âmbito de propostas de referência para reformar o sistema judicial do emprego",
-          "description": "Foi lançada uma consulta para criar um sistema de Tribunal do Emprego mais flexível, proporcionado e acessível."
+          "title": "Atualização DfE 16 de dezembro de 2026",
+          "description": ""
         },
         "fr": {
-          "title": "Les travailleurs pour obtenir une justice plus rapide dans le cadre de propositions historiques pour réformer le système des tribunaux de l'emploi",
-          "description": "La consultation a été lancée en vue de créer un système de tribunal de l'emploi plus souple, plus proportionné et plus accessible."
+          "title": "16 décembre 2026",
+          "description": ""
         },
         "ru": {
-          "title": "Работники получат более быстрое правосудие в рамках знаковых предложений по реформированию системы трудовых трибуналов",
-          "description": "Начаты консультации по созданию более гибкой, пропорциональной и доступной системы Трибунала по вопросам занятости."
+          "title": "Обновление DfE 16 декабря 2026",
+          "description": ""
         },
         "zh": {
-          "title": "工人根据具有里程碑意义的改革就业法庭制度的建议争取更快的司法",
-          "description": "开展协商,以建立一个更加灵活、相称和便于利用的就业法庭制度。"
+          "title": "DfE 更新 2026年12月16日",
+          "description": ""
         }
       }
     },
@@ -4590,17 +4561,17 @@
       "translations": {}
     },
     {
-      "id": "4d0a7a331d29cfb80f8d",
+      "id": "8d922ae1655977d57c41",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Rozwoju i Technologii",
+      "source": "Ministerstwo Cyfryzacji",
       "category": "Technologie",
       "region": "",
-      "title": "Komunikat ws. portalu Biznes.gov.pl",
+      "title": "Sejm uchwalił ustawę o ochronie małoletnich przed dostępem do treści pornograficznych",
       "description": "",
-      "link": "https://www.gov.pl/web/rozwoj-technologia/komunikat-ws-portalu-biznesgovpl2",
+      "link": "https://www.gov.pl/web/cyfryzacja/sejm-uchwalil-ustawe-o-ochronie-maloletnich-przed-dostepem-do-tresci-pornograficznych",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Rozwoju i Technologii (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Cyfryzacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -4929,48 +4900,19 @@
       "translations": {}
     },
     {
-      "id": "21a12da8067ef9dad164",
+      "id": "4d0a7a331d29cfb80f8d",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Cyfryzacji",
+      "source": "Ministerstwo Rozwoju i Technologii",
       "category": "Technologie",
       "region": "",
-      "title": "CYBERczwartki: Fakty i mity. Skuteczna ochrona łączy technologię, procedury i szkolenia",
+      "title": "Komunikat ws. portalu Biznes.gov.pl",
       "description": "",
-      "link": "https://www.gov.pl/web/cyfryzacja/cyberczwartki-fakty-i-mity-skuteczna-ochrona-laczy-technologie-procedury-i-szkolenia",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Cyfryzacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/rozwoj-technologia/komunikat-ws-portalu-biznesgovpl2",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Ministerstwo Rozwoju i Technologii (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "CYBERThursdays: Facts and myths. Effective protection combines technology, procedures and training",
-          "description": ""
-        },
-        "de": {
-          "title": "CYBERThursdays: Fakten und Mythen. Effektiver Schutz kombiniert Technologie, Verfahren und Training",
-          "description": ""
-        },
-        "es": {
-          "title": "Días: Hechos y mitos. La protección efectiva combina tecnología, procedimientos y capacitación",
-          "description": ""
-        },
-        "pt": {
-          "title": "CYBERT QUINTA-FEIRA: Fatos e mitos. Proteção eficaz combina tecnologia, procedimentos e treinamento",
-          "description": ""
-        },
-        "fr": {
-          "title": "CYBERThursdays : faits et mythes. Une protection efficace combine technologie, procédures et formation",
-          "description": ""
-        },
-        "ru": {
-          "title": "Киберфестиваль: факты и мифы. Эффективная защита сочетает в себе технологии, процедуры и обучение",
-          "description": ""
-        },
-        "zh": {
-          "title": "(原始内容存档于2017-10-29). CYBERTHS:事实与神话. 有效保护结合技术、程序和培训",
-          "description": ""
-        }
-      }
+      "translations": {}
     },
     {
       "id": "a7a8887a4303a7b7d550",
@@ -5224,16 +5166,16 @@
       "translations": {}
     },
     {
-      "id": "f2ff183cd8a9c7ae4123",
+      "id": "83e55eddda0d7e96f712",
       "country": "PL",
       "lang": "pl",
       "source": "Ministerstwo Rozwoju i Technologii",
       "category": "Technologie",
       "region": "",
-      "title": "Nowe kody PKD – już dziś zadbaj o aktualne dane swojej firmy",
+      "title": "Nawet 400 tysięcy mieszkań w ciągu 10 lat – to cel nowego etapu rządowej strategii mieszkaniowej",
       "description": "",
-      "link": "https://www.gov.pl/web/rozwoj-technologia/nowe-kody-pkd--juz-dzis-zadbaj-o-aktualne-dane-swojej-firmy",
-      "date": "2026-12-17T00:00:00+00:00",
+      "link": "https://www.gov.pl/web/rozwoj-technologia/nawet-400-tysiecy-mieszkan-w-ciagu-10-lat--kolejny-etap-rzadowej-strategii-mieszkalnictwa",
+      "date": "2026-12-18T00:00:00+00:00",
       "credit": "Źródło: Ministerstwo Rozwoju i Technologii (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -5445,45 +5387,45 @@
       "translations": {}
     },
     {
-      "id": "8cf78e6da590a0c947e8",
+      "id": "21a12da8067ef9dad164",
       "country": "PL",
       "lang": "pl",
       "source": "Ministerstwo Cyfryzacji",
       "category": "Technologie",
       "region": "",
-      "title": "Nowa era zagrożeń wymaga nowej obrony: rekomendacja dotycząca bezpieczeństwa AI",
+      "title": "CYBERczwartki: Fakty i mity. Skuteczna ochrona łączy technologię, procedury i szkolenia",
       "description": "",
-      "link": "https://www.gov.pl/web/cyfryzacja/rekomendacja-pelnomocnika-rzadu-ds-cyberbezpieczenstwa-dotyczaca-sztucznej-inteligencji",
-      "date": "2026-12-16T00:00:00+00:00",
+      "link": "https://www.gov.pl/web/cyfryzacja/cyberczwartki-fakty-i-mity-skuteczna-ochrona-laczy-technologie-procedury-i-szkolenia",
+      "date": "2026-12-17T00:00:00+00:00",
       "credit": "Źródło: Ministerstwo Cyfryzacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "A new era of threats requires a new defense: AI safety recommendation",
+          "title": "CYBERThursdays: Facts and myths. Effective protection combines technology, procedures and training",
           "description": ""
         },
         "de": {
-          "title": "Eine neue Ära der Bedrohungen erfordert eine neue Verteidigung: KI-Sicherheitsempfehlung",
+          "title": "CYBERThursdays: Fakten und Mythen. Effektiver Schutz kombiniert Technologie, Verfahren und Training",
           "description": ""
         },
         "es": {
-          "title": "Una nueva era de amenazas requiere una nueva defensa: recomendación de seguridad AI",
+          "title": "Días: Hechos y mitos. La protección efectiva combina tecnología, procedimientos y capacitación",
           "description": ""
         },
         "pt": {
-          "title": "Uma nova era de ameaças requer uma nova defesa: recomendação de segurança da IA",
+          "title": "CYBERT QUINTA-FEIRA: Fatos e mitos. Proteção eficaz combina tecnologia, procedimentos e treinamento",
           "description": ""
         },
         "fr": {
-          "title": "Une nouvelle ère de menaces nécessite une nouvelle défense : recommandation de sécurité AI",
+          "title": "CYBERThursdays : faits et mythes. Une protection efficace combine technologie, procédures et formation",
           "description": ""
         },
         "ru": {
-          "title": "Новая эра угроз требует новой защиты: рекомендации по безопасности ИИ",
+          "title": "Киберфестиваль: факты и мифы. Эффективная защита сочетает в себе технологии, процедуры и обучение",
           "description": ""
         },
         "zh": {
-          "title": "威胁新时代需要新的辩护:AI安全建议",
+          "title": "(原始内容存档于2017-10-29). CYBERTHS:事实与神话. 有效保护结合技术、程序和培训",
           "description": ""
         }
       }
@@ -5680,48 +5622,19 @@
       "translations": {}
     },
     {
-      "id": "3fe44f7e7b263803997b",
+      "id": "f2ff183cd8a9c7ae4123",
       "country": "PL",
       "lang": "pl",
       "source": "Ministerstwo Rozwoju i Technologii",
       "category": "Technologie",
       "region": "",
-      "title": "Rada Przemysłu Lotniczego przyjęła rekomendacje na rzecz rozwoju sektora. Kolejnym krokiem Kontrakt Branżowy",
+      "title": "Nowe kody PKD – już dziś zadbaj o aktualne dane swojej firmy",
       "description": "",
-      "link": "https://www.gov.pl/web/rozwoj-technologia/rada-przemyslu-lotniczego-przyjela-rekomendacje-na-rzecz-rozwoju-sektora-kolejnym-krokiem-kontrakt-branzowy",
-      "date": "2026-12-16T00:00:00+00:00",
+      "link": "https://www.gov.pl/web/rozwoj-technologia/nowe-kody-pkd--juz-dzis-zadbaj-o-aktualne-dane-swojej-firmy",
+      "date": "2026-12-17T00:00:00+00:00",
       "credit": "Źródło: Ministerstwo Rozwoju i Technologii (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "The Air Industry Council adopted recommendations for the development of the sector. Next step of the Industry Contract",
-          "description": ""
-        },
-        "de": {
-          "title": "Der Rat der Luftfahrtindustrie hat Empfehlungen für die Entwicklung des Sektors angenommen. Nächster Schritt des Industrievertrags",
-          "description": ""
-        },
-        "es": {
-          "title": "El Consejo de Industria Aérea aprobó recomendaciones para el desarrollo del sector. Siguiente paso del contrato de la industria",
-          "description": ""
-        },
-        "pt": {
-          "title": "O Conselho \"Indústria Aérea\" adoptou recomendações para o desenvolvimento do sector. Próxima etapa do Contrato Industrial",
-          "description": ""
-        },
-        "fr": {
-          "title": "Le Conseil de l'industrie aérienne a adopté des recommandations pour le développement du secteur. Prochaine étape du contrat d'industrie",
-          "description": ""
-        },
-        "ru": {
-          "title": "Совет авиационной промышленности принял рекомендации по развитию отрасли. Следующий этап отраслевого контракта",
-          "description": ""
-        },
-        "zh": {
-          "title": "航空工业理事会通过了发展该部门的建议。 工业合同的下一步",
-          "description": ""
-        }
-      }
+      "translations": {}
     },
     {
       "id": "0f84b7dc3d83ddff4b78",
@@ -5913,7 +5826,7 @@
       "country": "ES",
       "category": "Świat",
       "region": "",
-      "error": "<urlopen error timed out>"
+      "count": 4
     },
     {
       "source": "Destatis",
@@ -5934,7 +5847,7 @@
       "country": "ES",
       "category": "Regionalne",
       "region": "PV",
-      "count": 5
+      "error": "The read operation timed out"
     },
     {
       "source": "Główny Urząd Statystyczny",
@@ -6214,7 +6127,7 @@
       "country": "GB",
       "category": "Regionalne",
       "region": "SCT",
-      "count": 0
+      "count": 5
     },
     {
       "source": "Governo Regional dos Açores",
@@ -6347,7 +6260,7 @@
       "country": "US",
       "category": "Nauka i kosmos",
       "region": "",
-      "count": 2
+      "count": 1
     },
     {
       "source": "SEC",
@@ -6610,7 +6523,7 @@
       "reason": "Commercial original-form reproduction restricted; legal-act metadata only after verification."
     }
   ],
-  "translation_errors": 854,
+  "translation_errors": 875,
   "translation_engine_available": true,
-  "translated": 574
+  "translated": 553
 }
