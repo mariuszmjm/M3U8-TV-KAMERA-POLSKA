@@ -1,35 +1,48 @@
 {
   "coverage": {
     "PL": {
+      "Polska": {
+        "items": 3,
+        "languages": {
+          "pl": 3,
+          "ru": 1,
+          "zh": 1,
+          "en": 1,
+          "de": 1,
+          "fr": 1,
+          "pt": 1,
+          "es": 1
+        }
+      },
+      "Świat": {
+        "items": 5,
+        "languages": {
+          "pl": 5,
+          "ru": 1,
+          "zh": 1,
+          "en": 1,
+          "de": 1,
+          "fr": 1,
+          "pt": 1,
+          "es": 1
+        }
+      },
       "Biznes": {
         "items": 8,
         "languages": {
           "pl": 8
         }
       },
-      "Polska": {
-        "items": 2,
-        "languages": {
-          "pl": 2,
-          "de": 1,
-          "pt": 1,
-          "ru": 1,
-          "fr": 1,
-          "zh": 1,
-          "en": 1,
-          "es": 1
-        }
-      },
       "Technologie": {
         "items": 8,
         "languages": {
           "pl": 8,
-          "de": 1,
-          "pt": 1,
           "ru": 1,
-          "fr": 1,
           "zh": 1,
           "en": 1,
+          "de": 1,
+          "fr": 1,
+          "pt": 1,
           "es": 1
         }
       },
@@ -37,12 +50,12 @@
         "items": 5,
         "languages": {
           "pl": 5,
-          "de": 1,
-          "pt": 1,
           "ru": 1,
-          "fr": 1,
           "zh": 1,
           "en": 1,
+          "de": 1,
+          "fr": 1,
+          "pt": 1,
           "es": 1
         }
       },
@@ -50,12 +63,12 @@
         "items": 4,
         "languages": {
           "pl": 4,
-          "de": 3,
-          "pt": 3,
           "ru": 3,
-          "fr": 3,
           "zh": 3,
           "en": 3,
+          "de": 3,
+          "fr": 3,
+          "pt": 3,
           "es": 3
         }
       },
@@ -63,12 +76,12 @@
         "items": 8,
         "languages": {
           "pl": 8,
-          "de": 2,
-          "pt": 2,
           "ru": 2,
-          "fr": 2,
           "zh": 2,
           "en": 2,
+          "de": 2,
+          "fr": 2,
+          "pt": 2,
           "es": 2
         }
       },
@@ -76,12 +89,12 @@
         "items": 6,
         "languages": {
           "pl": 6,
-          "de": 4,
-          "pt": 4,
           "ru": 4,
-          "fr": 4,
           "zh": 4,
           "en": 4,
+          "de": 4,
+          "fr": 4,
+          "pt": 4,
           "es": 4
         }
       },
@@ -89,12 +102,12 @@
         "items": 8,
         "languages": {
           "pl": 8,
-          "de": 4,
-          "pt": 4,
           "ru": 4,
-          "fr": 4,
           "zh": 4,
           "en": 4,
+          "de": 4,
+          "fr": 4,
+          "pt": 4,
           "es": 4
         }
       },
@@ -102,12 +115,12 @@
         "items": 31,
         "languages": {
           "pl": 31,
-          "de": 13,
-          "pt": 13,
           "ru": 13,
-          "fr": 13,
           "zh": 13,
           "en": 13,
+          "de": 13,
+          "fr": 13,
+          "pt": 13,
           "es": 13
         }
       },
@@ -115,12 +128,12 @@
         "items": 8,
         "languages": {
           "pl": 8,
-          "de": 6,
-          "pt": 6,
           "ru": 6,
-          "fr": 6,
           "zh": 6,
           "en": 6,
+          "de": 6,
+          "fr": 6,
+          "pt": 6,
           "es": 6
         }
       },
@@ -128,12 +141,12 @@
         "items": 8,
         "languages": {
           "pl": 8,
-          "de": 6,
-          "pt": 6,
           "ru": 6,
-          "fr": 6,
           "zh": 6,
           "en": 6,
+          "de": 6,
+          "fr": 6,
+          "pt": 6,
           "es": 6
         }
       },
@@ -141,12 +154,12 @@
         "items": 5,
         "languages": {
           "pl": 5,
-          "de": 1,
-          "pt": 1,
           "ru": 1,
-          "fr": 1,
           "zh": 1,
           "en": 1,
+          "de": 1,
+          "fr": 1,
+          "pt": 1,
           "es": 1
         }
       },
@@ -154,19 +167,6 @@
         "items": 1,
         "languages": {
           "pl": 1
-        }
-      },
-      "Świat": {
-        "items": 5,
-        "languages": {
-          "pl": 5,
-          "de": 1,
-          "pt": 1,
-          "ru": 1,
-          "fr": 1,
-          "zh": 1,
-          "en": 1,
-          "es": 1
         }
       }
     },
@@ -181,12 +181,12 @@
         "items": 3,
         "languages": {
           "de": 3,
-          "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "fr": 2,
           "zh": 2,
           "en": 2,
-          "pl": 2,
+          "fr": 2,
+          "pt": 2,
           "es": 2
         }
       },
@@ -200,12 +200,12 @@
         "items": 2,
         "languages": {
           "de": 2,
-          "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "fr": 1,
           "zh": 1,
           "en": 1,
-          "pl": 1,
+          "fr": 1,
+          "pt": 1,
           "es": 1
         }
       }
@@ -221,77 +221,77 @@
         "items": 5,
         "languages": {
           "es": 5,
-          "de": 2,
-          "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "fr": 2,
           "zh": 2,
           "en": 2,
-          "pl": 2
+          "de": 2,
+          "fr": 2,
+          "pt": 2
         }
       },
       "Technologie": {
         "items": 3,
         "languages": {
           "es": 3,
-          "de": 1,
-          "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "fr": 1,
           "zh": 1,
           "en": 1,
-          "pl": 1
+          "de": 1,
+          "fr": 1,
+          "pt": 1
         }
       },
       "Moto": {
         "items": 2,
         "languages": {
           "es": 2,
-          "de": 1,
-          "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "fr": 1,
           "zh": 1,
           "en": 1,
-          "pl": 1
+          "de": 1,
+          "fr": 1,
+          "pt": 1
         }
       },
       "Podatki": {
         "items": 2,
         "languages": {
           "es": 2,
-          "de": 1,
-          "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "fr": 1,
           "zh": 1,
           "en": 1,
-          "pl": 1
+          "de": 1,
+          "fr": 1,
+          "pt": 1
         }
       },
       "Kultura": {
         "items": 2,
         "languages": {
-          "de": 2,
-          "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "fr": 2,
           "zh": 2,
           "en": 2,
-          "pl": 2,
+          "de": 2,
+          "fr": 2,
+          "pt": 2,
           "es": 2
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "de": 2,
-          "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "fr": 2,
           "zh": 2,
           "en": 2,
-          "pl": 2,
+          "de": 2,
+          "fr": 2,
+          "pt": 2,
           "es": 2
         }
       }
@@ -321,12 +321,12 @@
         "items": 8,
         "languages": {
           "en": 8,
-          "de": 2,
-          "pt": 2,
-          "ru": 2,
-          "fr": 2,
-          "zh": 2,
           "pl": 2,
+          "ru": 2,
+          "zh": 2,
+          "de": 2,
+          "fr": 2,
+          "pt": 2,
           "es": 2
         }
       },
@@ -334,12 +334,12 @@
         "items": 3,
         "languages": {
           "en": 3,
-          "de": 2,
-          "pt": 2,
-          "ru": 2,
-          "fr": 2,
-          "zh": 2,
           "pl": 2,
+          "ru": 2,
+          "zh": 2,
+          "de": 2,
+          "fr": 2,
+          "pt": 2,
           "es": 2
         }
       },
@@ -347,12 +347,12 @@
         "items": 9,
         "languages": {
           "en": 9,
-          "de": 2,
-          "pt": 2,
-          "ru": 2,
-          "fr": 2,
-          "zh": 2,
           "pl": 2,
+          "ru": 2,
+          "zh": 2,
+          "de": 2,
+          "fr": 2,
+          "pt": 2,
           "es": 2
         }
       },
@@ -360,12 +360,12 @@
         "items": 5,
         "languages": {
           "en": 5,
-          "de": 3,
-          "pt": 3,
-          "ru": 3,
-          "fr": 3,
-          "zh": 3,
           "pl": 3,
+          "ru": 3,
+          "zh": 3,
+          "de": 3,
+          "fr": 3,
+          "pt": 3,
           "es": 3
         }
       },
@@ -373,12 +373,12 @@
         "items": 7,
         "languages": {
           "en": 7,
-          "de": 3,
-          "pt": 3,
-          "ru": 3,
-          "fr": 3,
-          "zh": 3,
           "pl": 3,
+          "ru": 3,
+          "zh": 3,
+          "de": 3,
+          "fr": 3,
+          "pt": 3,
           "es": 3
         }
       },
@@ -391,13 +391,13 @@
       "Podatki": {
         "items": 2,
         "languages": {
-          "de": 2,
-          "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "fr": 2,
           "zh": 2,
           "en": 2,
-          "pl": 2,
+          "de": 2,
+          "fr": 2,
+          "pt": 2,
           "es": 2
         }
       }
@@ -407,25 +407,25 @@
         "items": 8,
         "languages": {
           "en": 8,
-          "de": 1,
-          "pt": 1,
-          "ru": 1,
-          "fr": 1,
-          "zh": 1,
           "pl": 1,
+          "ru": 1,
+          "zh": 1,
+          "de": 1,
+          "fr": 1,
+          "pt": 1,
           "es": 1
         }
       },
       "Technologie": {
         "items": 1,
         "languages": {
-          "de": 1,
-          "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "fr": 1,
           "zh": 1,
           "en": 1,
-          "pl": 1,
+          "de": 1,
+          "fr": 1,
+          "pt": 1,
           "es": 1
         }
       }
@@ -435,12 +435,12 @@
         "items": 5,
         "languages": {
           "fr": 5,
-          "de": 4,
-          "pt": 4,
+          "pl": 4,
           "ru": 4,
           "zh": 4,
           "en": 4,
-          "pl": 4,
+          "de": 4,
+          "pt": 4,
           "es": 4
         }
       },
@@ -448,31 +448,31 @@
         "items": 3,
         "languages": {
           "fr": 3,
-          "de": 1,
-          "pt": 1,
+          "pl": 1,
           "ru": 1,
           "zh": 1,
           "en": 1,
-          "pl": 1,
+          "de": 1,
+          "pt": 1,
           "es": 1
         }
       }
     }
   },
-  "generated_at": "2026-12-19T16:02:35.319398+00:00",
+  "generated_at": "2026-12-19T20:29:36.615518+00:00",
   "items": [
     {
-      "id": "aae48a20aea1147e5f69",
+      "id": "d7433d2170472d34b994",
       "country": "PL",
       "lang": "pl",
-      "source": "Główny Urząd Statystyczny",
-      "category": "Biznes",
+      "source": "Kancelaria Premiera",
+      "category": "Polska",
       "region": "",
-      "title": "Wynikowy szacunek głównych ziemiopłodów rolnych i ogrodniczych w 2026 r.",
-      "description": "Rezultaty wynikowego szacunku produkcji głównych upraw rolnych i ogrodniczych w 2026 r. przedstawiają się następująco: zbiory zbóż ogółem ocenia się na 35,8 mln t, tj. o ok. 4,1% mniej od zbiorów ubiegłorocznych; produkcję zbóż podstawowych z mieszankami zbożowymi szacuje się na 25,0 mln t, tj. o ok. 6,0% mniej od zbiorów ubiegłorocznych;",
-      "link": "https://stat.gov.pl/obszary-tematyczne/rolnictwo-lesnictwo/uprawy-rolne-i-ogrodnicze/wynikowy-szacunek-glownych-ziemioplodow-rolnych-i-ogrodniczych-w-2026-r-,5,25.html",
-      "date": "2026-12-18T09:00:00+00:00",
-      "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
+      "title": "Premier w Krakowie: Ludzi dobrej woli jest więcej",
+      "description": "",
+      "link": "https://www.gov.pl/web/premier/premier-w-krakowie-ludzi-dobrej-woli-jest-wiecej",
+      "date": "2026-12-19T00:00:00+00:00",
+      "credit": "Źródło: Kancelaria Premiera (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -567,17 +567,17 @@
       "translations": {}
     },
     {
-      "id": "cd8bda1f271ef5f9857c",
+      "id": "9d257e8541ceecd685eb",
       "country": "PL",
       "lang": "pl",
-      "source": "Kancelaria Premiera",
-      "category": "Polska",
+      "source": "MSZ",
+      "category": "Świat",
       "region": "",
-      "title": "Polska wzmacnia bezpieczeństwo. Unijne środki na obronność i ochronę obywateli",
+      "title": "Stanowisko MSZ dot. ataków na statki handlowe na Morzu Czarnym",
       "description": "",
-      "link": "https://www.gov.pl/web/premier/polska-wzmacnia-bezpieczenstwo-unijne-srodki-na-obronnosc-i-ochrone-obywateli",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Kancelaria Premiera (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/dyplomacja/stanowisko-msz-dot-atakow-na-statki-handlowe-na-morzu-czarnym",
+      "date": "2026-12-19T00:00:00+00:00",
+      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -701,17 +701,17 @@
       "translations": {}
     },
     {
-      "id": "4e3290d22e7cb653a3b8",
+      "id": "aae48a20aea1147e5f69",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Cyfryzacji",
-      "category": "Technologie",
+      "source": "Główny Urząd Statystyczny",
+      "category": "Biznes",
       "region": "",
-      "title": "Pierwsze umowy na cyberbezpieczeństwo z Funduszu Bezpieczeństwa i Obronności. Łączne finansowanie może sięgnąć 3 mld zł",
-      "description": "",
-      "link": "https://www.gov.pl/web/cyfryzacja/kolejne-3-mld-zl-na-cyberbezpieczenstwo-polski-pierwsze-umowy-na-inwestycje-z-funduszu-bezpieczenstwa-i-obronnosci",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Cyfryzacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "title": "Wynikowy szacunek głównych ziemiopłodów rolnych i ogrodniczych w 2026 r.",
+      "description": "Rezultaty wynikowego szacunku produkcji głównych upraw rolnych i ogrodniczych w 2026 r. przedstawiają się następująco: zbiory zbóż ogółem ocenia się na 35,8 mln t, tj. o ok. 4,1% mniej od zbiorów ubiegłorocznych; produkcję zbóż podstawowych z mieszankami zbożowymi szacuje się na 25,0 mln t, tj. o ok. 6,0% mniej od zbiorów ubiegłorocznych;",
+      "link": "https://stat.gov.pl/obszary-tematyczne/rolnictwo-lesnictwo/uprawy-rolne-i-ogrodnicze/wynikowy-szacunek-glownych-ziemioplodow-rolnych-i-ogrodniczych-w-2026-r-,5,25.html",
+      "date": "2026-12-18T09:00:00+00:00",
+      "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -835,17 +835,17 @@
       }
     },
     {
-      "id": "692e6d0068741072deed",
+      "id": "4e3290d22e7cb653a3b8",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Kultury",
-      "category": "Kultura",
+      "source": "Ministerstwo Cyfryzacji",
+      "category": "Technologie",
       "region": "",
-      "title": "Odzyskaliśmy skradziony starodruk Mikołaja Kopernika „De revolutionibus orbium coelestium”",
+      "title": "Pierwsze umowy na cyberbezpieczeństwo z Funduszu Bezpieczeństwa i Obronności. Łączne finansowanie może sięgnąć 3 mld zł",
       "description": "",
-      "link": "https://www.gov.pl/web/kultura/odzyskalismy-skradziony-starodruk-mikolaja-kopernika-de-revolutionibus-orbium-coelestium",
+      "link": "https://www.gov.pl/web/cyfryzacja/kolejne-3-mld-zl-na-cyberbezpieczenstwo-polski-pierwsze-umowy-na-inwestycje-z-funduszu-bezpieczenstwa-i-obronnosci",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Kultury (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Cyfryzacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -940,17 +940,17 @@
       "translations": {}
     },
     {
-      "id": "4c59a62c3310e470504c",
+      "id": "692e6d0068741072deed",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Sportu i Turystyki",
-      "category": "Sport",
+      "source": "Ministerstwo Kultury",
+      "category": "Kultura",
       "region": "",
-      "title": "Ruszył Program ABC RUCHU pływam. Można składać wnioski",
+      "title": "Odzyskaliśmy skradziony starodruk Mikołaja Kopernika „De revolutionibus orbium coelestium”",
       "description": "",
-      "link": "https://www.gov.pl/web/sport/konkurs-programu-abc-ruchu-plywam-na-lata-2027-2029--na-rok-2027",
+      "link": "https://www.gov.pl/web/kultura/odzyskalismy-skradziony-starodruk-mikolaja-kopernika-de-revolutionibus-orbium-coelestium",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Sportu i Turystyki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Kultury (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -1074,17 +1074,17 @@
       }
     },
     {
-      "id": "6a503794e076163cc06c",
+      "id": "4c59a62c3310e470504c",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Klimatu i Środowiska",
-      "category": "Natura",
+      "source": "Ministerstwo Sportu i Turystyki",
+      "category": "Sport",
       "region": "",
-      "title": "Parlament przyjął ustawę o ochronie rynku i konkurencyjnej gospodarki przed produktami i towarami powodującymi wylesianie oraz degradację lasów",
+      "title": "Ruszył Program ABC RUCHU pływam. Można składać wnioski",
       "description": "",
-      "link": "https://www.gov.pl/web/klimat/parlament-przyjal-ustawe-o-ochronie-rynku-i-konkurencyjnej-gospodarki-przed-produktami-i-towarami-powodujacymi-wylesianie-oraz-degradacje-lasow",
+      "link": "https://www.gov.pl/web/sport/konkurs-programu-abc-ruchu-plywam-na-lata-2027-2029--na-rok-2027",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Klimatu i Środowiska (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Sportu i Turystyki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -1266,17 +1266,17 @@
       }
     },
     {
-      "id": "44fe6347a0210874526e",
+      "id": "6a503794e076163cc06c",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Finansów",
-      "category": "Podatki",
+      "source": "Ministerstwo Klimatu i Środowiska",
+      "category": "Natura",
       "region": "",
-      "title": "Misja Międzynarodowego Funduszu Walutowego do Polski",
+      "title": "Parlament przyjął ustawę o ochronie rynku i konkurencyjnej gospodarki przed produktami i towarami powodującymi wylesianie oraz degradację lasów",
       "description": "",
-      "link": "https://www.gov.pl/web/finanse/misja-miedzynarodowego-funduszu-walutowego-do-polski",
+      "link": "https://www.gov.pl/web/klimat/parlament-przyjal-ustawe-o-ochronie-rynku-i-konkurencyjnej-gospodarki-przed-produktami-i-towarami-powodujacymi-wylesianie-oraz-degradacje-lasow",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Finansów (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Klimatu i Środowiska (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -1429,17 +1429,17 @@
       }
     },
     {
-      "id": "a14580357fe36ec42ad4",
+      "id": "44fe6347a0210874526e",
       "country": "PL",
       "lang": "pl",
-      "source": "GDDKiA",
-      "category": "Moto",
+      "source": "Ministerstwo Finansów",
+      "category": "Podatki",
       "region": "",
-      "title": "Ruszamy z kolejnymi odcinkami S11",
+      "title": "Misja Międzynarodowego Funduszu Walutowego do Polski",
       "description": "",
-      "link": "https://www.gov.pl/web/gddkia/ruszamy-z-kolejnymi-odcinkami-s11",
+      "link": "https://www.gov.pl/web/finanse/misja-miedzynarodowego-funduszu-walutowego-do-polski",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: GDDKiA (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Finansów (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -1592,17 +1592,17 @@
       }
     },
     {
-      "id": "f0d267db67c62d8faec9",
+      "id": "a14580357fe36ec42ad4",
       "country": "PL",
       "lang": "pl",
-      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "wn",
-      "title": "Wojewoda Król na koncercie kolęd w Gietrzwałdzie",
+      "source": "GDDKiA",
+      "category": "Moto",
+      "region": "",
+      "title": "Ruszamy z kolejnymi odcinkami S11",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/wojewoda-krol-na-koncercie-koled-w-gietrzwaldzie",
+      "link": "https://www.gov.pl/web/gddkia/ruszamy-z-kolejnymi-odcinkami-s11",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Warmińsko-Mazurski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: GDDKiA (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -1696,17 +1696,17 @@
       }
     },
     {
-      "id": "90f0dc1136187325f1fa",
+      "id": "f0d267db67c62d8faec9",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Nauki – odkrycia",
-      "category": "Nauka i kosmos",
-      "region": "",
-      "title": "Zmiany w nauce i szkolnictwie wyższym",
+      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "wn",
+      "title": "Wojewoda Król na koncercie kolęd w Gietrzwałdzie",
       "description": "",
-      "link": "https://www.gov.pl/web/nauka/zmiany-w-nauce-i-szkolnictwie-wyzszym",
+      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/wojewoda-krol-na-koncercie-koled-w-gietrzwaldzie",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Nauki – odkrycia (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Warmińsko-Mazurski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -1814,17 +1814,17 @@
       }
     },
     {
-      "id": "5fe530e6ed04c3b6cdf6",
+      "id": "90f0dc1136187325f1fa",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Edukacji",
-      "category": "Ciekawostki",
+      "source": "Ministerstwo Nauki – odkrycia",
+      "category": "Nauka i kosmos",
       "region": "",
-      "title": "Rzecznicy praw uczniowskich już we wszystkich województwach",
+      "title": "Zmiany w nauce i szkolnictwie wyższym",
       "description": "",
-      "link": "https://www.gov.pl/web/edukacja/rzecznicy-praw-uczniowskich-juz-we-wszystkich-wojewodztwach",
+      "link": "https://www.gov.pl/web/nauka/zmiany-w-nauce-i-szkolnictwie-wyzszym",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Edukacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Nauki – odkrycia (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -1903,17 +1903,17 @@
       "translations": {}
     },
     {
-      "id": "dbe33b26321c2553de26",
+      "id": "5fe530e6ed04c3b6cdf6",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Sprawiedliwości",
-      "category": "Prawo i społeczeństwo",
+      "source": "Ministerstwo Edukacji",
+      "category": "Ciekawostki",
       "region": "",
-      "title": "Rozwój mediacji w Polsce - podsumowanie działań w 2026 roku",
+      "title": "Rzecznicy praw uczniowskich już we wszystkich województwach",
       "description": "",
-      "link": "https://www.gov.pl/web/sprawiedliwosc/rozwoj-mediacji-w-polsce---podsumowanie-dzialan-w-2026-roku",
+      "link": "https://www.gov.pl/web/edukacja/rzecznicy-praw-uczniowskich-juz-we-wszystkich-wojewodztwach",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Sprawiedliwości (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Edukacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -1992,17 +1992,17 @@
       "translations": {}
     },
     {
-      "id": "2bb7dcb706fe09b4d5e4",
+      "id": "dbe33b26321c2553de26",
       "country": "PL",
       "lang": "pl",
-      "source": "Komitet do Spraw Pożytku Publicznego",
-      "category": "Dobre wiadomości",
+      "source": "Ministerstwo Sprawiedliwości",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Nagrodziliśmy laureatów konkursu na najlepszą pracę magisterską i rozprawę doktorską na temat społeczeństwa obywatelskiego",
+      "title": "Rozwój mediacji w Polsce - podsumowanie działań w 2026 roku",
       "description": "",
-      "link": "https://www.gov.pl/web/pozytek/nagrodzilismy-laureatow-konkursu-na-najlepsza-prace-magisterska-i-rozprawe-doktorska-na-temat-spoleczenstwa-obywatelskiego",
+      "link": "https://www.gov.pl/web/sprawiedliwosc/rozwoj-mediacji-w-polsce---podsumowanie-dzialan-w-2026-roku",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Komitet do Spraw Pożytku Publicznego (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Sprawiedliwości (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2110,17 +2110,17 @@
       }
     },
     {
-      "id": "06a39bd34be492b437cb",
+      "id": "2bb7dcb706fe09b4d5e4",
       "country": "PL",
       "lang": "pl",
-      "source": "Świętokrzyski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "sk",
-      "title": "Otwarcie wiaduktu",
+      "source": "Komitet do Spraw Pożytku Publicznego",
+      "category": "Dobre wiadomości",
+      "region": "",
+      "title": "Nagrodziliśmy laureatów konkursu na najlepszą pracę magisterską i rozprawę doktorską na temat społeczeństwa obywatelskiego",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-swietokrzyski/otwarcie-wiaduktu",
+      "link": "https://www.gov.pl/web/pozytek/nagrodzilismy-laureatow-konkursu-na-najlepsza-prace-magisterska-i-rozprawe-doktorska-na-temat-spoleczenstwa-obywatelskiego",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Świętokrzyski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Komitet do Spraw Pożytku Publicznego (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2184,17 +2184,17 @@
       "translations": {}
     },
     {
-      "id": "a7a3ca3cffb7da9c29a0",
+      "id": "06a39bd34be492b437cb",
       "country": "PL",
       "lang": "pl",
-      "source": "Podlaski Urząd Wojewódzki",
+      "source": "Świętokrzyski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "pd",
-      "title": "Spotkanie opłatkowe podlaskich samorządowców",
+      "region": "sk",
+      "title": "Otwarcie wiaduktu",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-podlaski/spotkanie-oplatkowe-podlaskich-samorzadowcow",
+      "link": "https://www.gov.pl/web/uw-swietokrzyski/otwarcie-wiaduktu",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Podlaski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Świętokrzyski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2229,17 +2229,17 @@
       "translations": {}
     },
     {
-      "id": "dbbcd2607aac2ad221fe",
+      "id": "a7a3ca3cffb7da9c29a0",
       "country": "PL",
       "lang": "pl",
-      "source": "Pomorski Urząd Wojewódzki",
+      "source": "Podlaski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "pm",
-      "title": "Bezpieczne Pomorze. Blisko ludzi, z myślą o przyszłości",
+      "region": "pd",
+      "title": "Spotkanie opłatkowe podlaskich samorządowców",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-pomorski/bezpieczne-pomorze-blisko-ludzi-z-mysla-o-przyszlosci",
+      "link": "https://www.gov.pl/web/uw-podlaski/spotkanie-oplatkowe-podlaskich-samorzadowcow",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Podlaski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2274,17 +2274,17 @@
       "translations": {}
     },
     {
-      "id": "817d73505630adb303d2",
+      "id": "dbbcd2607aac2ad221fe",
       "country": "PL",
       "lang": "pl",
-      "source": "Zachodniopomorski Urząd Wojewódzki",
+      "source": "Pomorski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "zp",
-      "title": "28 grudnia urząd jest nieczynny",
+      "region": "pm",
+      "title": "Bezpieczne Pomorze. Blisko ludzi, z myślą o przyszłości",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-zachodniopomorski/28-grudnia-urzad-jest-nieczynny",
+      "link": "https://www.gov.pl/web/uw-pomorski/bezpieczne-pomorze-blisko-ludzi-z-mysla-o-przyszlosci",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Zachodniopomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2348,18 +2348,18 @@
       "translations": {}
     },
     {
-      "id": "fe3afb45bfb801008c3d",
+      "id": "817d73505630adb303d2",
       "country": "PL",
       "lang": "pl",
-      "source": "Gmina Konstantynów Łódzki",
+      "source": "Zachodniopomorski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "ld",
-      "title": "Dotacje sportowe 2027",
+      "region": "zp",
+      "title": "28 grudnia urząd jest nieczynny",
       "description": "",
-      "link": "https://samorzad.gov.pl/web/gmina-konstantynow-lodzki/dotacje-sportowe-2027",
+      "link": "https://www.gov.pl/web/uw-zachodniopomorski/28-grudnia-urzad-jest-nieczynny",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Gmina Konstantynów Łódzki. Data publikacji przy wiadomości. Informacja przetworzona przez LIBRA NEWS, ewentualnie tłumaczenie nieoficjalne. Organ nie odpowiada za dalsze wykorzystanie. https://samorzad.gov.pl/web/gmina-konstantynow-lodzki/ponowne-wykorzystywanie-informacji-sektora-publicznego",
-      "publisher_type": "Informacja samorządowa",
+      "credit": "Źródło: Zachodniopomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
@@ -2422,18 +2422,18 @@
       "translations": {}
     },
     {
-      "id": "7c38662a765f686fd6d8",
+      "id": "fe3afb45bfb801008c3d",
       "country": "PL",
       "lang": "pl",
-      "source": "Kujawsko-Pomorski Urząd Wojewódzki",
+      "source": "Gmina Konstantynów Łódzki",
       "category": "Regionalne",
-      "region": "kp",
-      "title": "Nauczyciele z awansem i odznaczeniami. Uroczystość w Kujawsko-Pomorskim Urzędzie Wojewódzkim",
+      "region": "ld",
+      "title": "Dotacje sportowe 2027",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-kujawsko-pomorski/nauczyciele-z-awansem-i-odznaczeniami-uroczystosc-w-kujawsko-pomorskim-urzedzie-wojewodzkim",
+      "link": "https://samorzad.gov.pl/web/gmina-konstantynow-lodzki/dotacje-sportowe-2027",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Kujawsko-Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
+      "credit": "Źródło: Gmina Konstantynów Łódzki. Data publikacji przy wiadomości. Informacja przetworzona przez LIBRA NEWS, ewentualnie tłumaczenie nieoficjalne. Organ nie odpowiada za dalsze wykorzystanie. https://samorzad.gov.pl/web/gmina-konstantynow-lodzki/ponowne-wykorzystywanie-informacji-sektora-publicznego",
+      "publisher_type": "Informacja samorządowa",
       "translations": {}
     },
     {
@@ -2496,17 +2496,17 @@
       "translations": {}
     },
     {
-      "id": "9f9d0638abcdc965c272",
+      "id": "7c38662a765f686fd6d8",
       "country": "PL",
       "lang": "pl",
-      "source": "Opolski Urząd Wojewódzki",
+      "source": "Kujawsko-Pomorski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "op",
-      "title": "Świątecznie w Opolskim Urzędzie Wojewódzkim",
+      "region": "kp",
+      "title": "Nauczyciele z awansem i odznaczeniami. Uroczystość w Kujawsko-Pomorskim Urzędzie Wojewódzkim",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-opolski/swiatecznie-w-opolskim-urzedzie-wojewodzkim",
+      "link": "https://www.gov.pl/web/uw-kujawsko-pomorski/nauczyciele-z-awansem-i-odznaczeniami-uroczystosc-w-kujawsko-pomorskim-urzedzie-wojewodzkim",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Opolski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Kujawsko-Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2555,17 +2555,17 @@
       }
     },
     {
-      "id": "31fe61a7ebb104dc21bd",
+      "id": "9f9d0638abcdc965c272",
       "country": "PL",
       "lang": "pl",
-      "source": "MSZ",
-      "category": "Świat",
-      "region": "",
-      "title": "Spotkanie szefów dyplomacji Polski i Republiki Zielonego Przylądka",
+      "source": "Opolski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "op",
+      "title": "Świątecznie w Opolskim Urzędzie Wojewódzkim",
       "description": "",
-      "link": "https://www.gov.pl/web/dyplomacja/spotkanie-szefow-dyplomacji-polski-i-republiki-zielonego-przyladka",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/uw-opolski/swiatecznie-w-opolskim-urzedzie-wojewodzkim",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Opolski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2791,17 +2791,17 @@
       }
     },
     {
-      "id": "b99c8079d711f7502e40",
+      "id": "cd8bda1f271ef5f9857c",
       "country": "PL",
       "lang": "pl",
-      "source": "Urząd Regulacji Energetyki",
-      "category": "Biznes",
+      "source": "Kancelaria Premiera",
+      "category": "Polska",
       "region": "",
-      "title": "Prezes Urzędu Regulacji Energetyki zatwierdziła taryfy na sprzedaż, przesył i dystrybucję energii elektrycznej w 2027 r.",
+      "title": "Polska wzmacnia bezpieczeństwo. Unijne środki na obronność i ochronę obywateli",
       "description": "",
-      "link": "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html",
-      "date": "2026-12-18T00:10:00+00:00",
-      "credit": "Source / źródło: Urząd Regulacji Energetyki. Public information headline; automatic translation, not official.",
+      "link": "https://www.gov.pl/web/premier/polska-wzmacnia-bezpieczenstwo-unijne-srodki-na-obronnosc-i-ochrone-obywateli",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Kancelaria Premiera (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2850,48 +2850,19 @@
       }
     },
     {
-      "id": "6fca37b45251f5afa2ea",
+      "id": "31fe61a7ebb104dc21bd",
       "country": "PL",
       "lang": "pl",
-      "source": "Kancelaria Premiera",
-      "category": "Polska",
+      "source": "MSZ",
+      "category": "Świat",
       "region": "",
-      "title": "Premier o szczycie G20: Imponujący pokaz jedności europejskiego stanowiska wobec Rosji",
+      "title": "Spotkanie szefów dyplomacji Polski i Republiki Zielonego Przylądka",
       "description": "",
-      "link": "https://www.gov.pl/web/premier/premier-o-szczycie-g20-imponujacy-pokaz-jednosci-europejskiego-stanowiska-wobec-rosji",
-      "date": "2026-12-15T00:00:00+00:00",
-      "credit": "Źródło: Kancelaria Premiera (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/dyplomacja/spotkanie-szefow-dyplomacji-polski-i-republiki-zielonego-przyladka",
+      "date": "2026-12-17T00:00:00+00:00",
+      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "G20 Prime Minister: An impressive demonstration of the unity of the European position towards Russia",
-          "description": ""
-        },
-        "de": {
-          "title": "G20-Premierminister: Eine eindrucksvolle Demonstration der Einheit der europäischen Position gegenüber Russland",
-          "description": ""
-        },
-        "es": {
-          "title": "Primer Ministro del G20: Una demostración impresionante de la unidad de la posición europea hacia Rusia",
-          "description": ""
-        },
-        "pt": {
-          "title": "Primeiro-Ministro do G20: Uma demonstração impressionante da unidade da posição europeia em relação à Rússia",
-          "description": ""
-        },
-        "fr": {
-          "title": "Premier ministre du G20: Une impressionnante démonstration de l'unité de la position européenne à l'égard de la Russie",
-          "description": ""
-        },
-        "ru": {
-          "title": "Премьер G20: Впечатляющая демонстрация единства европейской позиции по отношению к России",
-          "description": ""
-        },
-        "zh": {
-          "title": "20国集团总理:欧洲对俄罗斯立场一致的令人印象深刻的表现.",
-          "description": ""
-        }
-      }
+      "translations": {}
     },
     {
       "id": "9814d12bd81273f1dd8a",
@@ -2938,17 +2909,17 @@
       }
     },
     {
-      "id": "939f06c56dd2002b030d",
+      "id": "b99c8079d711f7502e40",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Cyfryzacji",
-      "category": "Technologie",
+      "source": "Urząd Regulacji Energetyki",
+      "category": "Biznes",
       "region": "",
-      "title": "Społecznie ważne, komunikacyjnie skuteczne. Ministerstwo Cyfryzacji podsumowuje kampanie promujące linie pomocowe",
+      "title": "Prezes Urzędu Regulacji Energetyki zatwierdziła taryfy na sprzedaż, przesył i dystrybucję energii elektrycznej w 2027 r.",
       "description": "",
-      "link": "https://www.gov.pl/web/cyfryzacja/spolecznie-wazne-komunikacyjnie-skuteczne-ministerstwo-cyfryzacji-podsumowuje-kampanie-promujace-linie-pomocowe",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Cyfryzacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html",
+      "date": "2026-12-18T00:10:00+00:00",
+      "credit": "Source / źródło: Urząd Regulacji Energetyki. Public information headline; automatic translation, not official.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2968,6 +2939,36 @@
       "translations": {}
     },
     {
+      "id": "939f06c56dd2002b030d",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Ministerstwo Cyfryzacji",
+      "category": "Technologie",
+      "region": "",
+      "title": "Społecznie ważne, komunikacyjnie skuteczne. Ministerstwo Cyfryzacji podsumowuje kampanie promujące linie pomocowe",
+      "description": "",
+      "link": "https://www.gov.pl/web/cyfryzacja/spolecznie-wazne-komunikacyjnie-skuteczne-ministerstwo-cyfryzacji-podsumowuje-kampanie-promujace-linie-pomocowe",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Ministerstwo Cyfryzacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "bc55c668b087ef4f959c",
+      "country": "GB",
+      "lang": "en",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
+      "region": "",
+      "title": "Young people urged to get free MenB jab as deadline extended",
+      "description": "Ministers have agreed the extension in England to give eligible young people more time to get vaccinated over the holidays and when they return to university.",
+      "link": "https://www.gov.uk/government/news/young-people-urged-to-get-free-menb-jab-as-deadline-extended",
+      "date": "2026-12-17T13:06:00+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
       "id": "c977be49d3d9215625dc",
       "country": "PL",
       "lang": "pl",
@@ -2983,16 +2984,16 @@
       "translations": {}
     },
     {
-      "id": "bc55c668b087ef4f959c",
+      "id": "ea0498d00f04c92fd6ef",
       "country": "GB",
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "Young people urged to get free MenB jab as deadline extended",
-      "description": "Ministers have agreed the extension in England to give eligible young people more time to get vaccinated over the holidays and when they return to university.",
-      "link": "https://www.gov.uk/government/news/young-people-urged-to-get-free-menb-jab-as-deadline-extended",
-      "date": "2026-12-17T13:06:00+00:00",
+      "title": "This resolution provides clarity on the timeline for UNIFIL’s withdrawal: UK Explanation of Vote at the UN Security Council",
+      "description": "UK Explanation of Vote delivered by Ambassador Sarah MacIntosh, UK Permanent Representative to the UN, following the UN Security Council vote on UNIFIL.",
+      "link": "https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council",
+      "date": "2026-12-18T18:12:35+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -3042,16 +3043,16 @@
       }
     },
     {
-      "id": "ea0498d00f04c92fd6ef",
+      "id": "5f9a48d3944910a030d5",
       "country": "GB",
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "Ministry of Justice",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "This resolution provides clarity on the timeline for UNIFIL’s withdrawal: UK Explanation of Vote at the UN Security Council",
-      "description": "UK Explanation of Vote delivered by Ambassador Sarah MacIntosh, UK Permanent Representative to the UN, following the UN Security Council vote on UNIFIL.",
-      "link": "https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council",
-      "date": "2026-12-18T18:12:35+00:00",
+      "title": "Jade's Law introduced to protect children from killer parents' control",
+      "description": "Children whose mother or father is killed by their other parent will be better protected from further trauma and abuse under Jade's Law, which comes into force today.",
+      "link": "https://www.gov.uk/government/news/jades-law-introduced-to-protect-children-from-killer-parents-control",
+      "date": "2026-12-17T22:30:01+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -3068,36 +3069,6 @@
       "link": "https://www.gov.pl/web/klimat/mkis-opublikowalo-wzory-wnioskow-o-wsparcie-osob-poszkodowanych-przez-nierzetelnych-wykonawcow-w-programie-czyste-powietrze",
       "date": "2026-12-18T00:00:00+00:00",
       "credit": "Źródło: Ministerstwo Klimatu i Środowiska (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "5f9a48d3944910a030d5",
-      "country": "GB",
-      "lang": "en",
-      "source": "Ministry of Justice",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "Jade's Law introduced to protect children from killer parents' control",
-      "description": "Children whose mother or father is killed by their other parent will be better protected from further trauma and abuse under Jade's Law, which comes into force today.",
-      "link": "https://www.gov.uk/government/news/jades-law-introduced-to-protect-children-from-killer-parents-control",
-      "date": "2026-12-17T22:30:01+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "3a29a00e896c026c2d12",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Ministerstwo Rodziny i Pracy",
-      "category": "Podatki",
-      "region": "",
-      "title": "Dobro dziecka na pierwszym miejscu. SKRM za zmianami w pieczy zastępczej",
-      "description": "",
-      "link": "https://www.gov.pl/web/rodzina/dobro-dziecka-na-pierwszym-miejscu-skrm-za-zmianami-w-pieczy-zastepczej",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Rodziny i Pracy (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -3146,17 +3117,17 @@
       }
     },
     {
-      "id": "100c3698aca47104c1ba",
+      "id": "3a29a00e896c026c2d12",
       "country": "PL",
       "lang": "pl",
-      "source": "GDDKiA",
-      "category": "Moto",
+      "source": "Ministerstwo Rodziny i Pracy",
+      "category": "Podatki",
       "region": "",
-      "title": "Waloryzacja a zmiany cen na rynku – nowe dane",
+      "title": "Dobro dziecka na pierwszym miejscu. SKRM za zmianami w pieczy zastępczej",
       "description": "",
-      "link": "https://www.gov.pl/web/gddkia/waloryzacja-a-zmiany-cen-na-rynku--nowe-dane15",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: GDDKiA (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/rodzina/dobro-dziecka-na-pierwszym-miejscu-skrm-za-zmianami-w-pieczy-zastepczej",
+      "date": "2026-12-17T00:00:00+00:00",
+      "credit": "Źródło: Ministerstwo Rodziny i Pracy (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -3205,17 +3176,17 @@
       }
     },
     {
-      "id": "120560c9e3a5395e9bfa",
+      "id": "100c3698aca47104c1ba",
       "country": "PL",
       "lang": "pl",
-      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "wn",
-      "title": "Wojewoda Król na otwarciu nowej biogazowni w Olsztynie",
+      "source": "GDDKiA",
+      "category": "Moto",
+      "region": "",
+      "title": "Waloryzacja a zmiany cen na rynku – nowe dane",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/wojewoda-krol-na-otwarciu-nowej-biogazowni-w-olsztynie",
+      "link": "https://www.gov.pl/web/gddkia/waloryzacja-a-zmiany-cen-na-rynku--nowe-dane15",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Warmińsko-Mazurski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: GDDKiA (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -3235,48 +3206,19 @@
       "translations": {}
     },
     {
-      "id": "38e907b47e43b0b9a5d9",
+      "id": "120560c9e3a5395e9bfa",
       "country": "PL",
       "lang": "pl",
-      "source": "POLSA",
-      "category": "Nauka i kosmos",
-      "region": "",
-      "title": "Polska współtworzy przyszłość europejskiej eksploracji kosmosu. Posiedzenie Rady ESA w Rzymie.",
+      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "wn",
+      "title": "Wojewoda Król na otwarciu nowej biogazowni w Olsztynie",
       "description": "",
-      "link": "https://polsa.gov.pl/wydarzenia/polska-wspoltworzy-przyszlosc-europejskiej-eksploracji-kosmosu-posiedzenie-rady-esa-w-rzymie/",
-      "date": "2026-12-17T10:20:42+00:00",
-      "credit": "Source / źródło: POLSA. Public information headline; automatic translation, not official.",
+      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/wojewoda-krol-na-otwarciu-nowej-biogazowni-w-olsztynie",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Warmińsko-Mazurski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Poland co-creates the future of European exploration of space. ESA Council meeting in Rome.",
-          "description": ""
-        },
-        "de": {
-          "title": "Polen ist Mitgestalter der Zukunft der europäischen Weltraumforschung. ESA-Rat in Rom.",
-          "description": ""
-        },
-        "es": {
-          "title": "Polonia co-crea el futuro de la exploración europea del espacio. Reunión del Consejo de la ESA en Roma.",
-          "description": ""
-        },
-        "pt": {
-          "title": "A Polónia co-cria o futuro da exploração europeia do espaço. Reunião do Conselho da ESA em Roma.",
-          "description": ""
-        },
-        "fr": {
-          "title": "La Pologne co-crée l'avenir de l'exploration spatiale européenne. Conseil de l'ESA à Rome.",
-          "description": ""
-        },
-        "ru": {
-          "title": "Польша создает будущее европейского освоения космоса. Заседание Совета ЕКА в Риме.",
-          "description": ""
-        },
-        "zh": {
-          "title": "波兰共同创造了欧洲空间探索的未来. 欧空局理事会在罗马举行会议。",
-          "description": ""
-        }
-      }
+      "translations": {}
     },
     {
       "id": "81932a9ca26a6fc5db1a",
@@ -3323,45 +3265,45 @@
       }
     },
     {
-      "id": "e0be936f9fefd40b1210",
+      "id": "38e907b47e43b0b9a5d9",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Nauki",
-      "category": "Ciekawostki",
+      "source": "POLSA",
+      "category": "Nauka i kosmos",
       "region": "",
-      "title": "Spotkania konsultacyjne w ramach projektu „Wsparcie uczelni w ograniczaniu przedwczesnego kończenia nauki przy wykorzystaniu danych z systemu ELA” – styczeń 2027 r.",
+      "title": "Polska współtworzy przyszłość europejskiej eksploracji kosmosu. Posiedzenie Rady ESA w Rzymie.",
       "description": "",
-      "link": "https://www.gov.pl/web/nauka/spotkania-konsultacyjne-w-ramach-projektu-wsparcie-uczelni-w-ograniczaniu-przedwczesnego-konczenia-nauki-przy-wykorzystaniu-danych-z-systemu-ela--styczen-2027-r",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Nauki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://polsa.gov.pl/wydarzenia/polska-wspoltworzy-przyszlosc-europejskiej-eksploracji-kosmosu-posiedzenie-rady-esa-w-rzymie/",
+      "date": "2026-12-17T10:20:42+00:00",
+      "credit": "Source / źródło: POLSA. Public information headline; automatic translation, not official.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Consultation meetings under the project \"Support for universities to reduce early school leaving using ELA data\" – January 2027",
+          "title": "Poland co-creates the future of European exploration of space. ESA Council meeting in Rome.",
           "description": ""
         },
         "de": {
-          "title": "Konsultationstreffen im Rahmen des Projekts \"Unterstützung von Hochschulen zur Verringerung des Schulabbruchs durch ELA-Daten\" - Januar 2027",
+          "title": "Polen ist Mitgestalter der Zukunft der europäischen Weltraumforschung. ESA-Rat in Rom.",
           "description": ""
         },
         "es": {
-          "title": "Reuniones de consulta en el marco del proyecto \"Apoyo a las universidades para reducir el abandono escolar temprano utilizando datos ELA\" – enero 2027",
+          "title": "Polonia co-crea el futuro de la exploración europea del espacio. Reunión del Consejo de la ESA en Roma.",
           "description": ""
         },
         "pt": {
-          "title": "Reuniões de consulta no âmbito do projecto \"Apoio às universidades para reduzir o abandono escolar precoce utilizando dados ELA\" – Janeiro de 2027",
+          "title": "A Polónia co-cria o futuro da exploração europeia do espaço. Reunião do Conselho da ESA em Roma.",
           "description": ""
         },
         "fr": {
-          "title": "Réunions de consultation dans le cadre du projet « Soutien aux universités pour réduire le décrochage scolaire à l'aide des données de l'ELA » – janvier 2027",
+          "title": "La Pologne co-crée l'avenir de l'exploration spatiale européenne. Conseil de l'ESA à Rome.",
           "description": ""
         },
         "ru": {
-          "title": "Консультационные встречи в рамках проекта «Поддержка университетов в сокращении досрочного выхода из школы с использованием данных ELA» - январь 2027",
+          "title": "Польша создает будущее европейского освоения космоса. Заседание Совета ЕКА в Риме.",
           "description": ""
         },
         "zh": {
-          "title": "在“支持大学减少使用ELA数据提前离校”项目下举行的协商会议——2027年1月",
+          "title": "波兰共同创造了欧洲空间探索的未来. 欧空局理事会在罗马举行会议。",
           "description": ""
         }
       }
@@ -3411,19 +3353,48 @@
       }
     },
     {
-      "id": "9b6271e7c51141588d6f",
+      "id": "e0be936f9fefd40b1210",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Sprawiedliwości",
-      "category": "Prawo i społeczeństwo",
+      "source": "Ministerstwo Nauki",
+      "category": "Ciekawostki",
       "region": "",
-      "title": "W Pucku ponownie będzie działał wydział ksiąg wieczystych",
+      "title": "Spotkania konsultacyjne w ramach projektu „Wsparcie uczelni w ograniczaniu przedwczesnego kończenia nauki przy wykorzystaniu danych z systemu ELA” – styczeń 2027 r.",
       "description": "",
-      "link": "https://www.gov.pl/web/sprawiedliwosc/w-pucku-ponownie-bedzie-dzialal-wydzial-ksiag-wieczystych",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Sprawiedliwości (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/nauka/spotkania-konsultacyjne-w-ramach-projektu-wsparcie-uczelni-w-ograniczaniu-przedwczesnego-konczenia-nauki-przy-wykorzystaniu-danych-z-systemu-ela--styczen-2027-r",
+      "date": "2026-12-17T00:00:00+00:00",
+      "credit": "Źródło: Ministerstwo Nauki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
-      "translations": {}
+      "translations": {
+        "en": {
+          "title": "Consultation meetings under the project \"Support for universities to reduce early school leaving using ELA data\" – January 2027",
+          "description": ""
+        },
+        "de": {
+          "title": "Konsultationstreffen im Rahmen des Projekts \"Unterstützung von Hochschulen zur Verringerung des Schulabbruchs durch ELA-Daten\" - Januar 2027",
+          "description": ""
+        },
+        "es": {
+          "title": "Reuniones de consulta en el marco del proyecto \"Apoyo a las universidades para reducir el abandono escolar temprano utilizando datos ELA\" – enero 2027",
+          "description": ""
+        },
+        "pt": {
+          "title": "Reuniões de consulta no âmbito do projecto \"Apoio às universidades para reduzir o abandono escolar precoce utilizando dados ELA\" – Janeiro de 2027",
+          "description": ""
+        },
+        "fr": {
+          "title": "Réunions de consultation dans le cadre du projet « Soutien aux universités pour réduire le décrochage scolaire à l'aide des données de l'ELA » – janvier 2027",
+          "description": ""
+        },
+        "ru": {
+          "title": "Консультационные встречи в рамках проекта «Поддержка университетов в сокращении досрочного выхода из школы с использованием данных ELA» - январь 2027",
+          "description": ""
+        },
+        "zh": {
+          "title": "在“支持大学减少使用ELA数据提前离校”项目下举行的协商会议——2027年1月",
+          "description": ""
+        }
+      }
     },
     {
       "id": "05640ecb21ae5f0917ae",
@@ -3441,17 +3412,17 @@
       "translations": {}
     },
     {
-      "id": "5b4c74b9c51df5c98dd0",
+      "id": "9b6271e7c51141588d6f",
       "country": "PL",
       "lang": "pl",
-      "source": "Świętokrzyski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "sk",
-      "title": "Posiedzenie zespołu doradców",
+      "source": "Ministerstwo Sprawiedliwości",
+      "category": "Prawo i społeczeństwo",
+      "region": "",
+      "title": "W Pucku ponownie będzie działał wydział ksiąg wieczystych",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-swietokrzyski/posiedzenie-zespolu-doradcow4",
+      "link": "https://www.gov.pl/web/sprawiedliwosc/w-pucku-ponownie-bedzie-dzialal-wydzial-ksiag-wieczystych",
       "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Świętokrzyski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Sprawiedliwości (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -3471,48 +3442,19 @@
       "translations": {}
     },
     {
-      "id": "e94d5c297f83ca642894",
+      "id": "5b4c74b9c51df5c98dd0",
       "country": "PL",
       "lang": "pl",
-      "source": "Podlaski Urząd Wojewódzki",
+      "source": "Świętokrzyski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "pd",
-      "title": "Odznaczenia państwowe i resortowe dla pracowników Uniwersytetu w Białymstoku",
+      "region": "sk",
+      "title": "Posiedzenie zespołu doradców",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-podlaski/odznaczenia-panstwowe-i-resortowe-dla-pracownikow-uniwersytetu-w-bialymstoku",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Podlaski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/uw-swietokrzyski/posiedzenie-zespolu-doradcow4",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Świętokrzyski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "State and department awards for employees of the University of Białystok",
-          "description": ""
-        },
-        "de": {
-          "title": "Staats- und Abteilungspreise für Mitarbeiter der Universität Białystok",
-          "description": ""
-        },
-        "es": {
-          "title": "Premios estatales y departamentales para empleados de la Universidad de Białystok",
-          "description": ""
-        },
-        "pt": {
-          "title": "Prémios de Estado e de departamento para funcionários da Universidade de Białystok",
-          "description": ""
-        },
-        "fr": {
-          "title": "Prix d'État et de département pour les employés de l'Université de Białystok",
-          "description": ""
-        },
-        "ru": {
-          "title": "Государственные и ведомственные награды для сотрудников Белостокского университета",
-          "description": ""
-        },
-        "zh": {
-          "title": "比亚维斯托克大学雇员国家和部门奖",
-          "description": ""
-        }
-      }
+      "translations": {}
     },
     {
       "id": "722e6912405f73790386",
@@ -3559,45 +3501,45 @@
       }
     },
     {
-      "id": "b0791f522e18d0ab261c",
+      "id": "e94d5c297f83ca642894",
       "country": "PL",
       "lang": "pl",
-      "source": "Pomorski Urząd Wojewódzki",
+      "source": "Podlaski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "pm",
-      "title": "Jan Gajo wyznaczony do pełnienia funkcji burmistrza Miastka",
+      "region": "pd",
+      "title": "Odznaczenia państwowe i resortowe dla pracowników Uniwersytetu w Białymstoku",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-pomorski/jan-gajo-wyznaczony-do-pelnienia-funkcji-burmistrza-miastka",
+      "link": "https://www.gov.pl/web/uw-podlaski/odznaczenia-panstwowe-i-resortowe-dla-pracownikow-uniwersytetu-w-bialymstoku",
       "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Podlaski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Jan Gajo appointed to serve as Mayor of the City",
+          "title": "State and department awards for employees of the University of Białystok",
           "description": ""
         },
         "de": {
-          "title": "Jan Gajo zum Bürgermeister der Stadt ernannt",
+          "title": "Staats- und Abteilungspreise für Mitarbeiter der Universität Białystok",
           "description": ""
         },
         "es": {
-          "title": "Jan Gajo nombró alcalde de la ciudad",
+          "title": "Premios estatales y departamentales para empleados de la Universidad de Białystok",
           "description": ""
         },
         "pt": {
-          "title": "Jan Gajo é nomeado prefeito da cidade",
+          "title": "Prémios de Estado e de departamento para funcionários da Universidade de Białystok",
           "description": ""
         },
         "fr": {
-          "title": "Jan Gajo nommé maire de la ville",
+          "title": "Prix d'État et de département pour les employés de l'Université de Białystok",
           "description": ""
         },
         "ru": {
-          "title": "Ян Гаджо назначен мэром города",
+          "title": "Государственные и ведомственные награды для сотрудников Белостокского университета",
           "description": ""
         },
         "zh": {
-          "title": "扬·加乔被任命为市市长",
+          "title": "比亚维斯托克大学雇员国家和部门奖",
           "description": ""
         }
       }
@@ -3647,19 +3589,48 @@
       }
     },
     {
-      "id": "8f0994e9d89fdf9e7ba3",
+      "id": "b0791f522e18d0ab261c",
       "country": "PL",
       "lang": "pl",
-      "source": "Zachodniopomorski Urząd Wojewódzki",
+      "source": "Pomorski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "zp",
-      "title": "Od nowego roku więcej połączeń autobusowych",
+      "region": "pm",
+      "title": "Jan Gajo wyznaczony do pełnienia funkcji burmistrza Miastka",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-zachodniopomorski/od-nowego-roku-wiecej-polaczen-autobusowych",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Zachodniopomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/uw-pomorski/jan-gajo-wyznaczony-do-pelnienia-funkcji-burmistrza-miastka",
+      "date": "2026-12-16T00:00:00+00:00",
+      "credit": "Źródło: Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
-      "translations": {}
+      "translations": {
+        "en": {
+          "title": "Jan Gajo appointed to serve as Mayor of the City",
+          "description": ""
+        },
+        "de": {
+          "title": "Jan Gajo zum Bürgermeister der Stadt ernannt",
+          "description": ""
+        },
+        "es": {
+          "title": "Jan Gajo nombró alcalde de la ciudad",
+          "description": ""
+        },
+        "pt": {
+          "title": "Jan Gajo é nomeado prefeito da cidade",
+          "description": ""
+        },
+        "fr": {
+          "title": "Jan Gajo nommé maire de la ville",
+          "description": ""
+        },
+        "ru": {
+          "title": "Ян Гаджо назначен мэром города",
+          "description": ""
+        },
+        "zh": {
+          "title": "扬·加乔被任命为市市长",
+          "description": ""
+        }
+      }
     },
     {
       "id": "f15f78266675fca18822",
@@ -3706,6 +3677,21 @@
       }
     },
     {
+      "id": "8f0994e9d89fdf9e7ba3",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Zachodniopomorski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "zp",
+      "title": "Od nowego roku więcej połączeń autobusowych",
+      "description": "",
+      "link": "https://www.gov.pl/web/uw-zachodniopomorski/od-nowego-roku-wiecej-polaczen-autobusowych",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Zachodniopomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
       "id": "e0f925a1f2af608093f8",
       "country": "PL",
       "lang": "pl",
@@ -3747,21 +3733,6 @@
       "link": "https://www.gov.pl/web/uw-opolski/opolskie-dziedzictwo--z-mysla-o-przyszlosci",
       "date": "2026-12-17T00:00:00+00:00",
       "credit": "Źródło: Opolski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "e68c7e5cb15949805e2f",
-      "country": "PL",
-      "lang": "pl",
-      "source": "MSZ",
-      "category": "Świat",
-      "region": "",
-      "title": "Komunikat MSZ ws. ataku Sił Obronnych Izraela na misję UNDOF",
-      "description": "",
-      "link": "https://www.gov.pl/web/dyplomacja/komunikat-msz-ws-ataku-sil-obronnych-izraela-na-misje-undof",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -3823,6 +3794,65 @@
           "description": ""
         }
       }
+    },
+    {
+      "id": "6fca37b45251f5afa2ea",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Kancelaria Premiera",
+      "category": "Polska",
+      "region": "",
+      "title": "Premier o szczycie G20: Imponujący pokaz jedności europejskiego stanowiska wobec Rosji",
+      "description": "",
+      "link": "https://www.gov.pl/web/premier/premier-o-szczycie-g20-imponujacy-pokaz-jednosci-europejskiego-stanowiska-wobec-rosji",
+      "date": "2026-12-15T00:00:00+00:00",
+      "credit": "Źródło: Kancelaria Premiera (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "G20 Prime Minister: An impressive demonstration of the unity of the European position towards Russia",
+          "description": ""
+        },
+        "de": {
+          "title": "G20-Premierminister: Eine eindrucksvolle Demonstration der Einheit der europäischen Position gegenüber Russland",
+          "description": ""
+        },
+        "es": {
+          "title": "Primer Ministro del G20: Una demostración impresionante de la unidad de la posición europea hacia Rusia",
+          "description": ""
+        },
+        "pt": {
+          "title": "Primeiro-Ministro do G20: Uma demonstração impressionante da unidade da posição europeia em relação à Rússia",
+          "description": ""
+        },
+        "fr": {
+          "title": "Premier ministre du G20: Une impressionnante démonstration de l'unité de la position européenne à l'égard de la Russie",
+          "description": ""
+        },
+        "ru": {
+          "title": "Премьер G20: Впечатляющая демонстрация единства европейской позиции по отношению к России",
+          "description": ""
+        },
+        "zh": {
+          "title": "20国集团总理:欧洲对俄罗斯立场一致的令人印象深刻的表现.",
+          "description": ""
+        }
+      }
+    },
+    {
+      "id": "e68c7e5cb15949805e2f",
+      "country": "PL",
+      "lang": "pl",
+      "source": "MSZ",
+      "category": "Świat",
+      "region": "",
+      "title": "Komunikat MSZ ws. ataku Sił Obronnych Izraela na misję UNDOF",
+      "description": "",
+      "link": "https://www.gov.pl/web/dyplomacja/komunikat-msz-ws-ataku-sil-obronnych-izraela-na-misje-undof",
+      "date": "2026-12-17T00:00:00+00:00",
+      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
     },
     {
       "id": "d10081ff4f575b0bc42c",
@@ -4385,21 +4415,6 @@
       }
     },
     {
-      "id": "2f60a04628a4bcae7411",
-      "country": "PL",
-      "lang": "pl",
-      "source": "MSZ",
-      "category": "Świat",
-      "region": "",
-      "title": "Spotkanie szefów dyplomacji Polski i Albanii",
-      "description": "",
-      "link": "https://www.gov.pl/web/dyplomacja/spotkanie-szefow-dyplomacji-polski-i-albanii",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
       "id": "96e6f9b7d5f03a0ef26d",
       "country": "PL",
       "lang": "pl",
@@ -4457,6 +4472,21 @@
           "description": ""
         }
       }
+    },
+    {
+      "id": "2f60a04628a4bcae7411",
+      "country": "PL",
+      "lang": "pl",
+      "source": "MSZ",
+      "category": "Świat",
+      "region": "",
+      "title": "Spotkanie szefów dyplomacji Polski i Albanii",
+      "description": "",
+      "link": "https://www.gov.pl/web/dyplomacja/spotkanie-szefow-dyplomacji-polski-i-albanii",
+      "date": "2026-12-17T00:00:00+00:00",
+      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
     },
     {
       "id": "05a032544a6f7de72ff4",
@@ -5045,21 +5075,6 @@
       "link": "https://www.gov.pl/web/sprawiedliwosc/betlejemskie-swiatlo-pokoju-w-ministerstwie-sprawiedliwosci5",
       "date": "2026-12-17T00:00:00+00:00",
       "credit": "Źródło: Ministerstwo Sprawiedliwości (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "5db630b77ab594e59b75",
-      "country": "PL",
-      "lang": "pl",
-      "source": "MSZ",
-      "category": "Świat",
-      "region": "",
-      "title": "Debata Rady Bezpieczeństwa ONZ",
-      "description": "",
-      "link": "https://www.gov.pl/web/dyplomacja/debata-rady-bezpieczenstwa-onz",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -5753,14 +5768,14 @@
       "country": "PT",
       "category": "Biznes",
       "region": "",
-      "error": "<urlopen error timed out>"
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "source": "Open Data Euskadi",
       "country": "ES",
       "category": "Regionalne",
       "region": "PV",
-      "count": 5
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "Główny Urząd Statystyczny",
@@ -5774,7 +5789,7 @@
       "country": "PL",
       "category": "Polska",
       "region": "",
-      "count": 2
+      "count": 3
     },
     {
       "source": "Ministerstwo Cyfryzacji",
@@ -5956,35 +5971,35 @@
       "country": "ES",
       "category": "Podatki",
       "region": "",
-      "error": "<urlopen error timed out>"
+      "count": 1
     },
     {
       "source": "BOE – środowisko",
       "country": "ES",
       "category": "Natura",
       "region": "",
-      "error": "<urlopen error timed out>"
+      "count": 5
     },
     {
       "source": "BOE – nauka i technologia",
       "country": "ES",
       "category": "Technologie",
       "region": "",
-      "error": "<urlopen error timed out>"
+      "count": 5
     },
     {
       "source": "BOE – kultura",
       "country": "ES",
       "category": "Kultura",
       "region": "",
-      "error": "<urlopen error timed out>"
+      "count": 2
     },
     {
       "source": "BOE – turystyka",
       "country": "ES",
       "category": "Podróże",
       "region": "",
-      "error": "<urlopen error timed out>"
+      "count": 0
     },
     {
       "source": "Ministerstwo Rolnictwa",
@@ -6436,7 +6451,7 @@
       "reason": "Commercial original-form reproduction restricted; legal-act metadata only after verification."
     }
   ],
-  "translation_errors": 896,
+  "translation_errors": 903,
   "translation_engine_available": true,
   "translated": 532
 }
