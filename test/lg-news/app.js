@@ -1,12 +1,12 @@
 'use strict';
 var prefKey='lg-news.preferences.1';
-var newsThemes=[['Granatowy','navy'],['Morski','sea'],['Ciepły','warm'],['Klasyczny','classic']];
+var newsThemes=[['Granatowy','navy'],['Morski','sea'],['Ciepły','warm'],['Pomarańczowy','orange'],['Fioletowy','violet'],['Klasyczny','classic']];
 function validNewsTheme(value){return newsThemes.some(function(pair){return pair[1]===value;})?value:'navy';}
 function applyNewsTheme(value){
   var theme=validNewsTheme(value);
   document.documentElement.setAttribute('data-news-theme',theme);
   var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute('content',({navy:'#243d58',sea:'#204846',warm:'#514034',classic:'#090d16'})[theme]);
+  if(meta)meta.setAttribute('content',({navy:'#243d58',sea:'#204846',warm:'#514034',orange:'#71381e',violet:'#493d64',classic:'#090d16'})[theme]);
 }
 function defaults(){
   return {weights:[2,2,2,2,2,2,2,0,2,2,2,2,1,1,1,1,1,1,1,1,1,1],regions:regionKeys.slice(),country:'PL',readLang:'pl',foreignRegions:{},rows:7,delay:25,images:true,theme:'navy',partnerMode:1,partnerSlot:3,slogan:'',logo:'',website:''};
