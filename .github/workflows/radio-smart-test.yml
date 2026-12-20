@@ -7,8 +7,7 @@ on:
       - 'test/radio-smart/**'
       - 'test/lg-info/**'
       - 'test/lg-WESOLEK/index.html'
-      - 'test/lg-news/radio.js'
-      - 'test/lg-news/index.html'
+      - 'test/lg-news/**'
       - 'test/radio-finder/index.html'
       - '.github/workflows/radio-smart-test.yml'
 permissions:
@@ -30,6 +29,7 @@ jobs:
           node --check test/lg-info/radio-catalog.js
           node --check test/lg-info/radio-finder.js
           node --check test/lg-news/radio.js
+          node --check test/lg-news/app.js
           python - <<'PY'
           import re, subprocess, tempfile
           from pathlib import Path
@@ -52,3 +52,4 @@ jobs:
       - run: pip install 'playwright==1.51.0'
       - run: python -m playwright install --with-deps chromium
       - run: python test/radio-smart/test-browser.py
+      - run: python test/lg-news/test-themes.py
