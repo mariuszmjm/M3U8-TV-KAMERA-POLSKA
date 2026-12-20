@@ -557,6 +557,38 @@ label input{display:block;color:white;margin-top:.4em}
   --theme-border:#edb88e;--theme-muted:#f1dfcf;--theme-glow:#f5cca7;
   --theme-media:#604b3d;
 }
+:root[data-news-theme="orange"]{
+  --shell:#71381e;
+  --panel:#8e4825;
+  --edge:#c38558;
+  --accent:#a44312;
+  --theme-start:#91491f;
+  --theme-end:#663119;
+  --theme-hover:#99502a;
+  --theme-dialog:#743a22;
+  --theme-control:#814020;
+  --theme-selected:#974315;
+  --theme-border:#ffba75;
+  --theme-muted:#ffead9;
+  --theme-glow:#ffc98d;
+  --theme-media:#824321;
+}
+:root[data-news-theme="violet"]{
+  --shell:#493d64;
+  --panel:#5a4a75;
+  --edge:#9480ad;
+  --accent:#694b99;
+  --theme-start:#5f4e80;
+  --theme-end:#3f3459;
+  --theme-hover:#685784;
+  --theme-dialog:#493b65;
+  --theme-control:#5e4d7b;
+  --theme-selected:#7053a0;
+  --theme-border:#d4b8ff;
+  --theme-muted:#f0e5ff;
+  --theme-glow:#ddc6ff;
+  --theme-media:#55466f;
+}
 :root[data-news-theme]:not([data-news-theme="classic"]) #screen{
   background:linear-gradient(115deg,var(--theme-start),var(--shell) 48%,var(--theme-end));
 }
@@ -599,7 +631,10 @@ label input{display:block;color:white;margin-top:.4em}
 :root[data-news-theme]:not([data-news-theme="classic"]) #dialog .key,
 :root[data-news-theme]:not([data-news-theme="classic"]) #dialog .tabs{border-color:var(--edge)}
 @media(max-width:720px),(max-aspect-ratio:11/10){
-  #appearance .field[aria-label="Kolorystyka"] button{font-size:.82em;padding:0 .25em}
+  #appearance .field[aria-label="Kolorystyka"] button{
+    font-size:.88em;padding:0 .25em;flex:0 0 calc((100% - .9em)/3);margin-left:.45em;margin-bottom:.3em
+  }
+  #appearance .field[aria-label="Kolorystyka"] button:nth-of-type(3n+1){margin-left:0}
 }
 :root[data-news-theme]:not([data-news-theme="classic"]) #dialog .actions button:not(.primary),
 :root[data-news-theme]:not([data-news-theme="classic"]) #dialog #close{background:var(--theme-control);border-color:var(--edge);color:#fff}
