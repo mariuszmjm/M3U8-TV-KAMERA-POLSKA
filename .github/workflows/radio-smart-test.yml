@@ -1,0 +1,52 @@
+name: Radio Finder – test logiki
+on:
+  push:
+    branches: [radio-smart-tests]
+  pull_request:
+    paths:
+      - 'test/radio-smart/**'
+      - 'test/lg-info/**'
+      - 'test/lg-WESOLEK/index.html'
+      - 'test/lg-news/radio.js'
+      - 'test/lg-news/index.html'
+      - 'test/radio-finder/index.html'
+      - '.github/workflows/radio-smart-test.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node test/radio-smart/test-smart.js
+      - run: |
+          node --check test/radio-smart/policy.js
+          node --check test/radio-smart/smart.js
+          node --check test/lg-info/radio-catalog.js
+          node --check test/lg-info/radio-finder.js
+          node --check test/lg-news/radio.js
+          python - <<'PY'
+          import re, subprocess, tempfile
+          from pathlib import Path
+          for p in ['test/radio-smart/admin.html','test/radio-smart/test.html','test/lg-info/index.html','test/lg-news/index.html','test/lg-WESOLEK/index.html','test/radio-finder/index.html']:
+              for js in re.findall(r'<script(?:\s[^>]*)?>(.*?)</script>',Path(p).read_text(),re.S):
+                  if js.strip():
+                      with tempfile.NamedTemporaryFile(suffix='.js', mode='w') as f:
+                          f.write(js)
+                          f.flush()
+                          subprocess.run(['node','--check',f.name],check=True)
+              print('Syntax OK:',p)
+          PY
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'playwright==1.51.0'
+      - run: python -m playwright install --with-deps chromium
+      - run: python test/radio-smart/test-browser.py

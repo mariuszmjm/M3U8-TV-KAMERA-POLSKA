@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio Finder · zarządzanie katalogiem</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b25;color:#eff4f9;font:16px/1.5 system-ui,Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:26px 20px 60px}h1{font-size:clamp(24px,4vw,36px);margin:0 0 6px}h2{font-size:20px;margin:0 0 12px}
+a{color:#8edccf}p{margin:5px 0 12px;color:#c0d0dc}section{border:1px solid #34495c;border-radius:12px;padding:18px;margin:18px 0;background:#172634}
+label{display:block;color:#cbd9e5;font-size:14px;margin:8px 0}input,select,button,textarea{font:inherit;color:inherit;background:#203649;border:1px solid #547084;border-radius:6px;padding:9px}
+input[type=text],input[type=url],select,textarea{width:100%}textarea{font-family:monospace;font-size:13px;min-height:110px}
+button{cursor:pointer;background:#294153}button.primary{background:#087e70}button:focus,input:focus,select:focus,textarea:focus,a:focus{outline:3px solid #f4bd6f;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #34495c;padding:9px 0}
+.row:last-child{border:0}.row small{display:block;color:#adbecf}.blocked{color:#f9b37e}.active{color:#84d9c0}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0}#status{min-height:1.6em;color:#ace4d5}code{color:#b4eddf}details{margin-top:12px}summary{cursor:pointer}
+</style>
+<script src="policy.js?v=1"></script><script src="smart.js?v=1"></script>
+</head>
+<body><main>
+<h1>Radio Finder – zarządzanie katalogiem</h1>
+<p>Panel przygotowania centralnej konfiguracji. Zmiany tutaj są robocze i nie zmieniają aplikacji ani katalogu użytkowników, dopóki uprawniony właściciel nie opublikuje pliku w GitHubie. Panel nie przechowuje tokenów ani haseł.</p>
+<section><h2>Grupy radiowe</h2><div id="groups"></div>
+<div class="grid"><label>Nazwa nowej grupy<input id="groupName" type="text" maxlength="80"></label><label>Identyfikator (małe litery, cyfry, myślnik)<input id="groupId" type="text" maxlength="50"></label></div>
+<button id="addGroup">Dodaj grupę</button>
+<details><summary>Przypisanie reguły do grupy</summary>
+<label>Grupa<select id="groupPick"></select></label>
+<div class="grid"><label>Typ dopasowania<select id="groupKind"><option value="name">Dokładna nazwa</option><option value="namePrefix">Początek nazwy (pełne słowa)</option><option value="domain">Domena (i jej subdomeny)</option><option value="url">Dokładny adres strumienia</option><option value="urlPrefix">Prefiks HTTPS kończący się /</option><option value="uuid">Identyfikator Radio Browser</option></select></label><label>Wartość<input id="groupValue" type="text" maxlength="2048"></label><label>Kraj (opcjonalny kod ISO)<input id="groupCountry" type="text" maxlength="2"></label></div>
+<button id="addRule">Dodaj regułę</button><div id="rules"></div>
+</details></section>
+<section><h2>Wykluczenia pojedynczych stacji</h2><div id="stations"></div>
+<div class="grid"><label>Typ<select id="stationKind"><option value="url">Dokładny adres</option><option value="uuid">Identyfikator Radio Browser</option><option value="name">Dokładna nazwa</option><option value="domain">Domena</option></select></label><label>Wartość<input id="stationValue" type="text" maxlength="2048"></label><label>Kraj (opcjonalny kod ISO)<input id="stationCountry" type="text" maxlength="2"></label></div>
+<label>Powód (notatka, będzie widoczna w publicznej konfiguracji)<input id="reason" type="text" maxlength="150"></label>
+<button id="addStation">Dodaj wykluczenie</button></section>
+<section><h2>Okres wykluczenia</h2><p>Wybierz domyślny okres dla nowych wykluczeń lub ponownego zablokowania przywróconej pozycji. Wygaśnięcie nie usuwa reguły.</p>
+<label>Okres<select id="duration"><option value="manual">Do ręcznego przywrócenia</option><option value="1">24 godziny</option><option value="7">7 dni</option><option value="30">30 dni</option><option value="90">90 dni</option></select></label></section>
+<section><h2>Sprawdź dopasowanie</h2><div class="grid"><label>Nazwa stacji<input id="testName" type="text"></label><label>Adres HTTPS<input id="testUrl" type="url"></label><label>Kraj<input id="testCountry" type="text" maxlength="2"></label></div><button id="testRule">Sprawdź</button><p id="testResult"></p></section>
+<section><h2>Metadane reklam i stacje bez reklam</h2><p>Nie aktywuj metadanych na podstawie samego tytułu utworu. Każdy punkt końcowy wymaga dokumentacji, potwierdzenia aktualności, zgody na automatyczny odczyt i CORS. Aktualne deklaracje stacji bez reklam pozostają w konfiguracji.</p>
+<details><summary>Edytor zaawansowany – metadane</summary><label>Tablica JSON (schemat adaptera opisany w README)<textarea id="metadata"></textarea></label><button id="saveMetadata">Zastosuj roboczo</button></details>
+</section>
+<section><h2>Publikacja konfiguracji</h2><p>Wygeneruj plik, a potem jako właściciel repozytorium zastąp zawartość <code>test/radio-smart/policy.js</code> na gałęzi testowej. Publiczny odtwarzacz może tylko odczytać ten plik; zmieniać go mogą tylko uprawnieni użytkownicy GitHuba.</p>
+<div class="buttons"><button class="primary" id="export">Pobierz policy.js</button><button id="copy">Kopiuj kod</button><button id="reset">Wczytaj ponownie wersję opublikowaną</button></div>
+<a id="gitEdit" href="https://github.com/mariuszmjm/M3U8-TV-KAMERA-POLSKA/edit/radio-smart-tests/test/radio-smart/policy.js" target="_blank" rel="noopener noreferrer">Otwórz edytor GitHub (wymaga uprawnień)</a>
+<p id="status" role="status"></p><label>Podgląd kodu<textarea id="output" readonly></textarea></label>
+</section>
+</main><script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)},base=JSON.parse(JSON.stringify(window.LGRadioPolicyData)),draft=JSON.parse(JSON.stringify(base)),kinds=['name','namePrefix','domain','url','urlPrefix','uuid'];
+function el(tag,t){var e=document.createElement(tag);if(t!=null)e.textContent=t;return e}
+function b(t,fn){var e=el('button',t);e.type='button';e.onclick=fn;return e}
+function say(t){$('status').textContent=t}
+function update(){ $('output').value='/* Konfiguracja katalogu Radio Finder, publikowana przez administratora. */\nwindow.LGRadioPolicyData = '+JSON.stringify(draft,null,2)+';\n';}
+function until(){var v=$('duration').value;return v==='manual'?'':new Date(Date.now()+Number(v)*86400000).toISOString()}
+function blocked(x){return x.blocked&&(!x.until||Date.parse(x.until)>Date.now())}
+function toggle(x){if(blocked(x)){x.blocked=false;x.until=''}else{x.blocked=true;x.until=until()}draw()}
+function summary(x){return (blocked(x)?'Wykluczona'+(x.until?' do '+new Date(x.until).toLocaleString('pl-PL'):' do odwołania'):'Aktywna')}
+function rule(kind,value,country){
+ value=value.trim();country=country.trim().toUpperCase();
+ if(kinds.indexOf(kind)<0||!value||value.length>2048||country&&!/^[A-Z]{2}$/.test(country))throw Error('Uzupełnij prawidłowe dane reguły.');
+ if(kind==='domain'&&!/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(value))throw Error('Podaj domenę bez protokołu.');
+ if((kind==='url'||kind==='urlPrefix')&&(!LGRadioSmart.url(value)||(kind==='urlPrefix'&&value.slice(-1)!=='/')))throw Error('Wymagany publiczny adres HTTPS; prefiks musi kończyć się /.');
+ if(kind==='uuid'&&!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value))throw Error('Nieprawidłowy UUID.');
+ var r={kind:kind,value:value};if(country)r.country=country;return r
+}
+function drawRules(){var g=draft.groups.filter(function(x){return x.id===$('groupPick').value})[0],root=$('rules');root.textContent='';if(!g)return;g.rules.forEach(function(r,i){var row=el('div');row.className='row';row.appendChild(el('span',r.kind+' • '+r.value+(r.country?' • '+r.country:'')));row.appendChild(b('Usuń regułę',function(){g.rules.splice(i,1);draw()}));root.appendChild(row)})}
+function draw(){var gr=$('groups'),st=$('stations'),sel=$('groupPick'),old=sel.value;gr.textContent=st.textContent=sel.textContent='';
+ draft.groups.forEach(function(g){var r=el('div'),c=el('div');r.className='row';c.appendChild(el('strong',g.name));var small=el('small',summary(g)+' • reguł: '+g.rules.length);small.className=blocked(g)?'blocked':'active';c.appendChild(small);r.appendChild(c);r.appendChild(b(blocked(g)?'Przywróć':'Wyklucz',function(){toggle(g)}));gr.appendChild(r);var o=el('option',g.name);o.value=g.id;sel.appendChild(o)});
+ if(draft.groups.some(function(x){return x.id===old}))sel.value=old;
+ draft.stations.forEach(function(x,i){var r=el('div'),c=el('div'),actions=el('div');r.className='row';c.appendChild(el('strong',x.rule.value));c.appendChild(el('small',x.rule.kind+' • '+summary(x)+(x.reason?' • '+x.reason:'')));r.appendChild(c);actions.className='buttons';actions.appendChild(b(blocked(x)?'Przywróć':'Wyklucz',function(){toggle(x)}));actions.appendChild(b('Usuń regułę',function(){draft.stations.splice(i,1);draw()}));r.appendChild(actions);st.appendChild(r)});
+ if(!draft.stations.length)st.appendChild(el('p','Brak wykluczeń indywidualnych.'));
+ drawRules();update()
+}
+$('groupPick').onchange=drawRules;
+$('addGroup').onclick=function(){var n=$('groupName').value.trim(),id=$('groupId').value.trim();if(!n||!/^[a-z0-9-]{1,50}$/.test(id)||draft.groups.some(function(g){return g.id===id})){say('Wprowadź unikalny identyfikator i nazwę.');return}draft.groups.push({id:id,name:n,blocked:false,until:'',rules:[]});$('groupName').value=$('groupId').value='';draw();$('groupPick').value=id;drawRules();say('Dodano grupę roboczo.')};
+$('addRule').onclick=function(){try{var g=draft.groups.filter(function(x){return x.id===$('groupPick').value})[0];if(!g)throw Error('Wybierz grupę.');g.rules.push(rule($('groupKind').value,$('groupValue').value,$('groupCountry').value));$('groupValue').value='';draw();say('Dodano regułę roboczo.')}catch(e){say(e.message)}};
+$('addStation').onclick=function(){try{var r=rule($('stationKind').value,$('stationValue').value,$('stationCountry').value);draft.stations.push({rule:r,blocked:true,until:until(),reason:$('reason').value.trim()});$('stationValue').value=$('reason').value='';draw();say('Dodano wykluczenie roboczo.')}catch(e){say(e.message)}};
+$('testRule').onclick=function(){var r={name:$('testName').value,url:$('testUrl').value,code:$('testCountry').value},g=draft.groups.filter(function(x){return x.rules.some(function(q){return LGRadioSmart.matches(r,q)})}),s=draft.stations.filter(function(x){return LGRadioSmart.matches(r,x.rule)});$('testResult').textContent=g.some(blocked)||s.some(blocked)?'Poza katalogiem – '+g.map(function(x){return x.name}).join(', ')+(s.length?' (reguła indywidualna)':''):'Dostępna'+(g.length?' – '+g.map(function(x){return x.name}).join(', '):' (nie rozpoznano grupy)');};
+$('saveMetadata').onclick=function(){try{var m=JSON.parse($('metadata').value);if(!Array.isArray(m)||m.length>100)throw Error('Wymagana tablica do 100 pozycji.');m.forEach(function(x){if(!x||!x.rule||x.rule.kind!=='url'||!LGRadioSmart.url(x.rule.value)||!LGRadioSmart.url(x.endpoint)||!LGRadioSmart.url(x.evidence)||typeof x.enabled!=='boolean'||(x.intervalMs!==undefined&&(!Number.isFinite(x.intervalMs)||x.intervalMs<15000||x.intervalMs>120000)))throw Error('Nieprawidłowy adapter. Wymagany URL stacji, endpoint, dowód HTTPS i enabled.');});draft.metadata=m;update();say('Zapisano roboczo. Zatwierdzenie prawne i techniczne należy do administratora.')}catch(e){say(e.message)}};
+$('export').onclick=function(){update();var u=URL.createObjectURL(new Blob([$('output').value],{type:'text/javascript;charset=utf-8'})),a=el('a');a.href=u;a.download='policy.js';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},2000);say('Pobrano plik roboczy. Publikacja wymaga edycji w repozytorium.')};
+$('copy').onclick=function(){update();var t=$('output');t.select();try{say(document.execCommand('copy')?'Skopiowano kod.':'Zaznacz kod i skopiuj ręcznie.')}catch(e){say('Skopiuj zaznaczony kod ręcznie.')}};
+$('reset').onclick=function(){if(!confirm('Usunąć niezapisane zmiany?'))return;draft=JSON.parse(JSON.stringify(base));$('metadata').value=JSON.stringify(draft.metadata,null,2);draw();say('Wczytano opublikowaną konfigurację.')};
+$('metadata').value=JSON.stringify(draft.metadata,null,2);draw();
+})();
+</script></body></html>
