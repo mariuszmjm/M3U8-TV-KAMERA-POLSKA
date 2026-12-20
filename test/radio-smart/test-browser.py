@@ -68,6 +68,7 @@ with sync_playwright() as pw:
     content=pg.locator('#rfList').inner_text()
     assert 'Test Jazz A' in content and 'Radio ZET' not in content,content
     pg.evaluate("document.getElementById('rfSmartMode').click()")
+    pg.evaluate("Array.from(document.querySelectorAll('#rfList .rfRow')).filter(r=>r.textContent.includes('Test Jazz')).forEach(r=>r.querySelector('.rfPick').click())")
     pg.evaluate("document.querySelector('#rfList .rfPlay').click()");pg.wait_for_timeout(200)
     before=pg.locator('#rfStatus').inner_text()
     assert 'Test Jazz A' in before,before
@@ -75,6 +76,7 @@ with sync_playwright() as pw:
     after=pg.locator('#rfStatus').inner_text()
     assert 'Test Jazz B' in after,after+' / '+pg.locator('#rfSmartStatus').inner_text()
     pg.screenshot(path='/tmp/'+app.split('/')[0]+'.png')
+   assert not errors,errors
    print('PASS',app,'pageerrors=',errors[:5],flush=True)
   except Exception as e:
    failed.append(app);print('FAIL',app,repr(e),'pageerrors=',errors[:8],flush=True)
