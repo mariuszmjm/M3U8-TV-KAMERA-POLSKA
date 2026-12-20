@@ -84,7 +84,7 @@ window.LGRadioCatalog=(function(){
   ['name','countrycode','tag','language','codec'].forEach(function(k){if(q[k])params[k]=q[k]});
   var query=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&');
   return request('stations/search',query).then(function(raw){
-   var rows=merge([],raw,true).filter(function(r){return (!q.https||r.https)&&(!q.nonHls||!r.hls)});
+   var rows=merge([],raw.filter(function(r){return !window.LGRadioSmart||LGRadioSmart.allowed(r)}),true).filter(function(r){return (!window.LGRadioSmart||LGRadioSmart.allowed(r))&&(!q.https||r.https)&&(!q.nonHls||!r.hls)});
    return {rows:rows,total:raw.length,more:raw.length===Number(q.limit)}
   })
  }
@@ -92,6 +92,7 @@ window.LGRadioCatalog=(function(){
 function frameSize(b,i){if(i+4>b.length)return 0;var h=(b[i]<<24|b[i+1]<<16|b[i+2]<<8|b[i+3])>>>0;if((h>>>21)!==2047)return 0;var version=(h>>>19)&3,layer=(h>>>17)&3,rateIndex=(h>>>10)&3,k=(h>>>12)&15;if(version===1||layer!==1||!k||k===15||rateIndex===3)return 0;var rate=[44100,48000,32000][rateIndex]/(version===3?1:version===2?2:4),br=(version===3?[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320,0]:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160,0])[k];return Math.floor((version===3?144000:72000)*br/rate)+((h>>>9)&1)}
 function mp3(b){for(var i=0;i+8<b.length;i++){var n=frameSize(b,i);if(n){var m=frameSize(b,i+n);if(m&&frameSize(b,i+n+m))return true}}return false}
  function probe(r,controllers){
+  if(window.LGRadioSmart&&!LGRadioSmart.allowed(r))return Promise.resolve({label:'Stacja poza katalogiem'});
   var url=valid(r.url);
   if(!url||r.hls)return Promise.resolve({label:'Wymagany bezpośredni adres HTTPS'});
   if(!window.AbortController)return Promise.resolve({label:'Brak obsługi testu w przeglądarce'});

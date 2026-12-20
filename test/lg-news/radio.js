@@ -3,7 +3,7 @@ var Radio=(function(){
   var localKey='lg-news.audio.1',info=stored(localKey,{}),cat=window.LGRadioCatalog;
   var sound=$('sound'),state='off',timeout,ticket=0,library=[],finder;
   var stars=cat.merge([],info.stars),station=cat.station(info.station);
-  if(!station||!station.https)station=cat.station({name:'RMF FM',genre:'PL • pop',url:'https://rs101-krk.rmfstream.pl/rmf_fm'});
+  if(!station||!station.https||(window.LGRadioSmart&&!LGRadioSmart.allowed(station)))station=cat.station({name:'RMF FM',genre:'PL • pop',url:'https://rs101-krk.rmfstream.pl/rmf_fm'});
   function loadLG(){
     if(library.length)return;
     get('../lg-info/radio-verified.json').then(function(s){
@@ -42,7 +42,7 @@ var Radio=(function(){
     state='off';reflect();
   }
   function play(r){
-    if(!r||!cat.valid(r.url))return;
+    if(!r||!cat.valid(r.url)||(window.LGRadioSmart&&!LGRadioSmart.allowed(r))||(finder&&!finder.allows(r))){notify('Stacja niedostępna w wybranym katalogu.');return;}
     if(station.url===r.url&&active()){stop();return;}
     stop();station=r;persist();state='waiting';reflect();
     var run=ticket;

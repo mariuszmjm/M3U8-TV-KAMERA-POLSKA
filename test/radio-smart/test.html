@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radio Finder · laboratorium</title>
+<style>body{background:#121f2b;color:#edf4fa;font:18px/1.5 Arial,sans-serif;margin:0}main{max-width:780px;margin:auto;padding:28px 20px}a{color:#8fdbcd}section{border:1px solid #456076;background:#1b2e3e;border-radius:12px;padding:18px;margin:18px 0}h1{font-size:clamp(24px,4vw,36px);margin:0}h2{font-size:19px;margin:0 0 10px}button{background:#284e61;color:#fff;border:1px solid #5b889b;border-radius:8px;font:inherit;padding:12px;margin:4px}button:focus,a:focus{outline:3px solid #f8c46e}#current{font-size:30px;color:#a6e8d8}#detail{color:#bad0df}pre{white-space:pre-wrap;max-height:200px;overflow:auto;background:#13212c;padding:12px;border-radius:6px;font-size:15px}ul{padding-left:22px}</style>
+<script src="policy.js?v=1"></script><script src="smart.js?v=1"></script></head>
+<body><main><h1>Radio Finder – laboratorium</h1><p>Symulacja bez prawdziwych nagrań, odtwarzania i połączeń z radiostacjami. Sprawdza logikę wykrywania i przełączenia.</p>
+<section><h2>Aktualna stacja symulowana</h2><div id="current">Wyłączone</div><div id="detail" role="status"></div><p id="pool"></p>
+<button id="go">Uruchom test</button><button id="mode">Tryb: normalny</button><button id="stop">Stop</button>
+</section>
+<section><h2>Sygnały metadanych</h2><button id="ad">Dwa potwierdzenia bloku reklamowego</button><button id="song">Muzyka / audycja</button><button id="stale">Nieaktualne metadane</button><button id="wait">Przesuń zegar o 5 min</button><p>Po dwóch świeżych potwierdzeniach tryb inteligentny przełącza na kolejną stację. Poprzednia stacja odpoczywa 5 minut. Zegar jest wyłącznie wirtualny.</p>
+<pre id="log" role="log"></pre></section>
+<section><h2>Test właściwych odtwarzaczy</h2><ul><li><a href="../lg-info/?radioTest=1">LG-INFO</a></li><li><a href="../lg-WESOLEK/?radioTest=1">WESOŁEK :-)</a></li><li><a href="../lg-news/?radioTest=1">LIBRA NEWS</a></li><li><a href="../radio-finder/?radioTest=1">Radio Finder – osobny katalog</a></li></ul><p>Otwórz wyszukiwanie, wybierz stacje o zbliżonym gatunku, włącz tryb inteligentny i odtwarzanie. Przycisk TEST sprawdza samo przełączenie (nie rozpoznawanie prawdziwej reklamy).</p><p><a href="admin.html">Edytor administracyjny konfiguracji (roboczy)</a></p></section>
+</main><script>
+(function(){'use strict';var $=function(id){return document.getElementById(id)},clock=Date.now(),current=null,logs=[],rows=['A','B','C','D','E'].map(function(n){return {name:'Stacja testowa '+n,url:'https://radio-example.net/'+n,genre:'jazz smooth'}}),smart=window.LGRadioSmart;
+function log(t){logs.unshift(new Date(clock).toLocaleTimeString('pl-PL')+' · '+t);$('log').textContent=logs.slice(0,20).join('\n')}
+function paint(){ $('current').textContent=current?current.name:'Wyłączone';$('pool').textContent='Pula: '+ctl.pool().map(function(x){return x.name}).join(' · ') }
+var ctl=smart.controller({now:function(){return clock},isPlaying:function(){return !!current},status:function(t){$('detail').textContent=t},switchStation:function(r){var old=current;current=r;ctl.start(r,rows,true);log('Przełączono '+old.name+' → '+r.name);paint()}});
+$('go').onclick=function(){current=rows[0];ctl.stop();ctl.start(current,rows,true);paint();log('Rozpoczęto symulację')};
+$('mode').onclick=function(){var next=ctl.mode()==='smart'?'normal':'smart';ctl.setMode(next);this.textContent='Tryb: '+(next==='smart'?'inteligentny':'normalny');log(this.textContent)};
+$('stop').onclick=function(){current=null;ctl.stop();paint();log('Zatrzymano')};
+function signal(ad,t){return ctl.observe({advertisement:ad,observedAt:new Date(t).toISOString()})}
+$('ad').onclick=function(){if(!current){log('Najpierw uruchom test.');return}clock+=30000;signal(true,clock);clock+=15000;var yes=signal(true,clock);if(!yes)log('Dwa potwierdzenia – bez przełączenia (tryb / brak rezerwy)');paint()};
+$('song').onclick=function(){clock+=15000;signal(false,clock);log('Muzyka / audycja – bez przełączenia')};
+$('stale').onclick=function(){clock+=15000;signal(true,clock-90000);log('Nieaktualny sygnał – zignorowany')};
+$('wait').onclick=function(){clock+=300000;log('Minęło 5 minut czasu testowego')};
+paint();
+})();
+</script></body></html>

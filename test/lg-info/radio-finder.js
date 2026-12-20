@@ -2,7 +2,7 @@
 window.LGRadioFinder=function(api){
  'use strict';
  function $(id){return document.getElementById(id)}
- var cat=window.LGRadioCatalog,panel=$('radioFinder');
+ var smart=window.LGRadioSmart,cat=window.LGRadioCatalog,panel=$('radioFinder');
  var icons={
   radio:'M9 8a5 5 0 0 0 0 8m6-8a5 5 0 0 1 0 8M6 4a10 10 0 0 0 0 16M18 4a10 10 0 0 1 0 16m-7-8a1 1 0 1 0 2 0 1 1 0 1 0-2 0M12 14v7',
   play:'M6 4v16l13-8z',stop:'M5 5h14v14H5z',next:'M4 5v14l11-7zM19 5v14',prev:'M20 5v14L9 12zM5 5v14',
@@ -53,6 +53,8 @@ window.LGRadioFinder=function(api){
   "<button id=\"rfAll\">Katalog LG</button><button id=\"rfWorld\">Online</button>"+
   "<button id=\"rfSaved\">Ulubione</button><button id=\"rfChosen\">Wybrane</button><button id=\"rfOwn\">Moje stacje</button>"+
   "</div>"+
+  "<div id=\"rfSmartControls\"><button id=\"rfSmartMode\">Tryb: normalny</button><button id=\"rfSmartTest\" hidden>TEST: symuluj blok</button><span id=\"rfSmartStatus\" role=\"status\"></span></div>"+
+  "<div id=\"rfCueControls\" hidden><div class=\"rfCueButtons\"><button id=\"rfCueToggle\">Nauka sygnału: wył.</button><button id=\"rfCueCapture\">Ucz wzorca</button><button id=\"rfCueConfirm\">Potwierdź wykrycie</button><button id=\"rfCueClear\">Wyczyść</button></div><div id=\"rfCueStatus\" role=\"status\"></div></div>"+
   "<div id=\"rfLabel\" role=\"status\"></div>"+
   "<div id=\"rfActions\">"+
   "<button id=\"rfSelect\" class=\"rfCheck\">Zaznacz widoczne</button>"+
@@ -165,9 +167,12 @@ window.LGRadioFinder=function(api){
  function catalog(){
   var data=stars.slice();
   cat.merge(data,api.own());cat.merge(data,api.shared());cat.merge(data,seeds);cat.merge(data,api.presets());
-  return data
+  if(smart)cat.merge(data,smart.adFreeStations());
+  return data.filter(allowed)
  }
- function selectedRows(){return Array.from(selected.values())}
+ function allowed(r){return !!r&&(!smart||smart.allowed(r))}
+ function eligible(r){return allowed(r)&&(!control||control.mode()!=='adfree'||smart.adFree(r))}
+ function selectedRows(){return Array.from(selected.values()).filter(allowed)}
  function checked(r){return !!(tests.get(r.url)||{}).ok}
  function notice(text){
   if(layer){$('rfNotice').textContent=text;$('rfNotice').hidden=!text}
@@ -192,13 +197,56 @@ window.LGRadioFinder=function(api){
   var line=list.children[Math.max(0,Math.min(rows.length-1,i))];
   focus(line.children[col||0])
  }
+ var control=null,playRequest=null,observedUrl='',observedPlaying=false,dispatching=false;
+ function smartMessage(text){$('rfSmartStatus').textContent=text;$('rfSmartStatus').title=text}
+ function poolFor(r){var explicit=selectedRows().filter(function(x){return x.https&&eligible(x)});
+  if(explicit.length>1&&explicit.some(function(x){return x.url===r.url}))return {rows:explicit,explicit:true};
+  var source=(mode==='World'?results:rows).concat(stars,catalog());
+  return {rows:cat.merge([],source).filter(function(x){return x.https&&eligible(x)}),explicit:false}
+ }
+ if(smart){control=smart.controller({isPlaying:function(){return !!api.state().playing},status:smartMessage,switchStation:function(row,simulated){playSmart(row,false,true)}});
+  $('rfSmartTest').hidden=!smart.testMode();
+ }else $('rfSmartControls').hidden=true;
+ function syncPlayback(){
+  if(!control||dispatching)return;
+  var state=api.state();
+  if(!state.active){if(observedUrl){observedUrl='';observedPlaying=false;control.stop()}return}
+  if(!state.url)return;
+  if(observedUrl!==state.url){
+   var r=playRequest&&playRequest.url===state.url?playRequest:catalog().concat(results,stars).filter(function(x){return x.url===state.url})[0]||(state.last&&state.last.url===state.url?state.last:null)||{name:'Radio',url:state.url};
+   if(!eligible(r)){api.stop();return}
+   var p=poolFor(r);observedUrl=state.url;observedPlaying=!!state.playing;control.start(r,p.rows,p.explicit)
+  }else if(!observedPlaying&&state.playing){observedPlaying=true;control.playing()}
+  else if(!state.playing)observedPlaying=false
+ }
+ function playSmart(r,preview,automatic){
+  if(!eligible(r)){notice('Stacja niedostępna w wybranym katalogu.');return}
+  playRequest=r;dispatching=true;try{if(preview&&api.preview)api.preview(r);else api.play(r)}finally{dispatching=false}
+  syncPlayback()
+ }
+ bind('rfSmartMode',function(){
+  if(!control)return;var modes=['normal','smart','adfree'],next=modes[(modes.indexOf(control.mode())+1)%modes.length];
+  control.setMode(next);this.textContent='Tryb: '+({normal:'normalny',smart:'inteligentny',adfree:'bez reklam'})[next];
+  if(next==='adfree'&&api.state().active&&!smart.adFree({url:api.state().url}))api.stop();
+  if(next==='adfree'){mode='All';feedback='';query.value='';run++;searching=false}draw()
+ });
+ function cueStatus(t){var e=$('rfCueStatus');if(e){e.textContent=t;e.title=t}}
+ if(api.cue&&smart&&smart.testMode()){
+  $('rfCueControls').hidden=false;cueStatus('Test lokalny. Ucz wyłącznie powtarzalnego sygnału rozpoczynającego reklamy. Odtwarzanie MP3/Web Audio.');
+  function cueButtons(){var on=api.cue.enabled();$('rfCueToggle').textContent='Nauka sygnału: '+(on?'wł.':'wył.');['Capture','Confirm','Clear'].forEach(function(k){$('rfCue'+k).disabled=!on})}
+  cueButtons();
+  ['Toggle','Capture','Confirm','Clear'].forEach(function(k){bind('rfCue'+k,function(){api.cue.action(k.toLowerCase());cueButtons()})});
+ }
+ bind('rfSmartTest',function(){if(control&&smart.testMode()){if(control.mode()!=='smart')smartMessage('Włącz tryb inteligentny i rozpocznij odtwarzanie.');else if(!control.simulate())smartMessage('TEST: brak odtwarzanej stacji lub dostępnej rezerwy.')}});
  function select(r){
+  if(!eligible(r))return;
   if(!r.https){details(r);return}
   var state=api.state();
   if(state.playing&&state.url===r.url){api.close();return}
-  api.play(r)
+  playSmart(r)
  }
  function status(){
+  syncPlayback();
   if(panel.hidden)return;
   var state=api.state(),text=state.text.replace(' (Web Audio)','');
   if(state.last&&text==='Radio wyłączone')text='Ostatnio • '+state.last.name;
@@ -218,11 +266,11 @@ window.LGRadioFinder=function(api){
  }
  function step(delta){
   var state=api.state(),items=stars.length>1?stars:(mode==='World'&&results.length?results:catalog());
-  items=items.filter(function(r){return r.https});
+  items=items.filter(function(r){return r.https&&eligible(r)});
   if(!items.length)return;
   var i=position(items,state.url);
   var r=items[i<0?(delta>0?0:items.length-1):(i+delta+items.length)%items.length];
-  api.play(r);
+  playSmart(r);
   if(list.contains(document.activeElement)&&position(rows,r.url)>=0)focusRow(position(rows,r.url))
  }
  bind('rfClose',api.close);bind('rfBack',back);
@@ -230,7 +278,7 @@ window.LGRadioFinder=function(api){
  bind('rfPrev',function(){step(-1)});bind('rfNext',function(){step(1)});
  bind('rfPower',function(){
   var state=api.state();
-  if(state.active)api.stop();else api.play(state.last||rows.find(function(r){return r.https})||catalog()[0])
+  if(state.active)api.stop();else playSmart((eligible(state.last)?state.last:null)||rows.find(function(r){return r.https&&eligible(r)})||catalog().find(eligible))
  });
  panel.onclick=function(e){if(e.target===$('rfLayer'))back();else if(e.target===panel)api.close()};
  function markStar(b,r){
@@ -246,7 +294,7 @@ window.LGRadioFinder=function(api){
   if(mode==='Saved'){draw();focusRow(i,1)}
  }
  function count(){
-  var n=selected.size,all=rows.length&&rows.every(function(r){return selected.has(r.url)});
+  var n=selectedRows().length,all=rows.length&&rows.every(function(r){return selected.has(r.url)});
   $('rfChosen').textContent='Wybrane ('+n+')';
   press($('rfSelect'),all);$('rfSelect').textContent=all?'Odznacz widoczne':'Zaznacz widoczne';
   $('rfSelect').disabled=!rows.length;$('rfClear').disabled=!n;
@@ -293,6 +341,7 @@ window.LGRadioFinder=function(api){
    var data=mode==='Saved'?stars:mode==='Own'?cat.merge([],api.own()):mode==='Chosen'?selectedRows():catalog();
    rows=data.filter(function(r){return !q||mode==='Chosen'||cat.fold(r.name+' '+r.genre+' '+r.country).indexOf(q)>=0})
   }
+  rows=rows.filter(eligible);
   if(on($('rfVerified')))rows=rows.filter(checked);
   tabs.forEach(function(k){press($('rf'+k),k===mode)});
   $('rfPages').hidden=mode!=='World'||!pageQuery;
@@ -405,7 +454,7 @@ window.LGRadioFinder=function(api){
   feedback='';list.scrollTop=0;draw()
  };
  function details(r){
-  detail=r;show('Detail',r.name);
+  if(!eligible(r))return;detail=r;show('Detail',r.name);
   $('rfMeta').textContent=describe(r);$('rfAddress').textContent=r.url;
   $('rfListen').disabled=!r.https;
   $('rfPreview').hidden=!api.preview||!r.https||r.hls;
@@ -416,8 +465,8 @@ window.LGRadioFinder=function(api){
   if(tests.has(r.url))notice(tests.get(r.url).label);
   focus(r.https?$('rfListen'):$('rfCopyUrl'))
  }
- bind('rfListen',function(){back();api.play(detail)});
- bind('rfPreview',function(){back();api.preview(detail)});
+ bind('rfListen',function(){back();playSmart(detail)});
+ bind('rfPreview',function(){back();playSmart(detail,true)});
  function copy(value){
   cat.copy(value).then(function(ok){notice(ok?'Skopiowano.':'Przeglądarka zablokowała kopiowanie. Wybierz eksport do pliku.')})
  }
@@ -426,7 +475,7 @@ window.LGRadioFinder=function(api){
   cancelled=true;controllers.forEach(function(c){c.abort()})
  }
  function batch(items){
-  if(checking||!items.length)return;
+  items=items.filter(allowed);if(checking||!items.length)return;
   if(items.length>100){notice('Wybierz do 100 stacji do jednego testu. Możesz je sprawdzać partiami.');return}
   checking=true;cancelled=false;
   var i=0,done=0,ok=0,progress=$('rfProgress'),report=$('rfTestStatus');
@@ -469,7 +518,7 @@ window.LGRadioFinder=function(api){
   })
  });
  function addStars(items){
-  var before=stars.length;cat.merge(stars,items);stars=stars.slice(0,api.maxStars);
+  items=items.filter(allowed);var before=stars.length;cat.merge(stars,items);stars=stars.slice(0,api.maxStars);
   api.saveStars(stars);draw();notice('Dodano do ulubionych • '+(stars.length-before)+'. Pominięto • '+(items.length-stars.length+before)+'.')
  }
  bind('rfSaveMany',function(){addStars(selectedRows())});
@@ -482,6 +531,7 @@ window.LGRadioFinder=function(api){
  bind('rfSaveOne',function(){manage(detail)});
  function custom(){
   var r=cat.station({name:$(api.editor?'radioName':'rfName').value.trim()||'Moja stacja',url:$(api.editor?'radioUrl':'rfUrl').value.trim()});
+  if(r&&!allowed(r)){notice('Stacja poza katalogiem.');return}
   if(!r||!r.https||r.hls){notice('Podaj publiczny adres HTTPS do bezpośredniego strumienia.');return}
   return r
  }
@@ -587,8 +637,12 @@ window.LGRadioFinder=function(api){
   if(!layer&&rows.length&&k!==9){
    if(up&&a.closest('.rfBottom')){focusRow(rows.length-1);return}
    if(down&&a.closest('#rfActions')){focusRow(0);return}
-   if(up&&a.closest('#rfActions')){focus($('rf'+mode));return}
-   if(down&&a.closest('.rfTabs')){focus($('rfSelect'));return}
+   if(up&&a.closest('#rfActions')){focus(api.cue&&!$('rfCueControls').hidden?$('rfCueToggle'):$('rfSmartMode'));return}
+   if(down&&a.closest('.rfTabs')){focus($('rfSmartMode'));return}
+   if(down&&a.closest('#rfSmartControls')){focus(api.cue&&!$('rfCueControls').hidden?$('rfCueToggle'):$('rfSelect'));return}
+   if(down&&a.closest('#rfCueControls')){focus($('rfSelect'));return}
+   if(up&&a.closest('#rfCueControls')){focus($('rfSmartMode'));return}
+   if(up&&a.closest('#rfSmartControls')){focus($('rf'+mode));return}
   }
   var all=nodes(layer?$('rfLayer'):panel);
   if(!all.length)return;
@@ -623,5 +677,5 @@ window.LGRadioFinder=function(api){
   if(list.contains(document.activeElement))lastFocus=document.activeElement.parentNode.index;
   layer='';$('rfLayer').hidden=true;panel.hidden=true;list.textContent='';rows=[]
  }
- return {open:open,close:close,step:step,keys:keys,status:status,refresh:draw}
+ return {open:open,close:close,step:step,keys:keys,status:status,refresh:draw,allows:eligible,cueStatus:cueStatus,recognizeCue:function(st){return !!control&&control.recognizeCue(st)}}
 };

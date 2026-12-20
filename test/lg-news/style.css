@@ -534,3 +534,110 @@ label input{display:block;color:white;margin-top:.4em}
   #board .badge span.single-word{white-space:nowrap}
   #board .c12 .badge span,#board .c18 .badge span,#board .c20 .badge span{font-size:.73em;letter-spacing:-.02em}
 }
+
+/* User-selected color schemes. Preserve category identity, partner logos and layout. */
+:root[data-news-theme="navy"]{
+  --shell:#243d58;--panel:#304b66;--edge:#5a7996;--accent:#17639c;
+  --theme-start:#345574;--theme-end:#213951;--theme-hover:#3c5a77;
+  --theme-dialog:#263f59;--theme-control:#34536e;--theme-selected:#1c6296;
+  --theme-border:#83b8e3;--theme-muted:#d1e2f1;--theme-glow:#aacbed;
+  --theme-media:#324b62;
+}
+:root[data-news-theme="sea"]{
+  --shell:#204846;--panel:#2c5754;--edge:#65938b;--accent:#137262;
+  --theme-start:#356864;--theme-end:#1c4141;--theme-hover:#3c6965;
+  --theme-dialog:#264b49;--theme-control:#335a56;--theme-selected:#1d6b60;
+  --theme-border:#8fd7c2;--theme-muted:#d0e7e1;--theme-glow:#ade6d5;
+  --theme-media:#345651;
+}
+:root[data-news-theme="warm"]{
+  --shell:#514034;--panel:#614d40;--edge:#987c67;--accent:#99502f;
+  --theme-start:#745744;--theme-end:#483a31;--theme-hover:#715a49;
+  --theme-dialog:#503e32;--theme-control:#69503f;--theme-selected:#8e512f;
+  --theme-border:#edb88e;--theme-muted:#f1dfcf;--theme-glow:#f5cca7;
+  --theme-media:#604b3d;
+}
+:root[data-news-theme="orange"]{
+  --shell:#71381e;
+  --panel:#8e4825;
+  --edge:#c38558;
+  --accent:#a44312;
+  --theme-start:#91491f;
+  --theme-end:#663119;
+  --theme-hover:#99502a;
+  --theme-dialog:#743a22;
+  --theme-control:#814020;
+  --theme-selected:#974315;
+  --theme-border:#ffba75;
+  --theme-muted:#ffead9;
+  --theme-glow:#ffc98d;
+  --theme-media:#824321;
+}
+:root[data-news-theme="violet"]{
+  --shell:#493d64;
+  --panel:#5a4a75;
+  --edge:#9480ad;
+  --accent:#694b99;
+  --theme-start:#5f4e80;
+  --theme-end:#3f3459;
+  --theme-hover:#685784;
+  --theme-dialog:#493b65;
+  --theme-control:#5e4d7b;
+  --theme-selected:#7053a0;
+  --theme-border:#d4b8ff;
+  --theme-muted:#f0e5ff;
+  --theme-glow:#ddc6ff;
+  --theme-media:#55466f;
+}
+:root[data-news-theme]:not([data-news-theme="classic"]) #screen{
+  background:linear-gradient(115deg,var(--theme-start),var(--shell) 48%,var(--theme-end));
+}
+:root[data-news-theme]:not([data-news-theme="classic"]) .strip{
+  background:var(--panel);
+  box-shadow:inset 0 0 0 1px var(--edge);
+}
+:root[data-news-theme]:not([data-news-theme="classic"]) .strip:hover{
+  background:var(--theme-hover);
+  box-shadow:inset 0 0 0 1px var(--theme-border);
+}
+:root[data-news-theme]:not([data-news-theme="classic"]) .strip:before{opacity:.17}
+:root[data-news-theme]:not([data-news-theme="classic"]) .meta,
+:root[data-news-theme]:not([data-news-theme="classic"]) .summary,
+:root[data-news-theme]:not([data-news-theme="classic"]) #today,
+:root[data-news-theme]:not([data-news-theme="classic"]) #clock small,
+:root[data-news-theme]:not([data-news-theme="classic"]) #stripCount,
+:root[data-news-theme]:not([data-news-theme="classic"]) #board.fixed-strips .empty-slot .title,
+:root[data-news-theme]:not([data-news-theme="classic"]) #libra-start p{color:var(--theme-muted)}
+:root[data-news-theme]:not([data-news-theme="classic"]) #board .media-panel,
+:root[data-news-theme]:not([data-news-theme="classic"]) #board .media-panel .partner-tile:not(.has-logo):not(.demo){background:var(--theme-media);border-color:var(--edge)}
+:root[data-news-theme]:not([data-news-theme="classic"]) #screen button:not(.strip):not(#play):not(#station):not(#mute),
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog section .scroll button:not(.primary),
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog input:not([type=range]),
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog textarea{background:var(--theme-control);border-color:var(--edge);color:#fff}
+:root[data-news-theme]:not([data-news-theme="classic"]) #screen button:not(.strip):not(#play):not(#station):not(#mute):hover,
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog section .scroll button:not(.primary):hover{background:var(--theme-hover)}
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog section .scroll button.active,
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog section .scroll button[aria-pressed=true]{background:var(--theme-selected);border-color:var(--theme-border);color:#fff}
+:root[data-news-theme]:not([data-news-theme="classic"]) #play:hover,
+:root[data-news-theme]:not([data-news-theme="classic"]) .primary:hover{background:var(--theme-selected)}
+:root[data-news-theme]:not([data-news-theme="classic"]) #finder svg:first-child{color:var(--theme-glow)}
+:root[data-news-theme]:not([data-news-theme="classic"]) #station:hover{color:var(--theme-glow)}
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog{background:var(--theme-dialog)}
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog p,
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog .tabs button,
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog #byline{color:var(--theme-muted)}
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog .tabs button.active{color:#fff;border-color:var(--theme-glow)}
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog .field,
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog .key,
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog .tabs{border-color:var(--edge)}
+@media(max-width:720px),(max-aspect-ratio:11/10){
+  #appearance .field[aria-label="Kolorystyka"] button{
+    font-size:.88em;padding:0 .25em;flex:0 0 calc((100% - .9em)/3);margin-left:.45em;margin-bottom:.3em
+  }
+  #appearance .field[aria-label="Kolorystyka"] button:nth-of-type(3n+1){margin-left:0}
+}
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog .actions button:not(.primary),
+:root[data-news-theme]:not([data-news-theme="classic"]) #dialog #close{background:var(--theme-control);border-color:var(--edge);color:#fff}
+
+:root[data-news-theme]:not([data-news-theme="classic"]) .status:not(.wait){color:#ffc4d2}
+:root[data-news-theme]:not([data-news-theme="classic"]) .status.wait{color:#ffe1a0}
