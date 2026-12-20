@@ -1,7 +1,15 @@
 'use strict';
 var prefKey='lg-news.preferences.1';
+var newsThemes=[['Granatowy','navy'],['Morski','sea'],['Ciepły','warm'],['Klasyczny','classic']];
+function validNewsTheme(value){return newsThemes.some(function(pair){return pair[1]===value;})?value:'navy';}
+function applyNewsTheme(value){
+  var theme=validNewsTheme(value);
+  document.documentElement.setAttribute('data-news-theme',theme);
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',({navy:'#243d58',sea:'#204846',warm:'#514034',classic:'#090d16'})[theme]);
+}
 function defaults(){
-  return {weights:[2,2,2,2,2,2,2,0,2,2,2,2,1,1,1,1,1,1,1,1,1,1],regions:regionKeys.slice(),country:'PL',readLang:'pl',foreignRegions:{},rows:7,delay:25,images:true,partnerMode:1,partnerSlot:3,slogan:'',logo:'',website:''};
+  return {weights:[2,2,2,2,2,2,2,0,2,2,2,2,1,1,1,1,1,1,1,1,1,1],regions:regionKeys.slice(),country:'PL',readLang:'pl',foreignRegions:{},rows:7,delay:25,images:true,theme:'navy',partnerMode:1,partnerSlot:3,slogan:'',logo:'',website:''};
 }
 function preferences(){
   var saved=stored(prefKey,{}),config=defaults();
@@ -13,7 +21,7 @@ function preferences(){
   var regions=regionKeys.filter(function(key){return !Array.isArray(saved.regions)||saved.regions.indexOf(key)>=0;});
   if(!weights.some(Boolean))weights=config.weights;
   if(!regions.length&&weights[REGIONAL])regions=regionKeys.slice();
-  return Partners.normalize(IntlNews.normalize(Object.assign(config,saved,{weights:weights,regions:regions})));
+  return Partners.normalize(IntlNews.normalize(Object.assign(config,saved,{weights:weights,regions:regions,theme:validNewsTheme(saved.theme)})));
 }
 var settings=preferences(),draft,modal='',returnTo,paused=false,needBoard=false;
 var rotation,boardPages=[],page=-1,rotTimer,idleUntil=0;
@@ -323,6 +331,7 @@ function openDialog(id,title,mark){
 function closeDialog(){
   if(!modal)return;
   if(modal==='radio')Radio.close();
+  if(modal==='config')applyNewsTheme(settings.theme);
   $('toast').hidden=true;modal='';$('veil').hidden=true;
   if(localEntry&&history.state&&history.state.lgNews){localEntry=false;history.back();}
   $('screen').removeAttribute('aria-hidden');
@@ -510,6 +519,7 @@ function controls(){
   link.id='regionLink';link.setAttribute('aria-label','Wybierz województwa');
   $('topic-'+REGIONAL).firstChild.appendChild(link);
   internationalControls();regionControls();
+  options('appearance','Kolorystyka',newsThemes,draft,'theme',undefined,function(){applyNewsTheme(draft.theme);});
   options('appearance','Liczba pasków',[4,5,6,7,8].map(function(x){return [String(x),x];}),draft,'rows',undefined,function(){
     draft.partnerSlot=Math.min(draft.rows,draft.partnerSlot);if(!CentralPartners.active())partnerOptions();
   });
@@ -546,7 +556,7 @@ $('addPartner').onclick=function(){
   draft.partners.push(Partners.empty(draft.country));renderPartners();
   var card=$('partnerList').lastChild;if(card)focusNode(card.querySelector('input'));
 };
-$('reset').onclick=function(){draft=Partners.normalize(IntlNews.normalize(defaults()));controls();notify('Przywrócono domyślne wartości. Zapisz, aby je zastosować.');};
+$('reset').onclick=function(){draft=Partners.normalize(IntlNews.normalize(defaults()));applyNewsTheme(draft.theme);controls();notify('Przywrócono domyślne wartości. Zapisz, aby je zastosować.');};
 $('save').onclick=function(){
   if(!draft.weights.some(Boolean)){pane('topics');return notify('Włącz przynajmniej jedną kategorię.');}
   if(draft.weights[REGIONAL]&&!IntlNews.selection(draft).length){
@@ -565,6 +575,7 @@ $('save').onclick=function(){
   }
   var previous=settings;
   settings=draft;
+  applyNewsTheme(settings.theme);
   var internationalChange=previous.country!==settings.country||previous.readLang!==settings.readLang;
   var regionChange=settings.weights[REGIONAL]&&(!previous.weights[REGIONAL]||IntlNews.selection(previous).join()!==IntlNews.selection(settings).join());
   updateCountryHeader();
@@ -700,7 +711,7 @@ window.addEventListener('resize',fit);
 window.addEventListener('online',function(){News.refresh(false);refreshCentral();});
 window.addEventListener('offline',News.status);
 if(document.fonts)document.fonts.ready.then(fit);
-centralUi();updateCountryHeader();tick();setInterval(tick,1000);
+applyNewsTheme(settings.theme);centralUi();updateCountryHeader();tick();setInterval(tick,1000);
 rotation=new Rotation();
 if(News.count())rebuildBoard();else showLoading();
 News.refresh(false);refreshCentral();
