@@ -68,4 +68,10 @@ test('Adapter metadanych: wymaga włączonej konfiguracji, dowodu i dokładnego 
  assert.equal(smart.metadata(a).endpoint,feed.endpoint);assert.equal(smart.metadata(b),null);assert.equal(smart.metadata({...b,streams:[a.url]}),null);
  feed.enabled=false;assert.equal(smart.metadata(a),null);smart.config.metadata.pop();
 });
+test('Wyuczony sygnał może przełączyć tylko tę aktualną stację, w trybie inteligentnym',()=>{
+ let called=0,ctl=smart.controller({isPlaying:()=>true,switchStation:()=>called++});
+ ctl.start(a,[a,b],true);assert.equal(ctl.recognizeCue(a.url),false);
+ ctl.setMode('smart');assert.equal(ctl.recognizeCue(b.url),false);
+ assert.equal(ctl.recognizeCue(a.url),true);assert.equal(called,1);
+});
 console.log('OK: '+n+' testów.');

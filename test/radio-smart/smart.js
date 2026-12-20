@@ -60,7 +60,7 @@
   function status(s){phase=s;if(opts.status)opts.status(s)}
   function resetPoll(){generation++;if(timer!==null)cancel(timer);timer=null;if(request&&request.abort)try{request.abort()}catch(e){}request=null;lastSignal=null}
   function stop(){resetPoll();current=null;pending=false;chosen=[];cooldowns={};switchAt=-Infinity;status('Radio zatrzymane.')}
-  function selectNext(simulated){
+  function selectNext(simulated,reason){
    if(mode!=='smart'||!current||pending||!opts.isPlaying())return false;
    var t=now();if(!simulated&&t-switchAt<20000)return false;
    var currentKey=key(current);
@@ -70,7 +70,7 @@
    var id=owner(current);choices.sort(function(a,b){function rank(r){var o=owner(r);return o&&id&&o!==id?0:o&&id&&o===id?2:1}return rank(a)-rank(b)});
    if(!choices.length){status('Brak stacji rezerwowej – pozostaję przy bieżącej.');return false}
    var next=choices[0];resetPoll();pending=true;switchAt=t;
-   status((simulated?'TEST: ':'Rozpoznano blok reklamowy. ')+'Zmiana na '+next.name);
+   status((simulated?'TEST: ':reason==='cue'?'Rozpoznano wyuczony sygnał reklamowy. ':'Rozpoznano blok reklamowy. ')+'Zmiana na '+next.name);
    try{opts.switchStation(next,simulated)}catch(e){stop();status('Nie udało się przełączyć stacji.');return false}
    return true
   }
@@ -114,7 +114,7 @@
   function playing(){if(current&&mode==='smart')poll()}
   function setMode(m){mode=['normal','smart','adfree'].indexOf(m)>=0?m:'normal';resetPoll();pending=false;status(mode==='normal'?'Tryb normalny.':mode==='adfree'?'Tylko stacje z udokumentowaną deklaracją bez reklam.':'Tryb inteligentny.');if(mode==='smart'&&current&&opts.isPlaying())poll()}
   function recoverFailed(){stop()}
-  return {start:start,playing:playing,stop:stop,failed:recoverFailed,setMode:setMode,mode:function(){return mode},status:function(){return phase},pool:function(){return chosen.slice()},simulate:function(){return selectNext(true)},observe:observe};
+  return {start:start,playing:playing,stop:stop,failed:recoverFailed,setMode:setMode,mode:function(){return mode},status:function(){return phase},pool:function(){return chosen.slice()},simulate:function(){return selectNext(true)},recognizeCue:function(st){return !!current&&key(current)===st&&allowed(current,now())&&selectNext(false,'cue')},observe:observe};
  }
  function testMode(){return /(?:[?&])radioTest=1(?:&|$)/.test(root.location&&root.location.search||'')}
  root.LGRadioSmart={allowed:allowed,owner:owner,adFree:adFree,adFreeStations:adFreeStations,metadata:metadata,approvedSignal:approvedSignal,pool:pool,controller:controller,testMode:testMode,url:url,matches:matches,config:cfg};

@@ -87,7 +87,7 @@
 #stage.full>video{pointer-events:none}
 #hint{z-index:4}
 #pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}</style>
-<link rel="stylesheet" href="radio-finder.css?v=4">
+<link rel="stylesheet" href="radio-finder.css?v=5">
 </head><body>
 <header><strong>LG-INFO • Kamery i radio</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
 <div class="bar"><select id="group" aria-label="Grupa kamer"></select><button id="groupPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Grupy kamer ▾</button><input id="search" type="search" placeholder="Szukaj miejscowości" aria-label="Szukaj kamery"><select id="cam" aria-label="Kamera"></select><button id="camPicker" type="button" aria-haspopup="dialog" aria-expanded="false">Wybierz kamerę ▾</button></div>
@@ -117,9 +117,10 @@
 <div class="small" style="padding:0 14px 10px">Pełny ekran: P+/P− lub ↑/↓ kamery, ←/→ rozmiar pogody, OK – szybkie menu, Powrót – wyjście. Czerwony przekazuje sterowanie YouTube na 15 s. Wskaźnikiem Magic Remote wybierz „Pomiń” w filmie, gdy przycisk będzie dostępny. Przy innych kamerach czerwony cofa. Zielony otwiera następną kamerę, żółty: pogoda wł./wył., niebieski: informacje wł./wył. 0: instrukcja, 1: grupy, 2: kamery, 3: Radio Finder, 4: automatyczna zmiana, 5: czas zmiany, 6/7: radio −/+, 8: źródło dźwięku, 9: losowanie dostępnych kamer wł./wył. (nazwa kamery i źródło w menu OK). Skróty zależą od pilota.</div>
 <script async src="../lg-weather/weather.js?v=20261203"></script>
 <script src="../radio-smart/policy.js?v=1"></script>
-<script src="../radio-smart/smart.js?v=1"></script>
+<script src="../radio-smart/smart.js?v=2"></script>
+<script src="../radio-smart/cue.js?v=1"></script>
 <script src="radio-catalog.js?v=4"></script>
-<script src="radio-finder.js?v=4"></script>
+<script src="radio-finder.js?v=5"></script>
 <script>
 (function(root){
 'use strict';
@@ -1211,11 +1212,25 @@ $('radioBackup').onclick=function(){
  }catch(e){radioStatus('Nie można pobrać kopii w tej przeglądarce. Użyj przeglądarki obsługującej pobieranie plików.')}
 };
 
+var radioCue=window.LGRadioCue&&/(?:[?&])radioTest=1(?:&|$)/.test(location.search)?window.LGRadioCue.lab({
+ status:function(t){if(finder&&finder.cueStatus)finder.cueStatus(t);if(stage.classList.contains('full')&&/^Zgodność z wyuczonym/.test(t))hint(t)},
+ detect:function(st){if(finder&&finder.recognizeCue)finder.recognizeCue(st)}
+}):null;
+function radioCueSession(){var s=radioSession;return s&&currentRadio(s)&&s.context&&s.playing?s:null}
+function cueAction(action){
+ if(!radioCue)return;var s=radioCueSession(),u=s&&s.url;
+ if(action==='toggle'){radioCue.toggle();return}
+ if(action==='clear'){if(s)radioCue.clear(u);return}
+ if(!s){if(finder)finder.cueStatus('Potrzebne jest odtwarzanie MP3 przez Web Audio, nie odsłuch HTML5.');return}
+ if(action==='capture')radioCue.capture(u,s,s.context.currentTime,Date.now());
+ if(action==='confirm')radioCue.confirm(u,s,s.context.currentTime);
+}
 var radioLastStatus='Radio wyłączone';
 function radioStatus(text){radioLastStatus=text;if(finder)finder.status();updateAudioLabel();$('radioStatus').textContent=text;$('radioStart').textContent=radioActive?'Odtwórz wybraną stację':'Włącz radio';$('radioStop').disabled=!radioActive;var el=$('cameraRadio');el.hidden=!(radioActive&&radioSession&&radioSession.playing);el.textContent=el.hidden?'':'♫ '+radioStation;el.title=el.textContent;if(stage.classList.contains('full')&&/^(Radio niedostępne|Web Audio niedostępne|Ta przeglądarka|Łączenie \(Web Audio\)|Gra \(Web Audio\)|Łączenie \(HTML5\)|Gra \(HTML5\)|Wznawianie radia|Radio wstrzymane)/.test(text))hint(text)}
 function currentRadio(session){return radioActive&&radioSession===session&&!session.stopped}
 function clearRadioTransport(session){
  session.transport=(session.transport||0)+1;
+ if(radioCue&&radioCue.enabled())radioCue.reset(null,'');
  clearTimeout(session.waitTimer);clearTimeout(session.retryTimer);session.retryTimer=null;
  if(session.controller)try{session.controller.abort()}catch(e){}
  if(session.reader)try{var q=session.reader.cancel();if(q&&q.catch)q.catch(function(){})}catch(e){}
@@ -1284,7 +1299,9 @@ function decodeRadioBlock(s,token){
    var node=s.context.createBufferSource();node.buffer=audio;node.connect(s.gain);s.nodes.push(node);
    node.onended=function(){var i=s.nodes.indexOf(node);if(i>=0)s.nodes.splice(i,1);try{node.disconnect()}catch(e){}};
    if(s.next<s.context.currentTime+.05){s.next=s.context.currentTime+.5;s.gaps++}
-   node.start(s.next,offset,length);s.next+=length;s.lastPCM=Date.now();s.retries=0;
+   var cueStart=s.next;node.start(s.next,offset,length);s.next+=length;s.lastPCM=Date.now();s.retries=0;
+   // Optional recognition reads the PCM block already decoded for playback; errors never interrupt radio.
+   if(radioCue&&radioCue.enabled())try{radioCue.feed(audio,offset,length,cueStart,s.context.currentTime,s.url,s)}catch(ignore){}
    if(!s.playing){s.playing=true;p.radioLast={name:radioStation,url:radioStream};save();radioStatus('Gra (Web Audio): '+radioStation)}
    readRadio(s,token);
   }catch(e){radioFailure(s,e)}
@@ -1567,6 +1584,7 @@ var finder=window.LGRadioCatalog&&window.LGRadioFinder&&window.LGRadioFinder({
   if(row&&!saved){$('radioName').value=row.name;$('radioUrl').value=row.url}
  },
  preview:previewRadio,
+ cue:radioCue?{action:cueAction,enabled:function(){return radioCue.enabled()},status:function(){return radioCue.status()}}:null,
  stars:p.radioStars,saveStars:function(rows){p.radioStars=rows;save()},
  state:function(){
   var last=lastRadio();

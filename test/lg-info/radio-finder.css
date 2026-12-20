@@ -158,3 +158,5 @@
 #rfSmartControls{display:flex;align-items:center;gap:.45em;flex-wrap:wrap;padding:.3em .12em .25em;flex:none}
 #rfSmartControls button{font-size:.84em}
 #rfSmartStatus{color:#b2c2d7;font-size:.73em;flex:1;min-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#rfCueControls{flex:none;padding:.25em .12em .45em}#rfCueControls[hidden]{display:none!important}.rfCueButtons{display:flex;flex-wrap:wrap;gap:.3em}#rfCueControls button{font-size:.77em}#rfCueStatus{font-size:.76em;color:#d4bd7b;margin-top:.25em;max-height:2.6em;overflow:auto}

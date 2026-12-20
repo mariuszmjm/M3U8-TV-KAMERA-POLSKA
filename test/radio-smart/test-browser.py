@@ -64,6 +64,15 @@ with sync_playwright() as pw:
     pg.evaluate("document.getElementById('%s').click()" % ('finderButton' if app.startswith('lg-info') else 'finder'))
     pg.wait_for_timeout(200)
     assert pg.locator('#radioFinder').count()==1
+    if app.startswith('lg-info'):
+     assert pg.locator('#rfCueControls').is_visible()
+     pg.evaluate("document.getElementById('rfCueToggle').click()")
+     assert 'wł.' in pg.locator('#rfCueToggle').inner_text()
+     pg.evaluate("document.getElementById('rfCueCapture').click()")
+     assert 'MP3' in pg.locator('#rfCueStatus').inner_text()
+     pg.evaluate("document.getElementById('rfCueToggle').click()")
+    else:
+     assert not pg.locator('#rfCueControls').is_visible()
     pg.evaluate("document.getElementById('rfWorld').click()");pg.wait_for_timeout(200)
     content=pg.locator('#rfList').inner_text()
     assert 'Test Jazz A' in content and 'Radio ZET' not in content,content

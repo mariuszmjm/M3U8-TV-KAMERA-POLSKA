@@ -54,6 +54,7 @@ window.LGRadioFinder=function(api){
   "<button id=\"rfSaved\">Ulubione</button><button id=\"rfChosen\">Wybrane</button><button id=\"rfOwn\">Moje stacje</button>"+
   "</div>"+
   "<div id=\"rfSmartControls\"><button id=\"rfSmartMode\">Tryb: normalny</button><button id=\"rfSmartTest\" hidden>TEST: symuluj blok</button><span id=\"rfSmartStatus\" role=\"status\"></span></div>"+
+  "<div id=\"rfCueControls\" hidden><div class=\"rfCueButtons\"><button id=\"rfCueToggle\">Nauka sygnału: wył.</button><button id=\"rfCueCapture\">Ucz wzorca</button><button id=\"rfCueConfirm\">Potwierdź wykrycie</button><button id=\"rfCueClear\">Wyczyść</button></div><div id=\"rfCueStatus\" role=\"status\"></div></div>"+
   "<div id=\"rfLabel\" role=\"status\"></div>"+
   "<div id=\"rfActions\">"+
   "<button id=\"rfSelect\" class=\"rfCheck\">Zaznacz widoczne</button>"+
@@ -229,6 +230,13 @@ window.LGRadioFinder=function(api){
   if(next==='adfree'&&api.state().active&&!smart.adFree({url:api.state().url}))api.stop();
   if(next==='adfree'){mode='All';feedback='';query.value='';run++;searching=false}draw()
  });
+ function cueStatus(t){var e=$('rfCueStatus');if(e){e.textContent=t;e.title=t}}
+ if(api.cue&&smart&&smart.testMode()){
+  $('rfCueControls').hidden=false;cueStatus('Test lokalny. Ucz wyłącznie powtarzalnego sygnału rozpoczynającego reklamy. Odtwarzanie MP3/Web Audio.');
+  function cueButtons(){var on=api.cue.enabled();$('rfCueToggle').textContent='Nauka sygnału: '+(on?'wł.':'wył.');['Capture','Confirm','Clear'].forEach(function(k){$('rfCue'+k).disabled=!on})}
+  cueButtons();
+  ['Toggle','Capture','Confirm','Clear'].forEach(function(k){bind('rfCue'+k,function(){api.cue.action(k.toLowerCase());cueButtons()})});
+ }
  bind('rfSmartTest',function(){if(control&&smart.testMode()){if(control.mode()!=='smart')smartMessage('Włącz tryb inteligentny i rozpocznij odtwarzanie.');else if(!control.simulate())smartMessage('TEST: brak odtwarzanej stacji lub dostępnej rezerwy.')}});
  function select(r){
   if(!eligible(r))return;
@@ -629,9 +637,11 @@ window.LGRadioFinder=function(api){
   if(!layer&&rows.length&&k!==9){
    if(up&&a.closest('.rfBottom')){focusRow(rows.length-1);return}
    if(down&&a.closest('#rfActions')){focusRow(0);return}
-   if(up&&a.closest('#rfActions')){focus($('rfSmartMode'));return}
+   if(up&&a.closest('#rfActions')){focus(api.cue&&!$('rfCueControls').hidden?$('rfCueToggle'):$('rfSmartMode'));return}
    if(down&&a.closest('.rfTabs')){focus($('rfSmartMode'));return}
-   if(down&&a.closest('#rfSmartControls')){focus($('rfSelect'));return}
+   if(down&&a.closest('#rfSmartControls')){focus(api.cue&&!$('rfCueControls').hidden?$('rfCueToggle'):$('rfSelect'));return}
+   if(down&&a.closest('#rfCueControls')){focus($('rfSelect'));return}
+   if(up&&a.closest('#rfCueControls')){focus($('rfSmartMode'));return}
    if(up&&a.closest('#rfSmartControls')){focus($('rf'+mode));return}
   }
   var all=nodes(layer?$('rfLayer'):panel);
@@ -667,5 +677,5 @@ window.LGRadioFinder=function(api){
   if(list.contains(document.activeElement))lastFocus=document.activeElement.parentNode.index;
   layer='';$('rfLayer').hidden=true;panel.hidden=true;list.textContent='';rows=[]
  }
- return {open:open,close:close,step:step,keys:keys,status:status,refresh:draw,allows:eligible}
+ return {open:open,close:close,step:step,keys:keys,status:status,refresh:draw,allows:eligible,cueStatus:cueStatus,recognizeCue:function(st){return !!control&&control.recognizeCue(st)}}
 };

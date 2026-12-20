@@ -66,3 +66,20 @@ Lista do odhaczenia:
 - [ ] Tryb inteligentny, co najmniej dwie sprawne stacje tego samego gatunku, TEST i kontrola jednej aktywnej transmisji.
 - [ ] Brak rezerwy – brak zapętlenia.
 - [ ] Dźwięk kamer, zmiana kamer, prezentacja WESOŁKA i wiadomości bez regresji.
+
+## Eksperyment 1.1 — lokalne uczenie sygnału otwarcia reklam (LG-INFO)
+
+Ten etap **nie stanowi klasyfikatora wszystkich reklam**. Wykrywa jedynie wyuczony powtarzalny sygnał danej stacji (np. tę samą kilku-sekundową czołówkę rozpoczynającą blok). Nie używa nagrywania, mowy jako kryterium ani zewnętrznego API. Analiza jest domyślnie wyłączona. Dostępna w LG-INFO z parametrem `?radioTest=1`, tylko gdy rzeczywiście gra MP3 przez Web Audio (nie natywny odtwarzacz HTML5). Pozostałe aplikacje utrzymują poprzedni tryb.
+
+1. W Radio Finder wybierz stację MP3/Web Audio. Najlepiej wskaż również co najmniej dwie stacje w puli. Włącz **Nauka sygnału: wł.**. Program analizuje wyłącznie już dekodowany blok PCM; nie otwiera dodatkowej transmisji.
+2. Poczekaj na charakterystyczny, powtarzalny sygnał rozpoczęcia bloku reklamowego trwający najlepiej 4–5 sekund. **Zaraz po jego zakończeniu** naciśnij **Ucz wzorca**. Najpierw musi upłynąć około 6 sekund płynnego słuchania od włączenia nauki.
+3. Przy kolejnym rzeczywistym, odrębnym wystąpieniu **tego samego sygnału** (minimum 20 sekund później), ponownie naciśnij **Ucz wzorca**. Jeśli dwa wystąpienia nie są dostatecznie zgodne, mechanizm nie utworzy wzorca.
+4. Od tej chwili następne dopasowanie to wyłącznie komunikat. Jeśli dokładnie wtedy naprawdę zaczął się blok reklamowy, w ciągu 20 sekund kliknij **Potwierdź wykrycie**. W razie fałszywego trafienia nie potwierdzaj; użyj **Wyczyść**, a następnie naucz inny sygnał.
+5. Kolejne dopasowanie może zmienić stację wyłącznie w trybie inteligentnym, z dotychczasową pulą i wykluczeniami. Nie przełącza na podstawie ciszy, mowy, tytułu utworu ani samej długości bloku.
+6. Wyłączenie nauki dezaktywuje analizę i rozbraja przełączanie; tryb normalny także blokuje automatyczne przełączanie. Wzorce są wyłącznie w RAM danej karty (do czterech URL, jeden wzorzec na URL) i znikają po odświeżeniu. Nie są przechowywane surowe próbki dźwięku: tylko krótkie skwantowane cechy widmowe i ich sekwencje. Tych danych nie eksportujemy i nie wysyłamy.
+
+Próg zgodności jest celowo rygorystyczny; reklama bez powtarzalnego sygnału lub z innym miksowaniem może pozostać niezauważona. Wysokie podobieństwo to nie statystycznie zweryfikowane prawdopodobieństwo reklamy. Uczenie błędnego sygnału (np. czołówki wiadomości lub piosenki) może skutkować błędnymi zmianami, dlatego wymagamy ręcznego potwierdzenia po niezależnym dopasowaniu. Zmiana repertuaru stacji i znaczne różnice czasowe względem kliknięcia mogą wymagać ponownego uczenia. Testy używają wyłącznie syntetycznych wzorców, nie potwierdzają skuteczności klasyfikacji reklam w eterze. Stary webOS wymaga osobnego sprawdzenia obciążenia i kompatybilności.
+
+Źródła techniczne: [dokumentacja metadanych reklamowych RSAS](https://www.rocketbroadcaster.com/streaming-audio-server/docs/ad-insertion.html) wskazuje, że tytuł wysyłany w trakcie reklam jest konfigurowalny i może być pusty. Nie aktywowano zgadywania reklam z tytułów ICY. Nie dodano niezweryfikowanych endpointów.
+
+Testy: `node test/radio-smart/test-cue.js` i `node test/radio-smart/test-smart.js`.
