@@ -26,23 +26,25 @@ with sync_playwright() as pw:
     assert theme()=='navy' and background()=='#304b66'
     settings()
     assert p.get_by_role('button',name='Granatowy').get_attribute('aria-pressed')=='true'
-    for label,value,bg in [('Morski','sea','#2c5754'),('Ciepły','warm','#614d40'),('Klasyczny','classic','#191f2c')]:
+    assert p.get_by_role('group',name='Kolorystyka').get_by_role('button').count()==6
+    assert p.get_by_role('group',name='Kolorystyka').evaluate('(n)=>Array.from(n.querySelectorAll("button")).every(b=>b.scrollWidth<=b.clientWidth+2 && b.getBoundingClientRect().right<=n.getBoundingClientRect().right+2)')
+    for label,value,bg in [('Morski','sea','#2c5754'),('Ciepły','warm','#614d40'),('Pomarańczowy','orange','#8e4825'),('Fioletowy','violet','#5a4a75'),('Klasyczny','classic','#191f2c')]:
       p.get_by_role('button',name=label,exact=True).click()
       assert theme()==value and background()==bg,(theme(),background())
       assert p.get_by_role('button',name=label,exact=True).get_attribute('aria-pressed')=='true'
     p.locator('#cancel').click()
     p.wait_for_timeout(150)
     assert theme()=='navy'
-    settings();p.get_by_role('button',name='Morski',exact=True).click();p.locator('#save').click()
+    settings();p.get_by_role('button',name='Pomarańczowy',exact=True).click();p.locator('#save').click()
     p.wait_for_timeout(150)
-    assert theme()=='sea'
-    assert p.evaluate("JSON.parse(localStorage.getItem('lg-news.preferences.1')).theme")=='sea'
+    assert theme()=='orange'
+    assert p.evaluate("JSON.parse(localStorage.getItem('lg-news.preferences.1')).theme")=='orange'
     p.reload(wait_until='domcontentloaded')
-    assert theme()=='sea'
-    settings();p.get_by_role('button',name='Ciepły',exact=True).click();p.keyboard.press('Escape')
+    assert theme()=='orange'
+    settings();p.get_by_role('button',name='Fioletowy',exact=True).click();p.keyboard.press('Escape')
     p.wait_for_timeout(150)
-    assert theme()=='sea'
-    settings();p.locator('#reset').click();assert theme()=='navy';p.locator('#cancel').click();assert theme()=='sea'
+    assert theme()=='orange'
+    settings();p.locator('#reset').click();assert theme()=='navy';p.locator('#cancel').click();assert theme()=='orange'
     assert not errors,errors
     print('PASS',viewport,'preview, cancel, save, reload, Esc, reset',flush=True)
     p.close()
