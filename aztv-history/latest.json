@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-20T10:18:26.811269+00:00",
-  "timestamp_local": "2026-12-20T11:18:26.811269+01:00",
+  "timestamp_utc": "2026-12-20T11:29:25.078787+00:00",
+  "timestamp_local": "2026-12-20T12:29:25.078787+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -20,10 +20,10 @@
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Miasta",
@@ -31,8 +31,8 @@
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
+      "reason": "manifest_available",
+      "hls": true,
       "media_ok": false,
       "segment_cors": false
     },
@@ -41,8 +41,8 @@
       "camera": "Laskowa",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "URLError",
-      "reason": "timeout",
+      "http": "200",
+      "reason": "http_200_not_hls",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -52,11 +52,11 @@
       "camera": "Jasło",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "URLError",
-      "reason": "timeout",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Miasta",
@@ -97,10 +97,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -118,22 +118,22 @@
       "camera": "Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "URLError",
-      "reason": "timeout",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
       "camera": "Sanktuarium Św. Rity w Nowym Sączu",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "URLError",
-      "reason": "timeout",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -162,8 +162,8 @@
       "camera": "Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
+      "http": "200",
+      "reason": "http_200_not_hls",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -174,10 +174,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -209,8 +209,8 @@
       "http": "200",
       "reason": "manifest_available",
       "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -218,21 +218,21 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
       "camera": "Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -262,10 +262,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -305,11 +305,11 @@
       "camera": "Parafia Św. Józefa Oblubieńca NMP w Lubomierzu",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -339,10 +339,10 @@
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -394,10 +394,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -415,11 +415,11 @@
       "camera": "Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -548,10 +548,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Telewizja Polska",
@@ -559,10 +559,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     }
   ]
 }
