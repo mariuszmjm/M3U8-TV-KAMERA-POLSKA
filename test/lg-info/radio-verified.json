@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-14T20:56:00.104282+00:00",
+  "checked": "2026-12-21T11:52:16.200420+00:00",
   "stations": [
     {
       "id": "fip",
@@ -409,13 +409,6 @@
       "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     },
     {
-      "id": "trust-1722b90fe261eb0a",
-      "name": "Web Radio DNOR [https://webradiodnor.altervista.org]",
-      "genre": "CC/PD • katalog TrustFM",
-      "url": "https://sr11.inmystream.it/proxy/wrdnor?mp=/stream/;type=mp3",
-      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
-    },
-    {
       "id": "trust-6b0cef4841fabec0",
       "name": "Radio Fusion [https://radiofusion.it]",
       "genre": "CC/PD • katalog TrustFM",
@@ -598,6 +591,27 @@
       "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     },
     {
+      "id": "trust-edcc21cb39b2bb4e",
+      "name": "Francisca Classical Radio [https://francisca.ro/]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://malaimare.eu/listen/aria_classic/radio.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-06b128fc75b28604",
+      "name": "After PM Radio [https://afterpm.eu]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://afterpm.eu:8443/afterpm",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
+      "id": "trust-7f39876a8b876844",
+      "name": "Airwave Radio [https://airwave.dogma19811981.workers.dev]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://airwave.dogma19811981.workers.dev/stream.mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
       "id": "trust-60576caba7aa6890",
       "name": "Phaune Radio [https://phauneradio.com]",
       "genre": "CC/PD • katalog TrustFM",
@@ -664,19 +678,19 @@
       "id": "dlf",
       "name": "Deutschlandfunk",
       "status": "excluded",
-      "reason": "CORS missing"
+      "reason": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "dlf-kultur",
       "name": "Deutschlandfunk Kultur",
       "status": "excluded",
-      "reason": "CORS missing"
+      "reason": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "dlf-nova",
       "name": "Deutschlandfunk Nova",
       "status": "excluded",
-      "reason": "CORS missing"
+      "reason": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "de-ndr1niedersachsen",
@@ -766,7 +780,7 @@
       "id": "de-sr3_2",
       "name": "SR 3 Saarlandwelle",
       "status": "excluded",
-      "reason": "CORS missing"
+      "reason": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "de-sr3schlagerwelt",
@@ -790,7 +804,7 @@
       "id": "de-unserding_2",
       "name": "UNSERDING",
       "status": "excluded",
-      "reason": "CORS missing"
+      "reason": "HTTP Error 503: Service Unavailable"
     },
     {
       "id": "de-unserding-schwarz",
@@ -1201,7 +1215,7 @@
       "id": "trust-e0cd8cb754f5fbee",
       "name": "NOS Radio 11 Chorinho & Companhia Channel [https://radionos.com.br]",
       "status": "excluded",
-      "reason": "format audio/aacp"
+      "reason": "HTTP Error 401: Unauthorized"
     },
     {
       "id": "trust-31d176ec64b7f142",
@@ -1277,7 +1291,8 @@
     {
       "id": "trust-1722b90fe261eb0a",
       "name": "Web Radio DNOR [https://webradiodnor.altervista.org]",
-      "status": "ok"
+      "status": "excluded",
+      "reason": "HTTP Error 502: Bad Gateway"
     },
     {
       "id": "trust-bce1bc0f82abcd65",
@@ -1355,7 +1370,7 @@
       "id": "trust-65c54267f941fcb9",
       "name": "Pop Electro Hug [https://pop.electrohug.net]",
       "status": "excluded",
-      "reason": "format audio/aacp"
+      "reason": "HTTP Error 401: Unauthorized"
     },
     {
       "id": "trust-aa303070540a7459",
@@ -1641,6 +1656,21 @@
     {
       "id": "trust-2509ca0dd2c8937c",
       "name": "Aria Ambient Radio [https://malaimare.eu]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-edcc21cb39b2bb4e",
+      "name": "Francisca Classical Radio [https://francisca.ro/]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-06b128fc75b28604",
+      "name": "After PM Radio [https://afterpm.eu]",
+      "status": "ok"
+    },
+    {
+      "id": "trust-7f39876a8b876844",
+      "name": "Airwave Radio [https://airwave.dogma19811981.workers.dev]",
       "status": "ok"
     },
     {
