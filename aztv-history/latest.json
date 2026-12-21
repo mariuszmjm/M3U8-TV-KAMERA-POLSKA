@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-21T12:09:21.847712+00:00",
-  "timestamp_local": "2026-12-21T13:09:21.847712+01:00",
+  "timestamp_utc": "2026-12-21T13:59:31.248033+00:00",
+  "timestamp_local": "2026-12-21T14:59:31.248033+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -75,10 +75,10 @@
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Jeziora i inne miejsca",
