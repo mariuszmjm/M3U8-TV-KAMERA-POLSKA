@@ -5,26 +5,26 @@
         "items": 3,
         "languages": {
           "pl": 3,
-          "ru": 1,
+          "pt": 1,
+          "de": 1,
           "fr": 1,
-          "en": 1,
+          "ru": 1,
           "es": 1,
           "zh": 1,
-          "de": 1,
-          "pt": 1
+          "en": 1
         }
       },
       "Świat": {
         "items": 5,
         "languages": {
           "pl": 5,
-          "ru": 1,
+          "pt": 1,
+          "de": 1,
           "fr": 1,
-          "en": 1,
+          "ru": 1,
           "es": 1,
           "zh": 1,
-          "de": 1,
-          "pt": 1
+          "en": 1
         }
       },
       "Biznes": {
@@ -37,130 +37,130 @@
         "items": 8,
         "languages": {
           "pl": 8,
-          "ru": 1,
+          "pt": 1,
+          "de": 1,
           "fr": 1,
-          "en": 1,
+          "ru": 1,
           "es": 1,
           "zh": 1,
-          "de": 1,
-          "pt": 1
+          "en": 1
         }
       },
       "Kultura": {
         "items": 5,
         "languages": {
           "pl": 5,
-          "ru": 1,
+          "pt": 1,
+          "de": 1,
           "fr": 1,
-          "en": 1,
+          "ru": 1,
           "es": 1,
           "zh": 1,
-          "de": 1,
-          "pt": 1
+          "en": 1
         }
       },
       "Sport": {
-        "items": 4,
+        "items": 2,
         "languages": {
-          "pl": 4,
-          "ru": 3,
-          "fr": 3,
-          "en": 3,
-          "es": 3,
-          "zh": 3,
-          "de": 3,
-          "pt": 3
+          "pl": 2,
+          "pt": 1,
+          "de": 1,
+          "fr": 1,
+          "ru": 1,
+          "es": 1,
+          "zh": 1,
+          "en": 1
         }
       },
       "Natura": {
         "items": 8,
         "languages": {
           "pl": 8,
-          "ru": 2,
+          "pt": 2,
+          "de": 2,
           "fr": 2,
-          "en": 2,
+          "ru": 2,
           "es": 2,
           "zh": 2,
-          "de": 2,
-          "pt": 2
+          "en": 2
         }
       },
       "Podatki": {
         "items": 6,
         "languages": {
           "pl": 6,
-          "ru": 4,
+          "pt": 4,
+          "de": 4,
           "fr": 4,
-          "en": 4,
+          "ru": 4,
           "es": 4,
           "zh": 4,
-          "de": 4,
-          "pt": 4
+          "en": 4
         }
       },
       "Moto": {
-        "items": 8,
+        "items": 7,
         "languages": {
-          "pl": 8,
-          "ru": 4,
-          "fr": 4,
-          "en": 4,
-          "es": 4,
-          "zh": 4,
-          "de": 4,
-          "pt": 4
+          "pl": 7,
+          "pt": 3,
+          "de": 3,
+          "fr": 3,
+          "ru": 3,
+          "es": 3,
+          "zh": 3,
+          "en": 3
         }
       },
       "Regionalne": {
         "items": 31,
         "languages": {
           "pl": 31,
-          "ru": 13,
+          "pt": 13,
+          "de": 13,
           "fr": 13,
-          "en": 13,
+          "ru": 13,
           "es": 13,
           "zh": 13,
-          "de": 13,
-          "pt": 13
+          "en": 13
         }
       },
       "Nauka i kosmos": {
         "items": 8,
         "languages": {
           "pl": 8,
-          "ru": 6,
+          "pt": 6,
+          "de": 6,
           "fr": 6,
-          "en": 6,
+          "ru": 6,
           "es": 6,
           "zh": 6,
-          "de": 6,
-          "pt": 6
+          "en": 6
         }
       },
       "Ciekawostki": {
-        "items": 8,
+        "items": 7,
         "languages": {
-          "pl": 8,
-          "ru": 6,
-          "fr": 6,
-          "en": 6,
-          "es": 6,
-          "zh": 6,
-          "de": 6,
-          "pt": 6
+          "pl": 7,
+          "pt": 5,
+          "de": 5,
+          "fr": 5,
+          "ru": 5,
+          "es": 5,
+          "zh": 5,
+          "en": 5
         }
       },
       "Prawo i społeczeństwo": {
         "items": 5,
         "languages": {
           "pl": 5,
-          "ru": 1,
+          "pt": 1,
+          "de": 1,
           "fr": 1,
-          "en": 1,
+          "ru": 1,
           "es": 1,
           "zh": 1,
-          "de": 1,
-          "pt": 1
+          "en": 1
         }
       },
       "Dobre wiadomości": {
@@ -181,13 +181,13 @@
         "items": 3,
         "languages": {
           "de": 3,
-          "ru": 2,
+          "pt": 2,
           "fr": 2,
-          "pl": 2,
-          "en": 2,
+          "ru": 2,
           "es": 2,
           "zh": 2,
-          "pt": 2
+          "en": 2,
+          "pl": 2
         }
       },
       "Biznes": {
@@ -200,13 +200,13 @@
         "items": 2,
         "languages": {
           "de": 2,
-          "ru": 1,
+          "pt": 1,
           "fr": 1,
-          "pl": 1,
-          "en": 1,
+          "ru": 1,
           "es": 1,
           "zh": 1,
-          "pt": 1
+          "en": 1,
+          "pl": 1
         }
       }
     },
@@ -221,78 +221,78 @@
         "items": 5,
         "languages": {
           "es": 5,
-          "ru": 2,
-          "fr": 2,
-          "pl": 2,
-          "en": 2,
-          "zh": 2,
+          "pt": 2,
           "de": 2,
-          "pt": 2
+          "fr": 2,
+          "ru": 2,
+          "zh": 2,
+          "en": 2,
+          "pl": 2
         }
       },
       "Technologie": {
         "items": 3,
         "languages": {
           "es": 3,
-          "ru": 1,
-          "fr": 1,
-          "pl": 1,
-          "en": 1,
-          "zh": 1,
+          "pt": 1,
           "de": 1,
-          "pt": 1
+          "fr": 1,
+          "ru": 1,
+          "zh": 1,
+          "en": 1,
+          "pl": 1
         }
       },
       "Moto": {
         "items": 2,
         "languages": {
           "es": 2,
-          "ru": 1,
-          "fr": 1,
-          "pl": 1,
-          "en": 1,
-          "zh": 1,
+          "pt": 1,
           "de": 1,
-          "pt": 1
+          "fr": 1,
+          "ru": 1,
+          "zh": 1,
+          "en": 1,
+          "pl": 1
         }
       },
       "Podatki": {
         "items": 2,
         "languages": {
           "es": 2,
-          "ru": 1,
-          "fr": 1,
-          "pl": 1,
-          "en": 1,
-          "zh": 1,
+          "pt": 1,
           "de": 1,
-          "pt": 1
+          "fr": 1,
+          "ru": 1,
+          "zh": 1,
+          "en": 1,
+          "pl": 1
         }
       },
       "Kultura": {
         "items": 2,
         "languages": {
-          "ru": 2,
+          "pt": 2,
+          "de": 2,
           "fr": 2,
-          "pl": 2,
-          "en": 2,
+          "ru": 2,
           "es": 2,
           "zh": 2,
-          "de": 2,
-          "pt": 2
+          "en": 2,
+          "pl": 2
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "ru": 2,
+          "pt": 2,
+          "de": 2,
           "fr": 2,
-          "pl": 2,
-          "en": 2,
+          "ru": 2,
           "es": 2,
           "zh": 2,
-          "de": 2,
-          "pt": 2
+          "en": 2,
+          "pl": 2
         }
       }
     },
@@ -311,6 +311,19 @@
       }
     },
     "GB": {
+      "Regionalne": {
+        "items": 9,
+        "languages": {
+          "en": 9,
+          "pt": 1,
+          "de": 1,
+          "fr": 1,
+          "ru": 1,
+          "es": 1,
+          "zh": 1,
+          "pl": 1
+        }
+      },
       "Biznes": {
         "items": 1,
         "languages": {
@@ -327,65 +340,52 @@
         "items": 8,
         "languages": {
           "en": 8,
-          "ru": 2,
+          "pt": 2,
+          "de": 2,
           "fr": 2,
-          "pl": 2,
+          "ru": 2,
           "es": 2,
           "zh": 2,
-          "de": 2,
-          "pt": 2
+          "pl": 2
         }
       },
       "Natura": {
         "items": 3,
         "languages": {
           "en": 3,
-          "ru": 2,
+          "pt": 2,
+          "de": 2,
           "fr": 2,
-          "pl": 2,
+          "ru": 2,
           "es": 2,
           "zh": 2,
-          "de": 2,
-          "pt": 2
-        }
-      },
-      "Regionalne": {
-        "items": 9,
-        "languages": {
-          "en": 9,
-          "ru": 2,
-          "fr": 2,
-          "pl": 2,
-          "es": 2,
-          "zh": 2,
-          "de": 2,
-          "pt": 2
+          "pl": 2
         }
       },
       "Moto": {
         "items": 5,
         "languages": {
           "en": 5,
-          "ru": 3,
+          "pt": 3,
+          "de": 3,
           "fr": 3,
-          "pl": 3,
+          "ru": 3,
           "es": 3,
           "zh": 3,
-          "de": 3,
-          "pt": 3
+          "pl": 3
         }
       },
       "Zdrowie i życie": {
         "items": 7,
         "languages": {
           "en": 7,
-          "ru": 3,
+          "pt": 3,
+          "de": 3,
           "fr": 3,
-          "pl": 3,
+          "ru": 3,
           "es": 3,
           "zh": 3,
-          "de": 3,
-          "pt": 3
+          "pl": 3
         }
       },
       "Nauka i kosmos": {
@@ -397,14 +397,14 @@
       "Podatki": {
         "items": 2,
         "languages": {
-          "ru": 2,
+          "pt": 2,
+          "de": 2,
           "fr": 2,
-          "pl": 2,
-          "en": 2,
+          "ru": 2,
           "es": 2,
           "zh": 2,
-          "de": 2,
-          "pt": 2
+          "en": 2,
+          "pl": 2
         }
       }
     },
@@ -413,26 +413,26 @@
         "items": 8,
         "languages": {
           "en": 8,
-          "ru": 1,
+          "pt": 1,
+          "de": 1,
           "fr": 1,
-          "pl": 1,
+          "ru": 1,
           "es": 1,
           "zh": 1,
-          "de": 1,
-          "pt": 1
+          "pl": 1
         }
       },
       "Technologie": {
         "items": 1,
         "languages": {
-          "ru": 1,
+          "pt": 1,
+          "de": 1,
           "fr": 1,
-          "pl": 1,
-          "en": 1,
+          "ru": 1,
           "es": 1,
           "zh": 1,
-          "de": 1,
-          "pt": 1
+          "en": 1,
+          "pl": 1
         }
       }
     },
@@ -441,31 +441,31 @@
         "items": 5,
         "languages": {
           "fr": 5,
+          "pt": 4,
+          "de": 4,
           "ru": 4,
-          "pl": 4,
-          "en": 4,
           "es": 4,
           "zh": 4,
-          "de": 4,
-          "pt": 4
+          "en": 4,
+          "pl": 4
         }
       },
       "Biznes": {
         "items": 3,
         "languages": {
           "fr": 3,
+          "pt": 1,
+          "de": 1,
           "ru": 1,
-          "pl": 1,
-          "en": 1,
           "es": 1,
           "zh": 1,
-          "de": 1,
-          "pt": 1
+          "en": 1,
+          "pl": 1
         }
       }
     }
   },
-  "generated_at": "2026-12-20T20:41:16.959985+00:00",
+  "generated_at": "2026-12-21T02:34:38.797498+00:00",
   "items": [
     {
       "id": "d7433d2170472d34b994",
@@ -498,16 +498,16 @@
       "translations": {}
     },
     {
-      "id": "7587d7020b8ec88da808",
+      "id": "55fa72f7cac9f37c19fe",
       "country": "ES",
       "lang": "es",
       "source": "Open Data Euskadi",
       "category": "Regionalne",
       "region": "PV",
-      "title": "La Euskal Polizia reforzará esta semana el control de velocidad de los vehículos en las carreteras vascas",
-      "description": "La Euskal Polizia reforzará esta semana el control de velocidad de los vehículos en las carreteras vascas",
-      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/la-euskal-polizia-reforzara-esta-semana-control-velocidad-vehiculos-carreteras-vascas/2026-12-20-115181/",
-      "date": "2026-12-20T09:15:27+00:00",
+      "title": "El servicio de orientación Altzeu en marcha otra vez",
+      "description": "El Ayuntamiento de Galdakao ha vuelto a poner en marcha el servicio de orientación de la actividad física Altzeu, una iniciativa desarrollada en colaboración con Osakidetza y el proyecto Mugiment, cuyo objetivo es ayudar a la ciudadanía a incorporar la actividad física a su vida cotidiana y mantener hábitos de vida activos y saludables.",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/el-servicio-de-orientacion-altzeu-en-marcha-otra-vez/",
+      "date": "2026-12-21T02:00:00+00:00",
       "credit": "Fuente: Open Data Euskadi / Gobierno Vasco. Extracto y traducción automática, sin carácter oficial. https://opendata.euskadi.eus/catalogo/-/noticias-y-notas-de-prensa-que-se-publican-en-la-red-de-portales-de-euskadieus/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -528,17 +528,17 @@
       "translations": {}
     },
     {
-      "id": "dbc769cd5f2e1ed462c3",
+      "id": "12462492acaa436530bb",
       "country": "GB",
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Biznes",
-      "region": "",
-      "title": "UK invests in sovereign AI infrastructure to accelerate military innovation with Ukraine",
-      "description": "The Ministry of Defence is working with British company Valarian to build a secure system for storing and sharing sensitive military data.",
-      "link": "https://www.gov.uk/government/news/uk-invests-in-sovereign-ai-infrastructure-to-accelerate-military-innovation-with-ukraine",
-      "date": "2026-12-20T18:57:55+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "source": "Scottish Government",
+      "category": "Regionalne",
+      "region": "SCT",
+      "title": "First Minister unveils Christmas card for 2026",
+      "description": "",
+      "link": "https://www.gov.scot/news/first-minister-unveils-christmas-card-for-2026/",
+      "date": "2026-12-21T00:00:00+00:00",
+      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -633,16 +633,16 @@
       "translations": {}
     },
     {
-      "id": "884ee3300c419f4afb0e",
+      "id": "dbc769cd5f2e1ed462c3",
       "country": "GB",
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Świat",
+      "category": "Biznes",
       "region": "",
-      "title": "UK secures £1.2 billion in fishing quota deals for 2027",
-      "description": "Agreements between the UK, EU, Norway and other coastal states secure fishing opportunities for British fishing industry",
-      "link": "https://www.gov.uk/government/news/uk-secures-12-billion-in-fishing-quota-deals-for-2027",
-      "date": "2026-12-19T12:43:59+00:00",
+      "title": "UK invests in sovereign AI infrastructure to accelerate military innovation with Ukraine",
+      "description": "The Ministry of Defence is working with British company Valarian to build a secure system for storing and sharing sensitive military data.",
+      "link": "https://www.gov.uk/government/news/uk-invests-in-sovereign-ai-infrastructure-to-accelerate-military-innovation-with-ukraine",
+      "date": "2026-12-20T18:57:55+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -767,16 +767,16 @@
       "translations": {}
     },
     {
-      "id": "67c2537104d19dc04a06",
+      "id": "884ee3300c419f4afb0e",
       "country": "GB",
       "lang": "en",
-      "source": "Ministry of Justice",
-      "category": "Prawo i społeczeństwo",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "Conviction data by nationality: fact sheet",
-      "description": "Details on the publication of conviction data by nationality, why it is being released and how the figures should be interpreted.",
-      "link": "https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet",
-      "date": "2026-12-18T18:10:00+00:00",
+      "title": "UK secures £1.2 billion in fishing quota deals for 2027",
+      "description": "Agreements between the UK, EU, Norway and other coastal states secure fishing opportunities for British fishing industry",
+      "link": "https://www.gov.uk/government/news/uk-secures-12-billion-in-fishing-quota-deals-for-2027",
+      "date": "2026-12-19T12:43:59+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -901,16 +901,16 @@
       "translations": {}
     },
     {
-      "id": "c69490af4ac07298dc29",
+      "id": "67c2537104d19dc04a06",
       "country": "GB",
       "lang": "en",
-      "source": "Environment Agency",
-      "category": "Natura",
+      "source": "Ministry of Justice",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "£100,000 fine for South Staffordshire Water",
-      "description": "Water drained illegally from underground sources in Cambridgeshire could have filled 4 million baths",
-      "link": "https://www.gov.uk/government/news/100000-fine-for-south-staffordshire-water",
-      "date": "2026-12-18T16:11:32+00:00",
+      "title": "Conviction data by nationality: fact sheet",
+      "description": "Details on the publication of conviction data by nationality, why it is being released and how the figures should be interpreted.",
+      "link": "https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet",
+      "date": "2026-12-18T18:10:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1006,16 +1006,16 @@
       "translations": {}
     },
     {
-      "id": "88a0acd4406c3f8534d2",
+      "id": "c69490af4ac07298dc29",
       "country": "GB",
       "lang": "en",
-      "source": "Northern Ireland Office",
-      "category": "Regionalne",
-      "region": "NIR",
-      "title": "Rebuilding industrial strength: Tech, defence and skilled jobs for Northern Ireland at the heart of PM's 10-year plan",
-      "description": "Northern Ireland will be home to one of four new semiconductor manufacturing clusters, as part of the Prime Minister's 10-year national plan.",
-      "link": "https://www.gov.uk/government/news/rebuildingindustrial-strength-tech-defence-and-skilled-jobs-for-northern-ireland-at-the-heart-of-pms-10-year-plan",
-      "date": "2026-12-18T15:54:00+00:00",
+      "source": "Environment Agency",
+      "category": "Natura",
+      "region": "",
+      "title": "£100,000 fine for South Staffordshire Water",
+      "description": "Water drained illegally from underground sources in Cambridgeshire could have filled 4 million baths",
+      "link": "https://www.gov.uk/government/news/100000-fine-for-south-staffordshire-water",
+      "date": "2026-12-18T16:11:32+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1198,16 +1198,16 @@
       "translations": {}
     },
     {
-      "id": "02a47d8116c64360a82c",
+      "id": "88a0acd4406c3f8534d2",
       "country": "GB",
       "lang": "en",
-      "source": "Department for Transport",
-      "category": "Moto",
-      "region": "",
-      "title": "Thousands of miles of roadworks lifted for smoother festive getaways",
-      "description": "The government is lifting roadworks over Christmas and New Year to give motorists less time sitting in traffic jams and more time at festive gatherings.",
-      "link": "https://www.gov.uk/government/news/thousands-of-miles-of-roadworks-lifted-for-smoother-festive-getaways",
-      "date": "2026-12-18T10:35:00+00:00",
+      "source": "Northern Ireland Office",
+      "category": "Regionalne",
+      "region": "NIR",
+      "title": "Rebuilding industrial strength: Tech, defence and skilled jobs for Northern Ireland at the heart of PM's 10-year plan",
+      "description": "Northern Ireland will be home to one of four new semiconductor manufacturing clusters, as part of the Prime Minister's 10-year national plan.",
+      "link": "https://www.gov.uk/government/news/rebuildingindustrial-strength-tech-defence-and-skilled-jobs-for-northern-ireland-at-the-heart-of-pms-10-year-plan",
+      "date": "2026-12-18T15:54:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1361,17 +1361,17 @@
       "translations": {}
     },
     {
-      "id": "6e399820aa824da3b0a6",
+      "id": "02a47d8116c64360a82c",
       "country": "GB",
       "lang": "en",
-      "source": "Scottish Government",
-      "category": "Regionalne",
-      "region": "SCT",
-      "title": "More support for alcohol and drugs recovery",
-      "description": "",
-      "link": "https://www.gov.scot/news/more-support-for-alcohol-and-drugs-recovery/",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "source": "Department for Transport",
+      "category": "Moto",
+      "region": "",
+      "title": "Thousands of miles of roadworks lifted for smoother festive getaways",
+      "description": "The government is lifting roadworks over Christmas and New Year to give motorists less time sitting in traffic jams and more time at festive gatherings.",
+      "link": "https://www.gov.uk/government/news/thousands-of-miles-of-roadworks-lifted-for-smoother-festive-getaways",
+      "date": "2026-12-18T10:35:00+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -1494,16 +1494,16 @@
       }
     },
     {
-      "id": "3df6212d8ba2e63fd6f0",
+      "id": "7587d7020b8ec88da808",
       "country": "ES",
       "lang": "es",
       "source": "Open Data Euskadi",
       "category": "Regionalne",
       "region": "PV",
-      "title": "Otras dos familias vascas consiguen recuperar los restos mortales de sus allegados, inhumados en el Valle de Cuelgamuros",
-      "description": "Otras dos familias vascas consiguen recuperar los restos mortales de sus allegados, inhumados en el Valle de Cuelgamuros",
-      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/otras-dos-familias-vascas-consiguen-recuperar-restos-mortales-sus-allegados-inhumados-valle-cuelgamuros/",
-      "date": "2026-12-19T13:15:20+00:00",
+      "title": "La Euskal Polizia reforzará esta semana el control de velocidad de los vehículos en las carreteras vascas",
+      "description": "La Euskal Polizia reforzará esta semana el control de velocidad de los vehículos en las carreteras vascas",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/la-euskal-polizia-reforzara-esta-semana-control-velocidad-vehiculos-carreteras-vascas/2026-12-20-115181/",
+      "date": "2026-12-20T09:15:27+00:00",
       "credit": "Fuente: Open Data Euskadi / Gobierno Vasco. Extracto y traducción automática, sin carácter oficial. https://opendata.euskadi.eus/catalogo/-/noticias-y-notas-de-prensa-que-se-publican-en-la-red-de-portales-de-euskadieus/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1983,17 +1983,17 @@
       }
     },
     {
-      "id": "1add0e00da37e1ed880b",
+      "id": "9761a4a1e93601b56a49",
       "country": "GB",
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
-      "region": "",
-      "title": "Huge boost for rural England with first Rural Strategy in 22 years",
-      "description": "Rural communities will be at the heart of plans to shape a fairer future for the countryside",
-      "link": "https://www.gov.uk/government/news/huge-boost-for-rural-england-with-first-rural-strategy-in-22-years",
-      "date": "2026-12-19T12:31:13+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "source": "Scottish Government",
+      "category": "Regionalne",
+      "region": "SCT",
+      "title": "Strengthened rough sleeping support",
+      "description": "",
+      "link": "https://www.gov.scot/news/strengthened-rough-sleeping-support/",
+      "date": "2026-12-21T00:00:00+00:00",
+      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2072,16 +2072,16 @@
       }
     },
     {
-      "id": "937999c54b8c332e7f35",
+      "id": "1add0e00da37e1ed880b",
       "country": "GB",
       "lang": "en",
-      "source": "Department for Work and Pensions",
-      "category": "Prawo i społeczeństwo",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "Temporary disruption to some DWP online services",
-      "description": "",
-      "link": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
-      "date": "2026-12-18T13:05:37+00:00",
+      "title": "Huge boost for rural England with first Rural Strategy in 22 years",
+      "description": "Rural communities will be at the heart of plans to shape a fairer future for the countryside",
+      "link": "https://www.gov.uk/government/news/huge-boost-for-rural-england-with-first-rural-strategy-in-22-years",
+      "date": "2026-12-19T12:31:13+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2146,6 +2146,51 @@
       }
     },
     {
+      "id": "937999c54b8c332e7f35",
+      "country": "GB",
+      "lang": "en",
+      "source": "Department for Work and Pensions",
+      "category": "Prawo i społeczeństwo",
+      "region": "",
+      "title": "Temporary disruption to some DWP online services",
+      "description": "",
+      "link": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
+      "date": "2026-12-18T13:05:37+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "06a39bd34be492b437cb",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Świętokrzyski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "sk",
+      "title": "Otwarcie wiaduktu",
+      "description": "",
+      "link": "https://www.gov.pl/web/uw-swietokrzyski/otwarcie-wiaduktu",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Świętokrzyski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "3df6212d8ba2e63fd6f0",
+      "country": "ES",
+      "lang": "es",
+      "source": "Open Data Euskadi",
+      "category": "Regionalne",
+      "region": "PV",
+      "title": "Otras dos familias vascas consiguen recuperar los restos mortales de sus allegados, inhumados en el Valle de Cuelgamuros",
+      "description": "Otras dos familias vascas consiguen recuperar los restos mortales de sus allegados, inhumados en el Valle de Cuelgamuros",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/otras-dos-familias-vascas-consiguen-recuperar-restos-mortales-sus-allegados-inhumados-valle-cuelgamuros/",
+      "date": "2026-12-19T13:15:20+00:00",
+      "credit": "Fuente: Open Data Euskadi / Gobierno Vasco. Extracto y traducción automática, sin carácter oficial. https://opendata.euskadi.eus/catalogo/-/noticias-y-notas-de-prensa-que-se-publican-en-la-red-de-portales-de-euskadieus/",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
       "id": "04c477a05bb6e40e425f",
       "country": "GB",
       "lang": "en",
@@ -2190,51 +2235,6 @@
       }
     },
     {
-      "id": "06a39bd34be492b437cb",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Świętokrzyski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "sk",
-      "title": "Otwarcie wiaduktu",
-      "description": "",
-      "link": "https://www.gov.pl/web/uw-swietokrzyski/otwarcie-wiaduktu",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Świętokrzyski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "8ee96c7c46c7a5e6d019",
-      "country": "ES",
-      "lang": "es",
-      "source": "Open Data Euskadi",
-      "category": "Regionalne",
-      "region": "PV",
-      "title": "El Gobierno Vasco declara la fase de alerta del LABI en el litoral vasco ante la alarma roja por riesgo marítimo-costero para la navegación y la alerta naranja por impacto en costa",
-      "description": "El Gobierno Vasco declara la fase de alerta del LABI en el litoral vasco ante la alarma roja por riesgo marítimo-costero para la navegación y la alerta naranja por impacto en costa",
-      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/el-gobierno-vasco-declara-fase-alerta-del-labi-litoral-vasco-alarma-roja-riesgo-maritimo-costero-navegacion-y-alerta-naranja-impacto-costa/",
-      "date": "2026-12-19T12:45:27+00:00",
-      "credit": "Fuente: Open Data Euskadi / Gobierno Vasco. Extracto y traducción automática, sin carácter oficial. https://opendata.euskadi.eus/catalogo/-/noticias-y-notas-de-prensa-que-se-publican-en-la-red-de-portales-de-euskadieus/",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "e2d5bc8e909d804c8c3e",
-      "country": "GB",
-      "lang": "en",
-      "source": "Northern Ireland Office",
-      "category": "Regionalne",
-      "region": "NIR",
-      "title": "Secretary of State announces appointment to the Equality Commission for Northern Ireland",
-      "description": "The Secretary of State for Northern Ireland, the Right Honourable Sir Chris Bryant MP, has announced the appointment of one Commissioner (Emma Hutchinson) to the Equality Commission for Northern Ireland with effect from 1 Ja…",
-      "link": "https://www.gov.uk/government/news/secretary-of-state-announces-appointment-to-the-equality-commission-for-northern-ireland--2",
-      "date": "2026-12-18T12:00:03+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
       "id": "a7a3ca3cffb7da9c29a0",
       "country": "PL",
       "lang": "pl",
@@ -2265,16 +2265,16 @@
       "translations": {}
     },
     {
-      "id": "e5eb21a4c53ce7ad2e31",
+      "id": "e2d5bc8e909d804c8c3e",
       "country": "GB",
       "lang": "en",
-      "source": "Department for Transport",
-      "category": "Moto",
-      "region": "",
-      "title": "Lifting of the Silvertown Tunnel safeguarding direction",
-      "description": "Announcing the decision to lift the safeguarding direction for the Silvertown Tunnel following its opening in April 2025.",
-      "link": "https://www.gov.uk/government/speeches/lifting-of-the-silvertown-tunnel-safeguarding-direction",
-      "date": "2026-12-17T13:06:09+00:00",
+      "source": "Northern Ireland Office",
+      "category": "Regionalne",
+      "region": "NIR",
+      "title": "Secretary of State announces appointment to the Equality Commission for Northern Ireland",
+      "description": "The Secretary of State for Northern Ireland, the Right Honourable Sir Chris Bryant MP, has announced the appointment of one Commissioner (Emma Hutchinson) to the Equality Commission for Northern Ireland with effect from 1 Ja…",
+      "link": "https://www.gov.uk/government/news/secretary-of-state-announces-appointment-to-the-equality-commission-for-northern-ireland--2",
+      "date": "2026-12-18T12:00:03+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2339,17 +2339,17 @@
       }
     },
     {
-      "id": "23e030d3e6044b47b9fc",
+      "id": "e5eb21a4c53ce7ad2e31",
       "country": "GB",
       "lang": "en",
-      "source": "Scottish Government",
-      "category": "Regionalne",
-      "region": "SCT",
-      "title": "400,000th Baby Box delivered",
-      "description": "",
-      "link": "https://www.gov.scot/news/400-000th-baby-box-delivered/",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
+      "source": "Department for Transport",
+      "category": "Moto",
+      "region": "",
+      "title": "Lifting of the Silvertown Tunnel safeguarding direction",
+      "description": "Announcing the decision to lift the safeguarding direction for the Silvertown Tunnel following its opening in April 2025.",
+      "link": "https://www.gov.uk/government/speeches/lifting-of-the-silvertown-tunnel-safeguarding-direction",
+      "date": "2026-12-17T13:06:09+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2606,17 +2606,17 @@
       "translations": {}
     },
     {
-      "id": "90ed9b309212ccd5fd7b",
+      "id": "6e399820aa824da3b0a6",
       "country": "GB",
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
-      "region": "",
-      "title": "New crackdown on antisocial behaviour: 18 December 2026",
-      "description": "People whose high streets and neighbourhoods are plagued by antisocial behaviour will see extra police sent in to clean it up, with new powers for mayors, councils and police chiefs.",
-      "link": "https://www.gov.uk/government/news/new-crackdown-on-antisocial-behaviour-18-december-2026",
-      "date": "2026-12-18T22:30:00+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "source": "Scottish Government",
+      "category": "Regionalne",
+      "region": "SCT",
+      "title": "More support for alcohol and drugs recovery",
+      "description": "",
+      "link": "https://www.gov.scot/news/more-support-for-alcohol-and-drugs-recovery/",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2665,16 +2665,16 @@
       }
     },
     {
-      "id": "a5035c9a3b10cc4bd022",
+      "id": "90ed9b309212ccd5fd7b",
       "country": "GB",
       "lang": "en",
-      "source": "Ministry of Justice",
-      "category": "Prawo i społeczeństwo",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "MOJ circular: Sexual offences against children under 16",
-      "description": "This circular gives details of 3 new sexual offences against children under 16 introduced by the Crime and Policing Act 2026.",
-      "link": "https://www.gov.uk/government/publications/moj-circular-sexual-offences-against-children-under-16",
-      "date": "2026-12-18T09:00:00+00:00",
+      "title": "New crackdown on antisocial behaviour: 18 December 2026",
+      "description": "People whose high streets and neighbourhoods are plagued by antisocial behaviour will see extra police sent in to clean it up, with new powers for mayors, councils and police chiefs.",
+      "link": "https://www.gov.uk/government/news/new-crackdown-on-antisocial-behaviour-18-december-2026",
+      "date": "2026-12-18T22:30:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2724,6 +2724,36 @@
       }
     },
     {
+      "id": "a5035c9a3b10cc4bd022",
+      "country": "GB",
+      "lang": "en",
+      "source": "Ministry of Justice",
+      "category": "Prawo i społeczeństwo",
+      "region": "",
+      "title": "MOJ circular: Sexual offences against children under 16",
+      "description": "This circular gives details of 3 new sexual offences against children under 16 introduced by the Crime and Policing Act 2026.",
+      "link": "https://www.gov.uk/government/publications/moj-circular-sexual-offences-against-children-under-16",
+      "date": "2026-12-18T09:00:00+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "cd8bda1f271ef5f9857c",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Kancelaria Premiera",
+      "category": "Polska",
+      "region": "",
+      "title": "Polska wzmacnia bezpieczeństwo. Unijne środki na obronność i ochronę obywateli",
+      "description": "",
+      "link": "https://www.gov.pl/web/premier/polska-wzmacnia-bezpieczenstwo-unijne-srodki-na-obronnosc-i-ochrone-obywateli",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Kancelaria Premiera (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
       "id": "adbc6d1484915d44b7bf",
       "country": "GB",
       "lang": "en",
@@ -2768,17 +2798,17 @@
       }
     },
     {
-      "id": "cd8bda1f271ef5f9857c",
+      "id": "31fe61a7ebb104dc21bd",
       "country": "PL",
       "lang": "pl",
-      "source": "Kancelaria Premiera",
-      "category": "Polska",
+      "source": "MSZ",
+      "category": "Świat",
       "region": "",
-      "title": "Polska wzmacnia bezpieczeństwo. Unijne środki na obronność i ochronę obywateli",
+      "title": "Spotkanie szefów dyplomacji Polski i Republiki Zielonego Przylądka",
       "description": "",
-      "link": "https://www.gov.pl/web/premier/polska-wzmacnia-bezpieczenstwo-unijne-srodki-na-obronnosc-i-ochrone-obywateli",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Kancelaria Premiera (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/dyplomacja/spotkanie-szefow-dyplomacji-polski-i-republiki-zielonego-przyladka",
+      "date": "2026-12-17T00:00:00+00:00",
+      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2827,17 +2857,17 @@
       }
     },
     {
-      "id": "31fe61a7ebb104dc21bd",
+      "id": "b99c8079d711f7502e40",
       "country": "PL",
       "lang": "pl",
-      "source": "MSZ",
-      "category": "Świat",
+      "source": "Urząd Regulacji Energetyki",
+      "category": "Biznes",
       "region": "",
-      "title": "Spotkanie szefów dyplomacji Polski i Republiki Zielonego Przylądka",
+      "title": "Prezes Urzędu Regulacji Energetyki zatwierdziła taryfy na sprzedaż, przesył i dystrybucję energii elektrycznej w 2027 r.",
       "description": "",
-      "link": "https://www.gov.pl/web/dyplomacja/spotkanie-szefow-dyplomacji-polski-i-republiki-zielonego-przyladka",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Źródło: MSZ (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html",
+      "date": "2026-12-18T00:10:00+00:00",
+      "credit": "Source / źródło: Urząd Regulacji Energetyki. Public information headline; automatic translation, not official.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2882,65 +2912,6 @@
         "zh": {
           "title": "在正确的轨道上:运输秘书在原目标被砸后将HS2工作目标增加一倍",
           "description": "政府将HS2有限公司的就业目标翻了一番,以帮助更多失业人员开始运输职业."
-        }
-      }
-    },
-    {
-      "id": "b99c8079d711f7502e40",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Urząd Regulacji Energetyki",
-      "category": "Biznes",
-      "region": "",
-      "title": "Prezes Urzędu Regulacji Energetyki zatwierdziła taryfy na sprzedaż, przesył i dystrybucję energii elektrycznej w 2027 r.",
-      "description": "",
-      "link": "https://www.ure.gov.pl/pl/urzad/informacje-ogolne/aktualnosci/13572,Prezes-Urzedu-Regulacji-Energetyki-zatwierdzila-taryfy-na-sprzedaz-przesyl-i-dys.html",
-      "date": "2026-12-18T00:10:00+00:00",
-      "credit": "Source / źródło: Urząd Regulacji Energetyki. Public information headline; automatic translation, not official.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "9814d12bd81273f1dd8a",
-      "country": "GB",
-      "lang": "en",
-      "source": "Scottish Government",
-      "category": "Regionalne",
-      "region": "SCT",
-      "title": "Strengthening secure care",
-      "description": "",
-      "link": "https://www.gov.scot/news/strengthening-secure-care/",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Scottish Government. Public information headline. Contains public sector information licensed under the Open Government Licence v3.0.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "pl": {
-          "title": "Wzmocnienie bezpiecznej opieki",
-          "description": ""
-        },
-        "de": {
-          "title": "Sichere Pflege stärken",
-          "description": ""
-        },
-        "es": {
-          "title": "Fortalecimiento de la atención segura",
-          "description": ""
-        },
-        "pt": {
-          "title": "Fortalecer o cuidado seguro",
-          "description": ""
-        },
-        "fr": {
-          "title": "Renforcement de la sécurité des soins",
-          "description": ""
-        },
-        "ru": {
-          "title": "Укрепление безопасного ухода",
-          "description": ""
-        },
-        "zh": {
-          "title": "加强安全护理",
-          "description": ""
         }
       }
     },
@@ -3921,50 +3892,6 @@
       "translations": {}
     },
     {
-      "id": "72a2e8f52aedfcbff070",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Ministerstwo Sportu i Turystyki",
-      "category": "Sport",
-      "region": "",
-      "title": "Ponad 23 mln zł na przebudowę stadionu lekkoatletycznego we Wrocławiu",
-      "description": "",
-      "link": "https://www.gov.pl/web/sport/ponad-23-mln-zl-na-przebudowe-stadionu-lekkoatletycznego-we-wroclawiu",
-      "date": "2026-12-14T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Sportu i Turystyki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Over PLN 23 million to rebuild the athletic stadium in Wrocław",
-          "description": ""
-        },
-        "de": {
-          "title": "Über 23 Mio. PLN für den Wiederaufbau des Sportstadions in Wrocław",
-          "description": ""
-        },
-        "es": {
-          "title": "Más de 23 millones de PLN para reconstruir el estadio atlético en Wrocław",
-          "description": ""
-        },
-        "pt": {
-          "title": "Mais de 23 milhões de PLN para reconstruir o estádio atlético em Wrocław",
-          "description": ""
-        },
-        "fr": {
-          "title": "Plus de 23 millions de PLN pour reconstruire le stade sportif de Wrocław",
-          "description": ""
-        },
-        "ru": {
-          "title": "Более 23 миллионов злотых на восстановление спортивного стадиона во Вроцлаве",
-          "description": ""
-        },
-        "zh": {
-          "title": "2 300多万兹罗提重建Wrocwaw的体育场",
-          "description": ""
-        }
-      }
-    },
-    {
       "id": "ac7ae44ee9d238d73c5e",
       "country": "PL",
       "lang": "pl",
@@ -4553,50 +4480,6 @@
       "credit": "Źródło: Ministerstwo Kultury (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
-    },
-    {
-      "id": "60bee63aa4604ad8a3fe",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Ministerstwo Sportu i Turystyki",
-      "category": "Sport",
-      "region": "",
-      "title": "Polskie Trio z FC Porto spotkało się z setką zwycięzców Z Orlika na Stadion",
-      "description": "",
-      "link": "https://www.gov.pl/web/sport/polskie-trio-z-fc-porto-spotkalo-sie-z-setka-zwyciezcow-z-orlika-na-stadion",
-      "date": "2026-12-14T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Sportu i Turystyki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Polish Trio from FC Porto met with hundreds of winners From Orlik to the Stadium",
-          "description": ""
-        },
-        "de": {
-          "title": "Polnisches Trio vom FC Porto traf sich mit Hunderten von Gewinnern Von Orlik bis zum Stadion",
-          "description": ""
-        },
-        "es": {
-          "title": "Trio Polaco del FC Porto se reunió con cientos de ganadores De Orlik al Estadio",
-          "description": ""
-        },
-        "pt": {
-          "title": "Trio Polonês do FC Porto reuniu-se com centenas de vencedores de Orlik ao Estádio",
-          "description": ""
-        },
-        "fr": {
-          "title": "Trio polonais du FC Porto a rencontré des centaines de gagnants d'Orlik au Stade",
-          "description": ""
-        },
-        "ru": {
-          "title": "Польское трио из \"Порту\" встретилось с сотнями победителей \"От Орлика до стадиона\"",
-          "description": ""
-        },
-        "zh": {
-          "title": "来自FC波尔图的波兰三重奏与数百名从奥利克到体育场的选手会面.",
-          "description": ""
-        }
-      }
     },
     {
       "id": "f9d33016bf77ac766a78",
@@ -5630,50 +5513,6 @@
       }
     },
     {
-      "id": "35ee382bf1dca11d1110",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Ministerstwo Infrastruktury",
-      "category": "Moto",
-      "region": "",
-      "title": "Sprawniejsze połączenia z portami i nowe perspektywy rozwoju",
-      "description": "",
-      "link": "https://www.gov.pl/web/infrastruktura/sprawniejsze-polaczenia-z-portami-i-nowe-perspektywy-rozwoju",
-      "date": "2026-12-14T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Infrastruktury (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Improved connections with ports and new development prospects",
-          "description": ""
-        },
-        "de": {
-          "title": "Verbesserte Verbindungen zu Häfen und neue Entwicklungsperspektiven",
-          "description": ""
-        },
-        "es": {
-          "title": "Mejora de las conexiones con los puertos y las nuevas perspectivas de desarrollo",
-          "description": ""
-        },
-        "pt": {
-          "title": "Melhoria das ligações com os portos e novas perspectivas de desenvolvimento",
-          "description": ""
-        },
-        "fr": {
-          "title": "Amélioration des connexions avec les ports et nouvelles perspectives de développement",
-          "description": ""
-        },
-        "ru": {
-          "title": "Улучшение связи с портами и новые перспективы развития",
-          "description": ""
-        },
-        "zh": {
-          "title": "改善与港口的联系和新的发展前景",
-          "description": ""
-        }
-      }
-    },
-    {
       "id": "d4d352a8a3f04eee4aad",
       "country": "PL",
       "lang": "pl",
@@ -5713,50 +5552,6 @@
         },
         "zh": {
           "title": "波兰根据GOVSATCOM使用加密设备进行的首次系统测试",
-          "description": ""
-        }
-      }
-    },
-    {
-      "id": "d70e8c9751bfb7f1b126",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Ministerstwo Edukacji",
-      "category": "Ciekawostki",
-      "region": "",
-      "title": "Ministra Edukacji Barbara Nowacka z wizytą na Pomorzu. Rozmowy o przyszłości kształcenia branżowego",
-      "description": "",
-      "link": "https://www.gov.pl/web/edukacja/ministra-edukacji-barbara-nowacka-z-wizyta-na-pomorzu-rozmowy-o-przyszlosci-ksztalcenia-branzowego",
-      "date": "2026-12-14T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Edukacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Minister of Education Barbara Nowack to visit Pomerania. Discussions on the future of vocational education",
-          "description": ""
-        },
-        "de": {
-          "title": "Bildungsministerin Barbara Nowack besucht Pommern. Diskussionen zur Zukunft der beruflichen Bildung",
-          "description": ""
-        },
-        "es": {
-          "title": "La ministra de Educación Barbara Nowack visita Pomerania. Debates sobre el futuro de la educación profesional",
-          "description": ""
-        },
-        "pt": {
-          "title": "Ministro da Educação Barbara Nowack para visitar Pomerânia. Debates sobre o futuro do ensino profissional",
-          "description": ""
-        },
-        "fr": {
-          "title": "La ministre de l'Éducation Barbara Nowack visitera Poméranie. Discussions sur l'avenir de l'enseignement professionnel",
-          "description": ""
-        },
-        "ru": {
-          "title": "Министр образования Барбара Новак посетит Померанию. Дискуссии о будущем профессионального образования",
-          "description": ""
-        },
-        "zh": {
-          "title": "教育部长芭芭拉·诺瓦克访问波美拉尼亚. 关于职业教育前景的讨论",
           "description": ""
         }
       }
@@ -5831,7 +5626,7 @@
       "country": "PL",
       "category": "Sport",
       "region": "",
-      "count": 4
+      "count": 2
     },
     {
       "source": "Ministerstwo Klimatu i Środowiska",
@@ -6034,7 +5829,7 @@
       "country": "PL",
       "category": "Moto",
       "region": "",
-      "count": 3
+      "count": 2
     },
     {
       "source": "Ministerstwo Nauki – aktualności",
@@ -6062,7 +5857,7 @@
       "country": "PL",
       "category": "Ciekawostki",
       "region": "",
-      "count": 5
+      "count": 4
     },
     {
       "source": "Ministerstwo Rodziny i Pracy",
@@ -6076,7 +5871,7 @@
       "country": "GB",
       "category": "Regionalne",
       "region": "SCT",
-      "count": 0
+      "count": 5
     },
     {
       "source": "Governo Regional dos Açores",
@@ -6181,14 +5976,14 @@
       "country": "DE",
       "category": "Zdrowie i życie",
       "region": "",
-      "error": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+      "error": "No current feed discovered on official RSS page"
     },
     {
       "source": "Research in Germany",
       "country": "DE",
       "category": "Nauka i kosmos",
       "region": "",
-      "error": "HTTP Error 403: Forbidden"
+      "error": "HTTP Error 503: Service Unavailable"
     },
     {
       "source": "Direção-Geral da Saúde",
@@ -6251,7 +6046,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "pd",
-      "count": 5
+      "count": 4
     },
     {
       "source": "Lubelski Urząd Wojewódzki",
@@ -6265,14 +6060,14 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "pm",
-      "count": 4
+      "count": 3
     },
     {
       "source": "Zachodniopomorski Urząd Wojewódzki",
       "country": "PL",
       "category": "Regionalne",
       "region": "zp",
-      "count": 4
+      "count": 3
     },
     {
       "source": "Department for Work and Pensions",
@@ -6314,7 +6109,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "mz",
-      "count": 5
+      "count": 4
     },
     {
       "source": "Urząd Gminy Fałków",
@@ -6349,7 +6144,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "op",
-      "count": 2
+      "count": 0
     },
     {
       "source": "Starostwo Powiatowe w Zambrowie",
@@ -6377,7 +6172,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "ld",
-      "count": 5
+      "count": 4
     },
     {
       "source": "Opolski Urząd Wojewódzki",
@@ -6472,7 +6267,7 @@
       "reason": "Commercial original-form reproduction restricted; legal-act metadata only after verification."
     }
   ],
-  "translation_errors": 910,
+  "translation_errors": 917,
   "translation_engine_available": true,
-  "translated": 532
+  "translated": 497
 }
