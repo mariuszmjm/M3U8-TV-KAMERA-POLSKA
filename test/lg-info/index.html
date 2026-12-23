@@ -895,7 +895,7 @@ function start(item,again,preferred,randomCandidate,alternate,probeDeadline,gate
   status('Naciśnij Odtwórz, aby rozpocząć.');clearGate();clearShuffleProbe();active=false;if(shuffleEnabled())scheduleShuffle(p.rotation*1000);else armRotation()
  }else retry(e.name||'brak obrazu')}})}
  if(engineMode==='js'){
-  var engine;try{engine=new Hls()}catch(e){retry('HLS.js: '+e.message);return}hls=engine;engine.on(Hls.Events.MEDIA_ATTACHED,function(){if(token===attempt)engine.loadSource(item.url)});engine.on(Hls.Events.MANIFEST_PARSED,function(){if(token===attempt)play()});engine.on(Hls.Events.ERROR,function(e,d){if(token===attempt&&d.fatal)retry(d.details||d.type)});engine.attachMedia(v)
+  var engine;try{engine=new Hls()}catch(e){retry('HLS.js: '+e.message);return}hls=engine;engine.on(Hls.Events.MEDIA_ATTACHED,function(){if(token===attempt)engine.loadSource(item.url)});engine.on(Hls.Events.MANIFEST_PARSED,function(){if(token===attempt)play()});engine.on(Hls.Events.ERROR,function(e,d){if(token===attempt&&d.fatal){var reason=d.details||d.type||'HLS';var code=d.response&&d.response.code;if(!code&&d.networkDetails)code=d.networkDetails.status;reason+=' • HLS.js • '+(code?'HTTP '+code:'brak dostępnego kodu HTTP (sieć/CORS możliwe)');try{console.warn('LG-INFO HLS',reason,new URL(item.url).origin)}catch(x){}retry(reason)}});engine.attachMedia(v)
  }else{v.src=item.url;play()}
  if(!again||randomCandidate||!rotationTimer)armRotation()
 }
