@@ -11,13 +11,13 @@
         "items": 8,
         "languages": {
           "pl": 8,
-          "fr": 4,
           "ru": 4,
+          "zh": 4,
           "en": 4,
+          "es": 4,
           "de": 4,
           "pt": 4,
-          "es": 4,
-          "zh": 4
+          "fr": 4
         }
       },
       "Polska": {
@@ -57,16 +57,9 @@
         }
       },
       "Regionalne": {
-        "items": 33,
+        "items": 28,
         "languages": {
-          "pl": 33,
-          "fr": 4,
-          "ru": 4,
-          "en": 4,
-          "de": 4,
-          "pt": 4,
-          "es": 4,
-          "zh": 4
+          "pl": 28
         }
       },
       "Natura": {
@@ -88,16 +81,16 @@
         }
       },
       "Ciekawostki": {
-        "items": 7,
+        "items": 4,
         "languages": {
-          "pl": 7,
-          "fr": 4,
-          "ru": 4,
-          "en": 4,
-          "de": 4,
-          "pt": 4,
-          "es": 4,
-          "zh": 4
+          "pl": 4,
+          "ru": 1,
+          "zh": 1,
+          "en": 1,
+          "es": 1,
+          "de": 1,
+          "pt": 1,
+          "fr": 1
         }
       },
       "Dobre wiadomości": {
@@ -130,13 +123,13 @@
         "items": 2,
         "languages": {
           "de": 2,
-          "fr": 1,
           "ru": 1,
+          "zh": 1,
           "en": 1,
-          "pl": 1,
-          "pt": 1,
           "es": 1,
-          "zh": 1
+          "pt": 1,
+          "pl": 1,
+          "fr": 1
         }
       }
     },
@@ -145,13 +138,13 @@
         "items": 6,
         "languages": {
           "es": 6,
-          "fr": 1,
           "ru": 1,
+          "zh": 1,
           "en": 1,
           "de": 1,
-          "pl": 1,
           "pt": 1,
-          "zh": 1
+          "pl": 1,
+          "fr": 1
         }
       },
       "Regionalne": {
@@ -170,13 +163,13 @@
         "items": 4,
         "languages": {
           "es": 4,
-          "fr": 1,
           "ru": 1,
+          "zh": 1,
           "en": 1,
           "de": 1,
-          "pl": 1,
           "pt": 1,
-          "zh": 1
+          "pl": 1,
+          "fr": 1
         }
       },
       "Podróże": {
@@ -195,13 +188,13 @@
         "items": 5,
         "languages": {
           "es": 5,
-          "fr": 1,
           "ru": 1,
+          "zh": 1,
           "en": 1,
           "de": 1,
-          "pl": 1,
           "pt": 1,
-          "zh": 1
+          "pl": 1,
+          "fr": 1
         }
       }
     },
@@ -220,16 +213,29 @@
       }
     },
     "GB": {
-      "Regionalne": {
-        "items": 9,
-        "languages": {
-          "en": 9
-        }
-      },
       "Świat": {
         "items": 3,
         "languages": {
           "en": 3
+        }
+      },
+      "Natura": {
+        "items": 7,
+        "languages": {
+          "en": 7,
+          "ru": 1,
+          "zh": 1,
+          "es": 1,
+          "de": 1,
+          "pt": 1,
+          "pl": 1,
+          "fr": 1
+        }
+      },
+      "Regionalne": {
+        "items": 9,
+        "languages": {
+          "en": 9
         }
       },
       "Prawo i społeczeństwo": {
@@ -239,42 +245,29 @@
         }
       },
       "Zdrowie i życie": {
-        "items": 7,
-        "languages": {
-          "en": 7,
-          "fr": 2,
-          "ru": 2,
-          "de": 2,
-          "pl": 2,
-          "pt": 2,
-          "es": 2,
-          "zh": 2
-        }
-      },
-      "Natura": {
         "items": 6,
         "languages": {
           "en": 6,
-          "fr": 2,
           "ru": 2,
-          "de": 2,
-          "pl": 2,
-          "pt": 2,
+          "zh": 2,
           "es": 2,
-          "zh": 2
+          "de": 2,
+          "pt": 2,
+          "pl": 2,
+          "fr": 2
         }
       },
       "Moto": {
         "items": 5,
         "languages": {
           "en": 5,
-          "fr": 3,
           "ru": 3,
-          "de": 3,
-          "pl": 3,
-          "pt": 3,
+          "zh": 3,
           "es": 3,
-          "zh": 3
+          "de": 3,
+          "pt": 3,
+          "pl": 3,
+          "fr": 3
         }
       },
       "Nauka i kosmos": {
@@ -286,14 +279,14 @@
       "Podatki": {
         "items": 1,
         "languages": {
-          "fr": 1,
           "ru": 1,
+          "zh": 1,
           "en": 1,
-          "de": 1,
-          "pl": 1,
-          "pt": 1,
           "es": 1,
-          "zh": 1
+          "de": 1,
+          "pt": 1,
+          "pl": 1,
+          "fr": 1
         }
       }
     },
@@ -307,14 +300,14 @@
       "Technologie": {
         "items": 1,
         "languages": {
-          "fr": 1,
           "ru": 1,
+          "zh": 1,
           "en": 1,
-          "de": 1,
-          "pl": 1,
-          "pt": 1,
           "es": 1,
-          "zh": 1
+          "de": 1,
+          "pt": 1,
+          "pl": 1,
+          "fr": 1
         }
       }
     },
@@ -333,7 +326,7 @@
       }
     }
   },
-  "generated_at": "2026-12-22T22:23:27.759806+00:00",
+  "generated_at": "2026-12-23T03:35:50.477382+00:00",
   "items": [
     {
       "id": "bb69aad9f00481065e88",
@@ -396,31 +389,31 @@
       "translations": {}
     },
     {
-      "id": "7fa8ac2c5c5c18656062",
+      "id": "d664e355c85c8550da39",
       "country": "GB",
       "lang": "en",
-      "source": "Northern Ireland Office",
-      "category": "Regionalne",
-      "region": "NIR",
-      "title": "Secretary of State welcomes decision by Executive Parties to accept £1.5 billion budget offer",
-      "description": "Statement by Secretary of State, Sir Chris Bryant, following budget discussions with the Northern Ireland Executive parties.",
-      "link": "https://www.gov.uk/government/news/secretary-of-state-welcomes-decision-by-executive-parties-to-accept-15-billion-budget-offer",
-      "date": "2026-12-22T19:24:00+00:00",
+      "source": "GOV.UK",
+      "category": "Świat",
+      "region": "",
+      "title": "Scourge of boarded-up shops to be tackled under £125 million fund",
+      "description": "£125m shot-in-the-arm package for high streets to crack down on empty buildings and boarded-up shops",
+      "link": "https://www.gov.uk/government/news/scourge-of-boarded-up-shops-to-be-tackled-under-125-million-fund",
+      "date": "2026-12-23T00:03:05+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
-      "id": "32735b7ec05b5da999d9",
+      "id": "b4cd195f2183a0503731",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+      "title": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage",
       "description": "",
-      "link": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
-      "date": "2026-12-22T21:57:06+00:00",
+      "link": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+      "date": "2026-12-22T22:28:49+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -501,16 +494,16 @@
       "translations": {}
     },
     {
-      "id": "5e03d860c3c7ae2ea696",
+      "id": "5b50cda7d3a4082f58e5",
       "country": "GB",
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Świat",
+      "category": "Natura",
       "region": "",
-      "title": "Certification Officer: Announcements",
-      "description": "General announcements and latest decisions of the Certification Officer.",
-      "link": "https://www.gov.uk/government/news/certification-officer-announcements--2",
-      "date": "2026-12-22T18:38:16+00:00",
+      "title": "ENVIRONMENT SECRETARY SAVES CHRISTMAS: big progress on new bird flu vaccine to protect turkeys",
+      "description": "Christmas cheer for nation's favourite festive meat – as Government and industry reveal “encouraging” poultry trial",
+      "link": "https://www.gov.uk/government/news/environment-secretary-saves-christmas-big-progress-on-new-bird-flu-vaccine-to-protect-turkeys",
+      "date": "2026-12-23T00:01:03+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -635,31 +628,31 @@
       "translations": {}
     },
     {
-      "id": "a98f7801b6f913d4b4ea",
+      "id": "7fa8ac2c5c5c18656062",
       "country": "GB",
       "lang": "en",
-      "source": "Department for Education",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "Revised direction issued to North and West Northamptonshire Unitary Authorities: February 2022",
-      "description": "",
-      "link": "https://www.gov.uk/government/publications/revised-direction-issued-to-north-and-west-northamptonshire-unitary-authorities-february-2022",
-      "date": "2026-12-22T16:42:57+00:00",
+      "source": "Northern Ireland Office",
+      "category": "Regionalne",
+      "region": "NIR",
+      "title": "Secretary of State welcomes decision by Executive Parties to accept £1.5 billion budget offer",
+      "description": "Statement by Secretary of State, Sir Chris Bryant, following budget discussions with the Northern Ireland Executive parties.",
+      "link": "https://www.gov.uk/government/news/secretary-of-state-welcomes-decision-by-executive-parties-to-accept-15-billion-budget-offer",
+      "date": "2026-12-22T19:24:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
-      "id": "8e794b3c946a1163848c",
+      "id": "32735b7ec05b5da999d9",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
+      "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
       "description": "",
-      "link": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
-      "date": "2026-12-22T20:29:55+00:00",
+      "link": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+      "date": "2026-12-22T21:57:06+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -740,31 +733,31 @@
       "translations": {}
     },
     {
-      "id": "801fd6fd0c7bd215588a",
+      "id": "a98f7801b6f913d4b4ea",
       "country": "GB",
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
+      "source": "Department for Education",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Life-saving overdose medicine to be available at homeless hostels",
-      "description": "Hostels, day centres and outreach teams will be able to supply naloxone without a prescription, with emergency boxes piloted in homelessness hotspots.",
-      "link": "https://www.gov.uk/government/news/life-saving-overdose-medicine-to-be-available-at-homeless-hostels",
-      "date": "2026-12-22T12:55:40+00:00",
+      "title": "Revised direction issued to North and West Northamptonshire Unitary Authorities: February 2022",
+      "description": "",
+      "link": "https://www.gov.uk/government/publications/revised-direction-issued-to-north-and-west-northamptonshire-unitary-authorities-february-2022",
+      "date": "2026-12-22T16:42:57+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
-      "id": "6d2aa140b855ce62a33a",
+      "id": "8e794b3c946a1163848c",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "Space Out in the Large Magellanic Cloud",
+      "title": "NASA’s Golden Age: Historic 2026, From Moon to Mars",
       "description": "",
-      "link": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
-      "date": "2026-12-22T15:57:10+00:00",
+      "link": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+      "date": "2026-12-22T20:29:55+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -845,31 +838,31 @@
       "translations": {}
     },
     {
-      "id": "4865db8762181c10318f",
+      "id": "801fd6fd0c7bd215588a",
       "country": "GB",
       "lang": "en",
-      "source": "Environment Agency",
-      "category": "Natura",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "Environment Agency to prosecute Wessex Water as largest ever sewage investigation enters final phase",
-      "description": "Largest ever criminal investigation into 10 water companies covering over 2,200 treatment works",
-      "link": "https://www.gov.uk/government/news/environment-agency-to-prosecute-wessex-water-as-largest-ever-sewage-investigation-enters-final-phase",
-      "date": "2026-12-22T07:30:04+00:00",
+      "title": "Life-saving overdose medicine to be available at homeless hostels",
+      "description": "Hostels, day centres and outreach teams will be able to supply naloxone without a prescription, with emergency boxes piloted in homelessness hotspots.",
+      "link": "https://www.gov.uk/government/news/life-saving-overdose-medicine-to-be-available-at-homeless-hostels",
+      "date": "2026-12-22T12:55:40+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
-      "id": "c2616efe866e181298d6",
+      "id": "6d2aa140b855ce62a33a",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
+      "title": "Space Out in the Large Magellanic Cloud",
       "description": "",
-      "link": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
-      "date": "2026-12-22T05:05:00+00:00",
+      "link": "https://www.nasa.gov/image-article/space-out-in-the-large-magellanic-cloud/",
+      "date": "2026-12-22T15:57:10+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -965,16 +958,16 @@
       "translations": {}
     },
     {
-      "id": "96e5af4574c86620fd8e",
+      "id": "c2616efe866e181298d6",
       "country": "US",
       "lang": "en",
       "source": "NASA",
       "category": "Nauka i kosmos",
       "region": "",
-      "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’",
+      "title": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia",
       "description": "",
-      "link": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
-      "date": "2026-12-21T23:43:48+00:00",
+      "link": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+      "date": "2026-12-22T05:05:00+00:00",
       "credit": "NASA – official news release headline; automatic translation. No NASA imagery. https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "publisher_type": "Instytucja publiczna",
       "translations": {}
@@ -1443,16 +1436,16 @@
       "translations": {}
     },
     {
-      "id": "88a0acd4406c3f8534d2",
+      "id": "d4a1cad0a66b80b3702c",
       "country": "GB",
       "lang": "en",
-      "source": "Northern Ireland Office",
-      "category": "Regionalne",
-      "region": "NIR",
-      "title": "Rebuilding industrial strength: Tech, defence and skilled jobs for Northern Ireland at the heart of PM's 10-year plan",
-      "description": "Northern Ireland will be home to one of four new semiconductor manufacturing clusters, as part of the Prime Minister's 10-year national plan.",
-      "link": "https://www.gov.uk/government/news/rebuildingindustrial-strength-tech-defence-and-skilled-jobs-for-northern-ireland-at-the-heart-of-pms-10-year-plan",
-      "date": "2026-12-18T15:54:00+00:00",
+      "source": "GOV.UK",
+      "category": "Świat",
+      "region": "",
+      "title": "UK recycles nuclear submarine for first time",
+      "description": "A Royal Navy nuclear submarine that served the nation for decades has been structurally dismantled and prepared to be recycled for the first time.",
+      "link": "https://www.gov.uk/government/news/uk-recycles-nuclear-submarine-for-first-time",
+      "date": "2026-12-23T00:01:03+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1488,16 +1481,16 @@
       "translations": {}
     },
     {
-      "id": "5f7214a225e4dc372a28",
+      "id": "f18d9023bcd41c9aa2ed",
       "country": "GB",
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "Environment Agency",
+      "category": "Natura",
       "region": "",
-      "title": "Energy leads government’s drive to reindustrialise Britain",
-      "description": "15 major energy infrastructure projects approved this year as Fosse Green Energy solar farm given the green light",
-      "link": "https://www.gov.uk/government/news/energy-leads-governments-drive-to-reindustrialise-britain",
-      "date": "2026-12-22T16:23:59+00:00",
+      "title": "2 unregistered waste operators pay £7,918 in fines and costs",
+      "description": "Offenders prosecuted after failing to pay fixed penalty notices following roadside checks in Birmingham. This was part of a national crackdown on waste crime.",
+      "link": "https://www.gov.uk/government/news/2-unregistered-waste-operators-pay-7918-in-fines-and-costs",
+      "date": "2026-12-22T16:16:38+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1533,16 +1526,16 @@
       "translations": {}
     },
     {
-      "id": "d4aa1ce268da3fb20f50",
+      "id": "88a0acd4406c3f8534d2",
       "country": "GB",
       "lang": "en",
-      "source": "Ministry of Justice",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "Tighter grip on offenders as new tech tracks criminal movements in minutes",
-      "description": "New technology that for the first time gives probation officers access to near real-time data on the whereabouts of tagged criminals has been rolled out across England and Wales.",
-      "link": "https://www.gov.uk/government/news/tighter-grip-on-offenders-as-new-tech-tracks-criminal-movements-in-minutes",
-      "date": "2026-12-22T10:50:13+00:00",
+      "source": "Northern Ireland Office",
+      "category": "Regionalne",
+      "region": "NIR",
+      "title": "Rebuilding industrial strength: Tech, defence and skilled jobs for Northern Ireland at the heart of PM's 10-year plan",
+      "description": "Northern Ireland will be home to one of four new semiconductor manufacturing clusters, as part of the Prime Minister's 10-year national plan.",
+      "link": "https://www.gov.uk/government/news/rebuildingindustrial-strength-tech-defence-and-skilled-jobs-for-northern-ireland-at-the-heart-of-pms-10-year-plan",
+      "date": "2026-12-18T15:54:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1578,16 +1571,16 @@
       "translations": {}
     },
     {
-      "id": "5cafebb990eaed7174cf",
+      "id": "d4aa1ce268da3fb20f50",
       "country": "GB",
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
+      "source": "Ministry of Justice",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "2027 rate published as government saves from off-patent medicines",
-      "description": "Government publishes the 2027 VPAG payment rate for branded medicines.",
-      "link": "https://www.gov.uk/government/news/2027-rate-published-as-government-saves-from-off-patent-medicines",
-      "date": "2026-12-17T17:59:00+00:00",
+      "title": "Tighter grip on offenders as new tech tracks criminal movements in minutes",
+      "description": "New technology that for the first time gives probation officers access to near real-time data on the whereabouts of tagged criminals has been rolled out across England and Wales.",
+      "link": "https://www.gov.uk/government/news/tighter-grip-on-offenders-as-new-tech-tracks-criminal-movements-in-minutes",
+      "date": "2026-12-22T10:50:13+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1623,16 +1616,16 @@
       "translations": {}
     },
     {
-      "id": "66ff1dd8210a63a33834",
+      "id": "5cafebb990eaed7174cf",
       "country": "GB",
       "lang": "en",
-      "source": "Environment Agency",
-      "category": "Natura",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "People across England can help shape how local waterways are protected",
-      "description": "Two consultations are now open on plans to improve the water environment in each region",
-      "link": "https://www.gov.uk/government/news/people-across-england-can-help-shape-how-local-waterways-are-protected",
-      "date": "2026-12-21T11:26:33+00:00",
+      "title": "2027 rate published as government saves from off-patent medicines",
+      "description": "Government publishes the 2027 VPAG payment rate for branded medicines.",
+      "link": "https://www.gov.uk/government/news/2027-rate-published-as-government-saves-from-off-patent-medicines",
+      "date": "2026-12-17T17:59:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1848,16 +1841,16 @@
       "translations": {}
     },
     {
-      "id": "e2d5bc8e909d804c8c3e",
+      "id": "5e03d860c3c7ae2ea696",
       "country": "GB",
       "lang": "en",
-      "source": "Northern Ireland Office",
-      "category": "Regionalne",
-      "region": "NIR",
-      "title": "Secretary of State announces appointment to the Equality Commission for Northern Ireland",
-      "description": "The Secretary of State for Northern Ireland, the Right Honourable Sir Chris Bryant MP, has announced the appointment of one Commissioner (Emma Hutchinson) to the Equality Commission for Northern Ireland with effect from 1 Ja…",
-      "link": "https://www.gov.uk/government/news/secretary-of-state-announces-appointment-to-the-equality-commission-for-northern-ireland--2",
-      "date": "2026-12-18T12:00:03+00:00",
+      "source": "GOV.UK",
+      "category": "Świat",
+      "region": "",
+      "title": "Certification Officer: Announcements",
+      "description": "General announcements and latest decisions of the Certification Officer.",
+      "link": "https://www.gov.uk/government/news/certification-officer-announcements--2",
+      "date": "2026-12-22T18:38:16+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1922,16 +1915,16 @@
       }
     },
     {
-      "id": "f18d9023bcd41c9aa2ed",
+      "id": "4865db8762181c10318f",
       "country": "GB",
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "Environment Agency",
+      "category": "Natura",
       "region": "",
-      "title": "2 unregistered waste operators pay £7,918 in fines and costs",
-      "description": "Offenders prosecuted after failing to pay fixed penalty notices following roadside checks in Birmingham. This was part of a national crackdown on waste crime.",
-      "link": "https://www.gov.uk/government/news/2-unregistered-waste-operators-pay-7918-in-fines-and-costs",
-      "date": "2026-12-22T16:16:38+00:00",
+      "title": "Environment Agency to prosecute Wessex Water as largest ever sewage investigation enters final phase",
+      "description": "Largest ever criminal investigation into 10 water companies covering over 2,200 treatment works",
+      "link": "https://www.gov.uk/government/news/environment-agency-to-prosecute-wessex-water-as-largest-ever-sewage-investigation-enters-final-phase",
+      "date": "2026-12-22T07:30:04+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -1967,16 +1960,16 @@
       "translations": {}
     },
     {
-      "id": "49f33b0c6bc0f5126921",
+      "id": "e2d5bc8e909d804c8c3e",
       "country": "GB",
       "lang": "en",
-      "source": "Department for Education",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "Reception quality webinar series",
-      "description": "",
-      "link": "https://www.gov.uk/government/case-studies/reception-quality-webinar-series",
-      "date": "2026-12-21T12:03:49+00:00",
+      "source": "Northern Ireland Office",
+      "category": "Regionalne",
+      "region": "NIR",
+      "title": "Secretary of State announces appointment to the Equality Commission for Northern Ireland",
+      "description": "The Secretary of State for Northern Ireland, the Right Honourable Sir Chris Bryant MP, has announced the appointment of one Commissioner (Emma Hutchinson) to the Equality Commission for Northern Ireland with effect from 1 Ja…",
+      "link": "https://www.gov.uk/government/news/secretary-of-state-announces-appointment-to-the-equality-commission-for-northern-ireland--2",
+      "date": "2026-12-18T12:00:03+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2012,16 +2005,16 @@
       "translations": {}
     },
     {
-      "id": "79942e1d7a19677301a9",
+      "id": "49f33b0c6bc0f5126921",
       "country": "GB",
       "lang": "en",
-      "source": "Food Standards Agency",
-      "category": "Zdrowie i życie",
+      "source": "Department for Education",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "New appointments to the Food Standards Agency Board",
+      "title": "Reception quality webinar series",
       "description": "",
-      "link": "https://www.gov.uk/government/news/new-appointments-to-the-food-standards-agency-board",
-      "date": "2026-12-17T16:41:22+00:00",
+      "link": "https://www.gov.uk/government/case-studies/reception-quality-webinar-series",
+      "date": "2026-12-21T12:03:49+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2057,63 +2050,34 @@
       "translations": {}
     },
     {
-      "id": "0bb51d9fcfc626936f25",
+      "id": "79942e1d7a19677301a9",
       "country": "GB",
       "lang": "en",
-      "source": "Environment Agency",
-      "category": "Natura",
+      "source": "Food Standards Agency",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "New 10-year strategy to restore England's wild salmon populations",
-      "description": "Environment Agency aims to halt the decline of wild Atlantic salmon and recover populations",
-      "link": "https://www.gov.uk/government/news/new-10-year-strategy-to-restore-englands-wild-salmon-populations",
-      "date": "2026-12-21T10:30:00+00:00",
+      "title": "New appointments to the Food Standards Agency Board",
+      "description": "",
+      "link": "https://www.gov.uk/government/news/new-appointments-to-the-food-standards-agency-board",
+      "date": "2026-12-17T16:41:22+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
     {
-      "id": "a523d9ad74efc6389971",
+      "id": "62abbc754a4a5a47e9b6",
       "country": "PL",
       "lang": "pl",
-      "source": "Starostwo Powiatowe w Lipsku",
-      "category": "Regionalne",
-      "region": "mz",
-      "title": "V posiedzenie Rady Seniorów Powiatu Lipskiego w 2026 roku",
-      "description": "",
-      "link": "https://samorzad.gov.pl/web/powiat-lipski/v-posiedzenie-rady-seniorow-powiatu-lipskiego-w-2026-roku",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Starostwo Powiatowe w Lipsku. Data publikacji przy wiadomości. Informacja przetworzona przez LIBRA NEWS, ewentualnie tłumaczenie nieoficjalne. Organ nie odpowiada za dalsze wykorzystanie. https://samorzad.gov.pl/web/powiat-lipski/ponowne-wykorzystywanie-informacji-sektora-publicznego",
-      "publisher_type": "Informacja samorządowa",
-      "translations": {
-        "en": {
-          "title": "5th Leipzig County Council meeting in 2026",
-          "description": ""
-        },
-        "de": {
-          "title": "5. Leipziger Landtagung 2026",
-          "description": ""
-        },
-        "es": {
-          "title": "Quinta reunión del Consejo del Condado de Leipzig en 2026",
-          "description": ""
-        },
-        "pt": {
-          "title": "5a reunião do Conselho Municipal de Leipzig em 2026",
-          "description": ""
-        },
-        "fr": {
-          "title": "5ème Conseil du comté de Leipzig en 2026",
-          "description": ""
-        },
-        "ru": {
-          "title": "5-е заседание Совета округа Лейпциг в 2026 году",
-          "description": ""
-        },
-        "zh": {
-          "title": "2026年第五次莱比锡县议会会议.",
-          "description": ""
-        }
-      }
+      "source": "Główny Urząd Statystyczny",
+      "category": "Biznes",
+      "region": "",
+      "title": "Energia ze źródeł odnawialnych w 2025 r.",
+      "description": "Analiza zjawisk i procesów zachodzących w Polsce w latach 2021–2025, dotyczących produkcji energii elektrycznej i ciepła ze źródeł odnawialnych, zaprezentowana w postaci wskaźników udziału energii ze źródeł odnawialnych w końcowym zużyciu energii brutto, w tym również w elektroenergetyce, ciepłownictwie i chłodnictwie oraz w transporcie; mocy osiąganych…",
+      "link": "https://stat.gov.pl/obszary-tematyczne/srodowisko-energia/energia/energia-ze-zrodel-odnawialnych-w-2025-r-,3,20.html",
+      "date": "2026-12-22T13:00:00+00:00",
+      "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
     },
     {
       "id": "da80965739c8395462cf",
@@ -2146,17 +2110,17 @@
       "translations": {}
     },
     {
-      "id": "62abbc754a4a5a47e9b6",
+      "id": "df695155998dd0b05c50",
       "country": "PL",
       "lang": "pl",
-      "source": "Główny Urząd Statystyczny",
-      "category": "Biznes",
+      "source": "Ministerstwo Nauki – odkrycia",
+      "category": "Nauka i kosmos",
       "region": "",
-      "title": "Energia ze źródeł odnawialnych w 2025 r.",
-      "description": "Analiza zjawisk i procesów zachodzących w Polsce w latach 2021–2025, dotyczących produkcji energii elektrycznej i ciepła ze źródeł odnawialnych, zaprezentowana w postaci wskaźników udziału energii ze źródeł odnawialnych w końcowym zużyciu energii brutto, w tym również w elektroenergetyce, ciepłownictwie i chłodnictwie oraz w transporcie; mocy osiąganych…",
-      "link": "https://stat.gov.pl/obszary-tematyczne/srodowisko-energia/energia/energia-ze-zrodel-odnawialnych-w-2025-r-,3,20.html",
-      "date": "2026-12-22T13:00:00+00:00",
-      "credit": "Źródło: GUS. Informacja przetworzona przez LG-NEWS. https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/",
+      "title": "Nowi członkowie Rady Narodowego Centrum Nauki",
+      "description": "",
+      "link": "https://www.gov.pl/web/nauka/nowi-czlonkowie-rady-narodowego-centrum-nauki",
+      "date": "2026-12-22T00:00:00+00:00",
+      "credit": "Źródło: Ministerstwo Nauki – odkrycia (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2249,17 +2213,17 @@
       }
     },
     {
-      "id": "df695155998dd0b05c50",
+      "id": "d7433d2170472d34b994",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Nauki – odkrycia",
-      "category": "Nauka i kosmos",
+      "source": "Kancelaria Premiera",
+      "category": "Polska",
       "region": "",
-      "title": "Nowi członkowie Rady Narodowego Centrum Nauki",
+      "title": "Premier w Krakowie: Ludzi dobrej woli jest więcej",
       "description": "",
-      "link": "https://www.gov.pl/web/nauka/nowi-czlonkowie-rady-narodowego-centrum-nauki",
-      "date": "2026-12-22T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Nauki – odkrycia (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/premier/premier-w-krakowie-ludzi-dobrej-woli-jest-wiecej",
+      "date": "2026-12-19T00:00:00+00:00",
+      "credit": "Źródło: Kancelaria Premiera (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2323,36 +2287,6 @@
       "translations": {}
     },
     {
-      "id": "d7433d2170472d34b994",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Kancelaria Premiera",
-      "category": "Polska",
-      "region": "",
-      "title": "Premier w Krakowie: Ludzi dobrej woli jest więcej",
-      "description": "",
-      "link": "https://www.gov.pl/web/premier/premier-w-krakowie-ludzi-dobrej-woli-jest-wiecej",
-      "date": "2026-12-19T00:00:00+00:00",
-      "credit": "Źródło: Kancelaria Premiera (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "67c2537104d19dc04a06",
-      "country": "GB",
-      "lang": "en",
-      "source": "Ministry of Justice",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "Conviction data by nationality: fact sheet",
-      "description": "Details on the publication of conviction data by nationality, why it is being released and how the figures should be interpreted.",
-      "link": "https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet",
-      "date": "2026-12-18T18:10:00+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
       "id": "e079c9541fc5a18bf4de",
       "country": "PL",
       "lang": "pl",
@@ -2368,16 +2302,16 @@
       "translations": {}
     },
     {
-      "id": "bc55c668b087ef4f959c",
+      "id": "66ff1dd8210a63a33834",
       "country": "GB",
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
+      "source": "Environment Agency",
+      "category": "Natura",
       "region": "",
-      "title": "Young people urged to get free MenB jab as deadline extended",
-      "description": "Ministers have agreed the extension in England to give eligible young people more time to get vaccinated over the holidays and when they return to university.",
-      "link": "https://www.gov.uk/government/news/young-people-urged-to-get-free-menb-jab-as-deadline-extended",
-      "date": "2026-12-17T13:06:00+00:00",
+      "title": "People across England can help shape how local waterways are protected",
+      "description": "Two consultations are now open on plans to improve the water environment in each region",
+      "link": "https://www.gov.uk/government/news/people-across-england-can-help-shape-how-local-waterways-are-protected",
+      "date": "2026-12-21T11:26:33+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2398,16 +2332,16 @@
       "translations": {}
     },
     {
-      "id": "c69490af4ac07298dc29",
+      "id": "67c2537104d19dc04a06",
       "country": "GB",
       "lang": "en",
-      "source": "Environment Agency",
-      "category": "Natura",
+      "source": "Ministry of Justice",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "£100,000 fine for South Staffordshire Water",
-      "description": "Water drained illegally from underground sources in Cambridgeshire could have filled 4 million baths",
-      "link": "https://www.gov.uk/government/news/100000-fine-for-south-staffordshire-water",
-      "date": "2026-12-18T16:11:32+00:00",
+      "title": "Conviction data by nationality: fact sheet",
+      "description": "Details on the publication of conviction data by nationality, why it is being released and how the figures should be interpreted.",
+      "link": "https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet",
+      "date": "2026-12-18T18:10:00+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {}
@@ -2424,6 +2358,36 @@
       "link": "https://www.gov.pl/web/sport/ruszyl-nabor-wnioskow-do-programu-aktywni-na-lata-20272028",
       "date": "2026-12-21T00:00:00+00:00",
       "credit": "Źródło: Ministerstwo Sportu i Turystyki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "bc55c668b087ef4f959c",
+      "country": "GB",
+      "lang": "en",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
+      "region": "",
+      "title": "Young people urged to get free MenB jab as deadline extended",
+      "description": "Ministers have agreed the extension in England to give eligible young people more time to get vaccinated over the holidays and when they return to university.",
+      "link": "https://www.gov.uk/government/news/young-people-urged-to-get-free-menb-jab-as-deadline-extended",
+      "date": "2026-12-17T13:06:00+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "b07b09843965a878fac5",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Ministerstwo Finansów",
+      "category": "Podatki",
+      "region": "",
+      "title": "Rząd przyjął projekt ustawy o zmianie ustawy o postępowaniu egzekucyjnym w administracji",
+      "description": "",
+      "link": "https://www.gov.pl/web/finanse/rzad-przyjal-projekt-ustawy-o-zmianie-ustawy-o-postepowaniu-egzekucyjnym-w-administracji",
+      "date": "2026-12-22T00:00:00+00:00",
+      "credit": "Źródło: Ministerstwo Finansów (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2472,17 +2436,47 @@
       }
     },
     {
-      "id": "b07b09843965a878fac5",
+      "id": "d65c2aa1d8bbe66d252a",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Finansów",
-      "category": "Podatki",
+      "source": "GDDKiA",
+      "category": "Moto",
       "region": "",
-      "title": "Rząd przyjął projekt ustawy o zmianie ustawy o postępowaniu egzekucyjnym w administracji",
+      "title": "Na to wszyscy czekali",
       "description": "",
-      "link": "https://www.gov.pl/web/finanse/rzad-przyjal-projekt-ustawy-o-zmianie-ustawy-o-postepowaniu-egzekucyjnym-w-administracji",
+      "link": "https://www.gov.pl/web/gddkia/na-to-wszyscy-czekali",
       "date": "2026-12-22T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Finansów (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: GDDKiA (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "0bb51d9fcfc626936f25",
+      "country": "GB",
+      "lang": "en",
+      "source": "Environment Agency",
+      "category": "Natura",
+      "region": "",
+      "title": "New 10-year strategy to restore England's wild salmon populations",
+      "description": "Environment Agency aims to halt the decline of wild Atlantic salmon and recover populations",
+      "link": "https://www.gov.uk/government/news/new-10-year-strategy-to-restore-englands-wild-salmon-populations",
+      "date": "2026-12-21T10:30:00+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "8d4a8678167e171b3a4c",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "wn",
+      "title": "Świąteczne spotkanie pełnomocników Wojewody Króla",
+      "description": "",
+      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/swiateczne-spotkanie-pelnomocnikow-wojewody-krola",
+      "date": "2026-12-22T00:00:00+00:00",
+      "credit": "Źródło: Warmińsko-Mazurski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2502,17 +2496,17 @@
       "translations": {}
     },
     {
-      "id": "d65c2aa1d8bbe66d252a",
+      "id": "29787d5fc7cb554261a7",
       "country": "PL",
       "lang": "pl",
-      "source": "GDDKiA",
-      "category": "Moto",
+      "source": "Ministerstwo Rolnictwa",
+      "category": "Natura",
       "region": "",
-      "title": "Na to wszyscy czekali",
+      "title": "Nowe formy wsparcia gospodarstw – Rada Ministrów przyjęła projekty MRiRW",
       "description": "",
-      "link": "https://www.gov.pl/web/gddkia/na-to-wszyscy-czekali",
+      "link": "https://www.gov.pl/web/rolnictwo/nowe-formy-wsparcia-gospodarstw--rada-ministrow-przyjela-projekty-mrirw",
       "date": "2026-12-22T00:00:00+00:00",
-      "credit": "Źródło: GDDKiA (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Rolnictwa (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2561,76 +2555,17 @@
       }
     },
     {
-      "id": "8d4a8678167e171b3a4c",
+      "id": "b4259befd7153c0f5d56",
       "country": "PL",
       "lang": "pl",
-      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "wn",
-      "title": "Świąteczne spotkanie pełnomocników Wojewody Króla",
-      "description": "",
-      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/swiateczne-spotkanie-pelnomocnikow-wojewody-krola",
-      "date": "2026-12-22T00:00:00+00:00",
-      "credit": "Źródło: Warmińsko-Mazurski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "04c477a05bb6e40e425f",
-      "country": "GB",
-      "lang": "en",
-      "source": "Natural England",
-      "category": "Natura",
+      "source": "Ministerstwo Sprawiedliwości",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Norfolk path completed as final 37-mile stretch opens for walkers",
+      "title": "Dziesiątki spotkań w 11 dni. Delegacja CPT zakończyła wizytę okresową w Polsce",
       "description": "",
-      "link": "https://www.gov.uk/government/news/norfolk-path-completed-as-final-37-mile-stretch-opens-for-walkers",
-      "date": "2026-12-16T13:37:49+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "pl": {
-          "title": "Szlak Norfolk ukończony jako ostatni odcinek 37- mil otwiera się dla wędrowców",
-          "description": ""
-        },
-        "de": {
-          "title": "Norfolk-Pfad als letzte 37-Meilen-Strecke für Wanderer geöffnet",
-          "description": ""
-        },
-        "es": {
-          "title": "Norfolk camino completado como el tramo final de 37 millas se abre para los caminantes",
-          "description": ""
-        },
-        "pt": {
-          "title": "Caminho de Norfolk concluído como trecho final de 37 milhas abre para os caminhantes",
-          "description": ""
-        },
-        "fr": {
-          "title": "Chemin Norfolk complété comme dernier tronçon de 37 milles ouvre pour les marcheurs",
-          "description": ""
-        },
-        "ru": {
-          "title": "Норфолкская тропа завершена, так как последний 37-мильный участок открывается для пешеходов",
-          "description": ""
-        },
-        "zh": {
-          "title": "诺福克路径完成 最终37英里长的拉伸为行人打开",
-          "description": ""
-        }
-      }
-    },
-    {
-      "id": "29787d5fc7cb554261a7",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Ministerstwo Rolnictwa",
-      "category": "Natura",
-      "region": "",
-      "title": "Nowe formy wsparcia gospodarstw – Rada Ministrów przyjęła projekty MRiRW",
-      "description": "",
-      "link": "https://www.gov.pl/web/rolnictwo/nowe-formy-wsparcia-gospodarstw--rada-ministrow-przyjela-projekty-mrirw",
+      "link": "https://www.gov.pl/web/sprawiedliwosc/dziesiatki-spotkan-w-11-dni-delegacja-cpt-zakonczyla-wizyte-okresowa-w-polsce",
       "date": "2026-12-22T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Rolnictwa (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Ministerstwo Sprawiedliwości (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2679,17 +2614,47 @@
       }
     },
     {
-      "id": "b4259befd7153c0f5d56",
+      "id": "af48f23ae1e9cc367e5a",
       "country": "PL",
       "lang": "pl",
-      "source": "Ministerstwo Sprawiedliwości",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "Dziesiątki spotkań w 11 dni. Delegacja CPT zakończyła wizytę okresową w Polsce",
+      "source": "Świętokrzyski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "sk",
+      "title": "Inwestycja dla bezpieczeństwa",
       "description": "",
-      "link": "https://www.gov.pl/web/sprawiedliwosc/dziesiatki-spotkan-w-11-dni-delegacja-cpt-zakonczyla-wizyte-okresowa-w-polsce",
+      "link": "https://www.gov.pl/web/uw-swietokrzyski/inwestycja-dla-bezpieczenstwa5",
+      "date": "2026-12-21T00:00:00+00:00",
+      "credit": "Źródło: Świętokrzyski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "c69490af4ac07298dc29",
+      "country": "GB",
+      "lang": "en",
+      "source": "Environment Agency",
+      "category": "Natura",
+      "region": "",
+      "title": "£100,000 fine for South Staffordshire Water",
+      "description": "Water drained illegally from underground sources in Cambridgeshire could have filled 4 million baths",
+      "link": "https://www.gov.uk/government/news/100000-fine-for-south-staffordshire-water",
+      "date": "2026-12-18T16:11:32+00:00",
+      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "publisher_type": "Informacja publiczna",
+      "translations": {}
+    },
+    {
+      "id": "1482ec519a37f65aca79",
+      "country": "PL",
+      "lang": "pl",
+      "source": "Podlaski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "pd",
+      "title": "Wznowienie ruchu autobusowego i towarowego na przejściu granicznym z Białorusią w Kuźnicy – Bruzgach",
+      "description": "",
+      "link": "https://www.gov.pl/web/uw-podlaski/wznowienie-ruchu-autobusowego-i-towarowego-na-przejsciu-granicznym-z-bialorusia-w-kuznicy--bruzgach",
       "date": "2026-12-22T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Sprawiedliwości (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "credit": "Źródło: Podlaski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2709,17 +2674,17 @@
       "translations": {}
     },
     {
-      "id": "af48f23ae1e9cc367e5a",
+      "id": "dbbcd2607aac2ad221fe",
       "country": "PL",
       "lang": "pl",
-      "source": "Świętokrzyski Urząd Wojewódzki",
+      "source": "Pomorski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "sk",
-      "title": "Inwestycja dla bezpieczeństwa",
+      "region": "pm",
+      "title": "Bezpieczne Pomorze. Blisko ludzi, z myślą o przyszłości",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-swietokrzyski/inwestycja-dla-bezpieczenstwa5",
-      "date": "2026-12-21T00:00:00+00:00",
-      "credit": "Źródło: Świętokrzyski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/uw-pomorski/bezpieczne-pomorze-blisko-ludzi-z-mysla-o-przyszlosci",
+      "date": "2026-12-18T00:00:00+00:00",
+      "credit": "Źródło: Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2768,76 +2733,76 @@
       }
     },
     {
-      "id": "1482ec519a37f65aca79",
+      "id": "de979229508169c6f0b7",
       "country": "PL",
       "lang": "pl",
-      "source": "Podlaski Urząd Wojewódzki",
+      "source": "Gmina Konstantynów Łódzki",
       "category": "Regionalne",
-      "region": "pd",
-      "title": "Wznowienie ruchu autobusowego i towarowego na przejściu granicznym z Białorusią w Kuźnicy – Bruzgach",
+      "region": "ld",
+      "title": "„Opowieść wigilijna” na szkolnej scenie",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-podlaski/wznowienie-ruchu-autobusowego-i-towarowego-na-przejsciu-granicznym-z-bialorusia-w-kuznicy--bruzgach",
+      "link": "https://samorzad.gov.pl/web/gmina-konstantynow-lodzki/opowiesc-wigilijna-na-szkolnej-scenie",
       "date": "2026-12-22T00:00:00+00:00",
-      "credit": "Źródło: Podlaski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
+      "credit": "Źródło: Gmina Konstantynów Łódzki. Data publikacji przy wiadomości. Informacja przetworzona przez LIBRA NEWS, ewentualnie tłumaczenie nieoficjalne. Organ nie odpowiada za dalsze wykorzystanie. https://samorzad.gov.pl/web/gmina-konstantynow-lodzki/ponowne-wykorzystywanie-informacji-sektora-publicznego",
+      "publisher_type": "Informacja samorządowa",
       "translations": {}
     },
     {
-      "id": "adbc6d1484915d44b7bf",
+      "id": "04c477a05bb6e40e425f",
       "country": "GB",
       "lang": "en",
       "source": "Natural England",
       "category": "Natura",
       "region": "",
-      "title": "New “Super” Nature Reserve opens in ‘Bunyan’s Backyard’",
+      "title": "Norfolk path completed as final 37-mile stretch opens for walkers",
       "description": "",
-      "link": "https://www.gov.uk/government/news/new-super-nature-reserve-opens-in-bunyans-backyard",
-      "date": "2026-12-16T00:01:01+00:00",
+      "link": "https://www.gov.uk/government/news/norfolk-path-completed-as-final-37-mile-stretch-opens-for-walkers",
+      "date": "2026-12-16T13:37:49+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Nowy \"Super\" Rezerwa Przyrody otwiera się w 'Bunyan' s Backyard '",
+          "title": "Szlak Norfolk ukończony jako ostatni odcinek 37- mil otwiera się dla wędrowców",
           "description": ""
         },
         "de": {
-          "title": "Neues \"Super\" Nature Reserve eröffnet in \"Bunyan's Backyard\"",
+          "title": "Norfolk-Pfad als letzte 37-Meilen-Strecke für Wanderer geöffnet",
           "description": ""
         },
         "es": {
-          "title": "Nueva Reserva Natural “Super” se abre en el patio trasero de ‘Bunyan’",
+          "title": "Norfolk camino completado como el tramo final de 37 millas se abre para los caminantes",
           "description": ""
         },
         "pt": {
-          "title": "Nova reserva natural “Super” abre no quintal de Bunyan",
+          "title": "Caminho de Norfolk concluído como trecho final de 37 milhas abre para os caminhantes",
           "description": ""
         },
         "fr": {
-          "title": "Ouverture de la nouvelle réserve naturelle \"Super\" dans le jardin \"Bunyan\"",
+          "title": "Chemin Norfolk complété comme dernier tronçon de 37 milles ouvre pour les marcheurs",
           "description": ""
         },
         "ru": {
-          "title": "Новый природный заповедник «Супер» открылся на заднем дворе «Буньяна»",
+          "title": "Норфолкская тропа завершена, так как последний 37-мильный участок открывается для пешеходов",
           "description": ""
         },
         "zh": {
-          "title": "新 \" 超级 \" 自然保护区在 \" Bunyan的后院 \" 开放",
+          "title": "诺福克路径完成 最终37英里长的拉伸为行人打开",
           "description": ""
         }
       }
     },
     {
-      "id": "dbbcd2607aac2ad221fe",
+      "id": "8b128e1b4dcb28f7cfb6",
       "country": "PL",
       "lang": "pl",
-      "source": "Pomorski Urząd Wojewódzki",
+      "source": "Kujawsko-Pomorski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "pm",
-      "title": "Bezpieczne Pomorze. Blisko ludzi, z myślą o przyszłości",
+      "region": "kp",
+      "title": "Zapraszamy na Wojewódzkie Obchody Narodowego Dnia Zwycięskiego Powstania Wielkopolskiego w Nakle nad Notecią",
       "description": "",
-      "link": "https://www.gov.pl/web/uw-pomorski/bezpieczne-pomorze-blisko-ludzi-z-mysla-o-przyszlosci",
-      "date": "2026-12-18T00:00:00+00:00",
-      "credit": "Źródło: Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/uw-kujawsko-pomorski/zapraszamy-na-wojewodzkie-obchody-narodowego-dnia-zwycieskiego-powstania-wielkopolskiego-w-nakle-nad-notecia",
+      "date": "2026-12-22T00:00:00+00:00",
+      "credit": "Źródło: Kujawsko-Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2857,47 +2822,17 @@
       "translations": {}
     },
     {
-      "id": "de979229508169c6f0b7",
+      "id": "01e78b98cc03d05c1aac",
       "country": "PL",
       "lang": "pl",
-      "source": "Gmina Konstantynów Łódzki",
+      "source": "Lubuski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "ld",
-      "title": "„Opowieść wigilijna” na szkolnej scenie",
+      "region": "lb",
+      "title": "Rozporządzenie porządkowe Wojewody Lubuskiego w sprawie ograniczenia używania wyrobów pirotechnicznych na terenie województwa lubuskiego",
       "description": "",
-      "link": "https://samorzad.gov.pl/web/gmina-konstantynow-lodzki/opowiesc-wigilijna-na-szkolnej-scenie",
-      "date": "2026-12-22T00:00:00+00:00",
-      "credit": "Źródło: Gmina Konstantynów Łódzki. Data publikacji przy wiadomości. Informacja przetworzona przez LIBRA NEWS, ewentualnie tłumaczenie nieoficjalne. Organ nie odpowiada za dalsze wykorzystanie. https://samorzad.gov.pl/web/gmina-konstantynow-lodzki/ponowne-wykorzystywanie-informacji-sektora-publicznego",
-      "publisher_type": "Informacja samorządowa",
-      "translations": {}
-    },
-    {
-      "id": "5b7c34ffaa260cf6d7a6",
-      "country": "GB",
-      "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
-      "region": "",
-      "title": "Flu-hit hospitals to get £30 million boost",
-      "description": "Flu-hit hospitals to get £30 million boost as Health and Social Care Secretary takes action to get patients home safely.",
-      "link": "https://www.gov.uk/government/news/flu-hit-hospitals-to-get-30-million-boost",
-      "date": "2026-12-16T00:01:00+00:00",
-      "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "8b128e1b4dcb28f7cfb6",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Kujawsko-Pomorski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "kp",
-      "title": "Zapraszamy na Wojewódzkie Obchody Narodowego Dnia Zwycięskiego Powstania Wielkopolskiego w Nakle nad Notecią",
-      "description": "",
-      "link": "https://www.gov.pl/web/uw-kujawsko-pomorski/zapraszamy-na-wojewodzkie-obchody-narodowego-dnia-zwycieskiego-powstania-wielkopolskiego-w-nakle-nad-notecia",
-      "date": "2026-12-22T00:00:00+00:00",
-      "credit": "Źródło: Kujawsko-Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
+      "link": "https://www.gov.pl/web/uw-lubuski/rozporzadzenie-porzadkowe-wojewody-lubuskiego-w-sprawie-ograniczenia-uzywania-wyrobow-pirotechnicznych-na-terenie-wojewodztwa-lubuskiego2",
+      "date": "2026-12-17T00:00:00+00:00",
+      "credit": "Źródło: Lubuski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -2913,21 +2848,6 @@
       "link": "https://www.gov.uk/government/news/reclaiming-childhood-young-people-at-heart-of-governments-plan-for-britain",
       "date": "2026-12-17T22:30:01+00:00",
       "credit": "Contains public sector information licensed under the Open Government Licence v3.0. https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "01e78b98cc03d05c1aac",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Lubuski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "lb",
-      "title": "Rozporządzenie porządkowe Wojewody Lubuskiego w sprawie ograniczenia używania wyrobów pirotechnicznych na terenie województwa lubuskiego",
-      "description": "",
-      "link": "https://www.gov.pl/web/uw-lubuski/rozporzadzenie-porzadkowe-wojewody-lubuskiego-w-sprawie-ograniczenia-uzywania-wyrobow-pirotechnicznych-na-terenie-wojewodztwa-lubuskiego2",
-      "date": "2026-12-17T00:00:00+00:00",
-      "credit": "Źródło: Lubuski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
     },
@@ -3005,50 +2925,6 @@
       "credit": "Źródło: Podkarpacki Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
-    },
-    {
-      "id": "836a4bca240319cbd019",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Starostwo Powiatowe w Lipsku",
-      "category": "Regionalne",
-      "region": "mz",
-      "title": "Czasowa nieobecność podinspektora ds. lasów nadzorowanych",
-      "description": "",
-      "link": "https://samorzad.gov.pl/web/powiat-lipski/czasowa-nieobecnosc-podinspektora-ds-lasow-nadzorowanych",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Starostwo Powiatowe w Lipsku. Data publikacji przy wiadomości. Informacja przetworzona przez LIBRA NEWS, ewentualnie tłumaczenie nieoficjalne. Organ nie odpowiada za dalsze wykorzystanie. https://samorzad.gov.pl/web/powiat-lipski/ponowne-wykorzystywanie-informacji-sektora-publicznego",
-      "publisher_type": "Informacja samorządowa",
-      "translations": {
-        "en": {
-          "title": "Temporary absence of supervised forest sub-inspector",
-          "description": ""
-        },
-        "de": {
-          "title": "Vorübergehende Abwesenheit des überwachten Waldunterinspektors",
-          "description": ""
-        },
-        "es": {
-          "title": "Falta temporal de subinspector forestal supervisado",
-          "description": ""
-        },
-        "pt": {
-          "title": "Ausência temporária de subinspector florestal supervisionado",
-          "description": ""
-        },
-        "fr": {
-          "title": "Absence temporaire de sous-inspecteur forestier supervisé",
-          "description": ""
-        },
-        "ru": {
-          "title": "Временное отсутствие поднадзорного лесного субинспектора",
-          "description": ""
-        },
-        "zh": {
-          "title": "临时没有监督的森林副检查员",
-          "description": ""
-        }
-      }
     },
     {
       "id": "7434512d3e632271df15",
@@ -3246,50 +3122,6 @@
       "translations": {}
     },
     {
-      "id": "b0791f522e18d0ab261c",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Pomorski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "pm",
-      "title": "Jan Gajo wyznaczony do pełnienia funkcji burmistrza Miastka",
-      "description": "",
-      "link": "https://www.gov.pl/web/uw-pomorski/jan-gajo-wyznaczony-do-pelnienia-funkcji-burmistrza-miastka",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Pomorski Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Jan Gajo appointed to serve as Mayor of the City",
-          "description": ""
-        },
-        "de": {
-          "title": "Jan Gajo zum Bürgermeister der Stadt ernannt",
-          "description": ""
-        },
-        "es": {
-          "title": "Jan Gajo nombró alcalde de la ciudad",
-          "description": ""
-        },
-        "pt": {
-          "title": "Jan Gajo é nomeado prefeito da cidade",
-          "description": ""
-        },
-        "fr": {
-          "title": "Jan Gajo nommé maire de la ville",
-          "description": ""
-        },
-        "ru": {
-          "title": "Ян Гаджо назначен мэром города",
-          "description": ""
-        },
-        "zh": {
-          "title": "扬·加乔被任命为市市长",
-          "description": ""
-        }
-      }
-    },
-    {
       "id": "f37908235595a1894098",
       "country": "PL",
       "lang": "pl",
@@ -3404,65 +3236,6 @@
         },
         "zh": {
           "title": "在“支持大学减少使用ELA数据提前离校”项目下举行的协商会议——2027年1月",
-          "description": ""
-        }
-      }
-    },
-    {
-      "id": "c291bf04d2a08f912610",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Podkarpacki Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "pk",
-      "title": "Ponad 71,9 mln zł na przewozy autobusowe na Podkarpaciu",
-      "description": "",
-      "link": "https://www.gov.pl/web/uw-podkarpacki/ponad-719-mln-zl-na-przewozy-autobusowe-na-podkarpaciu",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Podkarpacki Urząd Wojewódzki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {}
-    },
-    {
-      "id": "44043688c252e3e0ad33",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Starostwo Powiatowe w Lipsku",
-      "category": "Regionalne",
-      "region": "mz",
-      "title": "Spotkanie wigilijne dla rodzin zastępczych",
-      "description": "",
-      "link": "https://samorzad.gov.pl/web/powiat-lipski/spotkanie-wigilijne-dla-rodzin-zastepczych",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Starostwo Powiatowe w Lipsku. Data publikacji przy wiadomości. Informacja przetworzona przez LIBRA NEWS, ewentualnie tłumaczenie nieoficjalne. Organ nie odpowiada za dalsze wykorzystanie. https://samorzad.gov.pl/web/powiat-lipski/ponowne-wykorzystywanie-informacji-sektora-publicznego",
-      "publisher_type": "Informacja samorządowa",
-      "translations": {
-        "en": {
-          "title": "Christmas Eve meeting for foster families",
-          "description": ""
-        },
-        "de": {
-          "title": "Weihnachtsabendtreffen für Pflegefamilien",
-          "description": ""
-        },
-        "es": {
-          "title": "Nochebuena reunión para familias adoptivas",
-          "description": ""
-        },
-        "pt": {
-          "title": "Encontro de véspera de Natal para famílias adotivas",
-          "description": ""
-        },
-        "fr": {
-          "title": "Réunion de la veille de Noël pour les familles d'accueil",
-          "description": ""
-        },
-        "ru": {
-          "title": "Встреча в канун Рождества для приемных семей",
-          "description": ""
-        },
-        "zh": {
-          "title": "寄养家庭圣诞夜会议",
           "description": ""
         }
       }
@@ -3826,50 +3599,6 @@
       "translations": {}
     },
     {
-      "id": "d8bf8ccb1d92c90c4112",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Ministerstwo Nauki",
-      "category": "Ciekawostki",
-      "region": "",
-      "title": "Unia Europejska: podziel się doświadczeniami związanymi z oferowaniem mikropoświadczeń",
-      "description": "",
-      "link": "https://www.gov.pl/web/nauka/unia-europejska-podziel-sie-doswiadczeniami-zwiazanymi-z-oferowaniem-mikroposwiadczen",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Nauki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "European Union: share your experience with the provision of micro-testimony",
-          "description": ""
-        },
-        "de": {
-          "title": "Europäische Union: Teilen Sie Ihre Erfahrungen mit der Bereitstellung von Mikro-Zeugnis",
-          "description": ""
-        },
-        "es": {
-          "title": "Unión Europea: compartir su experiencia con la provisión de micro-testimonio",
-          "description": ""
-        },
-        "pt": {
-          "title": "União Europeia: partilhar a sua experiência com o fornecimento de microtestemunhos",
-          "description": ""
-        },
-        "fr": {
-          "title": "Union européenne: partagez votre expérience de la micro-témoignage",
-          "description": ""
-        },
-        "ru": {
-          "title": "Европейский Союз: поделитесь своим опытом предоставления микро-свидетельств",
-          "description": ""
-        },
-        "zh": {
-          "title": "欧洲联盟:分享你提供微观检验的经验",
-          "description": ""
-        }
-      }
-    },
-    {
       "id": "f1f6b5e4c3b45c006cac",
       "country": "PL",
       "lang": "pl",
@@ -3989,50 +3718,6 @@
       "translations": {}
     },
     {
-      "id": "8b990b189b1bfe8a281d",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Ministerstwo Nauki",
-      "category": "Ciekawostki",
-      "region": "",
-      "title": "NCN ogłosiło konkursy SONATINA 11 i SHENG 5",
-      "description": "",
-      "link": "https://www.gov.pl/web/nauka/ncn-oglosilo-konkursy-sonatina-11-i-sheng-5",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Nauki (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "NCN announced SONATINA 11 and SHENG 5 competitions",
-          "description": ""
-        },
-        "de": {
-          "title": "NCN kündigte SONATINA 11 und SHENG 5 Wettbewerbe an",
-          "description": ""
-        },
-        "es": {
-          "title": "NCN anunció concursos SONATINA 11 y SHENG 5",
-          "description": ""
-        },
-        "pt": {
-          "title": "NCN anunciou SONATINA 11 e SHING 5 competições",
-          "description": ""
-        },
-        "fr": {
-          "title": "NCN a annoncé les concours SONATINA 11 et SHENG 5",
-          "description": ""
-        },
-        "ru": {
-          "title": "NCN объявила конкурсы SONATINA 11 и SHENG 5",
-          "description": ""
-        },
-        "zh": {
-          "title": "NCN宣布SONATINA 11和SHENG 5比赛",
-          "description": ""
-        }
-      }
-    },
-    {
       "id": "4d756547ecf81d7170c2",
       "country": "PL",
       "lang": "pl",
@@ -4121,50 +3806,6 @@
       "credit": "Źródło: Ministerstwo Klimatu i Środowiska (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
       "publisher_type": "Informacja publiczna",
       "translations": {}
-    },
-    {
-      "id": "31461e8538a1a2e03a20",
-      "country": "PL",
-      "lang": "pl",
-      "source": "Ministerstwo Edukacji",
-      "category": "Ciekawostki",
-      "region": "",
-      "title": "List wiceminister Katarzyny Lubnauer do dyrektorów i nauczycieli szkół ponadpodstawowych",
-      "description": "",
-      "link": "https://www.gov.pl/web/edukacja/list-wiceminister-katarzyny-lubnauer-do-dyrektorow-i-nauczycieli-szkol-ponadpodstawowych",
-      "date": "2026-12-16T00:00:00+00:00",
-      "credit": "Źródło: Ministerstwo Edukacji (gov.pl). Nagłówek informacji publicznej, ewentualnie tłumaczenie automatyczne; nie jest tłumaczeniem urzędowym.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Letter from Deputy Minister Katarzyna Lubnauer to principals and teachers of secondary schools",
-          "description": ""
-        },
-        "de": {
-          "title": "Schreiben der stellvertretenden Ministerin Katarzyna Lubnauer an Rektoren und Lehrer von Sekundarschulen",
-          "description": ""
-        },
-        "es": {
-          "title": "Carta de la Viceministra Katarzyna Lubnauer a los directores y maestros de las escuelas secundarias",
-          "description": ""
-        },
-        "pt": {
-          "title": "Carta da Vice-Ministra Katarzyna Lubnauer aos directores e professores das escolas secundárias",
-          "description": ""
-        },
-        "fr": {
-          "title": "Lettre de la sous-ministre Katarzyna Lubnauer aux directeurs et enseignants des écoles secondaires",
-          "description": ""
-        },
-        "ru": {
-          "title": "Письмо заместителя министра Катаржины Любнауэр директорам и учителям средних школ",
-          "description": ""
-        },
-        "zh": {
-          "title": "Katarzyna Lubnauer副部长给中学校长和教师的信",
-          "description": ""
-        }
-      }
     },
     {
       "id": "c490b68a85dd35b4303e",
@@ -4298,7 +3939,7 @@
       "country": "PT",
       "category": "Biznes",
       "region": "",
-      "count": 5
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "Open Data Euskadi",
@@ -4347,7 +3988,7 @@
       "country": "PL",
       "category": "Natura",
       "region": "",
-      "count": 5
+      "count": 4
     },
     {
       "source": "Ministerstwo Finansów",
@@ -4361,7 +4002,7 @@
       "country": "PL",
       "category": "Ciekawostki",
       "region": "",
-      "count": 3
+      "count": 1
     },
     {
       "source": "MSZ",
@@ -4501,35 +4142,35 @@
       "country": "ES",
       "category": "Podatki",
       "region": "",
-      "count": 4
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "BOE – środowisko",
       "country": "ES",
       "category": "Natura",
       "region": "",
-      "count": 5
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "BOE – nauka i technologia",
       "country": "ES",
       "category": "Technologie",
       "region": "",
-      "count": 5
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "BOE – kultura",
       "country": "ES",
       "category": "Kultura",
       "region": "",
-      "count": 5
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "BOE – turystyka",
       "country": "ES",
       "category": "Podróże",
       "region": "",
-      "count": 0
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "Ministerstwo Rolnictwa",
@@ -4550,7 +4191,7 @@
       "country": "PL",
       "category": "Ciekawostki",
       "region": "",
-      "count": 5
+      "count": 4
     },
     {
       "source": "Ministerstwo Funduszy i Polityki Regionalnej",
@@ -4564,14 +4205,14 @@
       "country": "PL",
       "category": "Technologie",
       "region": "",
-      "count": 5
+      "count": 4
     },
     {
       "source": "Ministerstwo Edukacji",
       "country": "PL",
       "category": "Ciekawostki",
       "region": "",
-      "count": 4
+      "count": 3
     },
     {
       "source": "Ministerstwo Rodziny i Pracy",
@@ -4585,7 +4226,7 @@
       "country": "GB",
       "category": "Regionalne",
       "region": "SCT",
-      "count": 5
+      "count": 0
     },
     {
       "source": "Governo Regional dos Açores",
@@ -4634,7 +4275,7 @@
       "country": "PL",
       "category": "Nauka i kosmos",
       "region": "",
-      "count": 5
+      "count": 4
     },
     {
       "source": "POLSA",
@@ -4655,7 +4296,7 @@
       "country": "GB",
       "category": "Zdrowie i życie",
       "region": "",
-      "count": 5
+      "count": 4
     },
     {
       "source": "Ministry of Justice",
@@ -4690,14 +4331,14 @@
       "country": "DE",
       "category": "Zdrowie i życie",
       "region": "",
-      "error": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+      "error": "No current feed discovered on official RSS page"
     },
     {
       "source": "Research in Germany",
       "country": "DE",
       "category": "Nauka i kosmos",
       "region": "",
-      "error": "HTTP Error 403: Forbidden"
+      "error": "<urlopen error timed out>"
     },
     {
       "source": "Direção-Geral da Saúde",
@@ -4760,7 +4401,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "pd",
-      "count": 5
+      "count": 4
     },
     {
       "source": "Lubelski Urząd Wojewódzki",
@@ -4774,7 +4415,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "pm",
-      "count": 3
+      "count": 2
     },
     {
       "source": "Zachodniopomorski Urząd Wojewódzki",
@@ -4802,7 +4443,7 @@
       "country": "GB",
       "category": "Natura",
       "region": "",
-      "count": 2
+      "count": 1
     },
     {
       "source": "Food Standards Agency",
@@ -4823,7 +4464,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "mz",
-      "count": 3
+      "count": 0
     },
     {
       "source": "Urząd Gminy Fałków",
@@ -4865,7 +4506,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "pd",
-      "count": 1
+      "count": 0
     },
     {
       "source": "Kujawsko-Pomorski Urząd Wojewódzki",
@@ -4900,7 +4541,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "pk",
-      "count": 4
+      "count": 2
     },
     {
       "source": "Wandsworth Borough Council",
@@ -4983,5 +4624,5 @@
   ],
   "translation_errors": 1323,
   "translation_engine_available": true,
-  "translated": 175
+  "translated": 119
 }
