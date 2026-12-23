@@ -355,6 +355,49 @@ def build_url(server, tail):
     )
 
 
+def audit_lg_manifest(url):
+    """Probe the actual LG-INFO web origin, without provider impersonation."""
+    origin = "https://mariuszmjm.github.io"
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Origin": origin,
+        "Referer": origin + "/",
+        "Accept": "*/*",
+    }
+    try:
+        with requests.get(url, headers=headers, timeout=(3, 5),
+                          allow_redirects=False, stream=True) as response:
+            code = response.status_code
+            cors = response.headers.get("Access-Control-Allow-Origin", "")
+            if code != 200:
+                return f"HTTP {code}"
+            if cors not in ("*", origin):
+                return "CORS: brak zgody dla LG-INFO"
+            first = next(response.iter_content(chunk_size=1024), b"")
+            if not first.lstrip().startswith(b"#EXTM3U"):
+                return "Brak manifestu HLS"
+            return "Manifest OK (segmenty i odtwarzanie niebadane)"
+    except requests.RequestException as exc:
+        return "Siec: " + type(exc).__name__
+
+
+def audit_lg_playlist(lines):
+    from concurrent.futures import ThreadPoolExecutor
+    from collections import Counter
+    urls = list(dict.fromkeys(line.strip() for line in lines
+                             if WEBCAMERA_RE.fullmatch(line.strip())))
+    counts = Counter()
+    print("\\n=== LG-INFO: niezalezna kontrola manifestow i CORS ===".replace("\\n", "\n"))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for url, result in zip(urls, pool.map(audit_lg_manifest, urls)):
+            counts[result] += 1
+            print(f"LG-INFO | {result} | {url}")
+    print("LG-INFO: liczba unikalnych adresow:", len(urls))
+    for result, count in sorted(counts.items()):
+        print(f"LG-INFO PODSUMOWANIE | {result}: {count}")
+    print("Test HTTP nie jest testem przegladarki ani telewizora.")
+
+
 def main():
 
     text = PLAYLIST_FILE.read_text(
@@ -764,6 +807,8 @@ def main():
     )
 
     print("#" * 78)
+
+    audit_lg_playlist(lines)
 
 
 if __name__ == "__main__":
