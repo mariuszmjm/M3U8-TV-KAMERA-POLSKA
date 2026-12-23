@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-23",
+  "status": "review-only",
+  "activation": false,
+  "requirements": [
+    "Verify feed URL, freshness, robots and automated access terms",
+    "Verify reuse and translation rights including third-party content",
+    "Verify EU sanctions and ownership before activation",
+    "No full articles or images"
+  ],
+  "sources": [
+    {
+      "country": "RU",
+      "name": "Habr",
+      "url": "https://habr.com/ru/",
+      "category": "technology",
+      "enabled": false,
+      "feed": null,
+      "license": null,
+      "sanctions": "pending",
+      "technical": "pending"
+    },
+    {
+      "country": "RU",
+      "name": "N+1",
+      "url": "https://nplus1.ru/",
+      "category": "science",
+      "enabled": false,
+      "feed": null,
+      "license": null,
+      "sanctions": "pending",
+      "technical": "pending"
+    },
+    {
+      "country": "RU",
+      "name": "PostNauka",
+      "url": "https://postnauka.org/",
+      "category": "science",
+      "enabled": false,
+      "feed": null,
+      "license": null,
+      "sanctions": "pending",
+      "technical": "pending"
+    },
+    {
+      "country": "RU",
+      "name": "CyberLeninka",
+      "url": "https://cyberleninka.ru/",
+      "category": "science",
+      "enabled": false,
+      "feed": null,
+      "license": null,
+      "sanctions": "pending",
+      "technical": "pending"
+    },
+    {
+      "country": "CN",
+      "name": "36Kr",
+      "url": "https://36kr.com/",
+      "category": "technology",
+      "enabled": false,
+      "feed": null,
+      "license": null,
+      "sanctions": "pending",
+      "technical": "pending"
+    },
+    {
+      "country": "CN",
+      "name": "IT Home",
+      "url": "https://www.ithome.com/",
+      "category": "technology",
+      "enabled": false,
+      "feed": null,
+      "license": null,
+      "sanctions": "pending",
+      "technical": "pending"
+    },
+    {
+      "country": "CN",
+      "name": "Chinese Academy of Sciences",
+      "url": "https://english.cas.cn/",
+      "category": "science",
+      "enabled": false,
+      "feed": null,
+      "license": null,
+      "sanctions": "pending",
+      "technical": "pending"
+    },
+    {
+      "country": "CN",
+      "name": "Ministry of Culture and Tourism",
+      "url": "https://www.mct.gov.cn/",
+      "category": "tourism",
+      "enabled": false,
+      "feed": null,
+      "license": null,
+      "sanctions": "pending",
+      "technical": "pending"
+    }
+  ]
+}
