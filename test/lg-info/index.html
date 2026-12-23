@@ -86,7 +86,8 @@
 /* Keep the non-interactive video surface from taking browser focus in full-screen mode. */
 #stage.full>video{pointer-events:none}
 #hint{z-index:4}
-#pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}</style>
+#pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}#iframeHost{display:none;position:absolute;inset:0;border:0;background:#000}#iframeHost iframe{width:100%;height:100%;border:0}#stage.iframeMode #iframeHost{display:block}#stage.iframeMode #video,#stage.iframeMode #cameraFade,#stage.iframeMode #hint{display:none!important}
+</style>
 <link rel="stylesheet" href="radio-finder.css?v=3">
 </head><body>
 <header><strong>LG-INFO • Kamery i radio</strong> <span class="small">• <a href="../lg-weather/">powrót do wersji pogodowej</a></span>
@@ -97,7 +98,7 @@
 <div class="bar"><button id="tickerToggle">Informacje: wł.</button><button id="tickerSize">Paski: 6%</button><button id="tickerOpacity">Krycie paska: 85%</button><button id="tickerTime">Zmiana: 20 s</button></div></div>
 </header>
 <div id="pickerModal" hidden role="dialog" aria-modal="false" aria-labelledby="pickerTitle"><div id="pickerPanel"><div id="pickerTitle"></div><div id="pickerList" tabindex="-1"></div><div id="pickerHint">↑ ↓ wybór • OK zatwierdź • Powrót anuluj</div><button id="pickerCancel" type="button">Anuluj / Powrót</button></div></div>
-<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><div id="youtubeHost" aria-label="Transmisja YouTube"><div id="youtubePlayer"></div></div><div id="ytDock"><button id="ytManage" type="button" disabled>Steruj YouTube</button><button id="ytReturn" type="button" aria-label="Powrót do LG-INFO" hidden>Powrót do LG-INFO</button><span id="ytHint"></span></div><div id="cameraFade" aria-hidden="true"></div><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel" id="placeLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel" id="eventLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
+<div id="stage" tabindex="-1"><video id="video" playsinline muted autoplay></video><div id="iframeHost"></div><div id="youtubeHost" aria-label="Transmisja YouTube"><div id="youtubePlayer"></div></div><div id="ytDock"><button id="ytManage" type="button" disabled>Steruj YouTube</button><button id="ytReturn" type="button" aria-label="Powrót do LG-INFO" hidden>Powrót do LG-INFO</button><span id="ytHint"></span></div><div id="cameraFade" aria-hidden="true"></div><img id="weather" alt="Pogoda" style="display:none"><span id="hint"></span><div id="ticker" hidden><div id="cameraRow" hidden><div id="cameraIdentity"><span id="name"></span><span id="cameraSource"></span><span id="cameraRadio" hidden></span></div><span id="clock" hidden></span></div><div id="placeRow" class="tickerRow"><span class="tickerLabel" id="placeLabel">TURYSTYKA</span><span id="placeText" class="tickerText"></span><span id="placeSource" class="tickerSource"></span></div><div id="eventRow" class="tickerRow"><span class="tickerLabel" id="eventLabel">WYDARZENIA</span><span id="eventText" class="tickerText"></span><span id="eventSource" class="tickerSource"></span></div></div></div>
 <div id="radioFinder" role="dialog" aria-modal="true" aria-labelledby="rfTitle" hidden></div>
 <div id="radioEditor" hidden>
  <div hidden>
@@ -356,7 +357,7 @@ function youtubeId(raw){
  return ''
 }
 function isYoutube(item){return !!(item&&youtubeId(item.url))}
-function engineLabel(){return engineMode==='youtube'?'YouTube':engineMode==='js'?'HLS.js':'HLS natywny'}
+function engineLabel(){return engineMode==='iframe'?'Iframe':engineMode==='youtube'?'YouTube':engineMode==='js'?'HLS.js':'HLS natywny'}
 function parse(s){
  var out=[],current=null,seen=Object.create(null);
  s.split(/\r?\n/).forEach(function(raw){
@@ -464,7 +465,7 @@ function clock(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slic
 function refresh(){
  if(refreshTask)return refreshTask;
  refreshTask=deadline(fetch('../../Kamery-pogodowe.m3u8?ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.text()}),12000).then(function(s){
-  var list=parse(s);if(!list.length)throw Error('Pusta lista');items=list;byKey=Object.create(null);items.forEach(function(x){byKey[x.key]=x;shuffleEligible(x,Date.now())});Object.keys(shuffleUnavailable).forEach(function(k){if(!byKey[k])delete shuffleUnavailable[k]});
+  var list=parse(s+"\n"+"#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – plac Hoffa (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?name=512247076064114155658639\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – rondo Oaza (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=283329760827873972058301\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Soszów (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=926624802825651451221327\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Cieńków (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=553994030885982876689462\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – rynek (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=102803553951640796743137\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – Równica (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=390942698352028733890634\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Koniaków (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=480833538014407854235726\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – rynek 2 (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=081774578980195294920958\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – Polana (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=346424561841393721942925\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Istebna – Tatry z Tynioka (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=i93ATjw8fKA6X4Ah6150290990730588\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – ulica Ustrońska (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=26YIBqHpuUpfSr4W419819102217657\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – Skolnity (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=218207712912278078662114\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – park wodny (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=758600590343475940528921\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – panorama (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=574095533561142541138538");if(!list.length)throw Error('Pusta lista');items=list;byKey=Object.create(null);items.forEach(function(x){byKey[x.key]=x;shuffleEligible(x,Date.now())});Object.keys(shuffleUnavailable).forEach(function(k){if(!byKey[k])delete shuffleUnavailable[k]});
   if(selected&&byKey[selected.key]){selected=byKey[selected.key];cameraIdentity(selected);image();ticker.select()}
   renderGroups();render();return true
  }).catch(function(e){if(!items.length)status('Nie można pobrać playlisty: '+e.message);else $('info').textContent='Nie udało się odświeżyć listy. Zachowano poprzednie adresy.';return false}).then(function(ok){refreshTask=null;return ok});
@@ -696,6 +697,11 @@ function rotationHeartbeat(){
 }
 setInterval(rotationHeartbeat,1000);
 function supportsJs(item){try{return !!(isHls(item)&&window.Hls&&Hls.isSupported())}catch(e){return false}}
+function isIframe(item){return !!(item&&/^https:\/\/polineo\.pl:5443\/LiveApp\/play\.html\?(?:id|name)=[A-Za-z0-9]+$/.test(item.url))}
+function stopIframe(){stage.classList.remove('iframeMode');$('iframeHost').textContent=''}
+function layoutIframe(){if(engineMode!=='iframe')return;var h=$('iframeHost'),t=$('ticker'),w=stage.clientWidth;h.style.bottom=(t.hidden?0:t.offsetHeight)+'px';var reserve=p.weather&&weatherShown?Math.ceil(w*(Number(p.size)/100+.03)):0;h.style.left=(p.position%2?reserve:0)+'px';h.style.right=(p.position%2?0:reserve)+'px'}
+setInterval(layoutIframe,500);
+function startIframe(item,token){var f=document.createElement('iframe');f.title=item.name;f.tabIndex=-1;f.setAttribute('allow','autoplay; fullscreen');f.setAttribute('allowfullscreen','');stage.classList.add('iframeMode');$('iframeHost').appendChild(f);f.onload=function(){if(token===attempt)status('Iframe: '+item.name+' – ramka załadowana; obraz wymaga oceny wzrokowej')};f.src=item.url;layoutIframe();fadeCamera(false);if(shuffleEnabled())rememberShuffle(item.key);armRotation()}
 function isHls(item){return !!(item&&/\.m3u8(?:[?#]|$)/i.test(item.url))}
 function readGatePrefs(){
  try{var d=JSON.parse(localStorage.getItem('lgInfoHlsGateV1')||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch(e){return {}}
@@ -758,6 +764,7 @@ function openGateReport(){
 }
 function supraslStream(item){return !!(item&&/^https:\/\/panolive\.pl:8083\/cam\/suprasl[12]_hd\/playlist\.m3u8(?:[?#]|$)/i.test(item.url))}
 function retry(reason){
+ if(engineMode==='iframe')return;
  if(ytControl&&engineMode==='youtube')return;
  if(!active||!selected||retryTimer)return;
  var hadGate=gatePending();if(gateFail(reason))return;
@@ -821,6 +828,7 @@ if(typeof ResizeObserver==='function'){
  ytLayoutObserver.observe($('ytDock'));ytLayoutObserver.observe(stage);ytLayoutObserver.observe($('ticker'))
 }
 function stopYoutube(){
+ stopIframe();
  if(ytControl)exitYoutubeControl(false);stage.classList.remove('youtubeClean');
  ytToken=0;ytVideoId='';ytReady=!!ytPlayer;
  try{if(ytPlayer&&ytPlayer.stopVideo)ytPlayer.stopVideo()}catch(e){}
@@ -878,12 +886,13 @@ function start(item,again,preferred,randomCandidate,alternate,probeDeadline,gate
  radioAfterCamera();
  var nativeHint=false;try{nativeHint=!!(v.canPlayType('application/vnd.apple.mpegurl')||v.canPlayType('application/x-mpegURL'))}catch(e){}
  var plan=gatePlan(item,preferred,supportsJs(item),nativeHint,gateStored(item));
- engineMode=isYoutube(item)?'youtube':plan[0];
+ engineMode=isIframe(item)?'iframe':isYoutube(item)?'youtube':plan[0];
  if(isHls(item)&&engineMode!=='youtube')gateStart(item,token,alternate||gateDeadline?[engineMode]:plan,gateDeadline||probeDeadline);
  lastProgress=Date.now();lastTime=-1;progressSince=0;active=true;
- if(randomCandidate&&shuffleEnabled())beginShuffleProbe(token,alternate,probeDeadline||gate&&gate.deadline);
+ if(engineMode!=='iframe'&&randomCandidate&&shuffleEnabled())beginShuffleProbe(token,alternate,probeDeadline||gate&&gate.deadline);
  cameraIdentity(item);image();ticker.select();updateFav();cam.value=item.key;if(cam.selectedIndex<0&&visible.length)cam.selectedIndex=0;pickerLabels();
  status('Łączenie: '+item.name+' – '+engineLabel()+' (auto)');
+ if(engineMode==='iframe'){startIframe(item,token);return}
  if(engineMode==='youtube'){
   youtubeLoad(item,token);
   if(!again||randomCandidate||!rotationTimer)armRotation();
@@ -909,15 +918,15 @@ v.ontimeupdate=function(){gateObserve();if(active&&!v.paused&&v.readyState>=2&&v
  if(now-progressSince>=15000&&!retryTimer)retryCount=0
 }};
 setInterval(function(){if(gatePending())gateObserve()},500);
-v.onerror=function(){if(active&&engineMode!=='youtube'&&v.error)retry('błąd odtwarzania '+v.error.code)};
-v.onended=function(){if(active&&engineMode!=='youtube')retry('koniec transmisji')};
+v.onerror=function(){if(active&&engineMode!=='youtube'&&engineMode!=='iframe'&&v.error)retry('błąd odtwarzania '+v.error.code)};
+v.onended=function(){if(active&&engineMode!=='youtube'&&engineMode!=='iframe')retry('koniec transmisji')};
 setInterval(function(){
  if(!active||engineMode!=='youtube'||!selected||!videoReady())return;
  var now=Date.now(),t=currentCameraTime();
  if(isFinite(t)&&t!==lastTime){if(!progressSince||now-lastProgress>5000)progressSince=now;observeShuffleProgress(t);lastTime=t;lastProgress=now;if(!shuffleProbe){markShuffleSuccess({key:selected.key,url:selected.url});if(shuffleEnabled())rememberShuffle(selected.key)}if(retryTimer){clearTimeout(retryTimer);retryTimer=null;retryEpoch++}}
 },1000);
 setInterval(function(){
- if(!active||!selected||gatePending())return;
+ if(!active||!selected||gatePending()||engineMode==='iframe')return;
  var now=Date.now();
  if(shuffleEnabled()&&shuffleProbe&&shuffleProbe.confirmed){
   var frame=noteVideoFrames(now);
@@ -1346,7 +1355,7 @@ function selectCameraAudio(on){
  p.cameraSound=!!on;if(on)cameraAudioUnlocked=true;save();
  if(radioActive)stopRadio();else radioAfterCamera();
  // The explicit OK/click event can unlock native audio without recreating the stream.
- if(on&&active&&v.paused){
+ if(on&&active&&engineMode!=='iframe'&&v.paused){
   var token=attempt;
   function recover(){if(token!==attempt||radioActive||!p.cameraSound)return;cameraAudioUnlocked=false;radioAfterCamera();try{var q=v.play();if(q&&q.catch)q.catch(function(){})}catch(e){}hint('Przeglądarka zablokowała dźwięk. Spróbuj ponownie klawiszem 8.')}
   try{var r=v.play();if(r&&r.catch)r.catch(recover)}catch(e){recover()}
