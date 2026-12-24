@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-23T19:45:56.866025+00:00",
-  "timestamp_local": "2026-12-23T20:45:56.866025+01:00",
+  "timestamp_utc": "2026-12-24T01:04:32.692448+00:00",
+  "timestamp_local": "2026-12-24T02:04:32.692448+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -174,10 +174,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -349,11 +349,11 @@
       "camera": "Parafia pw. Św. Mikołaja Biskupa w Przyszowej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
