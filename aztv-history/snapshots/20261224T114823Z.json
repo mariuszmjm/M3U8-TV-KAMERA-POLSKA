@@ -1,40 +1,40 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-10T09:10:42.825138+00:00",
-  "timestamp_local": "2026-12-10T10:10:42.825138+01:00",
+  "timestamp_utc": "2026-12-24T11:48:23.462515+00:00",
+  "timestamp_local": "2026-12-24T12:48:23.462515+01:00",
   "results": [
     {
       "group": "Miasta",
       "camera": "Rabka Zdrój",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Miasta",
       "camera": "Rynek w Bochni",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Miasta",
       "camera": "Rynek miejski w Limanowej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Miasta",
@@ -53,40 +53,40 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Miasta",
       "camera": "Krościenko",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Miasta",
       "camera": "Nasielsk",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Jeziora i inne miejsca",
       "camera": "Czorsztyn",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -107,8 +107,8 @@
       "camera": "Sanktuarium Matki Bożej Pocieszenia w Pasierbcu",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -162,8 +162,8 @@
       "camera": "Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -184,11 +184,11 @@
       "camera": "Parafia Św. Wawrzyńca w Nowym Sączu- Biegonice",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -272,19 +272,19 @@
       "camera": "Parafia Matki Bożej Pocieszenia w Krakowie - Nowa Huta",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
       "camera": "Parafia Św. Judy Tadeusza w Krakowie - Czyżynach",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -294,30 +294,30 @@
       "camera": "Parafia Matki Bożej Nieustającej Pomocy w Krynicy",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
       "camera": "Parafia Św. Józefa Oblubieńca NMP w Lubomierzu",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
       "camera": "– Parafia pw. Św. Jana Chrzciciela w Łącku",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -338,8 +338,8 @@
       "camera": "Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -349,11 +349,11 @@
       "camera": "Parafia pw. Św. Mikołaja Biskupa w Przyszowej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -372,21 +372,21 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
       "camera": "Parafia Świetego Jana Chrzciciela w Skalbmierzu",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -426,22 +426,22 @@
       "camera": "Parafia pw. Św. Maksymiliana Marii Kolbego w Świebodzinie",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
       "camera": "Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -459,19 +459,19 @@
       "camera": "Parafia Św. Jakuba Starszego Apostoła w Tuchowie",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
       "camera": "Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -492,30 +492,30 @@
       "camera": "Parafia pw. Św. Mikołaja - Sanktuarium Kalwaryjskie w Wielu",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
       "camera": "Parafia Wniebowzięcia Najświętszej Maryi Panny we Włoszczowej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
       "camera": "Parafia pw. Św. Jadwigi Królowej w Wólce Podleśnej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
@@ -536,11 +536,11 @@
       "camera": "Kościół Niepokalanego Serca NMP w Woli Piskulińskiej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "URLError",
-      "reason": "connection_refused",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Telewizja Polska",
