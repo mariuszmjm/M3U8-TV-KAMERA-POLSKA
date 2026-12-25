@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-24T19:44:45.501061+00:00",
-  "timestamp_local": "2026-12-24T20:44:45.501061+01:00",
+  "timestamp_utc": "2026-12-25T01:00:19.841799+00:00",
+  "timestamp_local": "2026-12-25T02:00:19.841799+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -283,11 +283,11 @@
       "camera": "Parafia Św. Judy Tadeusza w Krakowie - Czyżynach",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "404",
-      "reason": "not_found_or_removed_unconfirmed",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "http": "200",
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -327,11 +327,11 @@
       "camera": "Parafia pw. Dobrego Pasterza Nowa Wieś",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -349,11 +349,11 @@
       "camera": "Parafia pw. Św. Mikołaja Biskupa w Przyszowej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -438,10 +438,10 @@
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -525,11 +525,11 @@
       "camera": "Parafia Św. Jana Ewangelisty w Zalasowej",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -548,10 +548,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Telewizja Polska",
@@ -559,10 +559,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     }
   ]
 }
