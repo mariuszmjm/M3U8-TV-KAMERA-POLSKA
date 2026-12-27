@@ -86,7 +86,7 @@
 /* Keep the non-interactive video surface from taking browser focus in full-screen mode. */
 #stage.full>video{pointer-events:none}
 #hint{z-index:4}
-#pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}#iframeHost{display:none;position:absolute;inset:0;border:0;background:#000}#iframeHost iframe{width:100%;height:100%;border:0}#stage.iframeMode #iframeHost{display:block}#stage.iframeMode #video,#stage.iframeMode #cameraFade,#stage.iframeMode #hint{display:none!important}
+#pickerTitle{font-weight:bold;padding:8px}#pickerHint{padding:8px;color:#cad8e4;font-size:15px}#iframeHost{display:none;position:absolute;inset:0;border:0;background:#000}#iframeHost iframe{width:100%;height:100%;border:0}#stage.iframeMode #iframeHost.withCredit{display:flex;flex-direction:column}#iframeHost.withCredit iframe{flex:1 1 0;min-height:0;height:auto}#iframeHost .iframeCredit{flex:0 0 auto;background:#101820;color:#cad8e4;padding:3px 7px;font-size:12px;line-height:1.3;text-align:center;overflow-wrap:break-word}#iframeHost .iframeCredit a{color:#b6daff}#stage.iframeMode #iframeHost{display:block}#stage.iframeMode #video,#stage.iframeMode #cameraFade,#stage.iframeMode #hint{display:none!important}
 </style>
 <link rel="stylesheet" href="radio-finder.css?v=3">
 </head><body>
@@ -321,6 +321,7 @@ var portugalLocations=[
 ];
 function weatherLocation(item){
  if(!item)return null;
+ if(item.iframeLocation)return item.iframeLocation;
  var api=weatherApi(),found=api.find(item.name,item.group);if(found)return found;
  for(var i=0;i<portugalLocations.length;i++)if(portugalLocations[i].match.test(item.name))return portugalLocations[i];
  return null
@@ -462,10 +463,35 @@ function image(){
 weather.onload=function(){if(p.weather&&selected&&weatherShown){weather.style.display='block';weather.style.opacity=p.opacity/100;layoutYoutube()}};weather.onerror=function(){hideWeather()};
 function changeSize(delta,clamp){var i=sizes.indexOf(p.size);p.size=sizes[clamp?Math.max(0,Math.min(sizes.length-1,i+delta)):(i+delta+sizes.length)%sizes.length];save();applySettings();if(stage.classList.contains('full'))hint('Pogoda: '+p.size+'%')}
 function clock(){var d=new Date();$('clock').textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+// Secondary catalog: only reviewed public embed codes; failures never replace the base list.
+var iframeCatalogCache=[];
+function isWatchThisCam(url){return /^https:\/\/www\.watchthiscam\.com\/embed\/[a-z0-9-]+$/.test(url||'')}
+function decodeIframeCatalog(data){
+ if(!data||data.version!==1||!Array.isArray(data.cameras))throw Error('Nieprawidłowy katalog iframe');
+ var seen=Object.create(null),out=[];
+ data.cameras.forEach(function(r){
+  if(!r||r.enabled!==true||typeof r.id!=='string'||!/^[a-z0-9-]+$/.test(r.id)||!isWatchThisCam(r.url)||r.url!=='https://www.watchthiscam.com/embed/'+r.id||r.source!=='https://www.watchthiscam.com/cam/'+r.id||typeof r.name!=='string'||!r.name.trim()||typeof r.group!=='string'||!r.group.trim()||typeof r.provider!=='string'||seen[r.url])return;
+  var w=r.weather,loc=null;
+  if(w&&typeof w.name==='string'&&typeof w.country==='string'&&/^[A-Z]{2}$/.test(w.country)&&typeof w.lat==='number'&&isFinite(w.lat)&&Math.abs(w.lat)<=90&&typeof w.lon==='number'&&isFinite(w.lon)&&Math.abs(w.lon)<=180)
+   loc={id:'iframe-'+r.id,name:w.name,country:w.country,lat:w.lat,lon:w.lon};
+  seen[r.url]=true;
+  out.push({name:r.name,group:r.group,provider:r.provider+' / Watch This Cam',url:r.url,creditSource:r.source,iframeLocation:loc,logo:'',key:r.group+'\u001f'+r.name+'\u001f1'});
+ });
+ return out
+}
+function loadIframeCatalog(){
+ return getJson('iframe-europe.json?ts='+Date.now(),4000).then(function(data){iframeCatalogCache=decodeIframeCatalog(data);return iframeCatalogCache}).catch(function(){return iframeCatalogCache})
+}
+function mergeIframeCatalog(list,extra){
+ var urls=Object.create(null),keys=Object.create(null);
+ list.forEach(function(x){urls[x.url]=true;keys[x.key]=true});
+ extra.forEach(function(x){if(!urls[x.url]&&!keys[x.key]){list.push(x);urls[x.url]=true;keys[x.key]=true}});
+ return list
+}
 function refresh(){
  if(refreshTask)return refreshTask;
- refreshTask=deadline(fetch('../../Kamery-pogodowe.m3u8?ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.text()}),12000).then(function(s){
-  var list=parse(s+"\n"+"#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – plac Hoffa (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?name=512247076064114155658639\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – rondo Oaza (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=283329760827873972058301\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Soszów (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=926624802825651451221327\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Cieńków (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=553994030885982876689462\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – rynek (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=102803553951640796743137\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – Równica (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=390942698352028733890634\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Koniaków (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=480833538014407854235726\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – rynek 2 (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=081774578980195294920958\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – Polana (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=346424561841393721942925\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Istebna – Tatry z Tynioka (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=i93ATjw8fKA6X4Ah6150290990730588\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – ulica Ustrońska (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=26YIBqHpuUpfSr4W419819102217657\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – Skolnity (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=218207712912278078662114\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – park wodny (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=758600590343475940528921\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – panorama (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=574095533561142541138538");if(!list.length)throw Error('Pusta lista');items=list;byKey=Object.create(null);items.forEach(function(x){byKey[x.key]=x;shuffleEligible(x,Date.now())});Object.keys(shuffleUnavailable).forEach(function(k){if(!byKey[k])delete shuffleUnavailable[k]});
+ refreshTask=Promise.all([deadline(fetch('../../Kamery-pogodowe.m3u8?ts='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.text()}),12000),loadIframeCatalog()]).then(function(data){var s=data[0];
+  var list=parse(s+"\n"+"#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – plac Hoffa (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?name=512247076064114155658639\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – rondo Oaza (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=283329760827873972058301\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Soszów (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=926624802825651451221327\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Cieńków (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=553994030885982876689462\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – rynek (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=102803553951640796743137\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – Równica (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=390942698352028733890634\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Koniaków (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=480833538014407854235726\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – rynek 2 (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=081774578980195294920958\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Ustroń – Polana (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=346424561841393721942925\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Istebna – Tatry z Tynioka (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=i93ATjw8fKA6X4Ah6150290990730588\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – ulica Ustrońska (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=26YIBqHpuUpfSr4W419819102217657\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – Skolnity (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=218207712912278078662114\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – park wodny (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=758600590343475940528921\n#EXTINF:-1 group-title=\"Polineo – iframe\" tvg-provider=\"Polineo\",Wisła – panorama (iframe)\nhttps://polineo.pl:5443/LiveApp/play.html?id=574095533561142541138538");if(!list.length)throw Error('Pusta lista');items=mergeIframeCatalog(list,data[1]);byKey=Object.create(null);items.forEach(function(x){byKey[x.key]=x;shuffleEligible(x,Date.now())});Object.keys(shuffleUnavailable).forEach(function(k){if(!byKey[k])delete shuffleUnavailable[k]});
   if(selected&&byKey[selected.key]){selected=byKey[selected.key];cameraIdentity(selected);image();ticker.select()}
   renderGroups();render();return true
  }).catch(function(e){if(!items.length)status('Nie można pobrać playlisty: '+e.message);else $('info').textContent='Nie udało się odświeżyć listy. Zachowano poprzednie adresy.';return false}).then(function(ok){refreshTask=null;return ok});
@@ -697,11 +723,24 @@ function rotationHeartbeat(){
 }
 setInterval(rotationHeartbeat,1000);
 function supportsJs(item){try{return !!(isHls(item)&&window.Hls&&Hls.isSupported())}catch(e){return false}}
-function isIframe(item){return !!(item&&/^https:\/\/polineo\.pl:5443\/LiveApp\/play\.html\?(?:id|name)=[A-Za-z0-9]+$/.test(item.url))}
-function stopIframe(){stage.classList.remove('iframeMode');$('iframeHost').textContent=''}
+function isIframe(item){return !!(item&&(/^https:\/\/polineo\.pl:5443\/LiveApp\/play\.html\?(?:id|name)=[A-Za-z0-9]+$/.test(item.url)||(item.creditSource&&isWatchThisCam(item.url))))}
+function stopIframe(){stage.classList.remove('iframeMode');var host=$('iframeHost');host.classList.remove('withCredit');host.textContent=''}
 function layoutIframe(){if(engineMode!=='iframe')return;var h=$('iframeHost'),t=$('ticker'),w=stage.clientWidth;h.style.bottom=(t.hidden?0:t.offsetHeight)+'px';var reserve=p.weather&&weatherShown?Math.ceil(w*(Number(p.size)/100+.03)):0;h.style.left=(p.position%2?reserve:0)+'px';h.style.right=(p.position%2?0:reserve)+'px'}
 setInterval(layoutIframe,500);
-function startIframe(item,token){var f=document.createElement('iframe');f.title=item.name;f.tabIndex=-1;f.setAttribute('allow','autoplay; fullscreen');f.setAttribute('allowfullscreen','');stage.classList.add('iframeMode');$('iframeHost').appendChild(f);f.onload=function(){if(token===attempt)status('Iframe: '+item.name+' – ramka załadowana; obraz wymaga oceny wzrokowej')};f.src=item.url;layoutIframe();fadeCamera(false);if(shuffleEnabled())rememberShuffle(item.key);armRotation()}
+function startIframe(item,token){
+ var f=document.createElement('iframe'),host=$('iframeHost'),external=isWatchThisCam(item.url);
+ f.title=item.name;f.tabIndex=-1;f.setAttribute('allow',external?'autoplay; fullscreen; encrypted-media; picture-in-picture':'autoplay; fullscreen');f.setAttribute('allowfullscreen','');
+ stage.classList.add('iframeMode');host.appendChild(f);
+ if(external&&item.creditSource){
+  host.classList.add('withCredit');
+  var credit=document.createElement('div'),cameraLink=document.createElement('a'),providerLink=document.createElement('a');credit.className='iframeCredit';
+  cameraLink.href=item.creditSource;cameraLink.textContent=item.name;cameraLink.target='_blank';cameraLink.rel='noopener noreferrer';
+  providerLink.href='https://www.watchthiscam.com/';providerLink.textContent='Watch This Cam';providerLink.target='_blank';providerLink.rel='noopener noreferrer';
+  credit.appendChild(cameraLink);credit.appendChild(document.createTextNode(' – na '));credit.appendChild(providerLink);host.appendChild(credit)
+ }
+ f.onload=function(){if(token===attempt)status('Iframe: '+item.name+' – ramka załadowana; obraz wymaga oceny wzrokowej')};
+ f.src=item.url;layoutIframe();fadeCamera(false);if(shuffleEnabled())rememberShuffle(item.key);armRotation()
+}
 function isHls(item){return !!(item&&/\.m3u8(?:[?#]|$)/i.test(item.url))}
 function readGatePrefs(){
  try{var d=JSON.parse(localStorage.getItem('lgInfoHlsGateV1')||'{}');return d&&typeof d==='object'&&!Array.isArray(d)?d:{}}catch(e){return {}}
