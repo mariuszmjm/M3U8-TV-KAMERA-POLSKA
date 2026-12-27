@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-27",
+  "description": "Oficjalnie publikowane kody osadzania Watch This Cam; bez wyodrębniania adresów strumieni i niezależnie od YouTube. Testy dotyczą przeglądarki komputerowej i nie gwarantują działania w webOS. Współrzędne są orientacyjnymi lokalizacjami dla pogody, nie pozycją kamery.",
+  "cameras": [
+    {
+      "id": "praia-do-peneco-albufeira",
+      "name": "Albufeira – Praia do Peneco (iframe)",
+      "group": "Portugalia",
+      "provider": "Vision-Environnement / IPCamLive",
+      "country": "PT",
+      "url": "https://www.watchthiscam.com/embed/praia-do-peneco-albufeira",
+      "source": "https://www.watchthiscam.com/cam/praia-do-peneco-albufeira",
+      "enabled": true,
+      "status": "moving_video",
+      "note": "Dwie klatki z upływającym zegarem; automatyczny start.",
+      "weather": {
+        "name": "Albufeira",
+        "lat": 37.088,
+        "lon": -8.252,
+        "country": "PT"
+      }
+    },
+    {
+      "id": "calpe-alicante",
+      "name": "Calpe – plaża i Peñón de Ifach (iframe)",
+      "group": "Hiszpania",
+      "provider": "IPCamLive",
+      "country": "ES",
+      "url": "https://www.watchthiscam.com/embed/calpe-alicante",
+      "source": "https://www.watchthiscam.com/cam/calpe-alicante",
+      "enabled": true,
+      "status": "moving_video",
+      "note": "Po krótkim buforowaniu ruszył zegar transmisji.",
+      "weather": {
+        "name": "Calpe",
+        "lat": 38.644,
+        "lon": 0.045,
+        "country": "ES"
+      }
+    },
+    {
+      "id": "dubrovnik",
+      "name": "Chorwacja – Dubrownik, panorama Starego Miasta (iframe)",
+      "group": "Europa – iframe",
+      "provider": "IPCamLive / JustDubrovnik",
+      "country": "HR",
+      "url": "https://www.watchthiscam.com/embed/dubrovnik",
+      "source": "https://www.watchthiscam.com/cam/dubrovnik",
+      "enabled": true,
+      "status": "player_and_image",
+      "note": "Odtwarzacz LIVE i obraz nocny, ruch trudny do oceny.",
+      "weather": {
+        "name": "Dubrownik",
+        "lat": 42.641,
+        "lon": 18.109,
+        "country": "HR"
+      }
+    },
+    {
+      "id": "arenzano",
+      "name": "Włochy – Arenzano, przystań i wybrzeże (iframe)",
+      "group": "Europa – iframe",
+      "provider": "IPCamLive",
+      "country": "IT",
+      "url": "https://www.watchthiscam.com/embed/arenzano",
+      "source": "https://www.watchthiscam.com/cam/arenzano",
+      "enabled": true,
+      "status": "player_and_image",
+      "note": "Odtwarzacz LIVE i obraz nocny; ruch trudny do oceny.",
+      "weather": {
+        "name": "Arenzano",
+        "lat": 44.403,
+        "lon": 8.684,
+        "country": "IT"
+      }
+    },
+    {
+      "id": "galway",
+      "name": "Irlandia – Galway, zatoka (iframe)",
+      "group": "Europa – iframe",
+      "provider": "IPCamLive",
+      "country": "IE",
+      "url": "https://www.watchthiscam.com/embed/galway",
+      "source": "https://www.watchthiscam.com/cam/galway",
+      "enabled": true,
+      "status": "moving_video",
+      "note": "Zegar obrazu zmienił się pomiędzy obserwacjami.",
+      "weather": {
+        "name": "Galway",
+        "lat": 53.27,
+        "lon": -9.056,
+        "country": "IE"
+      }
+    },
+    {
+      "id": "loch-ness-scotland",
+      "name": "Szkocja – jezioro Loch Ness (iframe)",
+      "group": "Europa – iframe",
+      "provider": "IPCamLive / Visit Inverness Loch Ness",
+      "country": "GB",
+      "url": "https://www.watchthiscam.com/embed/loch-ness-scotland",
+      "source": "https://www.watchthiscam.com/cam/loch-ness-scotland",
+      "enabled": true,
+      "status": "moving_video",
+      "note": "Zmieniał się zegar i obraz.",
+      "weather": {
+        "name": "Loch Ness",
+        "lat": 57.35,
+        "lon": -4.4,
+        "country": "GB"
+      }
+    },
+    {
+      "id": "mawgan-porth-cornwall",
+      "name": "Anglia – Mawgan Porth, zatoka (iframe)",
+      "group": "Europa – iframe",
+      "provider": "IPCamLive",
+      "country": "GB",
+      "url": "https://www.watchthiscam.com/embed/mawgan-porth-cornwall",
+      "source": "https://www.watchthiscam.com/cam/mawgan-porth-cornwall",
+      "enabled": true,
+      "status": "player_and_image",
+      "note": "Odtwarzacz LIVE, widoczny obraz z ruchem pojazdów w kadrze.",
+      "weather": {
+        "name": "Mawgan Porth",
+        "lat": 50.466,
+        "lon": -5.026,
+        "country": "GB"
+      }
+    },
+    {
+      "id": "tenby-harbour-wales",
+      "name": "Walia – Tenby, port (iframe)",
+      "group": "Europa – iframe",
+      "provider": "IPCamLive",
+      "country": "GB",
+      "url": "https://www.watchthiscam.com/embed/tenby-harbour-wales",
+      "source": "https://www.watchthiscam.com/cam/tenby-harbour-wales",
+      "enabled": true,
+      "status": "player_and_image",
+      "note": "Odtwarzacz LIVE, obraz portu ze znacznikiem czasu.",
+      "weather": {
+        "name": "Tenby",
+        "lat": 51.672,
+        "lon": -4.699,
+        "country": "GB"
+      }
+    },
+    {
+      "id": "el-oasis-las-palmas",
+      "name": "Gran Canaria – Playa del Inglés (iframe)",
+      "group": "Hiszpania",
+      "provider": "IPCamLive",
+      "country": "ES",
+      "url": "https://www.watchthiscam.com/embed/el-oasis-las-palmas",
+      "source": "https://www.watchthiscam.com/cam/el-oasis-las-palmas",
+      "enabled": false,
+      "status": "playback_failed",
+      "note": "Widzoczny podgląd, film nie ruszył także po Play.",
+      "weather": {
+        "name": "Playa del Inglés",
+        "lat": 27.756,
+        "lon": -15.574,
+        "country": "ES"
+      }
+    },
+    {
+      "id": "westerland-sylt",
+      "name": "Niemcy – Westerland, Sylt (iframe)",
+      "group": "Europa – iframe",
+      "provider": "Livespotting",
+      "country": "DE",
+      "url": "https://www.watchthiscam.com/embed/westerland-sylt",
+      "source": "https://www.watchthiscam.com/cam/westerland-sylt",
+      "enabled": false,
+      "status": "playback_failed",
+      "note": "Odtwarzacz zgłasza Invalid playlist.",
+      "weather": {
+        "name": "Westerland",
+        "lat": 54.907,
+        "lon": 8.304,
+        "country": "DE"
+      }
+    },
+    {
+      "id": "nissi-beach-ayia-napa",
+      "name": "Cypr – Ayia Napa, Nissi Beach (iframe)",
+      "group": "Europa – iframe",
+      "provider": "RTSP.me",
+      "country": "CY",
+      "url": "https://www.watchthiscam.com/embed/nissi-beach-ayia-napa",
+      "source": "https://www.watchthiscam.com/cam/nissi-beach-ayia-napa",
+      "enabled": false,
+      "status": "manual_play_only",
+      "note": "Ruchomy obraz po ręcznym naciśnięciu Play; brak autoplay w tym teście.",
+      "weather": {
+        "name": "Ayia Napa",
+        "lat": 34.988,
+        "lon": 33.97,
+        "country": "CY"
+      }
+    }
+  ]
+}
