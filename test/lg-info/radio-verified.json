@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-21T11:52:16.200420+00:00",
+  "checked": "2026-12-28T13:10:53.513079+00:00",
   "stations": [
     {
       "id": "fip",
@@ -409,6 +409,13 @@
       "source": "https://www.trustfm.net/ebooks/CCRadio.php"
     },
     {
+      "id": "trust-1722b90fe261eb0a",
+      "name": "Web Radio DNOR [https://webradiodnor.altervista.org]",
+      "genre": "CC/PD • katalog TrustFM",
+      "url": "https://sr11.inmystream.it/proxy/wrdnor?mp=/stream/;type=mp3",
+      "source": "https://www.trustfm.net/ebooks/CCRadio.php"
+    },
+    {
       "id": "trust-6b0cef4841fabec0",
       "name": "Radio Fusion [https://radiofusion.it]",
       "genre": "CC/PD • katalog TrustFM",
@@ -678,19 +685,19 @@
       "id": "dlf",
       "name": "Deutschlandfunk",
       "status": "excluded",
-      "reason": "HTTP Error 503: Service Unavailable"
+      "reason": "CORS missing"
     },
     {
       "id": "dlf-kultur",
       "name": "Deutschlandfunk Kultur",
       "status": "excluded",
-      "reason": "HTTP Error 503: Service Unavailable"
+      "reason": "CORS missing"
     },
     {
       "id": "dlf-nova",
       "name": "Deutschlandfunk Nova",
       "status": "excluded",
-      "reason": "HTTP Error 503: Service Unavailable"
+      "reason": "CORS missing"
     },
     {
       "id": "de-ndr1niedersachsen",
@@ -780,7 +787,7 @@
       "id": "de-sr3_2",
       "name": "SR 3 Saarlandwelle",
       "status": "excluded",
-      "reason": "HTTP Error 503: Service Unavailable"
+      "reason": "CORS missing"
     },
     {
       "id": "de-sr3schlagerwelt",
@@ -804,7 +811,7 @@
       "id": "de-unserding_2",
       "name": "UNSERDING",
       "status": "excluded",
-      "reason": "HTTP Error 503: Service Unavailable"
+      "reason": "CORS missing"
     },
     {
       "id": "de-unserding-schwarz",
@@ -1291,8 +1298,7 @@
     {
       "id": "trust-1722b90fe261eb0a",
       "name": "Web Radio DNOR [https://webradiodnor.altervista.org]",
-      "status": "excluded",
-      "reason": "HTTP Error 502: Bad Gateway"
+      "status": "ok"
     },
     {
       "id": "trust-bce1bc0f82abcd65",
