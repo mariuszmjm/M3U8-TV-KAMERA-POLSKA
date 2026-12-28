@@ -1,0 +1,31 @@
+name: WESOLEK - kontrola zatwierdzonej biblioteki
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'test/lg-WESOLEK/approved.json'
+      - 'test/lg-WESOLEK/tools/validate_approved.py'
+      - '.github/workflows/wesolek-library-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'test/lg-WESOLEK/approved.json'
+      - 'test/lg-WESOLEK/tools/validate_approved.py'
+      - '.github/workflows/wesolek-library-check.yml'
+  schedule:
+    - cron: '19 4 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Self-test and validate approved.json (read only)
+        run: python3 test/lg-WESOLEK/tools/validate_approved.py --self-test test/lg-WESOLEK/approved.json
