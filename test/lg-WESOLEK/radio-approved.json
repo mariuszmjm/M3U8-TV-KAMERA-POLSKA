@@ -1,0 +1,243 @@
+[
+  {
+    "id": "radio-curated-jazz24",
+    "name": "Jazz24 – jazz",
+    "page": "https://www.jazz24.org/streaming-links/",
+    "streams": [
+      "https://knkx-live-a.edge.audiocdn.com/6285_128k",
+      "https://knkx-live-a.edge.audiocdn.com/6285_64k"
+    ],
+    "tags": "jazz smooth lounge",
+    "group": "Jazz i soul",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-jazzphx",
+    "name": "Jazz PHX – jazz",
+    "page": "https://jazz.kjzz.org/listening-options",
+    "streams": [
+      "https://kjzz.streamguys1.com/kjzzhd2_mp3_128"
+    ],
+    "tags": "jazz lounge",
+    "group": "Jazz i soul",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-kbach",
+    "name": "KBACH – klasyka",
+    "page": "https://kbach.org/listening-options",
+    "streams": [
+      "https://kbaq.streamguys1.com/kbaq_mp3_128"
+    ],
+    "tags": "classical instrumental",
+    "group": "Klasyka",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-jrn-lovers",
+    "name": "Jazz Radio Network – Jazz Lovers",
+    "page": "https://jazzradionetwork.com/how-to-listen/",
+    "streams": [
+      "https://ec1.yesstreaming.net:2945/stream"
+    ],
+    "tags": "jazz smooth lounge",
+    "group": "Jazz i soul",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-jrn-classical",
+    "name": "Jazz Radio Network – Classical Jazz",
+    "page": "https://jazzradionetwork.com/how-to-listen/",
+    "streams": [
+      "https://ec1.yesstreaming.net:2905/stream"
+    ],
+    "tags": "jazz classical instrumental",
+    "group": "Jazz i soul",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-wqxr",
+    "name": "WQXR – klasyka",
+    "page": "https://prod.wnyc.org/audio-other-formats/",
+    "streams": [
+      "https://stream.wqxr.org/wqxr",
+      "https://stream.wqxr.org/wqxr.aac"
+    ],
+    "tags": "classical instrumental",
+    "group": "Klasyka",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-wqxr-newsounds",
+    "name": "WQXR – New Sounds",
+    "page": "https://prod.wnyc.org/audio-other-formats/",
+    "streams": [
+      "https://q2stream.wqxr.org/q2",
+      "https://q2stream.wqxr.org/q2.aac"
+    ],
+    "tags": "contemporary classical experimental world instrumental",
+    "group": "Muzyka świata i akustyczna",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-wqxr-opera",
+    "name": "WQXR – Operavore",
+    "page": "https://prod.wnyc.org/audio-other-formats/",
+    "streams": [
+      "https://opera-stream.wqxr.org/operavore",
+      "https://opera-stream.wqxr.org/operavore.aac"
+    ],
+    "tags": "classical opera vocal",
+    "group": "Klasyka",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-rtbf-musiq3",
+    "name": "RTBF – Musiq3",
+    "page": "https://support.rtbf.be/hc/fr-fr/articles/16393535008401-Liens-URL-des-cha%C3%AEnes-radio-et-webradios",
+    "streams": [
+      "https://radio.rtbf.be/musiq3/mp3-320/me"
+    ],
+    "tags": "classical jazz instrumental",
+    "group": "Klasyka",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-rtbf-rom",
+    "name": "RTBF – Musiq3 Romantique",
+    "page": "https://support.rtbf.be/hc/fr-fr/articles/16393535008401-Liens-URL-des-cha%C3%AEnes-radio-et-webradios",
+    "streams": [
+      "https://radio.rtbf.be/m3-rom/mp3-192/me"
+    ],
+    "tags": "classical piano soft relax instrumental",
+    "group": "Klasyka",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-rtbf-bar",
+    "name": "RTBF – Musiq3 Baroque",
+    "page": "https://support.rtbf.be/hc/fr-fr/articles/16393535008401-Liens-URL-des-cha%C3%AEnes-radio-et-webradios",
+    "streams": [
+      "https://radio.rtbf.be/m3-bar/mp3-192/me"
+    ],
+    "tags": "classical instrumental baroque",
+    "group": "Klasyka",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-rtbf-jazz",
+    "name": "RTBF – Musiq3 Jazz",
+    "page": "https://support.rtbf.be/hc/fr-fr/articles/16393535008401-Liens-URL-des-cha%C3%AEnes-radio-et-webradios",
+    "streams": [
+      "https://radio.rtbf.be/m3-jazz/mp3-192/me"
+    ],
+    "tags": "jazz lounge",
+    "group": "Jazz i soul",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-rtbf-blues",
+    "name": "RTBF – Classic 21 Blues",
+    "page": "https://support.rtbf.be/hc/fr-fr/articles/16393535008401-Liens-URL-des-cha%C3%AEnes-radio-et-webradios",
+    "streams": [
+      "https://radio.rtbf.be/c21-blues/mp3-128/me"
+    ],
+    "tags": "blues jazz retro",
+    "group": "Jazz i soul",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-rtbf-soul",
+    "name": "RTBF – Classic 21 Soulpower",
+    "page": "https://support.rtbf.be/hc/fr-fr/articles/16393535008401-Liens-URL-des-cha%C3%AEnes-radio-et-webradios",
+    "streams": [
+      "https://radio.rtbf.be/c21-soul/mp3-128/me"
+    ],
+    "tags": "soul retro jazz",
+    "group": "Jazz i soul",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-sr-p2",
+    "name": "Sveriges Radio – P2",
+    "page": "https://om.sverigesradio.se/lankar-till-ljudstrommar-for-alla-kanaler",
+    "streams": [
+      "https://live1.sr.se/p2-mp3-96",
+      "https://live1.sr.se/p2-aac-128"
+    ],
+    "tags": "classical jazz world instrumental",
+    "group": "Klasyka",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-pmr",
+    "name": "PMR – muzyka świata (Litwa)",
+    "page": "https://pmr.lt/en/news/radio-streaming-schedule-and-guidance",
+    "streams": [
+      "https://stream.pmr.lt/pmr.mp3",
+      "https://stream.pmr.lt/pmr.aac"
+    ],
+    "tags": "world folk acoustic",
+    "group": "Muzyka świata i akustyczna",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-ibiza",
+    "name": "Lounge Radio Ibiza",
+    "page": "https://lounge-radio-ibiza.com/listen/",
+    "streams": [
+      "https://lounge-radio-ibiza.stream.laut.fm/lounge-radio-ibiza"
+    ],
+    "tags": "lounge chillout relax deep house",
+    "group": "Ambient i lounge",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca publikuje adresy do odsłuchu w zewnętrznych odtwarzaczach. Brak potwierdzenia licencji na publiczne odtwarzanie; użytek prywatny.",
+    "public_playback": "not_verified"
+  },
+  {
+    "id": "radio-curated-asp",
+    "name": "Ambient Sleeping Pill",
+    "page": "https://ambientsleepingpill.com/",
+    "streams": [
+      "https://radio.stereoscenic.com/asp-s",
+      "https://radio.stereoscenic.com/asp-h"
+    ],
+    "tags": "ambient sleep relax soft instrumental",
+    "group": "Ambient i lounge",
+    "verified_on": "2026-12-28",
+    "rights_note": "Nadawca udostępnia adresy do użycia w zewnętrznych odtwarzaczach (HTTP); warianty HTTPS udokumentowane dodatkowo w katalogach InternetFM i netplayer. Brak potwierdzenia publicznego odtwarzania; użytek prywatny.",
+    "public_playback": "not_verified"
+  }
+]
