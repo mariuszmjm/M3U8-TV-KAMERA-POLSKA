@@ -1,12 +1,12 @@
 # AZTV – monitoring dostępności
 
-Czas rozpoczęcia: 2026-12-29T13:54:44.370048+01:00
+Czas rozpoczęcia: 2026-12-29T15:25:23.556503+01:00
 Kontrole w ostatnich 7 dniach: 27; wpisy w aktualnej playliście: 51.
-Poprawna próbka w najnowszym teście: 40 / 51.
+Poprawna próbka w najnowszym teście: 35 / 51.
 
 ## Serwery – ostatnia kontrola
-- cdn01.aztv.pl: media 23/28; HLS 23/28; przyczyny: manifest_available=23, not_found_or_removed_unconfirmed=5
-- cdn02.aztv.pl: media 17/23; HLS 17/23; przyczyny: manifest_available=17, not_found_or_removed_unconfirmed=6
+- cdn01.aztv.pl: media 19/28; HLS 19/28; przyczyny: http_200_not_hls=3, manifest_available=19, not_found_or_removed_unconfirmed=6
+- cdn02.aztv.pl: media 16/23; HLS 16/23; przyczyny: http_200_not_hls=1, manifest_available=16, not_found_or_removed_unconfirmed=6
 
 ## Kompletność historii
 
@@ -23,44 +23,45 @@ Raport jest aktualny na czas ostatniego zapisanego pomiaru; po 4 godzinach od ni
 | 2026-12-26 | 5 | niepełne dane |
 | 2026-12-27 | 4 | niepełne dane |
 | 2026-12-28 | 2 | niepełne dane |
-| 2026-12-29 | 2 | dzień w toku |
+| 2026-12-29 | 3 | dzień w toku |
 
 ## Statusy w oknie 7 dni
-- AVAILABLE_ALL_SAMPLES: 16
+- AVAILABLE_ALL_SAMPLES: 15
 - NOT_FOUND_ALL: 4
-- VARIABLE_AVAILABILITY: 31
+- VARIABLE_AVAILABILITY: 32
 
 ## Zmienna dostępność (nie dowodzi harmonogramu)
-- Laskowa (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Jasło (cdn01.aztv.pl): 24/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Krościenko (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Rynek miejski w Limanowej (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Laskowa (cdn01.aztv.pl): 25/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Jasło (cdn01.aztv.pl): 24/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Krościenko (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
 - Sanktuarium Matki Boskiej Bolesnej w Limanowej (cdn01.aztv.pl): 6/27; ostatnia poprawna próbka: 2026-12-27T13:31:38.627185+01:00
-- Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie (cdn01.aztv.pl): 24/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Sanktuarium Św. Rity w Nowym Sączu (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Sanktuarium Matki Bożej Zawierzenia w Tarnowcu (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Sanktuarium Matki Boskiej Zwycięskiej Parafia Oczyszczenia NMP w Odporyszowie (cdn01.aztv.pl): 24/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Sanktuarium Św. Rity w Nowym Sączu (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Sanktuarium Matki Bożej Zawierzenia w Tarnowcu (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
 - Bazylika Katedralna Narodzenia NMP w Tarnowie (cdn01.aztv.pl): 5/27; ostatnia poprawna próbka: 2026-12-27T12:20:17.024832+01:00
 - Bazylika Św. Szczepana i Matki Boskiej Boguckiej w Katowicach (cdn02.aztv.pl): 5/27; ostatnia poprawna próbka: 2026-12-27T12:20:17.024832+01:00
-- Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Bazylika Św. Małgorzaty - Sanktuarium Przemienienia Pańskiego w Nowym Sączu (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Parafia Matki Boskiej Królowej Męczennikow w Bydgoszczy (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
 - Parafia Rzymskokatolicka Narodzenia Najświętszej Maryi Panny w Jazowsku (cdn01.aztv.pl): 4/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Parafia Najświętszego Serca Pana Jezusa w Krakowie (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Parafia Najświętszego Serca Pana Jezusa w Krakowie (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
 - Parafia Św. Judy Tadeusza w Krakowie - Czyżynach (cdn02.aztv.pl): 1/27; ostatnia poprawna próbka: 2026-12-25T02:00:19.841799+01:00
-- Parafia Matki Bożej Nieustającej Pomocy w Krynicy (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Parafia Matki Bożej Nieustającej Pomocy w Krynicy (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
 - Parafia Św. Józefa Oblubieńca NMP w Lubomierzu (cdn01.aztv.pl): 6/27; ostatnia poprawna próbka: 2026-12-28T16:22:57.846883+01:00
-- – Parafia pw. Św. Jana Chrzciciela w Łącku (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Parafia pw. Dobrego Pasterza Nowa Wieś (cdn01.aztv.pl): 21/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- – Parafia pw. Św. Jana Chrzciciela w Łącku (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Parafia pw. Dobrego Pasterza Nowa Wieś (cdn01.aztv.pl): 21/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
 - Parafia pw. Wniebowzięcia Najświętszej Maryi Panny w Proszowicach (cdn02.aztv.pl): 6/27; ostatnia poprawna próbka: 2026-12-27T13:31:38.627185+01:00
-- Parafia pw. Św. Mikołaja Biskupa w Przyszowej (cdn02.aztv.pl): 22/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Parafia pw. Św. Józefa w Rzeszowie (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Parafia Wszystkich Świetych w Sobolowie (cdn01.aztv.pl): 23/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Parafia pw. Św. Mikołaja Biskupa w Przyszowej (cdn02.aztv.pl): 23/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Parafia pw. Św. Józefa w Rzeszowie (cdn01.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Parafia Wszystkich Świetych w Sobolowie (cdn01.aztv.pl): 23/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
 - Parafia pw. Św. Józefa Rzemieślnika w Starej Wsi (cdn01.aztv.pl): 1/27; ostatnia poprawna próbka: 2026-12-27T12:20:17.024832+01:00
-- Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Parafia pw. Krzyża Świętego i MBNP w Tarnowie (cdn01.aztv.pl): 24/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Parafia Św. Jakuba Starszego Apostoła w Tuchowie (cdn01.aztv.pl): 16/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej (cdn02.aztv.pl): 16/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Parafia Św. Jana Ewangelisty w Zalasowej (cdn01.aztv.pl): 15/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Kościół Niepokalanego Serca NMP w Woli Piskulińskiej (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Telewizja Jasło (cdn01.aztv.pl): 20/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
-- Telewizja Jaslo (cdn01.aztv.pl): 20/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Parafia pw. Św. Stanisława BM i Św. Barbary w Szyku (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Parafia pw. Krzyża Świętego i MBNP w Tarnowie (cdn01.aztv.pl): 24/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Parafia Św. Jakuba Starszego Apostoła w Tuchowie (cdn01.aztv.pl): 16/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej (cdn02.aztv.pl): 16/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Parafia Św. Jana Ewangelisty w Zalasowej (cdn01.aztv.pl): 15/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Kościół Niepokalanego Serca NMP w Woli Piskulińskiej (cdn02.aztv.pl): 26/27; ostatnia poprawna próbka: 2026-12-29T15:25:23.556503+01:00
+- Telewizja Jasło (cdn01.aztv.pl): 19/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
+- Telewizja Jaslo (cdn01.aztv.pl): 19/27; ostatnia poprawna próbka: 2026-12-29T13:54:44.370048+01:00
 
 Próbka segmentu nie dowodzi ciągłego obrazu na żywo ani działania na LG. Brak próbki nie oznacza trwałego wyłączenia. Nie zmieniamy playlisty. Godziny dotyczą czasu Europe/Warsaw.
