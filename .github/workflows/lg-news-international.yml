@@ -2,7 +2,7 @@ name: LG-NEWS - tłumaczenia międzynarodowe
 on:
   workflow_dispatch:
   schedule:
-    - cron: '37 5,11,17,23 * * *'
+    - cron: '37 */2 * * *'
   push:
     branches: [main]
     paths:
@@ -17,6 +17,10 @@ jobs:
   translate:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      # MiniSBD avoids the Stanza/PyTorch checkpoint deserialization failure.
+      ARGOS_CHUNK_TYPE: MINISBD
+      ARGOS_MODEL_PROVIDER: OPENNMT
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,7 +38,9 @@ jobs:
           path: |
             ~/.local/share/argos-translate
             ~/.cache/argos-translate
-          key: lg-news-argos-models-v1
+          key: lg-news-argos-models-v2-minisbd
+          restore-keys: |
+            lg-news-argos-models-v1
       - name: Build international bulletin
         run: python test/lg-news/tools/build_international.py
       - name: Report country and category coverage

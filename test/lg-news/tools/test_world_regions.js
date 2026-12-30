@@ -2,10 +2,11 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const src=fs.readFileSync(path.join(__dirname,'../international.js'),'utf8');
 const item=(country,lang='en',category='Świat')=>({country,lang,category,title:country,link:'https://example.org/'+country,date:new Date().toISOString(),translations:{pl:{title:'PL '+country}}});
-const data={items:[item('AU'),item('CA'),item('JP'),item('RU'),item('CN'),item('PL','pl'),item('NZ','en','Regionalne')]};
+const data={generated_at:new Date().toISOString(),items:[item('AU'),item('CA'),item('JP'),item('RU'),item('CN'),item('PL','pl'),item('NZ','en','Regionalne')]};
 const ctx={stored:()=>data,provinces:[{id:'MAZ',name:'Mazowieckie',cities:[]}],categories:[{name:'Regionalne'},{name:'Świat'}],REGIONAL:0,secure:x=>x&&x.startsWith('https:'),freshTime:x=>Number.isFinite(x)&&Math.abs(Date.now()-x)<86400000};
 vm.createContext(ctx);vm.runInContext(src,ctx);const n=ctx.IntlNews;
 let c=n.normalize({country:'PL',readLang:'pl',regions:['MAZ']});
+assert(!n.stale());const stamp=data.generated_at;data.generated_at=new Date(Date.now()-5*3600000).toISOString();assert(n.stale());data.generated_at=stamp;assert(!n.stale());
 assert(n.nativeMode(c));assert.equal(c.sourceCountries.join(),'PL');
 let zones=n.filters(c);assert(zones.some(z=>z.id==='OC'));assert(zones.some(z=>z.id==='AF'));assert(!zones.some(z=>z.id==='AN'));
 assert(n.setCountries(c,['AU','CA','NZ','RU','CN']));assert.equal(c.country,'MIX');assert.equal(c.sourceCountries.join(),'CA,AU,NZ');assert(!n.nativeMode(c));

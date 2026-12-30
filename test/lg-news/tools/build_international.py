@@ -466,6 +466,8 @@ def main():
                 if title.strip():item["translations"][target]={"title":title,"description":desc}
             except Exception as e:
                 errors+=1
+                # Record diagnostic context once, without printing entire article text.
+                if errors == 1: print("First translation error:",str(e)[:400])
                 print("Translation failed",item["lang"],target,type(e).__name__)
     # Round-robin countries, then chronological within each source.
     grouped=[[x for x in rows if x["country"]==c] for c in COUNTRIES]

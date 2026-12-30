@@ -40,7 +40,12 @@ jobs:
           threading.Thread(target=server.serve_forever,daemon=True).start()
           data=json.loads((root/'international-data.json').read_text())
           now=datetime.datetime.now(datetime.timezone.utc).isoformat()
-          for item in data['items']:item['date']=now
+          # Synthetic English test fixtures isolate browser layout from machine translation availability.
+          data['generated_at']=now
+          for item in data['items']:
+              item['date']=now
+              if item['country'] in ('PL','DE') and item['lang']!='en':
+                  item.setdefault('translations',{}).setdefault('en',{'title':'Layout fixture '+item['id'],'description':'Synthetic layout test.'})
           out=Path('layout-test');out.mkdir(exist_ok=True)
           # A locally embedded PNG removes remote image availability from layout tests.
           logo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
@@ -54,7 +59,7 @@ jobs:
                               for c in ('PL','DE') for slot in (2,4)]}
                           page=browser.new_page(viewport={'width':size[0],'height':size[1]})
                           errors=[]
-                          page.on('pageerror',lambda error: errors.append(str(error)))
+                          page.on('pageerror',lambda error: (errors.append(str(error)),print('PAGE ERROR:',str(error),flush=True)))
                           page.route('**/*',lambda route: route.continue_() if route.request.url.startswith('http://127.0.0.1:8765/') else route.abort())
                           page.route('**/international-data.json*',lambda route:route.fulfill(json=data))
                           central={'schema':1,'active':True,'revision':1,'partnerMode':2,'partners':[dict(a,website=a['adUrl'],category=-1,start='',end='',weight=1) for a in settings['advertisers']]}

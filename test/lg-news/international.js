@@ -97,11 +97,12 @@ var IntlNews=(function(){
     categories.forEach(function(c,n){var count=rows(n,config).length;if(count)counts[c.name]=count;});
     return Object.keys(counts).map(function(k){return k+': '+counts[k];}).join(' · ');
   }
+  function stale(){var t=Date.parse(data&&data.generated_at||'');return !isFinite(t)||Date.now()-t>4*60*60*1000||t>Date.now()+5*60000;}
   function info(config){
     var count=items(config).length,raw=(data&&data.items||[]).filter(function(i){return selectedCountries(config).indexOf(i.country)>=0&&freshTime(Date.parse(i.date));}).length;
-    return countryLabel(config.country)+' · '+languages[config.readLang]+' · '+count+' wiadomości w wybranym języku'+(raw>count?' (pominięto '+(raw-count)+' bez tłumaczenia)':'')+'. '+(data?'Baza: '+String(data.generated_at||'').slice(0,16).replace('T',' ')+' UTC.':'Oczekiwanie na bazę tłumaczeń.')+' Regiony z danymi: '+countRegions(config)+' z '+selection(config).length+'.';
+    return countryLabel(config.country)+' · '+languages[config.readLang]+' · '+count+' wiadomości w wybranym języku'+(raw>count?' (pominięto '+(raw-count)+' bez tłumaczenia)':'')+'. '+(data?'Baza: '+String(data.generated_at||'').slice(0,16).replace('T',' ')+' UTC.':'Oczekiwanie na bazę tłumaczeń.')+ (stale()?' UWAGA: baza nieaktualna lub brak daty; plan odświeżania co 2 godziny.':' Plan odświeżania co 2 godziny.')+' Regiony z danymi: '+countRegions(config)+' z '+selection(config).length+'.';
   }
   function flag(country){var known=['PL','DE','ES','PT','GB','US','FR'].indexOf(country)>=0,e=el('span','country-flag '+(known?'flag-'+country:'flag-code'),known?'':country==='MIX'?'🌐':country);e.setAttribute('aria-label',countryLabel(country));e.title=countryLabel(country);return e;}
   function mark(item){var src=item.lang||'pl',dest=item.readLang||src;return src.toUpperCase()+(src!==dest?' → '+dest.toUpperCase():'');}
-  return {countries:countries,countryCodes:countryCodes,countryLabel:countryLabel,selectedCountries:selectedCountries,setCountries:setCountries,filters:filters,languages:languages,regions:regions,keys:keys,normalize:normalize,nativeMode:nativeMode,selection:selection,setSelection:setSelection,rows:rows,countRegions:countRegions,refresh:refresh,info:info,availability:availability,coverage:coverage,flag:flag,mark:mark};
+  return {countries:countries,countryCodes:countryCodes,countryLabel:countryLabel,selectedCountries:selectedCountries,setCountries:setCountries,filters:filters,languages:languages,regions:regions,keys:keys,normalize:normalize,nativeMode:nativeMode,selection:selection,setSelection:setSelection,rows:rows,countRegions:countRegions,refresh:refresh,info:info,availability:availability,coverage:coverage,stale:stale,flag:flag,mark:mark};
 })();
