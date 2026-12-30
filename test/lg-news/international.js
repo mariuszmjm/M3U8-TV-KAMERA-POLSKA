@@ -1,7 +1,11 @@
 'use strict';
 // A separate reading language and publisher country. No browser-side translation.
 var IntlNews=(function(){
-  var countries={PL:'Polska',DE:'Niemcy',ES:'Hiszpania',PT:'Portugalia',GB:'Wielka Brytania',US:'USA',FR:'Francja',RU:'Rosja',CN:'Chiny'};
+  var countries={"PL":"Polska","DE":"Niemcy","ES":"Hiszpania","PT":"Portugalia","GB":"Wielka Brytania","FR":"Francja","AT":"Austria","BE":"Belgia","CH":"Szwajcaria","CZ":"Czechy","SK":"Słowacja","NL":"Holandia","IT":"Włochy","IE":"Irlandia","DK":"Dania","NO":"Norwegia","SE":"Szwecja","FI":"Finlandia","IS":"Islandia","EE":"Estonia","LV":"Łotwa","LT":"Litwa","UA":"Ukraina","RO":"Rumunia","BG":"Bułgaria","HU":"Węgry","GR":"Grecja","HR":"Chorwacja","SI":"Słowenia","RS":"Serbia","BA":"Bośnia i Hercegowina","ME":"Czarnogóra","MK":"Macedonia Północna","AL":"Albania","MD":"Mołdawia","LU":"Luksemburg","MT":"Malta","CY":"Cypr","AD":"Andora","MC":"Monako","SM":"San Marino","LI":"Liechtenstein","VA":"Watykan","XK":"Kosowo","US":"USA","CA":"Kanada","MX":"Meksyk","BZ":"Belize","GT":"Gwatemala","HN":"Honduras","SV":"Salwador","NI":"Nikaragua","CR":"Kostaryka","PA":"Panama","CU":"Kuba","DO":"Dominikana","HT":"Haiti","JM":"Jamajka","BS":"Bahamy","BB":"Barbados","AG":"Antigua i Barbuda","DM":"Dominika","GD":"Grenada","KN":"Saint Kitts i Nevis","LC":"Saint Lucia","VC":"Saint Vincent i Grenadyny","TT":"Trynidad i Tobago","PR":"Portoryko","BR":"Brazylia","AR":"Argentyna","CL":"Chile","PE":"Peru","CO":"Kolumbia","EC":"Ekwador","UY":"Urugwaj","PY":"Paragwaj","BO":"Boliwia","GY":"Gujana","SR":"Surinam","VE":"Wenezuela","GF":"Gujana Francuska","JP":"Japonia","KR":"Korea Południowa","TW":"Tajwan","MN":"Mongolia","SG":"Singapur","MY":"Malezja","ID":"Indonezja","VN":"Wietnam","TH":"Tajlandia","PH":"Filipiny","KH":"Kambodża","LA":"Laos","MM":"Mjanma","BN":"Brunei","TL":"Timor Wschodni","IN":"Indie","NP":"Nepal","BD":"Bangladesz","LK":"Sri Lanka","PK":"Pakistan","AF":"Afganistan","BT":"Bhutan","MV":"Malediwy","KZ":"Kazachstan","UZ":"Uzbekistan","KG":"Kirgistan","TJ":"Tadżykistan","TM":"Turkmenistan","IR":"Iran","AM":"Armenia","AZ":"Azerbejdżan","GE":"Gruzja","TR":"Turcja","IL":"Izrael","PS":"Palestyna","JO":"Jordania","LB":"Liban","SY":"Syria","IQ":"Irak","SA":"Arabia Saudyjska","AE":"Zjednoczone Emiraty Arabskie","QA":"Katar","BH":"Bahrajn","KW":"Kuwejt","OM":"Oman","YE":"Jemen","MA":"Maroko","DZ":"Algieria","TN":"Tunezja","LY":"Libia","EG":"Egipt","SD":"Sudan","ZA":"RPA","KE":"Kenia","TZ":"Tanzania","UG":"Uganda","RW":"Rwanda","GH":"Ghana","NG":"Nigeria","SN":"Senegal","BW":"Botswana","NA":"Namibia","ET":"Etiopia","CI":"Wybrzeże Kości Słoniowej","MG":"Madagaskar","AO":"Angola","BJ":"Benin","BF":"Burkina Faso","BI":"Burundi","CV":"Republika Zielonego Przylądka","CM":"Kamerun","CF":"Republika Środkowoafrykańska","TD":"Czad","KM":"Komory","CG":"Kongo","CD":"Demokratyczna Republika Konga","DJ":"Dżibuti","GQ":"Gwinea Równikowa","ER":"Erytrea","SZ":"Eswatini","GA":"Gabon","GM":"Gambia","GN":"Gwinea","GW":"Gwinea Bissau","LS":"Lesotho","LR":"Liberia","MW":"Malawi","ML":"Mali","MR":"Mauretania","MU":"Mauritius","MZ":"Mozambik","NE":"Niger","ST":"Wyspy Świętego Tomasza i Książęca","SC":"Seszele","SL":"Sierra Leone","SO":"Somalia","SS":"Sudan Południowy","TG":"Togo","ZM":"Zambia","ZW":"Zimbabwe","AU":"Australia","NZ":"Nowa Zelandia","PG":"Papua-Nowa Gwinea","FJ":"Fidżi","WS":"Samoa","TO":"Tonga","VU":"Vanuatu","SB":"Wyspy Salomona","KI":"Kiribati","TV":"Tuvalu","NR":"Nauru","PW":"Palau","FM":"Mikronezja","MH":"Wyspy Marshalla","CK":"Wyspy Cooka","NU":"Niue","NC":"Nowa Kaledonia","PF":"Polinezja Francuska","GU":"Guam","AS":"Samoa Amerykańskie","MP":"Mariany Północne","MIX":"Wybrane obszary"};
+  var zoneList=[{"id":"EU","name":"Europa","codes":["PL","DE","ES","PT","GB","FR","AT","BE","CH","CZ","SK","NL","IT","IE","DK","NO","SE","FI","IS","EE","LV","LT","UA","RO","BG","HU","GR","HR","SI","RS","BA","ME","MK","AL","MD","LU","MT","CY","AD","MC","SM","LI","VA","XK"]},{"id":"US","name":"USA","codes":["US"]},{"id":"CA","name":"Kanada","codes":["CA"]},{"id":"CAM","name":"Meksyk, Ameryka Środkowa i Karaiby","codes":["MX","BZ","GT","HN","SV","NI","CR","PA","CU","DO","HT","JM","BS","BB","AG","DM","GD","KN","LC","VC","TT","PR"]},{"id":"SA","name":"Ameryka Południowa","codes":["BR","AR","CL","PE","CO","EC","UY","PY","BO","GY","SR","VE","GF"]},{"id":"AS","name":"Azja Wschodnia, Południowa i Południowo-Wschodnia","codes":["JP","KR","TW","MN","SG","MY","ID","VN","TH","PH","KH","LA","MM","BN","TL","IN","NP","BD","LK","PK","AF","BT","MV"]},{"id":"AC","name":"Azja Środkowa i Zachodnia","codes":["KZ","UZ","KG","TJ","TM","IR","AM","AZ","GE","TR","IL","PS","JO","LB","SY","IQ","SA","AE","QA","BH","KW","OM","YE"]},{"id":"AN","name":"Afryka Północna","codes":["MA","DZ","TN","LY","EG","SD"]},{"id":"AFS","name":"Afryka Subsaharyjska","codes":["ZA","KE","TZ","UG","RW","GH","NG","SN","BW","NA","ET","CI","MG","AO","BJ","BF","BI","CV","CM","CF","TD","KM","CG","CD","DJ","GQ","ER","SZ","GA","GM","GN","GW","LS","LR","MW","ML","MR","MU","MZ","NE","ST","SC","SL","SO","SS","TG","ZM","ZW"]},{"id":"OC","name":"Australia i Oceania","codes":["AU","NZ","PG","FJ","WS","TO","VU","SB","KI","TV","NR","PW","FM","MH","CK","NU","NC","PF","GU","AS","MP"]}];
+  var archivedNames={RU:'Rosja (archiwum)',CN:'Chiny (archiwum)'};
+  function countryCodes(){return Object.keys(countries).filter(function(k){return k!=='MIX';});}
+  function countryLabel(k){return countries[k]||archivedNames[k]||k;}
   var languages={pl:'Polski',en:'English',de:'Deutsch',es:'Español',pt:'Português',fr:'Français',ru:'Русский',zh:'中文（简体）',original:'Oryginalny'};
   var lists={
     DE:[['BW','Badenia-Wirtembergia','Baden-Württemberg'],['BY','Bawaria','Bayern'],['BE','Berlin','Berlin'],['BB','Brandenburgia','Brandenburg'],['HB','Brema','Bremen'],['HH','Hamburg','Hamburg'],['HE','Hesja','Hessen'],['MV','Meklemburgia-Pomorze Przednie','Mecklenburg-Vorpommern'],['NI','Dolna Saksonia','Niedersachsen'],['NW','Nadrenia Północna-Westfalia','Nordrhein-Westfalen'],['RP','Nadrenia-Palatynat','Rheinland-Pfalz'],['SL','Saara','Saarland'],['SN','Saksonia','Sachsen'],['ST','Saksonia-Anhalt','Sachsen-Anhalt'],['SH','Szlezwik-Holsztyn','Schleswig-Holstein'],['TH','Turyngia','Thüringen']],
@@ -14,19 +18,40 @@ var IntlNews=(function(){
     CN:[["BJ","Pekin","Pekin"],["TJ","Tiencin","Tiencin"],["HE","Hebei","Hebei"],["SX","Shanxi","Shanxi"],["NM","Mongolia Wewnętrzna","Mongolia Wewnętrzna"],["LN","Liaoning","Liaoning"],["JL","Jilin","Jilin"],["HL","Heilongjiang","Heilongjiang"],["SH","Szanghaj","Szanghaj"],["JS","Jiangsu","Jiangsu"],["ZJ","Zhejiang","Zhejiang"],["AH","Anhui","Anhui"],["FJ","Fujian","Fujian"],["JX","Jiangxi","Jiangxi"],["SD","Shandong","Shandong"],["HA","Henan","Henan"],["HB","Hubei","Hubei"],["HN","Hunan","Hunan"],["GD","Guangdong","Guangdong"],["GX","Guangxi","Guangxi"],["HI","Hajnan","Hajnan"],["CQ","Chongqing","Chongqing"],["SC","Syczuan","Syczuan"],["GZ","Guizhou","Guizhou"],["YN","Yunnan","Yunnan"],["XZ","Tybet","Tybet"],["SN","Shaanxi","Shaanxi"],["GS","Gansu","Gansu"],["QH","Qinghai","Qinghai"],["NX","Ningxia","Ningxia"],["XJ","Sinciang","Sinciang"],["HK","Hongkong","Hongkong"],["MO","Makau","Makau"]]
   };
   var data=stored('lg-news.international.data.1',null),active=null;
-  function regions(country){return country==='PL'?provinces:(lists[country]||[]).map(function(x){return {id:x[0],name:x[1],cities:[x[2]]};});}
-  function keys(country){return regions(country).map(function(p){return p.id;});}
+  function selectedCountries(config){var c=config&&config.sourceCountries;return countryCodes().filter(function(k){return Array.isArray(c)?c.indexOf(k)>=0:k===(config&&config.country||'PL');});}
+  function setCountries(config,values){
+    var chosen=countryCodes().filter(function(k){return values.indexOf(k)>=0;});
+    if(!chosen.length)return false;
+    config.sourceCountries=chosen;config.country=chosen.length===1?chosen[0]:'MIX';return true;
+  }
+  function regions(country,config){
+    if(country==='MIX')return selectedCountries(config).map(function(k){return {id:k,name:countryLabel(k),cities:[]};});
+    if(country==='PL')return provinces;
+    if(!lists[country]&&countries[country])return [{id:'ALL',name:'Cały kraj',cities:[]}];
+    return (lists[country]||[]).map(function(x){return {id:x[0],name:x[1],cities:[x[2]]};});
+  }
+  function keys(country,config){return regions(country,config).map(function(p){return p.id;});}
+  function filters(config){
+    var zones=zoneList.slice(),north=zones.filter(function(z){return z.id==='AN';})[0],south=zones.filter(function(z){return z.id==='AFS';})[0];
+    function volume(z){return (data&&Array.isArray(data.items)?data.items:[]).filter(function(i){return valid(i,Object.assign({},config,{sourceCountries:z.codes,country:'MIX'}));}).length;}
+    // Split only with a useful corpus on both sides; selections are stored by country so they survive regrouping.
+    if((function(){var n=volume(north),s=volume(south);return n+s<40||n<10||s<10;})()){
+      zones=zones.filter(function(z){return z.id!=='AN'&&z.id!=='AFS';});
+      zones.splice(zones.length-1,0,{id:'AF',name:'Afryka',codes:north.codes.concat(south.codes)});
+    }
+    return zones;
+  }
   function normalize(config){
-    if(!countries[config.country])config.country='PL';
+    if(!setCountries(config,selectedCountries(config)))setCountries(config,['PL']);
     if(!languages[config.readLang])config.readLang='pl';
     var old=config.foreignRegions||{},next={};
-    Object.keys(lists).forEach(function(c){next[c]=keys(c).filter(function(k){return !Array.isArray(old[c])||old[c].indexOf(k)>=0;});});
+    countryCodes().filter(function(c){return c!=='PL';}).forEach(function(c){next[c]=keys(c).filter(function(k){return !Array.isArray(old[c])||old[c].indexOf(k)>=0;});});
     config.foreignRegions=next;
     return config;
   }
   function nativeMode(config){return config.country==='PL'&&(config.readLang==='pl'||config.readLang==='original');}
-  function selection(config){return config.country==='PL'?config.regions:(config.foreignRegions[config.country]||[]);}
-  function setSelection(config,values){if(config.country==='PL')config.regions=values;else config.foreignRegions[config.country]=values;}
+  function selection(config){if(config.country==='MIX')return selectedCountries(config).filter(function(k){return !Array.isArray(config.mixedRegionExcluded)||config.mixedRegionExcluded.indexOf(k)<0;});return config.country==='PL'?config.regions:(config.foreignRegions[config.country]||[]);}
+  function setSelection(config,values){if(config.country==='MIX')config.mixedRegionExcluded=selectedCountries(config).filter(function(k){return values.indexOf(k)<0;});else if(config.country==='PL')config.regions=values;else config.foreignRegions[config.country]=values;}
   function regionOf(item){
     // Use explicit source metadata first; otherwise only clearly named places in headlines.
     if(item.region&&keys(item.country).indexOf(item.region)>=0)return item.region;
@@ -42,19 +67,19 @@ var IntlNews=(function(){
     return '';
   }
   function regionName(country,id){var hit=regions(country).filter(function(p){return p.id===id;})[0];return hit?hit.name:'';}
-  function valid(item,config){return item&&item.country===config.country&&secure(item.link)&&freshTime(Date.parse(item.date))&&(config.readLang==='original'||item.lang===config.readLang||!!(item.translations&&item.translations[config.readLang]&&item.translations[config.readLang].title));}
+  function valid(item,config){return item&&countries[item.country]&&item.country!=='MIX'&&(Array.isArray(config.sourceCountries)?config.sourceCountries.indexOf(item.country)>=0:item.country===(config.country||'PL'))&&secure(item.link)&&freshTime(Date.parse(item.date))&&(config.readLang==='original'||item.lang===config.readLang||!!(item.translations&&item.translations[config.readLang]&&item.translations[config.readLang].title));}
   function items(config){return (data&&Array.isArray(data.items)?data.items:[]).filter(function(i){return valid(i,config);});}
   function categoryOf(i){var n=categories.map(function(c){return c.name;}).indexOf(i.category);return n<0?1:n;}
   function rows(n,config){
     var wanted=selection(config);
     return items(config).filter(function(i){
       var reg=regionOf(i);
-      if(n===REGIONAL)return !!reg&&wanted.indexOf(reg)>=0;
+      if(n===REGIONAL){if(config.country==='MIX')return wanted.indexOf(i.country)>=0&&(!!reg||categoryOf(i)===REGIONAL);return reg?wanted.indexOf(reg)>=0:categoryOf(i)===REGIONAL&&wanted.indexOf('ALL')>=0;}
       return categoryOf(i)===n;
     }).map(function(i){
       var t=config.readLang!=='original'&&config.readLang!==i.lang&&i.translations&&i.translations[config.readLang];
       var reg=regionOf(i);
-      return {country:i.country,lang:i.lang,readLang:t&&t.title?config.readLang:i.lang,source:i.source,publisherType:i.publisher_type||'',province:n===REGIONAL?regionName(i.country,reg):'',region:reg,
+      return {country:i.country,lang:i.lang,readLang:t&&t.title?config.readLang:i.lang,source:i.source,publisherType:i.publisher_type||'',province:n===REGIONAL?(config.country==='MIX'?countryLabel(i.country)+(reg?' · '+regionName(i.country,reg):''):regionName(i.country,reg)): '',region:config.country==='MIX'?i.country:(reg||'ALL'),
         title:t&&t.title||i.title,desc:t&&t.title?(t.description||''):(i.description||''),detail:t&&t.title?(t.detail||t.description||''):(i.detail||i.description||''),originalTitle:i.title,originalDesc:i.description||'',credit:i.credit||'',link:i.link,t:Date.parse(i.date),international:true};
     });
   }
@@ -63,7 +88,7 @@ var IntlNews=(function(){
     var d=JSON.parse(raw);if(!Array.isArray(d.items))throw Error('Invalid data');data=d;saveLocal('lg-news.international.data.1',d,true);return true;
   }).catch(function(){return false;}).then(function(ok){active=null;return ok;});return active;}
   function availability(config,country){
-    var c=Object.assign({},config,{country:country});
+    var c=Object.assign({},config,{country:country,sourceCountries:[country]});
     if(nativeMode(c))return null;
     return items(c).length;
   }
@@ -73,10 +98,10 @@ var IntlNews=(function(){
     return Object.keys(counts).map(function(k){return k+': '+counts[k];}).join(' · ');
   }
   function info(config){
-    var count=items(config).length,raw=(data&&data.items||[]).filter(function(i){return i.country===config.country&&freshTime(Date.parse(i.date));}).length;
-    return countries[config.country]+' · '+languages[config.readLang]+' · '+count+' wiadomości w wybranym języku'+(raw>count?' (pominięto '+(raw-count)+' bez tłumaczenia)':'')+'. '+(data?'Baza: '+String(data.generated_at||'').slice(0,16).replace('T',' ')+' UTC.':'Oczekiwanie na bazę tłumaczeń.')+' Regiony z danymi: '+countRegions(config)+' z '+selection(config).length+'.';
+    var count=items(config).length,raw=(data&&data.items||[]).filter(function(i){return selectedCountries(config).indexOf(i.country)>=0&&freshTime(Date.parse(i.date));}).length;
+    return countryLabel(config.country)+' · '+languages[config.readLang]+' · '+count+' wiadomości w wybranym języku'+(raw>count?' (pominięto '+(raw-count)+' bez tłumaczenia)':'')+'. '+(data?'Baza: '+String(data.generated_at||'').slice(0,16).replace('T',' ')+' UTC.':'Oczekiwanie na bazę tłumaczeń.')+' Regiony z danymi: '+countRegions(config)+' z '+selection(config).length+'.';
   }
-  function flag(country){var e=el('span','country-flag flag-'+country);e.setAttribute('aria-label',countries[country]||country);e.title=countries[country]||country;return e;}
+  function flag(country){var known=['PL','DE','ES','PT','GB','US','FR'].indexOf(country)>=0,e=el('span','country-flag '+(known?'flag-'+country:'flag-code'),known?'':country==='MIX'?'🌐':country);e.setAttribute('aria-label',countryLabel(country));e.title=countryLabel(country);return e;}
   function mark(item){var src=item.lang||'pl',dest=item.readLang||src;return src.toUpperCase()+(src!==dest?' → '+dest.toUpperCase():'');}
-  return {countries:countries,languages:languages,regions:regions,keys:keys,normalize:normalize,nativeMode:nativeMode,selection:selection,setSelection:setSelection,rows:rows,countRegions:countRegions,refresh:refresh,info:info,availability:availability,coverage:coverage,flag:flag,mark:mark};
+  return {countries:countries,countryCodes:countryCodes,countryLabel:countryLabel,selectedCountries:selectedCountries,setCountries:setCountries,filters:filters,languages:languages,regions:regions,keys:keys,normalize:normalize,nativeMode:nativeMode,selection:selection,setSelection:setSelection,rows:rows,countRegions:countRegions,refresh:refresh,info:info,availability:availability,coverage:coverage,flag:flag,mark:mark};
 })();

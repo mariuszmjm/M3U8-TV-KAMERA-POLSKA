@@ -199,7 +199,7 @@ SOURCES.extend([
         "Wandsworth Borough Council; factual headline, automatic translation; Open Government Licence where applicable. https://www.wandsworth.gov.uk/the-council/open-data-and-transparency/using-our-data/","Informacja samorządowa",region="ENG"),
 ])
 
-# Russia and China are visible in the selector, but unreviewed sources cannot
+# Russia and China are archived; unreviewed sources cannot
 # enter the published corpus. The country rollout is intentionally staged.
 
 # General government bulletins are classified by subject rather than country alone.
@@ -215,14 +215,10 @@ CANDIDATES=[
     {"country":"PL","source":"Powiat Wołomiński","url":"https://samorzad.gov.pl/web/powiat-wolominski/strona-glowna","region":"mz","reason":"Verify exact reuse conditions."},
     {"country":"DE","source":"Tagesschau","url":"https://www.tagesschau.de/xml/rss2"},
     {"country":"PT","source":"RTP Notícias","url":"https://www.rtp.pt/noticias/rss"},
-    {"country":"RU","source":"Meduza","url":"https://meduza.io/","reason":"Only specifically licensed articles; publisher operates in Latvia. Do not treat general RSS as blanket translation permission."},
-    {"country":"RU","source":"Official legal acts","url":"https://pravo.gov.ru/","reason":"Verify exact current feed and applicable sanctions before enabling."},
-    {"country":"CN","source":"MOFCOM","url":"https://www.mofcom.gov.cn/xwfb/rcxwfb/index.html","reason":"Verify original-material attribution and translation rights per item; no syndicated third-party press."},
-    {"country":"CN","source":"CNIPA","url":"https://www.cnipa.gov.cn/col/col59/index.html","reason":"Commercial original-form reproduction restricted; legal-act metadata only after verification."},
 ]
 NEW_CATEGORIES={"Media społecznościowe","Media i IPTV","Nie z tej ziemi","Nauka i kosmos","Świat jutra","Zdrowie i życie","Historia i tajemnice","Dobre wiadomości","Prawo i społeczeństwo","Inspiracje"}
 TARGETS=("pl","en","de","es","pt","fr","ru","zh")
-COUNTRIES=("PL","DE","ES","PT","GB","US","FR","RU","CN")
+COUNTRIES=tuple(dict.fromkeys(src["country"] for src in SOURCES if src["country"] not in ("RU","CN")))
 MAX_ITEMS=5
 MAX_PER_GROUP=8
 MAX_TOTAL=260
