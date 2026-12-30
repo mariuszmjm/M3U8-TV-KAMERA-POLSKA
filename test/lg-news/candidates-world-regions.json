@@ -70,7 +70,7 @@
       "category": "regional",
       "enabled": false,
       "feed": null,
-      "technical": "pending",
+      "technical": "listing observed; automatic fetch pending",
       "sanctions": "pending",
       "license": "preliminary evidence; item-specific review required",
       "legal": "pending",
@@ -78,7 +78,8 @@
       "reviewed_on": "2026-12-30",
       "evidence_url": "https://english.seoul.go.kr/category/news/city-news/",
       "license_evidence_url": "https://english.seoul.go.kr/copyright-policy/",
-      "notes": "Komunikaty City News domyślnie KOGL Type 1; adaptacje także komercyjne, z oznaczeniem źródła. Sprawdzać wyjątki i autora; feed do weryfikacji."
+      "notes": "Komunikaty City News domyślnie KOGL Type 1; adaptacje także komercyjne, z oznaczeniem źródła. Sprawdzać wyjątki i autora; feed do weryfikacji. Aktualności z 28.12.2026 (tradycyjne domy hanok i zimowe atrakcje); daty widoczne na oficjalnej stronie.",
+      "last_observed_date": "2026-12-28"
     },
     {
       "continent": "Asia",
@@ -351,12 +352,13 @@
       "feed": null,
       "technical": "pending",
       "sanctions": "pending",
-      "license": null,
+      "license": "RSS terms specify personal/non-commercial use",
       "legal": "pending",
-      "priority": "normal",
+      "priority": "blocked",
       "reviewed_on": "2026-12-30",
       "evidence_url": "https://www.adb.org/rss",
-      "notes": "Oficjalny katalog RSS; rozdzielić kraje opisywane, sprawdzić dokładne kanały, licencje i komercyjne tłumaczenia."
+      "notes": "Oficjalne warunki wskazują użycie osobiste lub w serwisie niekomercyjnym. Nie aktywować RSS w LIBRA NEWS bez odrębnej odpowiedniej zgody; możliwe linki lub osobno licencjonowane publikacje po kontroli.",
+      "license_evidence_url": "https://www.adb.org/rss"
     },
     {
       "continent": "Africa",
@@ -393,8 +395,8 @@
       ],
       "category": "regional",
       "enabled": false,
-      "feed": null,
-      "technical": "pending",
+      "feed": "https://www.sanews.gov.za/south-africa-news-stories.xml",
+      "technical": "feeds documented; XML inaccessible via web retrieval; live test pending",
       "sanctions": "pending",
       "license": "preliminary evidence; item-specific review required",
       "legal": "pending",
@@ -402,7 +404,10 @@
       "reviewed_on": "2026-12-30",
       "evidence_url": "https://www.sanews.gov.za/content/user-policy",
       "license_evidence_url": "https://www.sanews.gov.za/content/user-policy",
-      "notes": "Oficjalna zgoda dla mediów na wykorzystanie z atrybucją; katalog RSS dla RPA i features. Tłumaczenia i aktualny feed nadal do sprawdzenia."
+      "notes": "Oficjalna zgoda dla mediów na wykorzystanie z atrybucją; katalog RSS dla RPA i features. Tłumaczenia i aktualny feed nadal do sprawdzenia. Oba URL pochodzą z oficjalnej strony polityki; narzędzie nie odczytało XML.",
+      "additional_feeds": [
+        "https://www.sanews.gov.za/features.xml"
+      ]
     },
     {
       "continent": "Africa",
@@ -528,8 +533,8 @@
       ],
       "category": "regional",
       "enabled": false,
-      "feed": null,
-      "technical": "pending",
+      "feed": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml",
+      "technical": "feed documented; XML inaccessible via web retrieval; live test pending",
       "sanctions": "pending",
       "license": "preliminary evidence; item-specific review required",
       "legal": "pending",
@@ -537,7 +542,7 @@
       "reviewed_on": "2026-12-30",
       "evidence_url": "https://agenciabrasil.ebc.com.br/feed/",
       "license_evidence_url": "https://www.gov.br/pt-br/servicos/acessar-noticias-em-tempo-real-gratuitamente?id=5351&origem=servico",
-      "notes": "Portal państwowy potwierdza ponowne publikowanie przez media lokalne i zagraniczne, automatyczny odbiór oraz atrybucję; wykluczyć materiały partnerów, potwierdzić bieżącą licencję na adaptacje i dokładny RSS."
+      "notes": "Portal państwowy potwierdza ponowne publikowanie przez media lokalne i zagraniczne, automatyczny odbiór oraz atrybucję; wykluczyć materiały partnerów, potwierdzić bieżącą licencję na adaptacje i dokładny RSS. Dokładny RSS z oficjalnej listy; narzędzie nie odczytało XML."
     },
     {
       "continent": "South America",
