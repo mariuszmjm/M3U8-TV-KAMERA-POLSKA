@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "status": "archived-inactive",
+  "status": "reopened-for-individual-review-inactive",
   "activation": false,
   "requirements": [
     "Verify feed URL, freshness, robots and automated access terms",
@@ -408,14 +408,6 @@
       "notes": "Katalog danych ekologicznych i publikacji; licencje oddzielnie dla zbiorów, bez zakładania zgody na ponowne wykorzystanie."
     }
   ],
-  "review_policy": {
-    "scope": "candidate discovery only; indexed public pages and cited evidence are not an end-to-end live feed test or completed legal/sanctions review",
-    "sanctions_references": [
-      "https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32014R0833",
-      "https://www.sanctionsmap.eu/",
-      "https://www.gov.pl/web/mswia/lista-osob-i-podmiotow-objetych-sankcjami"
-    ],
-    "activation": "explicit technical and legal review required; no active source changed"
-  },
-  "archive_reason": "User requested regional diversification instead of separate Russian/Chinese sources; Russian and Chinese domestic sources not eligible for activation pending clarified editorial policy."
+  "review_policy": "Reopened 2026-12-30 for nonpolitical topics only. Each item requires documented editorial, legal and independent factual review; all sources remain disabled.",
+  "archive_reason": "Previous geographic exclusion superseded by editorial review; prior research retained."
 }

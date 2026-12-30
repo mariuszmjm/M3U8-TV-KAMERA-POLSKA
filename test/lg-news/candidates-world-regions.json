@@ -1015,6 +1015,75 @@
       "reviewed_on": "2026-12-30",
       "evidence_url": "https://www.ambientico.una.ac.cr/",
       "notes": "Kandydat do weryfikacji aktualności, RSS/API, licencji i dopuszczalności tłumaczenia; bez automatycznej publikacji."
+    },
+    {
+      "continent": "Asia",
+      "country": "IR",
+      "coverage": "IR",
+      "publisher_country": "INT",
+      "name": "UNESCO – Tehran Office",
+      "url": "https://www.unesco.org/en/fieldoffice/tehran",
+      "kind": "news",
+      "languages": [
+        "en"
+      ],
+      "category": "culture",
+      "enabled": false,
+      "feed": null,
+      "technical": "pending",
+      "sanctions": "pending",
+      "license": null,
+      "legal": "pending",
+      "priority": "normal",
+      "reviewed_on": "2026-12-30",
+      "evidence_url": "https://www.unesco.org/en/countries/ir",
+      "notes": "Tylko kandydat do selekcji pojedynczych materiałów. UNESCO jest wydawcą międzynarodowym, kraj oznacza temat. Przykład nie jest bieżącą wiadomością; sprawdzić aktualność, zgodę na publikację i tłumaczenie oraz niezależną weryfikację."
+    },
+    {
+      "continent": "North America",
+      "country": "CU",
+      "coverage": "CU",
+      "publisher_country": "INT",
+      "name": "UNESCO – Cuba, culture and documentary heritage",
+      "url": "https://www.unesco.org/en/countries/cu",
+      "kind": "news",
+      "languages": [
+        "en"
+      ],
+      "category": "culture",
+      "enabled": false,
+      "feed": null,
+      "technical": "pending",
+      "sanctions": "pending",
+      "license": null,
+      "legal": "pending",
+      "priority": "normal",
+      "reviewed_on": "2026-12-30",
+      "evidence_url": "https://www.unesco.org/en/articles/exhibition-showcases-part-cubas-documentary-heritage-recognised-unesco",
+      "notes": "Tylko kandydat do selekcji pojedynczych materiałów. UNESCO jest wydawcą międzynarodowym, kraj oznacza temat. Przykład nie jest bieżącą wiadomością; sprawdzić aktualność, zgodę na publikację i tłumaczenie oraz niezależną weryfikację."
+    },
+    {
+      "continent": "Asia",
+      "country": "KP",
+      "coverage": "KP",
+      "publisher_country": "INT",
+      "name": "UNESCO – DPR Korea, heritage and natural sciences",
+      "url": "https://www.unesco.org/en/countries/kp",
+      "kind": "news",
+      "languages": [
+        "en"
+      ],
+      "category": "culture",
+      "enabled": false,
+      "feed": null,
+      "technical": "pending",
+      "sanctions": "pending",
+      "license": null,
+      "legal": "pending",
+      "priority": "normal",
+      "reviewed_on": "2026-12-30",
+      "evidence_url": "https://www.unesco.org/en/articles/safeguarding-living-heritage-koryo-celadon-democratic-peoples-republic-korea?hub=171169",
+      "notes": "Tylko kandydat do selekcji pojedynczych materiałów. UNESCO jest wydawcą międzynarodowym, kraj oznacza temat. Przykład nie jest bieżącą wiadomością; sprawdzić aktualność, zgodę na publikację i tłumaczenie oraz niezależną weryfikację."
     }
   ]
 }

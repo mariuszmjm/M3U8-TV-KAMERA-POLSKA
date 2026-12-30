@@ -218,7 +218,15 @@ CANDIDATES=[
 ]
 NEW_CATEGORIES={"Media społecznościowe","Media i IPTV","Nie z tej ziemi","Nauka i kosmos","Świat jutra","Zdrowie i życie","Historia i tajemnice","Dobre wiadomości","Prawo i społeczeństwo","Inspiracje"}
 TARGETS=("pl","en","de","es","pt","fr","ru","zh")
-COUNTRIES=tuple(dict.fromkeys(src["country"] for src in SOURCES if src["country"] not in ("RU","CN")))
+COUNTRIES=tuple(dict.fromkeys(src["country"] for src in SOURCES))
+REVIEWED_ONLY={"RU","CN","IR","CU","KP"}
+REVIEWED_TOPICS={"Biznes","Sport","Technologie","Kultura","Podróże","Moto","Podatki","Ciekawostki","Regionalne","Natura","Media społecznościowe","Media i IPTV","Nie z tej ziemi","Nauka i kosmos","Świat jutra","Zdrowie i życie","Historia i tajemnice","Dobre wiadomości","Prawo i społeczeństwo","Inspiracje"}
+
+def editorial_allowed(src, title, desc, link, cat):
+    if src["country"] not in REVIEWED_ONLY:return True
+    # An explicit, documented, item-level editorial review; a general feed or keyword alone is not approval.
+    checked=src.get("reviewed_articles",{}).get(link,{})
+    return (cat in REVIEWED_TOPICS and checked.get("title")==title and checked.get("description")==desc and checked.get("category")==cat and bool(checked.get("reviewed_on")) and bool(checked.get("evidence")) and checked.get("rights_verified") is True and checked.get("sanctions_verified") is True and checked.get("nonpolitical_verified") is True)
 MAX_ITEMS=5
 MAX_PER_GROUP=8
 MAX_TOTAL=260
@@ -284,7 +292,9 @@ def make_item(src,title,desc,link,d):
     cat=classify(title,desc,"" if src.get("only_category") else src["category"]) if src.get("auto_category") else src["category"]
     if src.get("only_category") and cat!=src["only_category"]:return None
     if cat=="Polska" and src["country"]!="PL":cat="Świat"
-    return dict(id=hashlib.sha256(link.encode()).hexdigest()[:20],country=src["country"],
+    if not editorial_allowed(src,title,desc,link,cat):return None
+    if src["country"] in REVIEWED_ONLY and not src.get("publisher_country"):return None
+    return dict(id=hashlib.sha256(link.encode()).hexdigest()[:20],country=src["country"],publisher_country=src.get("publisher_country",src["country"]),editorial_reviewed=src["country"] in REVIEWED_ONLY,
         lang=src["lang"],source=src["source"],category=cat,region=src.get("region",""),
         title=title,description=desc,link=link,date=d.isoformat(),credit=src["credit"],publisher_type=src.get("publisher_type","Informacja publiczna"),translations={})
 
@@ -430,6 +440,8 @@ def main():
         if src.get("auto_category"):
             existing=[dict(x,category=classify(x["title"],x.get("description",""),"" if src.get("only_category") else src["category"])) for x in existing]
             if src.get("only_category"):existing=[x for x in existing if x["category"]==src["only_category"]]
+        if src["country"] in REVIEWED_ONLY:
+            existing=[x for x in existing if x.get("country")==src["country"] and x.get("publisher_country")==src.get("publisher_country") and x.get("editorial_reviewed") is True and editorial_allowed(src,x["title"],x.get("description",""),x["link"],x["category"])]
         combined={x["id"]:x for x in existing}
         combined.update({x["id"]:x for x in items})
         return status,sorted(combined.values(),key=lambda x:x["date"],reverse=True)[:MAX_ITEMS]
