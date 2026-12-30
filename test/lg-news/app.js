@@ -9,7 +9,7 @@ function applyNewsTheme(value){
   if(meta)meta.setAttribute('content',({navy:'#243d58',sea:'#204846',warm:'#514034',orange:'#71381e',violet:'#493d64',classic:'#090d16'})[theme]);
 }
 function defaults(){
-  return {weights:[2,2,2,2,2,2,2,0,2,2,2,2,1,1,1,1,1,1,1,1,1,1],regions:regionKeys.slice(),country:'PL',readLang:'pl',foreignRegions:{},rows:7,delay:25,images:true,theme:'navy',partnerMode:1,partnerSlot:3,slogan:'',logo:'',website:''};
+  return {weights:[2,2,2,2,2,2,2,0,2,2,2,2,1,1,1,1,1,1,1,1,1,1],regions:regionKeys.slice(),country:'PL',readLang:'pl',foreignRegions:{},rows:7,delay:25,images:true,theme:'navy',usageMode:'home',partnerMode:1,partnerSlot:3,slogan:'',logo:'',website:''};
 }
 function preferences(){
   var saved=stored(prefKey,{}),config=defaults();
@@ -50,7 +50,7 @@ function partnerTile(config,interactive){
     logo.innerHTML='<svg viewBox="0 0 42 36" aria-hidden="true"><g fill="none" stroke-width="4" transform="rotate(-32 21 18)"><ellipse cx="21" cy="18" rx="20" ry="9" stroke="#55d9ff"/><ellipse cx="21" cy="18" rx="10" ry="17" stroke="#fff"/></g></svg>orbita';
     area.appendChild(logo);
   }else{
-    area.classList.add('custom');area.setAttribute('aria-label',url?'Otwórz stronę partnera'+((config.name||config.slogan)?' – '+(config.name||config.slogan):''):'Logo partnera');
+    area.classList.add('custom');area.appendChild(el('small','partner-disclosure','Reklama'));area.setAttribute('aria-label',url?'Otwórz stronę partnera'+((config.name||config.slogan)?' – '+(config.name||config.slogan):''):'Logo partnera');
     if(config.logo){
       area.classList.add('has-logo');if(config.slogan)area.classList.add('has-slogan');
       var img=el('img');img.alt='Logo partnera';
@@ -251,7 +251,7 @@ function render(rows){
   main.dataset.actual=String(actual);main.dataset.requested=String(count);
   $('stripCount').textContent=actual+'/'+count;
   var expectedPartners=0;
-  slots.forEach(function(r,k){var selected=CentralPartners.choose(settings,k,count,page,r.item&&r.item.country||settings.country,r.id);if(selected)expectedPartners++;main.appendChild(makeRow(r.id,r.item,selected,r.emptySlot));});
+  slots.forEach(function(r,k){var selected=settings.usageMode==='public'?CentralPartners.choose(settings,k,count,page,r.item&&r.item.country||settings.country,r.id):null;if(selected)expectedPartners++;main.appendChild(makeRow(r.id,r.item,selected,r.emptySlot));});
   main.dataset.expectedPartners=String(expectedPartners);
   if(!rows.length){
     var errorBox=el('div','empty');
@@ -545,6 +545,7 @@ function controls(){
   link.id='regionLink';link.setAttribute('aria-label','Wybierz województwa');
   $('topic-'+REGIONAL).firstChild.appendChild(link);
   internationalControls();regionControls();
+  options('appearance','Tryb korzystania',[['Home – bez reklam','home'],['Public – partnerzy','public']],draft,'usageMode');
   options('appearance','Kolorystyka',newsThemes,draft,'theme',undefined,function(){applyNewsTheme(draft.theme);});
   options('appearance','Liczba pasków',[4,5,6,7,8].map(function(x){return [String(x),x];}),draft,'rows',undefined,function(){
     draft.partnerSlot=Math.min(draft.rows,draft.partnerSlot);if(!CentralPartners.active())partnerOptions();
@@ -561,6 +562,7 @@ function centralUi(){
 function refreshCentral(){CentralPartners.refresh(function(){centralUi();if(boardPages[page])render(boardPages[page]);else rebuildBoard();});}
 function pane(id){
   if(id==='partners'&&CentralPartners.active())id='topics';
+  if(id==='legal')SourceRights.directory();
   each($('config').querySelectorAll('[data-pane]'),function(b){
     b.classList.toggle('active',b.dataset.pane===id);$(b.dataset.pane).hidden=b.dataset.pane!==id;
   });

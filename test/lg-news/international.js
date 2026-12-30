@@ -74,7 +74,7 @@ var IntlNews=(function(){
     return '';
   }
   function regionName(country,id){var hit=regions(country).filter(function(p){return p.id===id;})[0];return hit?hit.name:'';}
-  function valid(item,config){return item&&editorialAllowed(item)&&countries[item.country]&&item.country!=='MIX'&&(Array.isArray(config.sourceCountries)?config.sourceCountries.indexOf(item.country)>=0:item.country===(config.country||'PL'))&&secure(item.link)&&freshTime(Date.parse(item.date))&&(config.readLang==='original'||item.lang===config.readLang||!!(item.translations&&item.translations[config.readLang]&&item.translations[config.readLang].title));}
+  function valid(item,config){return item&&SourceRights.allowed(item,config)&&editorialAllowed(item)&&countries[item.country]&&item.country!=='MIX'&&(Array.isArray(config.sourceCountries)?config.sourceCountries.indexOf(item.country)>=0:item.country===(config.country||'PL'))&&secure(item.link)&&freshTime(Date.parse(item.date))&&(config.readLang==='original'||item.lang===config.readLang||!!(item.translations&&item.translations[config.readLang]&&item.translations[config.readLang].title));}
   function items(config){return (data&&Array.isArray(data.items)?data.items:[]).filter(function(i){return valid(i,config);});}
   function categoryOf(i){var n=categories.map(function(c){return c.name;}).indexOf(i.category);return n<0?1:n;}
   function rows(n,config){
@@ -87,7 +87,7 @@ var IntlNews=(function(){
       var t=config.readLang!=='original'&&config.readLang!==i.lang&&i.translations&&i.translations[config.readLang];
       var reg=regionOf(i);
       return {country:i.country,publisherCountry:i.publisher_country||i.country,lang:i.lang,readLang:t&&t.title?config.readLang:i.lang,source:i.source+(i.publisher_country&&i.publisher_country!==i.country?' · '+(i.publisher_country==='INT'?'międzynarodowe':countryLabel(i.publisher_country)):''),publisherType:i.publisher_type||'',province:n===REGIONAL?(config.country==='MIX'?countryLabel(i.country)+(reg?' · '+regionName(i.country,reg):''):regionName(i.country,reg)): '',region:config.country==='MIX'?i.country:(reg||'ALL'),
-        title:t&&t.title||i.title,desc:t&&t.title?(t.description||''):(i.description||''),detail:t&&t.title?(t.detail||t.description||''):(i.detail||i.description||''),originalTitle:i.title,originalDesc:i.description||'',credit:i.credit||'',link:i.link,t:Date.parse(i.date),international:true};
+        title:t&&t.title||i.title,desc:'',detail:'',originalTitle:i.title,originalDesc:'',credit:SourceRights.credit(i),link:i.link,t:Date.parse(i.date),international:true};
     });
   }
   function countRegions(config){var a={};rows(REGIONAL,config).forEach(function(i){a[i.region]=true;});return Object.keys(a).length;}

@@ -1,10 +1,10 @@
 'use strict';
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
 const src=fs.readFileSync(path.join(__dirname,'../international.js'),'utf8');
-const item=(country,lang='en',category='Świat')=>({country,lang,category,title:country,link:'https://example.org/'+country,date:new Date().toISOString(),translations:{pl:{title:'PL '+country}}});
+const item=(country,lang='en',category='Świat')=>({country,lang,category,source:'GOV.UK (test fixture)',title:country,link:'https://www.gov.uk/government/news/test-'+country,date:new Date().toISOString(),translations:{pl:{title:'PL '+country}}});
 const data={generated_at:new Date().toISOString(),items:[item('AU'),item('CA'),item('JP'),item('RU'),item('CN'),item('PL','pl'),item('NZ','en','Regionalne')]};
 const ctx={stored:()=>data,provinces:[{id:'MAZ',name:'Mazowieckie',cities:[]}],categories:[{name:'Regionalne'},{name:'Świat'}],REGIONAL:0,secure:x=>x&&x.startsWith('https:'),freshTime:x=>Number.isFinite(x)&&Math.abs(Date.now()-x)<86400000};
-vm.createContext(ctx);vm.runInContext(src,ctx);const n=ctx.IntlNews;
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(__dirname,'../source-rights.js'),'utf8'),ctx);vm.runInContext(src,ctx);const n=ctx.IntlNews;
 let c=n.normalize({country:'PL',readLang:'pl',regions:['MAZ']});
 assert(!n.stale());const stamp=data.generated_at;data.generated_at=new Date(Date.now()-5*3600000).toISOString();assert(n.stale());data.generated_at=stamp;assert(!n.stale());
 assert(n.nativeMode(c));assert.equal(c.sourceCountries.join(),'PL');
@@ -26,3 +26,11 @@ assert.equal(new Set(zones.flatMap(z=>Array.from(z.codes))).size,n.countryCodes(
 assert.equal(zones.reduce((s,z)=>s+z.codes.length,0),n.countryCodes().length);
 assert.equal(n.normalize({country:'RU'}).country,'RU');
 console.log('World region selection, migration, language, Africa split and editorial review: PASS');
+
+assert(!ctx.SourceRights.allowed({link:'https://wiadomosci.wp.pl/test'}));
+assert(!ctx.SourceRights.allowed({link:'https://interia.pl/test'}));
+assert(!ctx.SourceRights.allowed({link:'https://unknown.example/test'}));
+assert(!ctx.SourceRights.allowed({link:'https://gov.uk.evil.example/test'}));
+assert(!ctx.SourceRights.allowed({link:'https://www.lfu.bayern.de/test',lang:'de'},{readLang:'pl'}));
+assert(ctx.SourceRights.allowed({link:'https://www.gov.uk/government/news/test',lang:'en'},{readLang:'pl'}));
+console.log('Source rights: PASS');

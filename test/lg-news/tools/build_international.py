@@ -13,6 +13,26 @@ from pathlib import Path
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
+RIGHTS=json.loads(next(line[len('var SOURCE_RULES='):-1] for line in (ROOT/'source-rights.js').read_text(encoding='utf-8').splitlines() if line.startswith('var SOURCE_RULES=')))
+def rights(url):
+    try:
+        p=urlsplit(url)
+        host=(p.hostname or '').removeprefix('www.')
+        if p.scheme!='https' or p.port or p.username or p.password:return None
+    except ValueError:return None
+    return next((r for r in RIGHTS if r['host']==host and (p.path or '/').startswith(r['path']) and r['mode']=='public'),None)
+
+def rights_item(item):
+    r=rights(item.get('link',''))
+    if not r:return None
+    if r["host"]=="ine.pt" and item.get("source")!="INE Portugal":return None
+    for key in ('description','detail','originalDesc'):item.pop(key,None)
+    item['description']=''
+    item['translations']={lang:{'title':t['title'],'description':''} for lang,t in item.get('translations',{}).items() if r['translate'] and isinstance(t,dict) and t.get('title')}
+    item['credit']=item['source']+' · '+r['license']+' · '+r['terms']+' · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.'
+    item['rights']='A'
+    return item
+
 UTC=dt.timezone.utc
 NOW=dt.datetime.now(UTC)
 # Only sources with documented re-use conditions are enabled in the public trial.
@@ -285,7 +305,7 @@ def classify(title,description,default):
     return default
 
 def make_item(src,title,desc,link,d):
-    if not title or not safe_link(link,src["domain"]) or not d:return None
+    if not title or not safe_link(link,src["domain"]) or not d or not rights(link):return None
     if d<NOW-dt.timedelta(days=7) or d>NOW+dt.timedelta(minutes=5):return None
     if re.search(r"third.party copyright|all rights reserved|derechos reservados|copyright.*(?:Reuters|AFP|AP)",desc,re.I):return None
     if re.search(r"nabór na stanowisko|zamówienie publiczne|przetarg|oferta pracy|concurso público|job vacancy",title,re.I):return None
@@ -429,6 +449,11 @@ def main():
     rows=[];report=[]
     def collect(src):
         status={"source":src["source"],"country":src["country"],"category":src["category"],"region":src.get("region","")}
+        if not rights(src["url"]):
+            status["rights"]="C – tylko odnośnik; bez pobierania"
+            status["count"]=0
+            return status,[]
+        src=dict(src,title_only=True)
         try:
             items=fetch(src)
             status["count"]=len(items)
@@ -442,8 +467,8 @@ def main():
             if src.get("only_category"):existing=[x for x in existing if x["category"]==src["only_category"]]
         if src["country"] in REVIEWED_ONLY:
             existing=[x for x in existing if x.get("country")==src["country"] and x.get("publisher_country")==src.get("publisher_country") and x.get("editorial_reviewed") is True and editorial_allowed(src,x["title"],x.get("description",""),x["link"],x["category"])]
-        combined={x["id"]:x for x in existing}
-        combined.update({x["id"]:x for x in items})
+        combined={x["id"]:x for x in existing if rights_item(x)}
+        combined.update({x["id"]:x for x in items if rights_item(x)})
         return status,sorted(combined.values(),key=lambda x:x["date"],reverse=True)[:MAX_ITEMS]
     with ThreadPoolExecutor(max_workers=5) as pool:
         for status,items in pool.map(collect,SOURCES):
@@ -468,8 +493,12 @@ def main():
     missing_engine=tr is None and bool(rows)
     for item in rows:
         prev=old_items.get(item["id"],{})
+        if not rights(item["link"])["translate"]:
+            item["translations"]={}
+            continue
         if prev.get("title")==item["title"] and prev.get("description")==item["description"]:
             item["translations"]=prev.get("translations",{})
+        rights_item(item)
         for target in TARGETS:
             if target==item["lang"] or target in item["translations"] or not tr:continue
             try:
