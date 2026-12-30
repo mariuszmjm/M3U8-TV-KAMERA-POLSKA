@@ -51,6 +51,37 @@ jobs:
           logo='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg=='
           with sync_playwright() as p:
               browser=p.chromium.launch()
+              # Real selection regression: Poland -> Mexico, with and without Mexican stories.
+              selection_data={'generated_at':now,'items':[dict(id='pl-fixture',country='PL',lang='en',category='Świat',title='Poland fixture',description='',source='Test only',link='https://example.org/pl',date=now,translations={})]}
+              page=browser.new_page(viewport={'width':1280,'height':720})
+              page.route('**/*',lambda route: route.continue_() if route.request.url.startswith('http://127.0.0.1:8765/') else route.abort())
+              page.route('**/international-data.json*',lambda route:route.fulfill(json=selection_data))
+              settings={'country':'PL','readLang':'en','rows':4,'weights':[2]*22,'delay':60}
+              page.add_init_script("localStorage.setItem('lg-news.preferences.1',"+json.dumps(json.dumps(settings))+");localStorage.setItem('lg-news.international.data.1',"+json.dumps(json.dumps(selection_data))+");")
+              page.goto('http://127.0.0.1:8765/test/lg-news/',wait_until='domcontentloaded')
+              page.wait_for_selector('#board [data-country="PL"]')
+              page.locator('#countryMenu').click()
+              page.locator('#detail-CAM').click()
+              page.locator('#country-MX').click()
+              assert page.evaluate("draft.sourceCountries.join(',')")=='MX'
+              page.locator('#save').click()
+              page.wait_for_selector('#board .empty')
+              assert page.locator('#board [data-country="PL"]').count()==0
+              assert page.evaluate("settings.sourceCountries.join(',')")=='MX'
+              selection_data['items'].append(dict(id='mx-fixture',country='MX',lang='en',category='Świat',title='Mexico fixture',description='',source='Test only',link='https://example.org/mx',date=now,translations={}))
+              page.evaluate("News.refresh(true)")
+              page.wait_for_selector('#board [data-country="MX"]')
+              assert page.locator('#board [data-country="PL"]').count()==0
+              page.locator('#countryMenu').click()
+              page.locator('#worldMulti').click()
+              page.locator('#detail-EU').click()
+              page.locator('#country-PL').click()
+              assert page.evaluate("draft.sourceCountries.join(',')")=='PL,MX'
+              page.locator('#save').click()
+              page.wait_for_selector('#board [data-country="PL"]')
+              page.wait_for_selector('#board [data-country="MX"]')
+              print('Country selection: empty Mexico, exclusive Mexico, and explicit multi-country PASS',flush=True)
+              page.close()
               for size in [(1920,1080),(1280,720),(1366,768),(390,844)]:
                   for count in (4,8):
                       for country in ('PL','DE'):

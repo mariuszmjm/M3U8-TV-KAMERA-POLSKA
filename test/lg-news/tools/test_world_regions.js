@@ -8,6 +8,11 @@ vm.createContext(ctx);vm.runInContext(src,ctx);const n=ctx.IntlNews;
 let c=n.normalize({country:'PL',readLang:'pl',regions:['MAZ']});
 assert(!n.stale());const stamp=data.generated_at;data.generated_at=new Date(Date.now()-5*3600000).toISOString();assert(n.stale());data.generated_at=stamp;assert(!n.stale());
 assert(n.nativeMode(c));assert.equal(c.sourceCountries.join(),'PL');
+// Selecting Mexico replaces Poland by default, even with no Mexican data.
+assert(n.chooseArea(c,['MX'],false));assert.equal(c.sourceCountries.join(),'MX');assert.equal(n.rows(1,c).length,0);
+assert(n.chooseArea(c,['PL'],true));assert.equal(c.sourceCountries.join(),'PL,MX');assert(n.chooseArea(c,['PL'],true));assert.equal(c.sourceCountries.join(),'MX');
+data.items.push(item('MX'));c.readLang='en';assert.equal(n.rows(1,c).map(i=>i.country).join(),'MX');
+assert(n.chooseArea(c,['PL'],false));c.readLang='pl';assert(n.nativeMode(c));
 let zones=n.filters(c);assert(zones.some(z=>z.id==='OC'));assert(zones.some(z=>z.id==='AF'));assert(!zones.some(z=>z.id==='AN'));
 assert(n.setCountries(c,['AU','CA','NZ','RU','CN']));assert.equal(c.country,'MIX');assert.equal(c.sourceCountries.join(),'CA,CN,RU,AU,NZ');assert(!n.nativeMode(c));
 c.readLang='en';assert.equal(n.rows(1,c).map(i=>i.country).sort().join(),'AU,CA');assert.equal(n.rows(0,c)[0].country,'NZ');

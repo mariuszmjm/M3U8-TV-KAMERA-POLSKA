@@ -26,6 +26,11 @@ var IntlNews=(function(){
     if(!chosen.length)return false;
     config.sourceCountries=chosen;config.country=chosen.length===1?chosen[0]:'MIX';return true;
   }
+  function chooseArea(config,values,multiple){
+    if(!multiple)return setCountries(config,values);
+    var selected=selectedCountries(config),all=values.every(function(k){return selected.indexOf(k)>=0;});
+    return setCountries(config,all?selected.filter(function(k){return values.indexOf(k)<0;}):selected.concat(values));
+  }
   function regions(country,config){
     if(country==='MIX')return selectedCountries(config).map(function(k){return {id:k,name:countryLabel(k),cities:[]};});
     if(country==='PL')return provinces;
@@ -106,5 +111,5 @@ var IntlNews=(function(){
   }
   function flag(country){var known=['PL','DE','ES','PT','GB','US','FR'].indexOf(country)>=0,e=el('span','country-flag '+(known?'flag-'+country:'flag-code'),known?'':country==='MIX'?'🌐':country);e.setAttribute('aria-label',countryLabel(country));e.title=countryLabel(country);return e;}
   function mark(item){var src=item.lang||'pl',dest=item.readLang||src;return src.toUpperCase()+(src!==dest?' → '+dest.toUpperCase():'');}
-  return {countries:countries,countryCodes:countryCodes,countryLabel:countryLabel,selectedCountries:selectedCountries,setCountries:setCountries,filters:filters,languages:languages,regions:regions,keys:keys,normalize:normalize,nativeMode:nativeMode,selection:selection,setSelection:setSelection,rows:rows,countRegions:countRegions,refresh:refresh,info:info,availability:availability,coverage:coverage,stale:stale,flag:flag,mark:mark};
+  return {countries:countries,countryCodes:countryCodes,countryLabel:countryLabel,selectedCountries:selectedCountries,setCountries:setCountries,chooseArea:chooseArea,filters:filters,languages:languages,regions:regions,keys:keys,normalize:normalize,nativeMode:nativeMode,selection:selection,setSelection:setSelection,rows:rows,countRegions:countRegions,refresh:refresh,info:info,availability:availability,coverage:coverage,stale:stale,flag:flag,mark:mark};
 })();
