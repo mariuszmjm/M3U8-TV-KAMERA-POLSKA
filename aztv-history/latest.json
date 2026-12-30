@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-30T12:06:15.556933+00:00",
-  "timestamp_local": "2026-12-30T13:06:15.556933+01:00",
+  "timestamp_utc": "2026-12-30T13:31:27.948810+00:00",
+  "timestamp_local": "2026-12-30T14:31:27.948810+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -119,10 +119,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Kościoły",
@@ -548,10 +548,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     },
     {
       "group": "Telewizja Polska",
@@ -559,10 +559,10 @@
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
       "http": "200",
-      "reason": "http_200_not_hls",
-      "hls": false,
-      "media_ok": false,
-      "segment_cors": false
+      "reason": "manifest_available",
+      "hls": true,
+      "media_ok": true,
+      "segment_cors": true
     }
   ]
 }
