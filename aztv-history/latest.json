@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-30T13:31:27.948810+00:00",
-  "timestamp_local": "2026-12-30T14:31:27.948810+01:00",
+  "timestamp_utc": "2026-12-30T20:31:16.081120+00:00",
+  "timestamp_local": "2026-12-30T21:31:16.081120+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -350,10 +350,10 @@
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
@@ -459,22 +459,22 @@
       "camera": "Parafia Św. Jakuba Starszego Apostoła w Tuchowie",
       "ordinal": 1,
       "host": "cdn01.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
       "camera": "Parafia pw. Św. Apostoła Piotra i Pawła - Sanktuarium Matki Bożej Tylickiej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Kościoły",
