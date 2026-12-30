@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-27",
-  "status": "review-only",
+  "date": "2026-12-30",
+  "status": "archived-inactive",
   "activation": false,
   "requirements": [
     "Verify feed URL, freshness, robots and automated access terms",
@@ -416,5 +416,6 @@
       "https://www.gov.pl/web/mswia/lista-osob-i-podmiotow-objetych-sankcjami"
     ],
     "activation": "explicit technical and legal review required; no active source changed"
-  }
+  },
+  "archive_reason": "User requested regional diversification instead of separate Russian/Chinese sources; Russian and Chinese domestic sources not eligible for activation pending clarified editorial policy."
 }
