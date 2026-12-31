@@ -1,9 +1,10 @@
 {
-  "checked_at": "2026-12-30T12:55:43.390777+00:00",
+  "checked_at": "2026-12-31T13:14:35.621297+00:00",
   "total": 79,
   "status_counts": {
-    "HTTP": 60,
-    "OK": 19
+    "OK": 13,
+    "HTTP": 63,
+    "SHORT": 3
   },
   "sources": [
     {
@@ -11,16 +12,21 @@
       "source": "Polsat News",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.polsatnews.pl%2Frss%2Fpolska.xml",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 285,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2026-12-31T12:00:00+00:00",
+      "median_description": 333,
+      "median_detail": 333,
+      "no_description": 0,
+      "short_description": 0,
+      "status": "OK",
+      "reason": "",
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 0,
       "review": false
     },
     {
@@ -30,13 +36,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 808,
+      "milliseconds": 1027,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-30T12:38:16+00:00",
-      "median_description": 318,
-      "median_detail": 318,
+      "newest": "2026-12-31T13:09:22+00:00",
+      "median_description": 280,
+      "median_detail": 280,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -59,7 +65,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -67,16 +73,21 @@
       "source": "RMF24",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.rmf24.pl%2Ffakty%2Fpolska%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 285,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2026-12-31T08:02:00+00:00",
+      "median_description": 0,
+      "median_detail": 72,
+      "no_description": 10,
+      "short_description": 10,
+      "status": "SHORT",
+      "reason": "Mediana opisu poniżej 100 znaków",
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 0,
       "review": false
     },
     {
@@ -84,16 +95,21 @@
       "source": "Onet Wiadomości",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwiadomosci.onet.pl%2F.feed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 20
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 287,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2026-12-31T12:37:24+00:00",
+      "median_description": 272,
+      "median_detail": 272,
+      "no_description": 0,
+      "short_description": 0,
+      "status": "OK",
+      "reason": "",
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 0,
       "review": false
     },
     {
@@ -103,15 +119,15 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 559,
+      "milliseconds": 670,
       "raw_items": 32,
       "eligible_items": 32,
       "fresh_items": 27,
-      "newest": "2026-12-30T11:35:00+00:00",
-      "median_description": 193,
-      "median_detail": 193,
+      "newest": "2026-12-31T12:28:00+00:00",
+      "median_description": 174,
+      "median_detail": 174,
       "no_description": 0,
-      "short_description": 5,
+      "short_description": 12,
       "status": "OK",
       "reason": "",
       "duplicates": 0,
@@ -132,7 +148,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -149,7 +165,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -159,13 +175,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 770,
+      "milliseconds": 996,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-30T12:35:08+00:00",
-      "median_description": 108,
-      "median_detail": 108,
+      "newest": "2026-12-31T07:48:00+00:00",
+      "median_description": 109,
+      "median_detail": 109,
       "no_description": 0,
       "short_description": 8,
       "status": "OK",
@@ -188,7 +204,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -205,7 +221,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -213,21 +229,16 @@
       "source": "Bankier.pl",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.bankier.pl%2Frss%2Fwiadomosci.xml",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 175,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 10,
-      "newest": "2026-12-30T12:22:00+00:00",
-      "median_description": 304,
-      "median_detail": 304,
-      "no_description": 0,
-      "short_description": 0,
-      "status": "OK",
-      "reason": "",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": false,
+        "raw_items": 43
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -244,7 +255,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -261,7 +272,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -271,15 +282,15 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 561,
-      "raw_items": 5,
-      "eligible_items": 5,
-      "fresh_items": 5,
-      "newest": "2026-12-30T11:15:08+00:00",
-      "median_description": 265,
-      "median_detail": 265,
+      "milliseconds": 640,
+      "raw_items": 6,
+      "eligible_items": 6,
+      "fresh_items": 6,
+      "newest": "2026-12-30T16:12:00+00:00",
+      "median_description": 320,
+      "median_detail": 320,
       "no_description": 0,
-      "short_description": 1,
+      "short_description": 0,
       "status": "OK",
       "reason": "",
       "duplicates": 0,
@@ -300,7 +311,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -317,7 +328,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -327,13 +338,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 760,
+      "milliseconds": 673,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-30T12:40:46+00:00",
-      "median_description": 245,
-      "median_detail": 245,
+      "newest": "2026-12-31T12:18:12+00:00",
+      "median_description": 266,
+      "median_detail": 266,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -356,7 +367,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -373,7 +384,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -390,7 +401,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -400,15 +411,15 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 805,
+      "milliseconds": 818,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-30T09:44:19+00:00",
-      "median_description": 282,
-      "median_detail": 282,
+      "newest": "2026-12-31T09:21:56+00:00",
+      "median_description": 313,
+      "median_detail": 313,
       "no_description": 0,
-      "short_description": 1,
+      "short_description": 0,
       "status": "OK",
       "reason": "",
       "duplicates": 0,
@@ -429,7 +440,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -446,7 +457,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -460,9 +471,9 @@
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-30T12:33:50+00:00",
-      "median_description": 325,
-      "median_detail": 325,
+      "newest": "2026-12-31T13:03:55+00:00",
+      "median_description": 296,
+      "median_detail": 296,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -485,7 +496,7 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -502,7 +513,7 @@
         "raw_items": 8
       },
       "duplicates": 0,
-      "failure_streak": 16,
+      "failure_streak": 17,
       "review": true
     },
     {
@@ -512,13 +523,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 805,
+      "milliseconds": 899,
       "raw_items": 15,
       "eligible_items": 15,
-      "fresh_items": 6,
+      "fresh_items": 3,
       "newest": "2026-12-30T07:18:49+00:00",
-      "median_description": 189,
-      "median_detail": 189,
+      "median_description": 200,
+      "median_detail": 200,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -534,13 +545,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 773,
+      "milliseconds": 748,
       "raw_items": 10,
       "eligible_items": 10,
       "fresh_items": 10,
-      "newest": "2026-12-30T11:59:16+00:00",
-      "median_description": 308,
-      "median_detail": 308,
+      "newest": "2026-12-31T10:28:25+00:00",
+      "median_description": 346,
+      "median_detail": 346,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -563,7 +574,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -580,7 +591,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 9,
+      "failure_streak": 10,
       "review": true
     },
     {
@@ -590,13 +601,13 @@
       "mode": "wp",
       "http": 200,
       "cors": true,
-      "milliseconds": 763,
+      "milliseconds": 672,
       "raw_items": 8,
       "eligible_items": 8,
       "fresh_items": 8,
-      "newest": "2026-12-30T06:53:50+00:00",
-      "median_description": 342,
-      "median_detail": 342,
+      "newest": "2026-12-31T06:21:51+00:00",
+      "median_description": 336,
+      "median_detail": 336,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -617,7 +628,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -632,7 +643,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -649,7 +660,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -666,7 +677,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 8,
+      "failure_streak": 9,
       "review": true
     },
     {
@@ -683,7 +694,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -700,7 +711,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -717,7 +728,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -725,21 +736,16 @@
       "source": "Kopalnia Wiedzy",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fkopalniawiedzy.pl%2Frss.xml",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 180,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 7,
-      "newest": "2026-12-30T11:43:00+00:00",
-      "median_description": 381,
-      "median_detail": 381,
-      "no_description": 0,
-      "short_description": 0,
-      "status": "OK",
-      "reason": "",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": false,
+        "raw_items": 30
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -754,7 +760,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -771,7 +777,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -788,7 +794,7 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -803,7 +809,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -820,7 +826,7 @@
         "raw_items": 100
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -837,7 +843,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -845,21 +851,16 @@
       "source": "Wirtualne Media",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.wirtualnemedia.pl%2Frss%2Faktualnosci",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 180,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 10,
-      "newest": "2026-12-30T08:58:36+00:00",
-      "median_description": 292,
-      "median_detail": 292,
-      "no_description": 0,
-      "short_description": 0,
-      "status": "OK",
-      "reason": "",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": true,
+        "raw_items": 15
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -876,7 +877,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -888,10 +889,10 @@
       "http": 429,
       "reason": "HTTP 429",
       "direct_check": {
-        "error": "junk after document element: line 435, column 6"
+        "error": "junk after document element: line 428, column 6"
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -899,21 +900,16 @@
       "source": "Wirtualne Media",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.wirtualnemedia.pl%2Frss%2Faktualnosci",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 192,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 10,
-      "newest": "2026-12-30T08:58:36+00:00",
-      "median_description": 292,
-      "median_detail": 292,
-      "no_description": 0,
-      "short_description": 0,
-      "status": "OK",
-      "reason": "",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": true,
+        "raw_items": 15
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -921,21 +917,16 @@
       "source": "Kopalnia Wiedzy",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fkopalniawiedzy.pl%2Frss.xml",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 185,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 7,
-      "newest": "2026-12-30T11:43:00+00:00",
-      "median_description": 381,
-      "median_detail": 381,
-      "no_description": 0,
-      "short_description": 0,
-      "status": "OK",
-      "reason": "",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": false,
+        "raw_items": 30
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -952,7 +943,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -969,7 +960,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -977,21 +968,16 @@
       "source": "Kopalnia Wiedzy",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fkopalniawiedzy.pl%2Frss.xml",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 188,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 7,
-      "newest": "2026-12-30T11:43:00+00:00",
-      "median_description": 381,
-      "median_detail": 381,
-      "no_description": 0,
-      "short_description": 0,
-      "status": "OK",
-      "reason": "",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": false,
+        "raw_items": 30
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -1008,7 +994,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1025,7 +1011,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1042,7 +1028,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1059,7 +1045,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1067,21 +1053,16 @@
       "source": "Kopalnia Wiedzy",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fkopalniawiedzy.pl%2Frss.xml",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 189,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 7,
-      "newest": "2026-12-30T11:43:00+00:00",
-      "median_description": 381,
-      "median_detail": 381,
-      "no_description": 0,
-      "short_description": 0,
-      "status": "OK",
-      "reason": "",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": false,
+        "raw_items": 30
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -1098,7 +1079,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1106,21 +1087,16 @@
       "source": "Kopalnia Wiedzy",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fkopalniawiedzy.pl%2Frss.xml",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 177,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 7,
-      "newest": "2026-12-30T11:43:00+00:00",
-      "median_description": 381,
-      "median_detail": 381,
-      "no_description": 0,
-      "short_description": 0,
-      "status": "OK",
-      "reason": "",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": false,
+        "raw_items": 30
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -1137,7 +1113,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1145,16 +1121,21 @@
       "source": "RMF24",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.rmf24.pl%2Ffakty%2Fpolska%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 210,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2026-12-31T08:02:00+00:00",
+      "median_description": 0,
+      "median_detail": 72,
+      "no_description": 10,
+      "short_description": 10,
+      "status": "SHORT",
+      "reason": "Mediana opisu poniżej 100 znaków",
       "duplicates": 0,
-      "failure_streak": 2,
+      "failure_streak": 0,
       "review": false
     },
     {
@@ -1171,7 +1152,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1188,7 +1169,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 3,
+      "failure_streak": 4,
       "review": true
     },
     {
@@ -1196,16 +1177,21 @@
       "source": "RMF24",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.rmf24.pl%2Ffakty%2Fpolska%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 207,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2026-12-31T08:02:00+00:00",
+      "median_description": 0,
+      "median_detail": 72,
+      "no_description": 10,
+      "short_description": 10,
+      "status": "SHORT",
+      "reason": "Mediana opisu poniżej 100 znaków",
       "duplicates": 0,
-      "failure_streak": 2,
+      "failure_streak": 0,
       "review": false
     },
     {
@@ -1222,7 +1208,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1239,7 +1225,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1256,7 +1242,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1273,7 +1259,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1290,7 +1276,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1307,7 +1293,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1324,7 +1310,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1334,13 +1320,13 @@
       "mode": "wp",
       "http": 200,
       "cors": true,
-      "milliseconds": 738,
+      "milliseconds": 880,
       "raw_items": 8,
       "eligible_items": 8,
       "fresh_items": 8,
-      "newest": "2026-12-30T12:25:29+00:00",
-      "median_description": 424,
-      "median_detail": 424,
+      "newest": "2026-12-31T13:12:22+00:00",
+      "median_description": 432,
+      "median_detail": 432,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -1363,7 +1349,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1378,7 +1364,7 @@
         "error": "HTTP Error 403: Forbidden"
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1395,7 +1381,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1412,7 +1398,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1429,7 +1415,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     }
   ]
