@@ -1,82 +1,82 @@
 {
   "coverage": {
     "GB": {
-      "Świat": {
-        "items": 3,
-        "languages": {
-          "zh": 3,
-          "pl": 3,
-          "en": 3,
-          "de": 3,
-          "pt": 3,
-          "ru": 3,
-          "es": 3,
-          "fr": 3
-        }
-      },
-      "Zdrowie i życie": {
+      "Podatki": {
         "items": 2,
         "languages": {
-          "zh": 2,
-          "pl": 2,
-          "en": 2,
           "de": 2,
           "pt": 2,
-          "ru": 2,
           "es": 2,
-          "fr": 2
+          "zh": 2,
+          "pl": 2,
+          "fr": 2,
+          "ru": 2,
+          "en": 2
+        }
+      },
+      "Świat": {
+        "items": 4,
+        "languages": {
+          "de": 4,
+          "pt": 4,
+          "es": 4,
+          "zh": 4,
+          "pl": 4,
+          "fr": 4,
+          "ru": 4,
+          "en": 4
         }
       },
       "Regionalne": {
         "items": 4,
         "languages": {
-          "zh": 4,
-          "pl": 4,
-          "en": 4,
           "de": 4,
           "pt": 4,
-          "ru": 4,
           "es": 4,
-          "fr": 4
+          "zh": 4,
+          "pl": 4,
+          "fr": 4,
+          "ru": 4,
+          "en": 4
         }
       },
       "Prawo i społeczeństwo": {
         "items": 3,
         "languages": {
-          "zh": 3,
-          "pl": 3,
-          "en": 3,
           "de": 3,
           "pt": 3,
-          "ru": 3,
           "es": 3,
-          "fr": 3
+          "zh": 3,
+          "pl": 3,
+          "fr": 3,
+          "ru": 3,
+          "en": 3
         }
       },
-      "Podatki": {
+      "Zdrowie i życie": {
         "items": 1,
         "languages": {
-          "zh": 1,
-          "pl": 1,
-          "en": 1,
           "de": 1,
           "pt": 1,
-          "ru": 1,
           "es": 1,
-          "fr": 1
+          "zh": 1,
+          "pl": 1,
+          "fr": 1,
+          "ru": 1,
+          "en": 1
         }
       },
       "Natura": {
         "items": 1,
         "languages": {
-          "zh": 1,
-          "pl": 1,
-          "en": 1,
           "de": 1,
           "pt": 1,
-          "ru": 1,
           "es": 1,
-          "fr": 1
+          "zh": 1,
+          "pl": 1,
+          "fr": 1,
+          "ru": 1,
+          "en": 1
         }
       }
     },
@@ -90,106 +90,106 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "zh": 1,
-          "pl": 1,
-          "en": 1,
           "de": 1,
           "pt": 1,
-          "ru": 1,
           "es": 1,
-          "fr": 1
+          "zh": 1,
+          "pl": 1,
+          "fr": 1,
+          "ru": 1,
+          "en": 1
         }
       },
       "Podatki": {
         "items": 3,
         "languages": {
-          "zh": 3,
-          "pl": 3,
-          "en": 3,
           "de": 3,
           "pt": 3,
-          "ru": 3,
           "es": 3,
-          "fr": 3
+          "zh": 3,
+          "pl": 3,
+          "fr": 3,
+          "ru": 3,
+          "en": 3
         }
       },
       "Technologie": {
         "items": 4,
         "languages": {
-          "zh": 4,
-          "pl": 4,
-          "en": 4,
           "de": 4,
           "pt": 4,
-          "ru": 4,
           "es": 4,
-          "fr": 4
+          "zh": 4,
+          "pl": 4,
+          "fr": 4,
+          "ru": 4,
+          "en": 4
         }
       },
       "Kultura": {
         "items": 4,
         "languages": {
-          "zh": 4,
-          "pl": 4,
-          "en": 4,
           "de": 4,
           "pt": 4,
-          "ru": 4,
           "es": 4,
-          "fr": 4
+          "zh": 4,
+          "pl": 4,
+          "fr": 4,
+          "ru": 4,
+          "en": 4
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "zh": 2,
-          "pl": 2,
-          "en": 2,
           "de": 2,
           "pt": 2,
-          "ru": 2,
           "es": 2,
-          "fr": 2
+          "zh": 2,
+          "pl": 2,
+          "fr": 2,
+          "ru": 2,
+          "en": 2
         }
       },
       "Natura": {
         "items": 5,
         "languages": {
-          "zh": 5,
-          "pl": 5,
-          "en": 5,
           "de": 5,
           "pt": 5,
-          "ru": 5,
           "es": 5,
-          "fr": 5
+          "zh": 5,
+          "pl": 5,
+          "fr": 5,
+          "ru": 5,
+          "en": 5
         }
       },
       "Podróże": {
         "items": 1,
         "languages": {
-          "zh": 1,
-          "pl": 1,
-          "en": 1,
           "de": 1,
           "pt": 1,
-          "ru": 1,
           "es": 1,
-          "fr": 1
+          "zh": 1,
+          "pl": 1,
+          "fr": 1,
+          "ru": 1,
+          "en": 1
         }
       }
     },
     "DE": {
+      "Regionalne": {
+        "items": 3,
+        "languages": {
+          "de": 3
+        }
+      },
       "Natura": {
         "items": 1,
         "languages": {
           "de": 1
-        }
-      },
-      "Regionalne": {
-        "items": 2,
-        "languages": {
-          "de": 2
         }
       }
     },
@@ -197,185 +197,185 @@
       "Biznes": {
         "items": 5,
         "languages": {
-          "zh": 5,
-          "pl": 5,
-          "en": 5,
           "de": 5,
           "pt": 5,
-          "ru": 5,
           "es": 5,
-          "fr": 5
+          "zh": 5,
+          "pl": 5,
+          "fr": 5,
+          "ru": 5,
+          "en": 5
         }
       }
     },
     "PL": {
-      "Regionalne": {
-        "items": 19,
-        "languages": {
-          "zh": 19,
-          "pl": 19,
-          "en": 19,
-          "de": 19,
-          "pt": 19,
-          "ru": 19,
-          "es": 19,
-          "fr": 19
-        }
-      },
       "Biznes": {
         "items": 7,
         "languages": {
-          "zh": 7,
-          "pl": 7,
-          "en": 7,
           "de": 7,
           "pt": 7,
-          "ru": 7,
           "es": 7,
-          "fr": 7
+          "zh": 7,
+          "pl": 7,
+          "fr": 7,
+          "ru": 7,
+          "en": 7
         }
       },
       "Technologie": {
-        "items": 4,
+        "items": 5,
         "languages": {
-          "zh": 4,
-          "pl": 4,
-          "en": 4,
-          "de": 4,
-          "pt": 4,
-          "ru": 4,
-          "es": 4,
-          "fr": 4
+          "de": 5,
+          "pt": 5,
+          "es": 5,
+          "zh": 5,
+          "pl": 5,
+          "fr": 5,
+          "ru": 5,
+          "en": 5
+        }
+      },
+      "Sport": {
+        "items": 2,
+        "languages": {
+          "de": 2,
+          "pt": 2,
+          "es": 2,
+          "zh": 2,
+          "pl": 2,
+          "fr": 2,
+          "ru": 2,
+          "en": 2
+        }
+      },
+      "Podatki": {
+        "items": 6,
+        "languages": {
+          "de": 6,
+          "pt": 6,
+          "es": 6,
+          "zh": 6,
+          "pl": 6,
+          "fr": 6,
+          "ru": 6,
+          "en": 6
+        }
+      },
+      "Regionalne": {
+        "items": 19,
+        "languages": {
+          "de": 19,
+          "pt": 19,
+          "es": 19,
+          "zh": 19,
+          "pl": 19,
+          "fr": 19,
+          "ru": 19,
+          "en": 19
+        }
+      },
+      "Natura": {
+        "items": 3,
+        "languages": {
+          "de": 3,
+          "pt": 3,
+          "es": 3,
+          "zh": 3,
+          "pl": 3,
+          "fr": 3,
+          "ru": 3,
+          "en": 3
+        }
+      },
+      "Nauka i kosmos": {
+        "items": 2,
+        "languages": {
+          "de": 2,
+          "pt": 2,
+          "es": 2,
+          "zh": 2,
+          "pl": 2,
+          "fr": 2,
+          "ru": 2,
+          "en": 2
         }
       },
       "Kultura": {
         "items": 1,
         "languages": {
-          "zh": 1,
-          "pl": 1,
-          "en": 1,
           "de": 1,
           "pt": 1,
-          "ru": 1,
           "es": 1,
-          "fr": 1
-        }
-      },
-      "Podatki": {
-        "items": 5,
-        "languages": {
-          "zh": 5,
-          "pl": 5,
-          "en": 5,
-          "de": 5,
-          "pt": 5,
-          "ru": 5,
-          "es": 5,
-          "fr": 5
+          "zh": 1,
+          "pl": 1,
+          "fr": 1,
+          "ru": 1,
+          "en": 1
         }
       },
       "Świat": {
         "items": 3,
         "languages": {
-          "zh": 3,
-          "pl": 3,
-          "en": 3,
           "de": 3,
           "pt": 3,
-          "ru": 3,
           "es": 3,
-          "fr": 3
+          "zh": 3,
+          "pl": 3,
+          "fr": 3,
+          "ru": 3,
+          "en": 3
         }
       },
       "Moto": {
         "items": 4,
         "languages": {
-          "zh": 4,
-          "pl": 4,
-          "en": 4,
           "de": 4,
           "pt": 4,
-          "ru": 4,
           "es": 4,
-          "fr": 4
-        }
-      },
-      "Natura": {
-        "items": 2,
-        "languages": {
-          "zh": 2,
-          "pl": 2,
-          "en": 2,
-          "de": 2,
-          "pt": 2,
-          "ru": 2,
-          "es": 2,
-          "fr": 2
-        }
-      },
-      "Nauka i kosmos": {
-        "items": 1,
-        "languages": {
-          "zh": 1,
-          "pl": 1,
-          "en": 1,
-          "de": 1,
-          "pt": 1,
-          "ru": 1,
-          "es": 1,
-          "fr": 1
+          "zh": 4,
+          "pl": 4,
+          "fr": 4,
+          "ru": 4,
+          "en": 4
         }
       },
       "Prawo i społeczeństwo": {
         "items": 5,
         "languages": {
-          "zh": 5,
-          "pl": 5,
-          "en": 5,
           "de": 5,
           "pt": 5,
-          "ru": 5,
           "es": 5,
-          "fr": 5
+          "zh": 5,
+          "pl": 5,
+          "fr": 5,
+          "ru": 5,
+          "en": 5
         }
       },
       "Polska": {
         "items": 1,
         "languages": {
-          "zh": 1,
-          "pl": 1,
-          "en": 1,
           "de": 1,
           "pt": 1,
-          "ru": 1,
           "es": 1,
-          "fr": 1
-        }
-      },
-      "Sport": {
-        "items": 1,
-        "languages": {
           "zh": 1,
           "pl": 1,
-          "en": 1,
-          "de": 1,
-          "pt": 1,
+          "fr": 1,
           "ru": 1,
-          "es": 1,
-          "fr": 1
+          "en": 1
         }
       },
       "Ciekawostki": {
         "items": 2,
         "languages": {
-          "zh": 2,
-          "pl": 2,
-          "en": 2,
           "de": 2,
           "pt": 2,
-          "ru": 2,
           "es": 2,
-          "fr": 2
+          "zh": 2,
+          "pl": 2,
+          "fr": 2,
+          "ru": 2,
+          "en": 2
         }
       }
     },
@@ -394,49 +394,49 @@
       }
     }
   },
-  "generated_at": "2026-12-31T01:19:33.768381+00:00",
+  "generated_at": "2026-12-31T09:50:27.859186+00:00",
   "items": [
     {
-      "id": "0fb416be1d199b2b5ec8",
+      "id": "d95f00b9b954d738e762",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Świat",
+      "category": "Podatki",
       "region": "",
-      "title": "Douglas Alexander: 2027 Will Deliver for Scotland",
-      "link": "https://www.gov.uk/government/news/douglas-alexander-2027-will-deliver-for-scotland",
-      "date": "2026-12-31T00:01:04+00:00",
+      "title": "Edition 10: Making Tax Digital for Income Tax — software developer newsletter",
+      "link": "https://www.gov.uk/government/publications/edition-10-making-tax-digital-for-income-tax-software-developer-newsletter",
+      "date": "2026-12-31T09:35:19+00:00",
       "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Douglas Alexander: 2027 Will Deliver for Scotland",
+          "title": "Wydanie 10: Podatek cyfrowy dla podatku dochodowego - newsletter programisty",
           "description": ""
         },
         "de": {
-          "title": "Douglas Alexander: 2027 wird für Schottland liefern",
+          "title": "Edition 10: Making Tax Digital for Income Tax — Softwareentwickler Newsletter",
           "description": ""
         },
         "es": {
-          "title": "Douglas Alexander: 2027 Will Deliver for Scotland",
+          "title": "Edición 10: Making Tax Digital for Income Tax — newsletter del desarrollador de software",
           "description": ""
         },
         "pt": {
-          "title": "Douglas Alexander: 2027 Entregará para a Escócia",
+          "title": "Edição 10: Tornar o imposto digital para o imposto de renda — newsletter desenvolvedor de software",
           "description": ""
         },
         "fr": {
-          "title": "Douglas Alexander: 2027 sera livré pour l'Écosse",
+          "title": "Édition 10: Rendre l'impôt numérique pour l'impôt sur le revenu — bulletin de développement de logiciels",
           "description": ""
         },
         "ru": {
-          "title": "Дуглас Александер: 2027 год выйдет в Шотландии",
+          "title": "Издание 10: Making Tax Digital for Income Tax — информационный бюллетень для разработчиков программного обеспечения",
           "description": ""
         },
         "zh": {
-          "title": "Douglas Alexander: 2027 Will 为苏格兰服务",
+          "title": "第10版:将税收数字化用于所得税——软件开发商通讯",
           "description": ""
         }
       },
@@ -444,7 +444,7 @@
       "description": ""
     },
     {
-      "id": "94ceba5e1d2e507da598",
+      "id": "9a8a82fbcd69de782cd6",
       "country": "ES",
       "publisher_country": "ES",
       "editorial_reviewed": false,
@@ -452,9 +452,9 @@
       "source": "Open Data Euskadi",
       "category": "Regionalne",
       "region": "PV",
-      "title": "Kapsula Kuantikoa llega a Bilbao para acercar la ciencia cuántica a la ciudadanía",
-      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/kapsula-kuantikoa-llega-bilbao-acercar-ciencia-cuantica-ciudadania/",
-      "date": "2026-12-30T15:15:16+00:00",
+      "title": "Autobuses Bizkaia (5 enero):cambios de recorrido en Getxo por la Cabalgata de los Reyes Magos",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2027/autobuses-bizkaia-5-enero-cambios-de-recorrido-en-getxo-por-la-cabalgata-de-los-reyes-magos/",
+      "date": "2026-12-31T09:32:07+00:00",
       "credit": "Open Data Euskadi · Open Data Euskadi – informacje urzędowe z zestawu danych · https://opendata.euskadi.eus/general/-/informacion-legal-opendata/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {},
@@ -462,18 +462,18 @@
       "rights": "A"
     },
     {
-      "id": "9dfb0f908c40b978e66a",
+      "id": "087c152d7d5dd2446ba2",
       "country": "DE",
       "publisher_country": "DE",
       "editorial_reviewed": false,
       "lang": "de",
-      "source": "Bawaria – Landesamt für Umwelt",
-      "category": "Natura",
+      "source": "Bawaria – Ministerstwo Spraw Wewnętrznych",
+      "category": "Regionalne",
       "region": "BY",
-      "title": "Festtags- und Feuerwerksabfälle richtig entsorgen",
-      "link": "https://www.lfu.bayern.de/pressemitteilungen/c/2546530/68-26-festtags-feuerwerksabfaelle-richtig-entsorgen",
-      "date": "2026-12-29T23:00:00+00:00",
-      "credit": "Bawaria – Landesamt für Umwelt · Pressemitteilungen – źródło obowiązkowe · https://www.lfu.bayern.de/impressum/index.htm · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Terminhinweise StS Kirchner 1. KW 2027",
+      "link": "https://www.stmi.bayern.de/presse-und-medien/pressemitteilungen/detail/terminhinweise-sts-kirchner-1-kw-2027-22914/",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Bawaria – Ministerstwo Spraw Wewnętrznych · Pressemitteilungen – źródło obowiązkowe · https://www.stmi.bayern.de/service/impressum/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {},
       "description": "",
@@ -527,46 +527,46 @@
       "description": ""
     },
     {
-      "id": "472908fac515b72fcaf8",
+      "id": "796c09e56ce62d72d30c",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Lubuski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "lb",
-      "title": "Życzenia Noworoczne Wojewody",
-      "link": "https://www.gov.pl/web/uw-lubuski/zyczenia-noworoczne-wojewody",
-      "date": "2026-12-31T00:00:00+00:00",
-      "credit": "Lubuski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Główny Urząd Statystyczny",
+      "category": "Biznes",
+      "region": "",
+      "title": "Pracujący w gospodarce narodowej w Polsce w lipcu 2026 r.",
+      "link": "https://stat.gov.pl/obszary-tematyczne/rynek-pracy/pracujacy-zatrudnieni-wynagrodzenia-koszty-pracy/pracujacy-w-gospodarce-narodowej-w-polsce-w-lipcu-2026-r-,27,44.html",
+      "date": "2026-12-31T09:39:00+00:00",
+      "credit": "Główny Urząd Statystyczny · Ponowne wykorzystanie informacji publicznej – GUS · https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Wishes of the New Year's Province",
+          "title": "Working in the national economy in Poland in July 2026.",
           "description": ""
         },
         "de": {
-          "title": "Wünsche der Neujahrsprovinz",
+          "title": "Arbeiten in der Volkswirtschaft in Polen im Juli 2026.",
           "description": ""
         },
         "es": {
-          "title": "Deseos de la Provincia del Año Nuevo",
+          "title": "Trabajando en la economía nacional en Polonia en julio de 2026.",
           "description": ""
         },
         "pt": {
-          "title": "Desejos da Província de Ano Novo",
+          "title": "Trabalhando na economia nacional na Polônia em julho de 2026.",
           "description": ""
         },
         "fr": {
-          "title": "Souhaits de la province du Nouvel An",
+          "title": "Travailler dans l'économie nationale en Pologne en juillet 2026.",
           "description": ""
         },
         "ru": {
-          "title": "Пожелания новогодней провинции",
+          "title": "Работа в национальной экономике Польши в июле 2026 года.",
           "description": ""
         },
         "zh": {
-          "title": "新年省份的愿望",
+          "title": "2026年7月在波兰国民经济工作.",
           "description": ""
         }
       },
@@ -592,46 +592,46 @@
       "rights": "A"
     },
     {
-      "id": "66f196e5b5eeceaa10c3",
+      "id": "249a41522eba5ea9b70f",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Zdrowie i życie",
+      "category": "Świat",
       "region": "",
-      "title": "MHRA colleague recognised in 2027 New Year Honours for services to public health",
-      "link": "https://www.gov.uk/government/news/mhra-colleague-recognised-in-2027-new-year-honours-for-services-to-public-health",
-      "date": "2026-12-30T22:40:37+00:00",
+      "title": "Marine Management Organisation Chief Executive awarded MBE in King's New Year Honours",
+      "link": "https://www.gov.uk/government/news/marine-management-organisation-chief-executive-awarded-mbe-in-kings-new-year-honours",
+      "date": "2026-12-31T09:26:26+00:00",
       "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Współpracownik MHRA uznany w 2027 r. za nowy rok honorowy za usługi dla zdrowia publicznego",
+          "title": "Dyrektor Naczelny Organizacji Zarządzania Morskiego otrzymał nagrodę MBE w nowym roku",
           "description": ""
         },
         "de": {
-          "title": "MHRA-Kollege würdigte 2027 Neujahrsehren für Dienste für die öffentliche Gesundheit",
+          "title": "Marine Management Organisation Chief Executive ausgezeichnet MBE in King's New Year Honours",
           "description": ""
         },
         "es": {
-          "title": "MHRA colega reconocido en 2027 Año Nuevo Honorarios por servicios a salud pública",
+          "title": "Jefe Ejecutivo de la Organización de Gestión Marina otorgó MBE en honores de Año Nuevo de King",
           "description": ""
         },
         "pt": {
-          "title": "Colaborador do MHRA reconhecido em 2027 Ano Novo Honras pelos serviços à saúde pública",
+          "title": "Diretor Executivo da Organização de Gestão Marinha premiado MBE em King's New Year Honors",
           "description": ""
         },
         "fr": {
-          "title": "Un collègue du MHRA reconnu en 2027 pour ses distinctions honorifiques pour les services de santé publique",
+          "title": "Organisation de gestion maritime Le chef de l'exécutif a décerné le MBE à King's New Year Honors",
           "description": ""
         },
         "ru": {
-          "title": "Коллега MHRA признала в 2027 году новогодние почести за заслуги перед здравоохранением",
+          "title": "Главный исполнительный директор морской организации награжден MBE в честь Нового года короля",
           "description": ""
         },
         "zh": {
-          "title": "MHRA同事因为公共卫生服务在2027年获得荣誉",
+          "title": "海洋管理组织首席执行官授予MBE国王新年荣誉",
           "description": ""
         }
       },
@@ -686,18 +686,18 @@
       "description": ""
     },
     {
-      "id": "3d6deeb6aaceb53d1cb7",
+      "id": "9dfb0f908c40b978e66a",
       "country": "DE",
       "publisher_country": "DE",
       "editorial_reviewed": false,
       "lang": "de",
-      "source": "Bawaria – Ministerstwo Spraw Wewnętrznych",
-      "category": "Regionalne",
+      "source": "Bawaria – Landesamt für Umwelt",
+      "category": "Natura",
       "region": "BY",
-      "title": "Herrmann warnt vor Gefahren an Silvester",
-      "link": "https://www.stmi.bayern.de/presse-und-medien/pressemitteilungen/detail/herrmann-warnt-vor-gefahren-an-silvester-22906/",
-      "date": "2026-12-29T00:00:00+00:00",
-      "credit": "Bawaria – Ministerstwo Spraw Wewnętrznych · Pressemitteilungen – źródło obowiązkowe · https://www.stmi.bayern.de/service/impressum/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Festtags- und Feuerwerksabfälle richtig entsorgen",
+      "link": "https://www.lfu.bayern.de/pressemitteilungen/c/2546530/68-26-festtags-feuerwerksabfaelle-richtig-entsorgen",
+      "date": "2026-12-29T23:00:00+00:00",
+      "credit": "Bawaria – Landesamt für Umwelt · Pressemitteilungen – źródło obowiązkowe · https://www.lfu.bayern.de/impressum/index.htm · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {},
       "description": "",
@@ -751,46 +751,46 @@
       "description": ""
     },
     {
-      "id": "91f26d6474ae90b32257",
+      "id": "90b7a0a7c925434d8a0d",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Główny Urząd Statystyczny",
-      "category": "Biznes",
+      "source": "Ministerstwo Cyfryzacji",
+      "category": "Technologie",
       "region": "",
-      "title": "Dochody i warunki życia ludności Polski - raport z badania EU-SILC 2025",
-      "link": "https://stat.gov.pl/obszary-tematyczne/warunki-zycia/dochody-wydatki-i-warunki-zycia-ludnosci/dochody-i-warunki-zycia-ludnosci-polski-raport-z-badania-eu-silc-2025,6,19.html",
-      "date": "2026-12-30T12:25:00+00:00",
-      "credit": "Główny Urząd Statystyczny · Ponowne wykorzystanie informacji publicznej – GUS · https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Rok Wirtualnego asystenta w mObywatelu. O co najczęściej pytają Polacy?",
+      "link": "https://www.gov.pl/web/cyfryzacja/rok-wirtualnego-asystenta-w-mobywatelu-o-co-najczesciej-pytaja-polacy",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Ministerstwo Cyfryzacji · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Revenues and living conditions of Polish population - EU-SILC survey report 2025",
+          "title": "Year of Virtual Assistant in mCitizen. What do Poles most often ask?",
           "description": ""
         },
         "de": {
-          "title": "Einkommen und Lebensbedingungen der polnischen Bevölkerung - EU-SILC-Umfragebericht 2025",
+          "title": "Jahr des virtuellen Assistenten in mCitizen. Was fragen die Polen am häufigsten?",
           "description": ""
         },
         "es": {
-          "title": "Ingresos y condiciones de vida de la población polaca - Informe de encuesta UE-SILC 2025",
+          "title": "Año de Asistente Virtual en mCitizen. ¿Qué piden los polacos más a menudo?",
           "description": ""
         },
         "pt": {
-          "title": "Receitas e condições de vida da população polaca – relatório de inquérito UE-SILC 2025",
+          "title": "Ano de Assistente Virtual em mCitizen. O que os poloneses mais frequentemente perguntam?",
           "description": ""
         },
         "fr": {
-          "title": "Revenus et conditions de vie de la population polonaise - rapport d'enquête UE-SILC 2025",
+          "title": "Année de l'assistant virtuel à mCitizen. Que demandent les Polonais le plus souvent?",
           "description": ""
         },
         "ru": {
-          "title": "Доходы и условия жизни польского населения - отчет об исследовании ЕС-SILC за 2025 год",
+          "title": "Виртуальный помощник в mCitizen. Что чаще всего спрашивают поляки?",
           "description": ""
         },
         "zh": {
-          "title": "波兰人口的收入和生活条件 -- -- 2025年欧盟-SILC调查报告",
+          "title": "mCitizen虚拟助理年. 波兰人最常问什么?",
           "description": ""
         }
       },
@@ -910,7 +910,7 @@
       "description": ""
     },
     {
-      "id": "138be31770ed276b72de",
+      "id": "3d6deeb6aaceb53d1cb7",
       "country": "DE",
       "publisher_country": "DE",
       "editorial_reviewed": false,
@@ -918,9 +918,9 @@
       "source": "Bawaria – Ministerstwo Spraw Wewnętrznych",
       "category": "Regionalne",
       "region": "BY",
-      "title": "Einladung - Herrmann skizziert die innen- und sicherheitspolitischen Herausforderungen und Schwerpunkte für das kommende Jahr",
-      "link": "https://www.stmi.bayern.de/presse-und-medien/pressemitteilungen/detail/einladung-herrmann-skizziert-die-innen-und-sicherheitspolitischen-herausforderungen-und-schwerpunkte-fuer-das-kommende-jahr-22898/",
-      "date": "2026-12-28T08:30:00+00:00",
+      "title": "Herrmann warnt vor Gefahren an Silvester",
+      "link": "https://www.stmi.bayern.de/presse-und-medien/pressemitteilungen/detail/herrmann-warnt-vor-gefahren-an-silvester-22906/",
+      "date": "2026-12-29T00:00:00+00:00",
       "credit": "Bawaria – Ministerstwo Spraw Wewnętrznych · Pressemitteilungen – źródło obowiązkowe · https://www.stmi.bayern.de/service/impressum/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {},
@@ -975,46 +975,46 @@
       "description": ""
     },
     {
-      "id": "976fe56c04b2741de406",
+      "id": "ef31385956392e0022f7",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Cyfryzacji",
-      "category": "Technologie",
+      "source": "Ministerstwo Sportu i Turystyki",
+      "category": "Sport",
       "region": "",
-      "title": "Open Source w samorządach - przed nami nabór grantowy!",
-      "link": "https://www.gov.pl/web/cyfryzacja/open-source-w-samorzadach---przed-nami-nabor-grantowy",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Cyfryzacji · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "2 mld zł na modernizację energetyczną budynków edukacyjnych. Pytania i odpowiedzi",
+      "link": "https://www.gov.pl/web/sport/2-mld-zl-na-modernizacje-energetyczna-budynkow-edukacyjnych-pytania-i-odpowiedzi",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Ministerstwo Sportu i Turystyki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Open Source in the local government - grant call ahead!",
+          "title": "PLN 2 billion for the energy modernisation of educational buildings. Questions and Answers",
           "description": ""
         },
         "de": {
-          "title": "Open Source in der lokalen Regierung - Grant Call Voraus!",
+          "title": "2 Mrd. PLN für die energetische Modernisierung von Bildungsgebäuden. Fragen und Antworten",
           "description": ""
         },
         "es": {
-          "title": "Fuente abierta en el gobierno local - ¡conceda la llamada!",
+          "title": "PLN 2 mil millones para la modernización energética de los edificios educativos. Preguntas y respuestas",
           "description": ""
         },
         "pt": {
-          "title": "Open Source no governo local - concessão chamada à frente!",
+          "title": "2 mil milhões de PLN para a modernização energética dos edifícios educativos. Perguntas e Respostas",
           "description": ""
         },
         "fr": {
-          "title": "Open Source dans l'administration locale - appel de subvention!",
+          "title": "2 milliards de PLN pour la modernisation énergétique des bâtiments éducatifs. Questions et réponses",
           "description": ""
         },
         "ru": {
-          "title": "Open Source в местном самоуправлении - грантовый звонок впереди!",
+          "title": "2 млрд злотых на модернизацию образовательных зданий. Вопросы и ответы",
           "description": ""
         },
         "zh": {
-          "title": "地方政府的开放源码-先发制人!",
+          "title": "20亿兹罗提用于教育建筑的能源现代化. 问答",
           "description": ""
         }
       },
@@ -1134,6 +1134,24 @@
       "description": ""
     },
     {
+      "id": "138be31770ed276b72de",
+      "country": "DE",
+      "publisher_country": "DE",
+      "editorial_reviewed": false,
+      "lang": "de",
+      "source": "Bawaria – Ministerstwo Spraw Wewnętrznych",
+      "category": "Regionalne",
+      "region": "BY",
+      "title": "Einladung - Herrmann skizziert die innen- und sicherheitspolitischen Herausforderungen und Schwerpunkte für das kommende Jahr",
+      "link": "https://www.stmi.bayern.de/presse-und-medien/pressemitteilungen/detail/einladung-herrmann-skizziert-die-innen-und-sicherheitspolitischen-herausforderungen-und-schwerpunkte-fuer-das-kommende-jahr-22898/",
+      "date": "2026-12-28T08:30:00+00:00",
+      "credit": "Bawaria – Ministerstwo Spraw Wewnętrznych · Pressemitteilungen – źródło obowiązkowe · https://www.stmi.bayern.de/service/impressum/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {},
+      "description": "",
+      "rights": "A"
+    },
+    {
       "id": "c857b5aa3978a002f900",
       "country": "PT",
       "publisher_country": "PT",
@@ -1181,46 +1199,46 @@
       "description": ""
     },
     {
-      "id": "1e94dc98b88b27deba08",
+      "id": "71870fa408e0613d2d48",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Kultury",
-      "category": "Kultura",
+      "source": "Ministerstwo Finansów",
+      "category": "Podatki",
       "region": "",
-      "title": "Rozpoczęliśmy nabór do konkursu „Zabytek Zadbany 2027”",
-      "link": "https://www.gov.pl/web/kultura/rozpoczelismy-nabor-do-konkursu-zabytek-zadbany-2027",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Kultury · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Prowadź PKPiR i ewidencję przychodów elektronicznie w e-mikrofirmie",
+      "link": "https://www.gov.pl/web/finanse/prowadz-pkpir-i-ewidencje-przychodow-elektronicznie-w-e-mikrofirmie",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Ministerstwo Finansów · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "We have started the call for the contest “Proven Monument 2027”",
+          "title": "Lead the PKPiR and record revenues electronically in e-microfirm",
           "description": ""
         },
         "de": {
-          "title": "Wir haben den Aufruf zum Wettbewerb „Proven Monument 2027 gestartet",
+          "title": "Führen Sie die PKPiR und erfassen Sie die Einnahmen elektronisch in e-microfirm",
           "description": ""
         },
         "es": {
-          "title": "Hemos iniciado la convocatoria para el concurso “Proven Monument 2027”",
+          "title": "Lead the PKPiR and record revenues electronically in e-microfirm",
           "description": ""
         },
         "pt": {
-          "title": "Iniciamos a chamada para o concurso “Proven Monument 2027”",
+          "title": "Liderar o PKPiR e registrar receitas eletronicamente em e-microfirma",
           "description": ""
         },
         "fr": {
-          "title": "Nous avons commencé l'appel pour le concours Monument Proven 2027",
+          "title": "Diriger le PKPiR et enregistrer les revenus par voie électronique dans les microentreprises électroniques",
           "description": ""
         },
         "ru": {
-          "title": "Мы начали конкурс «Доказанный памятник 2027»",
+          "title": "Ведите PKPiR и регистрируйте доходы в электронной микрофирме",
           "description": ""
         },
         "zh": {
-          "title": "我们开始呼吁参加“2027年颁发纪念碑”竞赛。",
+          "title": "领导PKPIR,以电子方式记录电子微企业的收入",
           "description": ""
         }
       },
@@ -1387,46 +1405,46 @@
       "description": ""
     },
     {
-      "id": "e8c6879901ceffb9a207",
+      "id": "47d29b404b92d27583d3",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Finansów",
-      "category": "Podatki",
-      "region": "",
-      "title": "Nowe zasady poboru opłaty miejscowej i uzdrowiskowej",
-      "link": "https://www.gov.pl/web/finanse/nowe-zasady-poboru-oplaty-miejscowej-i-uzdrowiskowej",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Finansów · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "wn",
+      "title": "Projekt pn. „Wsparcie dla Warmińsko-Mazurskiego Urzędu Wojewódzkiego w związku z obsługą kart pobytu CUKR”",
+      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/projekt-pn-wsparcie-dla-warminsko-mazurskiego-urzedu-wojewodzkiego-w-zwiazku-z-obsluga-kart-pobytu-cukr",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Warmińsko-Mazurski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "New rules for the collection of local and spa fees",
+          "title": "Project entitled \"Support for the Warmia-Mazury Provincial Office in connection with the handling of CUKR residence cards\"",
           "description": ""
         },
         "de": {
-          "title": "Neue Regeln für die Erhebung von Lokal- und Kurgebühren",
+          "title": "Projekt „Unterstützung des Landesamtes Warmia-Mazury im Umgang mit Aufenthaltskarten der CUKR",
           "description": ""
         },
         "es": {
-          "title": "Nuevas reglas para la recaudación de tarifas locales y spa",
+          "title": "Proyecto titulado \"Apoyo para la Oficina Provincial Warmia-Mazury en relación con el manejo de tarjetas de residencia CUKR\"",
           "description": ""
         },
         "pt": {
-          "title": "Novas regras para a cobrança de taxas locais e de spa",
+          "title": "Projecto intitulado \"Apoio ao Gabinete Provincial de Warmia-Mazury em ligação com o tratamento de cartões de residência CUKR\"",
           "description": ""
         },
         "fr": {
-          "title": "Nouvelles règles pour la perception des taxes locales et de spa",
+          "title": "Projet intitulé \"Soutien au bureau provincial de Warmia-Mazury dans le cadre du traitement des cartes de résidence CUKR\"",
           "description": ""
         },
         "ru": {
-          "title": "Новые правила сбора местных и спа сборов",
+          "title": "Проект под названием «Поддержка провинциального офиса Вармиа-Мазури в связи с обработкой карточек резидентов CUKR»",
           "description": ""
         },
         "zh": {
-          "title": "征收当地和温泉水费的新规则",
+          "title": "题为“支持Warmia-Mazury省办事处处理CUKR居民卡”的项目",
           "description": ""
         }
       },
@@ -1434,46 +1452,46 @@
       "description": ""
     },
     {
-      "id": "61ad3edccd3a7cb958d4",
+      "id": "aaa3d7e63bd17094169b",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "HM Revenue & Customs",
-      "category": "Podatki",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "Thousands wrap up their tax returns over Christmas",
-      "link": "https://www.gov.uk/government/news/thousands-wrap-up-their-tax-returns-over-christmas",
-      "date": "2026-12-29T10:59:15+00:00",
-      "credit": "HM Revenue & Customs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Great British Energy solar panels cut bills for NHS",
+      "link": "https://www.gov.uk/government/news/great-british-energy-solar-panels-cut-bills-for-nhs",
+      "date": "2026-12-29T11:51:51+00:00",
+      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Tysiące zawijają swoje deklaracje podatkowe w Boże Narodzenie",
+          "title": "Wielkie British Energy panele słoneczne cięcia rachunków za NHS",
           "description": ""
         },
         "de": {
-          "title": "Tausende verpacken ihre Steuererklärungen über Weihnachten",
+          "title": "Great British Energy Solarmodule schneiden Rechnungen für NHS",
           "description": ""
         },
         "es": {
-          "title": "Miles envuelven sus declaraciones de impuestos sobre Navidad",
+          "title": "Grandes paneles solares de energía británica cortan las facturas para NHS",
           "description": ""
         },
         "pt": {
-          "title": "Milhares terminam suas declarações de impostos no Natal",
+          "title": "Grande British Energy painéis solares cortar contas para NHS",
           "description": ""
         },
         "fr": {
-          "title": "Des milliers de personnes ont terminé leurs déclarations de revenus pour Noël",
+          "title": "Grands panneaux solaires British Energy coupent les factures pour NHS",
           "description": ""
         },
         "ru": {
-          "title": "Тысячи людей заполняют свои налоговые декларации на Рождество",
+          "title": "Британские солнечные панели сократили расходы на NHS",
           "description": ""
         },
         "zh": {
-          "title": "上千人在圣诞节后完成纳税申报",
+          "title": "英国大能源太阳能电池板削减NHS的账单",
           "description": ""
         }
       },
@@ -1528,46 +1546,46 @@
       "description": ""
     },
     {
-      "id": "f3d1664075b479221412",
+      "id": "27a986330e1974c0a0fb",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "MSZ",
-      "category": "Świat",
+      "source": "Ministerstwo Rolnictwa",
+      "category": "Natura",
       "region": "",
-      "title": "2026 – rok silniejszej Polski na świecie",
-      "link": "https://www.gov.pl/web/dyplomacja/2026--rok-silniejszej-polski-na-swiecie",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "MSZ · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Życzenia noworoczne na 2027 rok",
+      "link": "https://www.gov.pl/web/rolnictwo/zyczenia-noworoczne-na-2027-rok",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Ministerstwo Rolnictwa · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "2026 – the year of stronger Poland in the world",
+          "title": "New Year's Wishes for 2027",
           "description": ""
         },
         "de": {
-          "title": "2026 – das Jahr des stärkeren Polens in der Welt",
+          "title": "Neujahrswünsche für 2027",
           "description": ""
         },
         "es": {
-          "title": "2026 – el año de Polonia más fuerte en el mundo",
+          "title": "Deseos de Año Nuevo para 2027",
           "description": ""
         },
         "pt": {
-          "title": "2026 – o ano da Polónia mais forte no mundo",
+          "title": "Desejos de Ano Novo para 2027",
           "description": ""
         },
         "fr": {
-          "title": "2026 – l'année de la Pologne plus forte dans le monde",
+          "title": "Souhaits du Nouvel An pour 2027",
           "description": ""
         },
         "ru": {
-          "title": "2026 год – год сильной Польши в мире",
+          "title": "Новогодние пожелания на 2027 год",
           "description": ""
         },
         "zh": {
-          "title": "2026年 — 世界强国波兰之年",
+          "title": "2027年的新年愿望",
           "description": ""
         }
       },
@@ -1669,46 +1687,46 @@
       "description": ""
     },
     {
-      "id": "b2a23f2a5c3a7994eb14",
+      "id": "085a69e34ad6728d7e7f",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "GDDKiA",
-      "category": "Moto",
+      "source": "Ministerstwo Nauki – odkrycia",
+      "category": "Nauka i kosmos",
       "region": "",
-      "title": "Nowe drogi w 2027 r.",
-      "link": "https://www.gov.pl/web/gddkia/nowe-drogi-w-2027-r",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "GDDKiA · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "W stronę społeczeństwa opartego na wiedzy – podsumowujemy Rok Popularyzacji Nauki",
+      "link": "https://www.gov.pl/web/nauka/w-strone-spoleczenstwa-opartego-na-wiedzy--podsumowujemy-rok-popularyzacji-nauki",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Ministerstwo Nauki – odkrycia · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "New roads in 2027.",
+          "title": "Towards a knowledge-based society – summarizes the Year of Popularization of Science",
           "description": ""
         },
         "de": {
-          "title": "Neue Straßen im Jahr 2027.",
+          "title": "Auf dem Weg zu einer Wissensgesellschaft – fasst das Jahr der Popularisierung der Wissenschaft zusammen",
           "description": ""
         },
         "es": {
-          "title": "Nuevos caminos en 2027.",
+          "title": "Hacia una sociedad basada en el conocimiento – resume el Año de Popularización de la Ciencia",
           "description": ""
         },
         "pt": {
-          "title": "Novas estradas em 2027.",
+          "title": "Rumo a uma sociedade baseada no conhecimento – resume o Ano da Popularização da Ciência",
           "description": ""
         },
         "fr": {
-          "title": "Nouvelles routes en 2027.",
+          "title": "Vers une société du savoir – résume l'Année de la vulgarisation scientifique",
           "description": ""
         },
         "ru": {
-          "title": "Новые дороги в 2027 году.",
+          "title": "На пути к обществу, основанному на знаниях – подводит итоги Года популяризации науки",
           "description": ""
         },
         "zh": {
-          "title": "2027年新建公路.",
+          "title": "建立一个以知识为基础的社会——总结科学普及年",
           "description": ""
         }
       },
@@ -1716,46 +1734,46 @@
       "description": ""
     },
     {
-      "id": "47005b00e91717a94134",
+      "id": "61ad3edccd3a7cb958d4",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "HM Revenue & Customs",
+      "category": "Podatki",
       "region": "",
-      "title": "Dstl scientists recognised in King's New Year Honours 2026",
-      "link": "https://www.gov.uk/government/news/dstl-scientists-recognised-in-kings-new-year-honours-2026",
-      "date": "2026-12-30T22:30:01+00:00",
-      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Thousands wrap up their tax returns over Christmas",
+      "link": "https://www.gov.uk/government/news/thousands-wrap-up-their-tax-returns-over-christmas",
+      "date": "2026-12-29T10:59:15+00:00",
+      "credit": "HM Revenue & Customs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Dstl naukowców uznanych w nowym roku króla honorów 2026",
+          "title": "Tysiące zawijają swoje deklaracje podatkowe w Boże Narodzenie",
           "description": ""
         },
         "de": {
-          "title": "Dstl-Wissenschaftler in King's New Year Honours 2026 anerkannt",
+          "title": "Tausende verpacken ihre Steuererklärungen über Weihnachten",
           "description": ""
         },
         "es": {
-          "title": "Los científicos de Dstl reconocieron en honores de Año Nuevo del Rey 2026",
+          "title": "Miles envuelven sus declaraciones de impuestos sobre Navidad",
           "description": ""
         },
         "pt": {
-          "title": "Cientistas Dstl reconhecidos no Ano Novo do Rei Honras 2026",
+          "title": "Milhares terminam suas declarações de impostos no Natal",
           "description": ""
         },
         "fr": {
-          "title": "Dstl scientifiques reconnus dans le Nouvel An de King 2026",
+          "title": "Des milliers de personnes ont terminé leurs déclarations de revenus pour Noël",
           "description": ""
         },
         "ru": {
-          "title": "Ученые Dstl признаны в честь Нового года короля 2026 года",
+          "title": "Тысячи людей заполняют свои налоговые декларации на Рождество",
           "description": ""
         },
         "zh": {
-          "title": "国王新年荣誉2026年",
+          "title": "上千人在圣诞节后完成纳税申报",
           "description": ""
         }
       },
@@ -1810,46 +1828,46 @@
       "description": ""
     },
     {
-      "id": "844fa659463412973efd",
+      "id": "a1454fe0bbf69ca28eda",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
+      "source": "Świętokrzyski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "wn",
-      "title": "Wojewoda Król przekazał karetkę w Szczytnie. Inwestycja w ochronę ludności",
-      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/wojewoda-krol-przekazal-karetke-w-szczytnie-inwestycja-w-ochrone-ludnosci",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Warmińsko-Mazurski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "region": "sk",
+      "title": "Nowe narzędzie ostrzegania i alarmowania ludności",
+      "link": "https://www.gov.pl/web/uw-swietokrzyski/nowe-narzedzie-ostrzegania-i-alarmowania-ludnosci",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Świętokrzyski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "The Governor of the King passed an ambulance to Szczytno. Investment in civil protection",
+          "title": "A new tool for alerting and alerting the population",
           "description": ""
         },
         "de": {
-          "title": "Der Gouverneur des Königs passierte einen Krankenwagen nach Szczytno. Investitionen in den Katastrophenschutz",
+          "title": "Ein neues Instrument zur Alarmierung und Alarmierung der Bevölkerung",
           "description": ""
         },
         "es": {
-          "title": "El gobernador del rey pasó una ambulancia a Szczytno. Inversiones en materia de protección civil",
+          "title": "Una nueva herramienta para alertar y alertar a la población",
           "description": ""
         },
         "pt": {
-          "title": "O Governador do Rei passou uma ambulância para Szczytno. Investimentos em protecção civil",
+          "title": "Uma nova ferramenta para alertar e alertar a população",
           "description": ""
         },
         "fr": {
-          "title": "Le gouverneur du roi passa une ambulance à Szczytno. Investissements dans la protection civile",
+          "title": "Un nouvel outil pour alerter et alerter la population",
           "description": ""
         },
         "ru": {
-          "title": "Губернатор короля передал Щитно скорую. Инвестиции в гражданскую защиту",
+          "title": "Новый инструмент оповещения и оповещения населения",
           "description": ""
         },
         "zh": {
-          "title": "国王的总督通过一辆救护车到Szczytno. 对民事保护的投资",
+          "title": "警示和警示民众的新工具",
           "description": ""
         }
       },
@@ -1857,46 +1875,46 @@
       "description": ""
     },
     {
-      "id": "aaa3d7e63bd17094169b",
+      "id": "7c48927ca439b8ba86cb",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "Great British Energy solar panels cut bills for NHS",
-      "link": "https://www.gov.uk/government/news/great-british-energy-solar-panels-cut-bills-for-nhs",
-      "date": "2026-12-29T11:51:51+00:00",
-      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "How to submit applications and complaints to the CAC",
+      "link": "https://www.gov.uk/government/news/applications-and-complaints",
+      "date": "2026-12-31T08:49:08+00:00",
+      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Wielkie British Energy panele słoneczne cięcia rachunków za NHS",
+          "title": "Jak składać wnioski i skargi do CAC",
           "description": ""
         },
         "de": {
-          "title": "Great British Energy Solarmodule schneiden Rechnungen für NHS",
+          "title": "Wie Sie Anträge und Beschwerden beim CAC einreichen",
           "description": ""
         },
         "es": {
-          "title": "Grandes paneles solares de energía británica cortan las facturas para NHS",
+          "title": "Cómo presentar solicitudes y denuncias al CAC",
           "description": ""
         },
         "pt": {
-          "title": "Grande British Energy painéis solares cortar contas para NHS",
+          "title": "Como apresentar pedidos e queixas ao CAC",
           "description": ""
         },
         "fr": {
-          "title": "Grands panneaux solaires British Energy coupent les factures pour NHS",
+          "title": "Comment présenter des demandes et des plaintes à l'ACC",
           "description": ""
         },
         "ru": {
-          "title": "Британские солнечные панели сократили расходы на NHS",
+          "title": "Как подать заявления и жалобы в ЦАК",
           "description": ""
         },
         "zh": {
-          "title": "英国大能源太阳能电池板削减NHS的账单",
+          "title": "如何向反腐败委员会提出申请和申诉",
           "description": ""
         }
       },
@@ -1904,7 +1922,7 @@
       "description": ""
     },
     {
-      "id": "9ab353a3b031c1929850",
+      "id": "2c348253660b4edf9050",
       "country": "ES",
       "publisher_country": "ES",
       "editorial_reviewed": false,
@@ -1912,9 +1930,9 @@
       "source": "Open Data Euskadi",
       "category": "Regionalne",
       "region": "PV",
-      "title": "Taller: \"Importancia de la actividad física oncológica: el programa de la Asociación\" en Bilbao",
-      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/taller-importancia-de-la-actividad-fisica-oncologica-el-programa-de-la-asociacion-en-bilbao/",
-      "date": "2026-12-30T14:21:49+00:00",
+      "title": "El Gobierno Vasco iniciará en 2027 las obras de 1.680 viviendas públicas y finalizará la construcción de 541",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/el-gobierno-vasco-iniciara-2027-obras-1-680-viviendas-publicas-y-finalizara-construccion-541/",
+      "date": "2026-12-31T08:45:33+00:00",
       "credit": "Open Data Euskadi · Open Data Euskadi – informacje urzędowe z zestawu danych · https://opendata.euskadi.eus/general/-/informacion-legal-opendata/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {},
@@ -1922,46 +1940,46 @@
       "rights": "A"
     },
     {
-      "id": "5ce7023665c5ba9e2231",
+      "id": "472908fac515b72fcaf8",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Rolnictwa",
-      "category": "Natura",
-      "region": "",
-      "title": "Zmiany w PS WPR: nowe instrumenty wsparcia i więcej pieniędzy na inwestycje w rolnictwie",
-      "link": "https://www.gov.pl/web/rolnictwo/zmiany-w-ps-wpr-nowe-instrumenty-wsparcia-i-wiecej-pieniedzy-na-inwestycje-w-rolnictwie",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Rolnictwa · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Lubuski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "lb",
+      "title": "Życzenia Noworoczne Wojewody",
+      "link": "https://www.gov.pl/web/uw-lubuski/zyczenia-noworoczne-wojewody",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Lubuski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Changes in CAP PS: new support instruments and more money for investments in agriculture",
+          "title": "Wishes of the New Year's Province",
           "description": ""
         },
         "de": {
-          "title": "Änderungen in GAP PS: neue Unterstützungsinstrumente und mehr Geld für Investitionen in der Landwirtschaft",
+          "title": "Wünsche der Neujahrsprovinz",
           "description": ""
         },
         "es": {
-          "title": "Cambios en CAP PS: nuevos instrumentos de apoyo y más dinero para inversiones en agricultura",
+          "title": "Deseos de la Provincia del Año Nuevo",
           "description": ""
         },
         "pt": {
-          "title": "Mudanças na PAC PS: novos instrumentos de apoio e mais dinheiro para investimentos na agricultura",
+          "title": "Desejos da Província de Ano Novo",
           "description": ""
         },
         "fr": {
-          "title": "Changements dans la PAC PS: nouveaux instruments de soutien et plus d'argent pour les investissements dans l'agriculture",
+          "title": "Souhaits de la province du Nouvel An",
           "description": ""
         },
         "ru": {
-          "title": "Изменения в CAP PS: новые инструменты поддержки и больше денег для инвестиций в сельское хозяйство",
+          "title": "Пожелания новогодней провинции",
           "description": ""
         },
         "zh": {
-          "title": "CAP PS的变化:新的支助工具和更多的农业投资资金",
+          "title": "新年省份的愿望",
           "description": ""
         }
       },
@@ -2063,46 +2081,46 @@
       "description": ""
     },
     {
-      "id": "934762c1b50d11fe0338",
+      "id": "1e94dc98b88b27deba08",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Nauki – odkrycia",
-      "category": "Nauka i kosmos",
+      "source": "Ministerstwo Kultury",
+      "category": "Kultura",
       "region": "",
-      "title": "Ponad 160 mln zł dodatkowego wsparcia dla polskiej nauki i szkolnictwa wyższego",
-      "link": "https://www.gov.pl/web/nauka/ponad-160-mln-zl-dodatkowego-wsparcia-dla-polskiej-nauki-i-szkolnictwa-wyzszego",
+      "title": "Rozpoczęliśmy nabór do konkursu „Zabytek Zadbany 2027”",
+      "link": "https://www.gov.pl/web/kultura/rozpoczelismy-nabor-do-konkursu-zabytek-zadbany-2027",
       "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Nauki – odkrycia · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Ministerstwo Kultury · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Over 160 million PLN additional support for Polish science and higher education",
+          "title": "We have started the call for the contest “Proven Monument 2027”",
           "description": ""
         },
         "de": {
-          "title": "Über 160 Mio. PLN zusätzliche Unterstützung für polnische Wissenschaft und Hochschulbildung",
+          "title": "Wir haben den Aufruf zum Wettbewerb „Proven Monument 2027 gestartet",
           "description": ""
         },
         "es": {
-          "title": "Más de 160 millones de PLN de apoyo adicional a la ciencia y la educación superior polacas",
+          "title": "Hemos iniciado la convocatoria para el concurso “Proven Monument 2027”",
           "description": ""
         },
         "pt": {
-          "title": "Mais de 160 milhões de PLN apoio adicional à ciência polaca e ao ensino superior",
+          "title": "Iniciamos a chamada para o concurso “Proven Monument 2027”",
           "description": ""
         },
         "fr": {
-          "title": "Plus de 160 millions de PLN soutien supplémentaire aux sciences polonaises et à l'enseignement supérieur",
+          "title": "Nous avons commencé l'appel pour le concours Monument Proven 2027",
           "description": ""
         },
         "ru": {
-          "title": "Более 160 млн злотых на поддержку польской науки и высшего образования",
+          "title": "Мы начали конкурс «Доказанный памятник 2027»",
           "description": ""
         },
         "zh": {
-          "title": "向波兰科学和高等教育提供1.6亿波兰兹罗提的额外支助",
+          "title": "我们开始呼吁参加“2027年颁发纪念碑”竞赛。",
           "description": ""
         }
       },
@@ -2204,46 +2222,46 @@
       "description": ""
     },
     {
-      "id": "b0a5c0dfe3c05380f606",
+      "id": "f3d1664075b479221412",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Sprawiedliwości",
-      "category": "Prawo i społeczeństwo",
+      "source": "MSZ",
+      "category": "Świat",
       "region": "",
-      "title": "Kolejne zmiany dla bezpieczeństwa na drogach",
-      "link": "https://www.gov.pl/web/sprawiedliwosc/kolejne-zmiany-dla-bezpieczenstwa-na-drogach",
+      "title": "2026 – rok silniejszej Polski na świecie",
+      "link": "https://www.gov.pl/web/dyplomacja/2026--rok-silniejszej-polski-na-swiecie",
       "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Sprawiedliwości · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "MSZ · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Further changes to road safety",
+          "title": "2026 – the year of stronger Poland in the world",
           "description": ""
         },
         "de": {
-          "title": "Weitere Veränderungen der Straßenverkehrssicherheit",
+          "title": "2026 – das Jahr des stärkeren Polens in der Welt",
           "description": ""
         },
         "es": {
-          "title": "Cambios adicionales en la seguridad vial",
+          "title": "2026 – el año de Polonia más fuerte en el mundo",
           "description": ""
         },
         "pt": {
-          "title": "Outras alterações à segurança rodoviária",
+          "title": "2026 – o ano da Polónia mais forte no mundo",
           "description": ""
         },
         "fr": {
-          "title": "Autres modifications apportées à la sécurité routière",
+          "title": "2026 – l'année de la Pologne plus forte dans le monde",
           "description": ""
         },
         "ru": {
-          "title": "Дальнейшие изменения в безопасности дорожного движения",
+          "title": "2026 год – год сильной Польши в мире",
           "description": ""
         },
         "zh": {
-          "title": "道路安全的进一步变化",
+          "title": "2026年 — 世界强国波兰之年",
           "description": ""
         }
       },
@@ -2251,7 +2269,7 @@
       "description": ""
     },
     {
-      "id": "abf6f55a682cea4bca74",
+      "id": "f1b8834deff2296bf8b3",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
@@ -2259,38 +2277,38 @@
       "source": "GOV.UK",
       "category": "Świat",
       "region": "",
-      "title": "Former SFO Director made a CBE in New Year Honours",
-      "link": "https://www.gov.uk/government/news/former-sfo-director-made-a-cbe-in-new-year-honours",
-      "date": "2026-12-30T22:30:01+00:00",
+      "title": "CSOC personnel recognised in New Year Honours List 2027",
+      "link": "https://www.gov.uk/government/news/csoc-personnel-recognised-in-new-year-honours-list-2027",
+      "date": "2026-12-31T08:30:00+00:00",
       "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Były dyrektor SFO zrobił CBE w Nowy Rok Honorów",
+          "title": "Personel CSOC uznany na liście noworocznych Honorów 2027",
           "description": ""
         },
         "de": {
-          "title": "Ehemaliger SFO-Direktor machte einen CBE in Neujahrsehren",
+          "title": "CSOC-Personal in der Neujahrs-Ehrenliste 2027 anerkannt",
           "description": ""
         },
         "es": {
-          "title": "El ex Director del SFO hizo un CBE en honores de Año Nuevo",
+          "title": "Personal de la CSOC reconocido en la Lista de Honores de Año Nuevo 2027",
           "description": ""
         },
         "pt": {
-          "title": "Ex-Diretor da SFO fez CBE em Honras de Ano Novo",
+          "title": "Pessoal da CSOC reconhecido na Lista de Honras do Ano Novo 2027",
           "description": ""
         },
         "fr": {
-          "title": "L'ancien directeur de l'OFS a fait une ECC en distinctions honorifiques du Nouvel An",
+          "title": "Personnel du CSOC reconnu dans la Liste des distinctions honorifiques du Nouvel An 2027",
           "description": ""
         },
         "ru": {
-          "title": "Бывший директор SFO сделал CBE в честь Нового года",
+          "title": "Персонал ЦСОК признан в новогоднем списке почетных званий 2027 года",
           "description": ""
         },
         "zh": {
-          "title": "前SFO董事在新年荣获CBE荣誉",
+          "title": "新年荣誉名单中承认的民间社会组织理事会人员",
           "description": ""
         }
       },
@@ -2345,46 +2363,46 @@
       "description": ""
     },
     {
-      "id": "1feed091068adc608948",
+      "id": "b2a23f2a5c3a7994eb14",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Świętokrzyski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "sk",
-      "title": "Zanim pożyczysz - sprawdzaj, czytaj, pytaj!",
-      "link": "https://www.gov.pl/web/uw-swietokrzyski/zanim-pozyczysz---sprawdzaj-czytaj-pytaj",
+      "source": "GDDKiA",
+      "category": "Moto",
+      "region": "",
+      "title": "Nowe drogi w 2027 r.",
+      "link": "https://www.gov.pl/web/gddkia/nowe-drogi-w-2027-r",
       "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Świętokrzyski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "GDDKiA · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Before you borrow - check, read, ask!",
+          "title": "New roads in 2027.",
           "description": ""
         },
         "de": {
-          "title": "Bevor Sie leihen - überprüfen, lesen, fragen!",
+          "title": "Neue Straßen im Jahr 2027.",
           "description": ""
         },
         "es": {
-          "title": "Antes de pedir prestado - comprobar, leer, preguntar!",
+          "title": "Nuevos caminos en 2027.",
           "description": ""
         },
         "pt": {
-          "title": "Antes de pedir emprestado - cheque, leia, pergunte!",
+          "title": "Novas estradas em 2027.",
           "description": ""
         },
         "fr": {
-          "title": "Avant d'emprunter - vérifier, lire, demander!",
+          "title": "Nouvelles routes en 2027.",
           "description": ""
         },
         "ru": {
-          "title": "Прежде чем брать взаймы - проверьте, прочитайте, спросите!",
+          "title": "Новые дороги в 2027 году.",
           "description": ""
         },
         "zh": {
-          "title": "在借钱之前 - 检查,阅读,问!",
+          "title": "2027年新建公路.",
           "description": ""
         }
       },
@@ -2486,46 +2504,46 @@
       "description": ""
     },
     {
-      "id": "9bccc1988f97d2395883",
+      "id": "b0a5c0dfe3c05380f606",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Podlaski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "pd",
-      "title": "Kolejny żłobek w gminie Juchnowiec Kościelny z programu Aktywny Maluch",
-      "link": "https://www.gov.pl/web/uw-podlaski/kolejny-zlobek-w-gminie-juchnowiec-koscielny-z-programu-aktywny-maluch",
+      "source": "Ministerstwo Sprawiedliwości",
+      "category": "Prawo i społeczeństwo",
+      "region": "",
+      "title": "Kolejne zmiany dla bezpieczeństwa na drogach",
+      "link": "https://www.gov.pl/web/sprawiedliwosc/kolejne-zmiany-dla-bezpieczenstwa-na-drogach",
       "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Podlaski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Ministerstwo Sprawiedliwości · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Another nursery in the municipality of Juchnowiec Kościelny from the Active Maluch program",
+          "title": "Further changes to road safety",
           "description": ""
         },
         "de": {
-          "title": "Eine weitere Baumschule in der Gemeinde Juchnowiec Kościelny aus dem Programm Active Maluch",
+          "title": "Weitere Veränderungen der Straßenverkehrssicherheit",
           "description": ""
         },
         "es": {
-          "title": "Otro vivero en el municipio de Juchnowiec Kościelny del programa Active Maluch",
+          "title": "Cambios adicionales en la seguridad vial",
           "description": ""
         },
         "pt": {
-          "title": "Outro berçário no município de Juchnowiec Kościelny do programa Active Maluch",
+          "title": "Outras alterações à segurança rodoviária",
           "description": ""
         },
         "fr": {
-          "title": "Une autre pépinière dans la municipalité de Juchnowiec Kościelny du programme Active Maluch",
+          "title": "Autres modifications apportées à la sécurité routière",
           "description": ""
         },
         "ru": {
-          "title": "Еще один питомник в муниципалитете Юхновец Костельный из программы Active Maluch",
+          "title": "Дальнейшие изменения в безопасности дорожного движения",
           "description": ""
         },
         "zh": {
-          "title": "Juchnowiec Kościerny市另一个托儿所,来自积极马卢奇方案",
+          "title": "道路安全的进一步变化",
           "description": ""
         }
       },
@@ -2627,6 +2645,118 @@
       "description": ""
     },
     {
+      "id": "9bccc1988f97d2395883",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Podlaski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "pd",
+      "title": "Kolejny żłobek w gminie Juchnowiec Kościelny z programu Aktywny Maluch",
+      "link": "https://www.gov.pl/web/uw-podlaski/kolejny-zlobek-w-gminie-juchnowiec-koscielny-z-programu-aktywny-maluch",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Podlaski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Another nursery in the municipality of Juchnowiec Kościelny from the Active Maluch program",
+          "description": ""
+        },
+        "de": {
+          "title": "Eine weitere Baumschule in der Gemeinde Juchnowiec Kościelny aus dem Programm Active Maluch",
+          "description": ""
+        },
+        "es": {
+          "title": "Otro vivero en el municipio de Juchnowiec Kościelny del programa Active Maluch",
+          "description": ""
+        },
+        "pt": {
+          "title": "Outro berçário no município de Juchnowiec Kościelny do programa Active Maluch",
+          "description": ""
+        },
+        "fr": {
+          "title": "Une autre pépinière dans la municipalité de Juchnowiec Kościelny du programme Active Maluch",
+          "description": ""
+        },
+        "ru": {
+          "title": "Еще один питомник в муниципалитете Юхновец Костельный из программы Active Maluch",
+          "description": ""
+        },
+        "zh": {
+          "title": "Juchnowiec Kościerny市另一个托儿所,来自积极马卢奇方案",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "307c0a28e3a89de06a00",
+      "country": "GB",
+      "publisher_country": "GB",
+      "editorial_reviewed": false,
+      "lang": "en",
+      "source": "GOV.UK",
+      "category": "Świat",
+      "region": "",
+      "title": "Tim Reid recognised in New Year's Honour List",
+      "link": "https://www.gov.uk/government/news/tim-reid-recognised-in-new-years-honours-list",
+      "date": "2026-12-31T08:14:02+00:00",
+      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "pl": {
+          "title": "Tim Reid rozpoznany na liście noworocznej",
+          "description": ""
+        },
+        "de": {
+          "title": "Tim Reid in der Neujahrs-Ehrenliste anerkannt",
+          "description": ""
+        },
+        "es": {
+          "title": "Tim Reid reconocido en la Lista de Honor de Año Nuevo",
+          "description": ""
+        },
+        "pt": {
+          "title": "Tim Reid reconhecido na Lista de Honra do Ano Novo",
+          "description": ""
+        },
+        "fr": {
+          "title": "Tim Reid reconnu dans la liste d'honneur du Nouvel An",
+          "description": ""
+        },
+        "ru": {
+          "title": "Тим Рид признан в новогоднем списке почетных званий",
+          "description": ""
+        },
+        "zh": {
+          "title": "Tim Reid在新年荣誉名单中得到承认",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "94ceba5e1d2e507da598",
+      "country": "ES",
+      "publisher_country": "ES",
+      "editorial_reviewed": false,
+      "lang": "es",
+      "source": "Open Data Euskadi",
+      "category": "Regionalne",
+      "region": "PV",
+      "title": "Kapsula Kuantikoa llega a Bilbao para acercar la ciencia cuántica a la ciudadanía",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/kapsula-kuantikoa-llega-bilbao-acercar-ciencia-cuantica-ciudadania/",
+      "date": "2026-12-30T15:15:16+00:00",
+      "credit": "Open Data Euskadi · Open Data Euskadi – informacje urzędowe z zestawu danych · https://opendata.euskadi.eus/general/-/informacion-legal-opendata/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {},
+      "description": "",
+      "rights": "A"
+    },
+    {
       "id": "3a26efeb3a0649a3a885",
       "country": "PL",
       "publisher_country": "PL",
@@ -2667,71 +2797,6 @@
         },
         "zh": {
           "title": "\"积极老年人——ASY\"——重点三——老年人的社会参与(第2027版).",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
-      "id": "346fe97354553ae84c0b",
-      "country": "ES",
-      "publisher_country": "ES",
-      "editorial_reviewed": false,
-      "lang": "es",
-      "source": "Open Data Euskadi",
-      "category": "Regionalne",
-      "region": "PV",
-      "title": "El Gobierno Vasco activará la alerta naranja por riesgo marítimo-costero para la navegación durante Nochevieja y las primeras horas de Año Nuevo",
-      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/el-gobierno-vasco-activara-alerta-naranja-riesgo-maritimo-costero-navegacion-durante-nochevieja-y-primeras-horas-ano-nuevo/",
-      "date": "2026-12-30T12:45:33+00:00",
-      "credit": "Open Data Euskadi · Open Data Euskadi – informacje urzędowe z zestawu danych · https://opendata.euskadi.eus/general/-/informacion-legal-opendata/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {},
-      "description": "",
-      "rights": "A"
-    },
-    {
-      "id": "964d6425c09c658e99d3",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Zachodniopomorski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "zp",
-      "title": "Nowy sprzęt dla WOPR wzmocni bezpieczeństwo mieszkańców Pomorza Zachodniego",
-      "link": "https://www.gov.pl/web/uw-zachodniopomorski/nowy-sprzet-dla-wopr-wzmocni-bezpieczenstwo-mieszkancow-pomorza-zachodniego",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Zachodniopomorski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "New equipment for WOPR will strengthen the safety of residents of West Pomerania",
-          "description": ""
-        },
-        "de": {
-          "title": "Neue Ausrüstung für WOPR wird die Sicherheit der Bewohner von Westpommern stärken",
-          "description": ""
-        },
-        "es": {
-          "title": "Nuevo equipo para WOPR fortalecerá la seguridad de los residentes de Pomerania Occidental",
-          "description": ""
-        },
-        "pt": {
-          "title": "Novos equipamentos para a WOPR reforçarão a segurança dos residentes da Pomerânia Ocidental",
-          "description": ""
-        },
-        "fr": {
-          "title": "De nouveaux équipements pour WOPR renforceront la sécurité des résidents de Poméranie-Occidentale",
-          "description": ""
-        },
-        "ru": {
-          "title": "Новое оборудование для WOPR усилит безопасность жителей Западной Померании",
-          "description": ""
-        },
-        "zh": {
-          "title": "WOPR的新设备将加强西波美拉尼亚居民的安全",
           "description": ""
         }
       },
@@ -2786,46 +2851,46 @@
       "description": ""
     },
     {
-      "id": "1a76654addbc352d03d9",
+      "id": "964d6425c09c658e99d3",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Kujawsko-Pomorski Urząd Wojewódzki",
+      "source": "Zachodniopomorski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "kp",
-      "title": "Nowa siedziba Komendy Wojewódzkiej PSP w Toruniu oficjalnie otwarta",
-      "link": "https://www.gov.pl/web/uw-kujawsko-pomorski/nowa-siedziba-komendy-wojewodzkiej-psp-w-toruniu-oficjalnie-otwarta",
+      "region": "zp",
+      "title": "Nowy sprzęt dla WOPR wzmocni bezpieczeństwo mieszkańców Pomorza Zachodniego",
+      "link": "https://www.gov.pl/web/uw-zachodniopomorski/nowy-sprzet-dla-wopr-wzmocni-bezpieczenstwo-mieszkancow-pomorza-zachodniego",
       "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Kujawsko-Pomorski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Zachodniopomorski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "New seat of the Provincial PSP Headquarters in Toruń officially opened",
+          "title": "New equipment for WOPR will strengthen the safety of residents of West Pomerania",
           "description": ""
         },
         "de": {
-          "title": "Neuer Sitz der Provinz PSP in Toruń offiziell eröffnet",
+          "title": "Neue Ausrüstung für WOPR wird die Sicherheit der Bewohner von Westpommern stärken",
           "description": ""
         },
         "es": {
-          "title": "Se inauguró oficialmente el nuevo asiento de la Sede Provincial del PSP en Toruń",
+          "title": "Nuevo equipo para WOPR fortalecerá la seguridad de los residentes de Pomerania Occidental",
           "description": ""
         },
         "pt": {
-          "title": "Nova sede da Sede Provincial PSP em Toruń inaugurada oficialmente",
+          "title": "Novos equipamentos para a WOPR reforçarão a segurança dos residentes da Pomerânia Ocidental",
           "description": ""
         },
         "fr": {
-          "title": "Ouverture officielle du nouveau siège du siège provincial du PSP à Toruń",
+          "title": "De nouveaux équipements pour WOPR renforceront la sécurité des résidents de Poméranie-Occidentale",
           "description": ""
         },
         "ru": {
-          "title": "Официально открыто новое место штаб-квартиры PSP в Торуни",
+          "title": "Новое оборудование для WOPR усилит безопасность жителей Западной Померании",
           "description": ""
         },
         "zh": {
-          "title": "省PSP总部在托伦的新址正式开放",
+          "title": "WOPR的新设备将加强西波美拉尼亚居民的安全",
           "description": ""
         }
       },
@@ -2880,46 +2945,46 @@
       "description": ""
     },
     {
-      "id": "8e459fec326a9fbbd8e8",
+      "id": "1a76654addbc352d03d9",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Łódzki Urząd Wojewódzki",
+      "source": "Kujawsko-Pomorski Urząd Wojewódzki",
       "category": "Regionalne",
-      "region": "ld",
-      "title": "Bezpieczeństwo mieszkańców województwa łódzkiego priorytetem!",
-      "link": "https://www.gov.pl/web/uw-lodzki/bezpieczenstwo-mieszkancow-wojewodztwa-lodzkiego-priorytetem",
+      "region": "kp",
+      "title": "Nowa siedziba Komendy Wojewódzkiej PSP w Toruniu oficjalnie otwarta",
+      "link": "https://www.gov.pl/web/uw-kujawsko-pomorski/nowa-siedziba-komendy-wojewodzkiej-psp-w-toruniu-oficjalnie-otwarta",
       "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Łódzki Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Kujawsko-Pomorski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Safety of residents of Łódź Voivodeship priority!",
+          "title": "New seat of the Provincial PSP Headquarters in Toruń officially opened",
           "description": ""
         },
         "de": {
-          "title": "Sicherheit der Bewohner der Woiwodschaft Łódź Priorität!",
+          "title": "Neuer Sitz der Provinz PSP in Toruń offiziell eröffnet",
           "description": ""
         },
         "es": {
-          "title": "¡Seguridad de los residentes de Łódź Voivodeship prioridad!",
+          "title": "Se inauguró oficialmente el nuevo asiento de la Sede Provincial del PSP en Toruń",
           "description": ""
         },
         "pt": {
-          "title": "Segurança dos residentes da prioridade Voivodia!",
+          "title": "Nova sede da Sede Provincial PSP em Toruń inaugurada oficialmente",
           "description": ""
         },
         "fr": {
-          "title": "Sécurité des résidents de la Voïvode !",
+          "title": "Ouverture officielle du nouveau siège du siège provincial du PSP à Toruń",
           "description": ""
         },
         "ru": {
-          "title": "Безопасность жителей Лодзинского воеводства в приоритете!",
+          "title": "Официально открыто новое место штаб-квартиры PSP в Торуни",
           "description": ""
         },
         "zh": {
-          "title": "省优先居民的安全!",
+          "title": "省PSP总部在托伦的新址正式开放",
           "description": ""
         }
       },
@@ -2974,46 +3039,46 @@
       "description": ""
     },
     {
-      "id": "2241df7effdfad6b6f0c",
+      "id": "8e459fec326a9fbbd8e8",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Kancelaria Premiera",
-      "category": "Polska",
-      "region": "",
-      "title": "Polskie służby potwierdziły, że pod Hrubieszowem spadł rosyjski dron",
-      "link": "https://www.gov.pl/web/premier/polskie-sluzby-potwierdzily-ze-pod-hrubieszowem-spadl-rosyjski-dron",
-      "date": "2026-12-29T00:00:00+00:00",
-      "credit": "Kancelaria Premiera · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Łódzki Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "ld",
+      "title": "Bezpieczeństwo mieszkańców województwa łódzkiego priorytetem!",
+      "link": "https://www.gov.pl/web/uw-lodzki/bezpieczenstwo-mieszkancow-wojewodztwa-lodzkiego-priorytetem",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Łódzki Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Polish services confirmed that a Russian drone fell under Hrubieszow",
+          "title": "Safety of residents of Łódź Voivodeship priority!",
           "description": ""
         },
         "de": {
-          "title": "Polnische Dienste bestätigten, dass eine russische Drohne unter Hrubieszow fiel",
+          "title": "Sicherheit der Bewohner der Woiwodschaft Łódź Priorität!",
           "description": ""
         },
         "es": {
-          "title": "Servicios polacos confirmaron que un drone ruso cayó bajo Hrubieszow",
+          "title": "¡Seguridad de los residentes de Łódź Voivodeship prioridad!",
           "description": ""
         },
         "pt": {
-          "title": "Serviços poloneses confirmaram que um drone russo caiu sob Hrubieszow",
+          "title": "Segurança dos residentes da prioridade Voivodia!",
           "description": ""
         },
         "fr": {
-          "title": "Les services polonais ont confirmé qu'un drone russe était tombé sous Hrubieszow",
+          "title": "Sécurité des résidents de la Voïvode !",
           "description": ""
         },
         "ru": {
-          "title": "Польские спецслужбы подтвердили, что российский беспилотник упал под хрубешов",
+          "title": "Безопасность жителей Лодзинского воеводства в приоритете!",
           "description": ""
         },
         "zh": {
-          "title": "波兰军方证实一架俄罗斯无人机落入Hrubieszow之手",
+          "title": "省优先居民的安全!",
           "description": ""
         }
       },
@@ -3068,46 +3133,46 @@
       "description": ""
     },
     {
-      "id": "39049910fea4596499ff",
+      "id": "2241df7effdfad6b6f0c",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Sportu i Turystyki",
-      "category": "Sport",
+      "source": "Kancelaria Premiera",
+      "category": "Polska",
       "region": "",
-      "title": "Rozstrzygnięcie naboru wniosków na realizację Programu Certyfikacji Szkółek Piłkarskich na lata 2027-2029",
-      "link": "https://www.gov.pl/web/sport/rozstrzygniecie-naboru-wnioskow-na-realizacje-programu-certyfikacji-szkolek-pilkarskich-na-lata-2027-2029",
+      "title": "Polskie służby potwierdziły, że pod Hrubieszowem spadł rosyjski dron",
+      "link": "https://www.gov.pl/web/premier/polskie-sluzby-potwierdzily-ze-pod-hrubieszowem-spadl-rosyjski-dron",
       "date": "2026-12-29T00:00:00+00:00",
-      "credit": "Ministerstwo Sportu i Turystyki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Kancelaria Premiera · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Settlement of applications for the implementation of the Football School Certification Programme for the years 2027-2029",
+          "title": "Polish services confirmed that a Russian drone fell under Hrubieszow",
           "description": ""
         },
         "de": {
-          "title": "Beilegung von Anträgen auf Umsetzung des Football School Certification Programme für die Jahre 2027-2029",
+          "title": "Polnische Dienste bestätigten, dass eine russische Drohne unter Hrubieszow fiel",
           "description": ""
         },
         "es": {
-          "title": "Solución de solicitudes para la aplicación del Programa de Certificación de la Escuela de Fútbol para los años 2027-2029",
+          "title": "Servicios polacos confirmaron que un drone ruso cayó bajo Hrubieszow",
           "description": ""
         },
         "pt": {
-          "title": "Resolução de pedidos de implementação do Programa de Certificação Escolar de Futebol para os anos 2027-2029",
+          "title": "Serviços poloneses confirmaram que um drone russo caiu sob Hrubieszow",
           "description": ""
         },
         "fr": {
-          "title": "Règlement des demandes de mise en œuvre du programme de certification des écoles de football pour les années 2027-2029",
+          "title": "Les services polonais ont confirmé qu'un drone russe était tombé sous Hrubieszow",
           "description": ""
         },
         "ru": {
-          "title": "Урегулирование заявок на реализацию Программы сертификации Футбольной школы на 2027-2029 годы",
+          "title": "Польские спецслужбы подтвердили, что российский беспилотник упал под хрубешов",
           "description": ""
         },
         "zh": {
-          "title": "2027-2029年执行足球学校认证方案申请的结算.",
+          "title": "波兰军方证实一架俄罗斯无人机落入Hrubieszow之手",
           "description": ""
         }
       },
@@ -3256,46 +3321,46 @@
       "description": ""
     },
     {
-      "id": "95171fdc1256e160022a",
+      "id": "9471e7dda02b7a80e134",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Lubuski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "lb",
-      "title": "Otwarty konkurs ofert w ramach Programu „Aktywni Seniorzy - ASY”, Priorytet III Partycypacja społeczna osób starszych Edycja 2027",
-      "link": "https://www.gov.pl/web/uw-lubuski/otwarty-konkurs-ofert-w-ramach-programu-aktywni-seniorzy---asy-priorytet-iii-partycypacja-spoleczna-osob-starszych-edycja-2027",
-      "date": "2026-12-29T00:00:00+00:00",
-      "credit": "Lubuski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Główny Urząd Statystyczny",
+      "category": "Biznes",
+      "region": "",
+      "title": "Szybki szacunek wskaźnika cen towarów i usług konsumpcyjnych w grudniu 2026 r.",
+      "link": "https://stat.gov.pl/obszary-tematyczne/ceny-handel/wskazniki-cen/szybki-szacunek-wskaznika-cen-towarow-i-uslug-konsumpcyjnych-w-grudniu-2026-r-,21,48.html",
+      "date": "2026-12-31T09:30:00+00:00",
+      "credit": "Główny Urząd Statystyczny · Ponowne wykorzystanie informacji publicznej – GUS · https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Open call for proposals under the Active Seniors - ASY Programme, Priority III Social participation of older people Edition 2027",
+          "title": "Quick estimate of the consumer price index in December 2026.",
           "description": ""
         },
         "de": {
-          "title": "Offene Aufforderung zur Einreichung von Vorschlägen im Rahmen des Programms Aktive Senioren - ASY, Priorität III Soziale Teilhabe älterer Menschen Edition 2027",
+          "title": "Schnelle Schätzung des Verbraucherpreisindex im Dezember 2026.",
           "description": ""
         },
         "es": {
-          "title": "Llamamiento abierto a propuestas en el marco del Programa Activo - ASY, Prioridad III Participación social de las personas mayores Edición 2027",
+          "title": "Estimación rápida del índice de precios al consumidor en diciembre de 2026.",
           "description": ""
         },
         "pt": {
-          "title": "Convite aberto à apresentação de propostas no âmbito do Programa Active Seniors - ASY, Prioridade III Participação social dos idosos Edição 2027",
+          "title": "Estimativa rápida do índice de preços no consumidor em dezembro de 2026.",
           "description": ""
         },
         "fr": {
-          "title": "Appel ouvert à propositions dans le cadre du programme Actif Seniors - ASY, Priorité III Participation sociale des personnes âgées Edition 2027",
+          "title": "Estimation rapide de l'indice des prix à la consommation en décembre 2026.",
           "description": ""
         },
         "ru": {
-          "title": "Открытый конкурс предложений в рамках программы «Активные пожилые люди – ASY», Приоритет III Социальное участие пожилых людей, издание 2027",
+          "title": "Быстрая оценка индекса потребительских цен в декабре 2026 года.",
           "description": ""
         },
         "zh": {
-          "title": "公开征集主动老年人-ASY方案下的建议,优先事项三:老年人的社会参与2027版",
+          "title": "2026年12月消费物价指数快速估算.",
           "description": ""
         }
       },
@@ -3350,46 +3415,46 @@
       "description": ""
     },
     {
-      "id": "6ec74d9ec54324fca400",
+      "id": "976fe56c04b2741de406",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Główny Urząd Statystyczny",
-      "category": "Biznes",
+      "source": "Ministerstwo Cyfryzacji",
+      "category": "Technologie",
       "region": "",
-      "title": "Rocznik Statystyczny Województw 2026",
-      "link": "https://stat.gov.pl/obszary-tematyczne/roczniki-statystyczne/roczniki-statystyczne/rocznik-statystyczny-wojewodztw-2026,4,21.html",
-      "date": "2026-12-30T09:00:00+00:00",
-      "credit": "Główny Urząd Statystyczny · Ponowne wykorzystanie informacji publicznej – GUS · https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Open Source w samorządach - przed nami nabór grantowy!",
+      "link": "https://www.gov.pl/web/cyfryzacja/open-source-w-samorzadach---przed-nami-nabor-grantowy",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Ministerstwo Cyfryzacji · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Statistical Yearbook of voivodships 2026",
+          "title": "Open Source in the local government - grant call ahead!",
           "description": ""
         },
         "de": {
-          "title": "Statistisches Jahrbuch der Woiwodschaften 2026",
+          "title": "Open Source in der lokalen Regierung - Grant Call Voraus!",
           "description": ""
         },
         "es": {
-          "title": "Statistical Yearbook of voivodships 2026",
+          "title": "Fuente abierta en el gobierno local - ¡conceda la llamada!",
           "description": ""
         },
         "pt": {
-          "title": "Anuário Estatístico das Voivodias 2026",
+          "title": "Open Source no governo local - concessão chamada à frente!",
           "description": ""
         },
         "fr": {
-          "title": "Annuaire statistique des voïvodies 2026",
+          "title": "Open Source dans l'administration locale - appel de subvention!",
           "description": ""
         },
         "ru": {
-          "title": "Статистический ежегодник воеводств 2026",
+          "title": "Open Source в местном самоуправлении - грантовый звонок впереди!",
           "description": ""
         },
         "zh": {
-          "title": "2026年省统计年鉴.",
+          "title": "地方政府的开放源码-先发制人!",
           "description": ""
         }
       },
@@ -3444,46 +3509,46 @@
       "description": ""
     },
     {
-      "id": "531afa283e254e1d3139",
+      "id": "39049910fea4596499ff",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Rozwoju i Technologii",
-      "category": "Technologie",
+      "source": "Ministerstwo Sportu i Turystyki",
+      "category": "Sport",
       "region": "",
-      "title": "Polska Strefa Inwestycji na nowych zasadach. Większe możliwości dla inwestorów",
-      "link": "https://www.gov.pl/web/rozwoj-technologia/polska-strefa-inwestycji-na-nowych-zasadach-wieksze-mozliwosci-dla-inwestorow",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Rozwoju i Technologii · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Rozstrzygnięcie naboru wniosków na realizację Programu Certyfikacji Szkółek Piłkarskich na lata 2027-2029",
+      "link": "https://www.gov.pl/web/sport/rozstrzygniecie-naboru-wnioskow-na-realizacje-programu-certyfikacji-szkolek-pilkarskich-na-lata-2027-2029",
+      "date": "2026-12-29T00:00:00+00:00",
+      "credit": "Ministerstwo Sportu i Turystyki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Polish Investment Zone on new terms. Greater opportunities for investors",
+          "title": "Settlement of applications for the implementation of the Football School Certification Programme for the years 2027-2029",
           "description": ""
         },
         "de": {
-          "title": "Polnische Investitionszone zu neuen Bedingungen. Größere Chancen für Investoren",
+          "title": "Beilegung von Anträgen auf Umsetzung des Football School Certification Programme für die Jahre 2027-2029",
           "description": ""
         },
         "es": {
-          "title": "Polish Investment Zone on new terms. Mayores oportunidades para los inversores",
+          "title": "Solución de solicitudes para la aplicación del Programa de Certificación de la Escuela de Fútbol para los años 2027-2029",
           "description": ""
         },
         "pt": {
-          "title": "Zona de Investimento Polaca em novos termos. Maiores oportunidades para investidores",
+          "title": "Resolução de pedidos de implementação do Programa de Certificação Escolar de Futebol para os anos 2027-2029",
           "description": ""
         },
         "fr": {
-          "title": "Zone d'investissement polonaise à de nouvelles conditions. Plus de possibilités pour les investisseurs",
+          "title": "Règlement des demandes de mise en œuvre du programme de certification des écoles de football pour les années 2027-2029",
           "description": ""
         },
         "ru": {
-          "title": "Польская инвестиционная зона на новых условиях. Большие возможности для инвесторов",
+          "title": "Урегулирование заявок на реализацию Программы сертификации Футбольной школы на 2027-2029 годы",
           "description": ""
         },
         "zh": {
-          "title": "波兰投资区新条件. 增加投资者的机会",
+          "title": "2027-2029年执行足球学校认证方案申请的结算.",
           "description": ""
         }
       },
@@ -3491,7 +3556,7 @@
       "description": ""
     },
     {
-      "id": "2cf047545df46dd543a9",
+      "id": "e8c6879901ceffb9a207",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
@@ -3499,38 +3564,273 @@
       "source": "Ministerstwo Finansów",
       "category": "Podatki",
       "region": "",
-      "title": "Mniej obowiązków związanych z raportowaniem ESG",
-      "link": "https://www.gov.pl/web/finanse/mniej-obowiazkow-zwiazanych-z-raportowaniem-esg",
+      "title": "Nowe zasady poboru opłaty miejscowej i uzdrowiskowej",
+      "link": "https://www.gov.pl/web/finanse/nowe-zasady-poboru-oplaty-miejscowej-i-uzdrowiskowej",
       "date": "2026-12-30T00:00:00+00:00",
       "credit": "Ministerstwo Finansów · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Less reporting obligations for ESGs",
+          "title": "New rules for the collection of local and spa fees",
           "description": ""
         },
         "de": {
-          "title": "Weniger Berichtspflichten für ESGs",
+          "title": "Neue Regeln für die Erhebung von Lokal- und Kurgebühren",
           "description": ""
         },
         "es": {
-          "title": "Obligaciones menores de presentación de informes para los GEI",
+          "title": "Nuevas reglas para la recaudación de tarifas locales y spa",
           "description": ""
         },
         "pt": {
-          "title": "Menos obrigações de reporte para os ESG",
+          "title": "Novas regras para a cobrança de taxas locais e de spa",
           "description": ""
         },
         "fr": {
-          "title": "Moins d ' obligations de déclaration pour les ESG",
+          "title": "Nouvelles règles pour la perception des taxes locales et de spa",
           "description": ""
         },
         "ru": {
-          "title": "Меньше обязательств по отчетности для ESG",
+          "title": "Новые правила сбора местных и спа сборов",
           "description": ""
         },
         "zh": {
-          "title": "减去环境管理小组的报告义务",
+          "title": "征收当地和温泉水费的新规则",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "5ee8baed3495a47ad8bc",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "wn",
+      "title": "Bezpieczeństwo mieszkańców na pierwszym miejscu. Wicewojewoda Szczypiński o ewakuacji i miejscach schronienia",
+      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/bezpieczenstwo-mieszkancow-na-pierwszym-miejscu-wicewojewoda-szczypinski-o-ewakuacji-i-miejscach-schronienia",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Warmińsko-Mazurski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "The safety of residents comes first. Vice-Voivod Szczypiński on evacuations and shelters",
+          "description": ""
+        },
+        "de": {
+          "title": "Die Sicherheit der Bewohner steht an erster Stelle. Vize-Voivod Szczypiński über Evakuierungen und Unterkünfte",
+          "description": ""
+        },
+        "es": {
+          "title": "La seguridad de los residentes viene primero. Vice-Voivod Szczypiński sobre evacuaciones y refugios",
+          "description": ""
+        },
+        "pt": {
+          "title": "A segurança dos residentes vem primeiro. Vice-Voivod Szczypiński em evacuações e abrigos",
+          "description": ""
+        },
+        "fr": {
+          "title": "La sécurité des résidents vient en premier. Vice-Voivod Szczypiński sur les évacuations et les abris",
+          "description": ""
+        },
+        "ru": {
+          "title": "Безопасность жителей на первом месте. Вице-Воевода Щипинского об эвакуации и убежищах",
+          "description": ""
+        },
+        "zh": {
+          "title": "居民的安全第一。 关于撤离和收容所的Voivod Szczypiński副省长",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "5ce7023665c5ba9e2231",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Ministerstwo Rolnictwa",
+      "category": "Natura",
+      "region": "",
+      "title": "Zmiany w PS WPR: nowe instrumenty wsparcia i więcej pieniędzy na inwestycje w rolnictwie",
+      "link": "https://www.gov.pl/web/rolnictwo/zmiany-w-ps-wpr-nowe-instrumenty-wsparcia-i-wiecej-pieniedzy-na-inwestycje-w-rolnictwie",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Ministerstwo Rolnictwa · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Changes in CAP PS: new support instruments and more money for investments in agriculture",
+          "description": ""
+        },
+        "de": {
+          "title": "Änderungen in GAP PS: neue Unterstützungsinstrumente und mehr Geld für Investitionen in der Landwirtschaft",
+          "description": ""
+        },
+        "es": {
+          "title": "Cambios en CAP PS: nuevos instrumentos de apoyo y más dinero para inversiones en agricultura",
+          "description": ""
+        },
+        "pt": {
+          "title": "Mudanças na PAC PS: novos instrumentos de apoio e mais dinheiro para investimentos na agricultura",
+          "description": ""
+        },
+        "fr": {
+          "title": "Changements dans la PAC PS: nouveaux instruments de soutien et plus d'argent pour les investissements dans l'agriculture",
+          "description": ""
+        },
+        "ru": {
+          "title": "Изменения в CAP PS: новые инструменты поддержки и больше денег для инвестиций в сельское хозяйство",
+          "description": ""
+        },
+        "zh": {
+          "title": "CAP PS的变化:新的支助工具和更多的农业投资资金",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "934762c1b50d11fe0338",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Ministerstwo Nauki – odkrycia",
+      "category": "Nauka i kosmos",
+      "region": "",
+      "title": "Ponad 160 mln zł dodatkowego wsparcia dla polskiej nauki i szkolnictwa wyższego",
+      "link": "https://www.gov.pl/web/nauka/ponad-160-mln-zl-dodatkowego-wsparcia-dla-polskiej-nauki-i-szkolnictwa-wyzszego",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Ministerstwo Nauki – odkrycia · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Over 160 million PLN additional support for Polish science and higher education",
+          "description": ""
+        },
+        "de": {
+          "title": "Über 160 Mio. PLN zusätzliche Unterstützung für polnische Wissenschaft und Hochschulbildung",
+          "description": ""
+        },
+        "es": {
+          "title": "Más de 160 millones de PLN de apoyo adicional a la ciencia y la educación superior polacas",
+          "description": ""
+        },
+        "pt": {
+          "title": "Mais de 160 milhões de PLN apoio adicional à ciência polaca e ao ensino superior",
+          "description": ""
+        },
+        "fr": {
+          "title": "Plus de 160 millions de PLN soutien supplémentaire aux sciences polonaises et à l'enseignement supérieur",
+          "description": ""
+        },
+        "ru": {
+          "title": "Более 160 млн злотых на поддержку польской науки и высшего образования",
+          "description": ""
+        },
+        "zh": {
+          "title": "向波兰科学和高等教育提供1.6亿波兰兹罗提的额外支助",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "1feed091068adc608948",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Świętokrzyski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "sk",
+      "title": "Zanim pożyczysz - sprawdzaj, czytaj, pytaj!",
+      "link": "https://www.gov.pl/web/uw-swietokrzyski/zanim-pozyczysz---sprawdzaj-czytaj-pytaj",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Świętokrzyski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Before you borrow - check, read, ask!",
+          "description": ""
+        },
+        "de": {
+          "title": "Bevor Sie leihen - überprüfen, lesen, fragen!",
+          "description": ""
+        },
+        "es": {
+          "title": "Antes de pedir prestado - comprobar, leer, preguntar!",
+          "description": ""
+        },
+        "pt": {
+          "title": "Antes de pedir emprestado - cheque, leia, pergunte!",
+          "description": ""
+        },
+        "fr": {
+          "title": "Avant d'emprunter - vérifier, lire, demander!",
+          "description": ""
+        },
+        "ru": {
+          "title": "Прежде чем брать взаймы - проверьте, прочитайте, спросите!",
+          "description": ""
+        },
+        "zh": {
+          "title": "在借钱之前 - 检查,阅读,问!",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "95171fdc1256e160022a",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Lubuski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "lb",
+      "title": "Otwarty konkurs ofert w ramach Programu „Aktywni Seniorzy - ASY”, Priorytet III Partycypacja społeczna osób starszych Edycja 2027",
+      "link": "https://www.gov.pl/web/uw-lubuski/otwarty-konkurs-ofert-w-ramach-programu-aktywni-seniorzy---asy-priorytet-iii-partycypacja-spoleczna-osob-starszych-edycja-2027",
+      "date": "2026-12-29T00:00:00+00:00",
+      "credit": "Lubuski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Open call for proposals under the Active Seniors - ASY Programme, Priority III Social participation of older people Edition 2027",
+          "description": ""
+        },
+        "de": {
+          "title": "Offene Aufforderung zur Einreichung von Vorschlägen im Rahmen des Programms Aktive Senioren - ASY, Priorität III Soziale Teilhabe älterer Menschen Edition 2027",
+          "description": ""
+        },
+        "es": {
+          "title": "Llamamiento abierto a propuestas en el marco del Programa Activo - ASY, Prioridad III Participación social de las personas mayores Edición 2027",
+          "description": ""
+        },
+        "pt": {
+          "title": "Convite aberto à apresentação de propostas no âmbito do Programa Active Seniors - ASY, Prioridade III Participação social dos idosos Edição 2027",
+          "description": ""
+        },
+        "fr": {
+          "title": "Appel ouvert à propositions dans le cadre du programme Actif Seniors - ASY, Priorité III Participation sociale des personnes âgées Edition 2027",
+          "description": ""
+        },
+        "ru": {
+          "title": "Открытый конкурс предложений в рамках программы «Активные пожилые люди – ASY», Приоритет III Социальное участие пожилых людей, издание 2027",
+          "description": ""
+        },
+        "zh": {
+          "title": "公开征集主动老年人-ASY方案下的建议,优先事项三:老年人的社会参与2027版",
           "description": ""
         }
       },
@@ -3632,100 +3932,6 @@
       "description": ""
     },
     {
-      "id": "83d9174ab217a9c9436c",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "wn",
-      "title": "Wojewoda Król w powiecie mrągowskim. Nowe drogi i wsparcie służb ratowniczych",
-      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/wojewoda-krol-w-powiecie-mragowskim-nowe-drogi-i-wsparcie-sluzb-ratowniczych",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Warmińsko-Mazurski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "The Voivode King in the district of Mrągowski. New roads and support for emergency services",
-          "description": ""
-        },
-        "de": {
-          "title": "Der Woiwodschaftskönig im Bezirk Mrągowski. Neue Straßen und Unterstützung für Rettungsdienste",
-          "description": ""
-        },
-        "es": {
-          "title": "El Rey Voivode en el distrito de Mrągowski. Nuevas carreteras y apoyo a los servicios de emergencia",
-          "description": ""
-        },
-        "pt": {
-          "title": "O Rei Voivode, no distrito de M. Gowski. Novas estradas e apoio aos serviços de emergência",
-          "description": ""
-        },
-        "fr": {
-          "title": "Le Roi Voivode dans le district de M. Nouvelles routes et appui aux services d ' urgence",
-          "description": ""
-        },
-        "ru": {
-          "title": "Король Воеводы в районе Мронговски. Новые дороги и поддержка экстренных служб",
-          "description": ""
-        },
-        "zh": {
-          "title": "沃伊沃德国王在Mrągowski区。 新道路和紧急服务支助",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
-      "id": "8f00c70b785f2611d64e",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Ministerstwo Rolnictwa",
-      "category": "Natura",
-      "region": "",
-      "title": "Fundusze promocji do zmian. Większa kontrola wydatków i konkurencyjny wybór wykonawców",
-      "link": "https://www.gov.pl/web/rolnictwo/fundusze-promocji-do-zmian-wieksza-kontrola-wydatkow-i-konkurencyjny-wybor-wykonawcow",
-      "date": "2026-12-29T00:00:00+00:00",
-      "credit": "Ministerstwo Rolnictwa · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Promotion funds for change. Greater expenditure control and competitive selection of economic operators",
-          "description": ""
-        },
-        "de": {
-          "title": "Fördermittel für den Wandel. Höhere Ausgabenkontrolle und wettbewerbliche Auswahl der Wirtschaftsteilnehmer",
-          "description": ""
-        },
-        "es": {
-          "title": "Fondos de promoción para el cambio. Mayor control de gastos y selección competitiva de operadores económicos",
-          "description": ""
-        },
-        "pt": {
-          "title": "Fundos de promoção para mudanças. Maior controlo das despesas e selecção competitiva dos operadores económicos",
-          "description": ""
-        },
-        "fr": {
-          "title": "Fonds de promotion pour le changement. Renforcement du contrôle des dépenses et sélection concurrentielle des opérateurs économiques",
-          "description": ""
-        },
-        "ru": {
-          "title": "Фонды поощрения перемен. Повышение контроля за расходами и конкурентный отбор экономических операторов",
-          "description": ""
-        },
-        "zh": {
-          "title": "推动改革资金。 加强支出控制和竞争性选择经济经营者",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
       "id": "626d2e41670a46b90c0f",
       "country": "PL",
       "publisher_country": "PL",
@@ -3766,53 +3972,6 @@
         },
         "zh": {
           "title": "\" 毫无疑问 \" 展览只到1月4日",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
-      "id": "5dc01004712f5cf4baff",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Świętokrzyski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "sk",
-      "title": "Powstaną kolejne linie autobusowe",
-      "link": "https://www.gov.pl/web/uw-swietokrzyski/powstana-kolejne-linie-autobusowe2",
-      "date": "2026-12-29T00:00:00+00:00",
-      "credit": "Świętokrzyski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Another bus lines will be created",
-          "description": ""
-        },
-        "de": {
-          "title": "Weitere Buslinien werden geschaffen",
-          "description": ""
-        },
-        "es": {
-          "title": "Se crearán otras líneas de autobuses",
-          "description": ""
-        },
-        "pt": {
-          "title": "Outra linha de ônibus será criada",
-          "description": ""
-        },
-        "fr": {
-          "title": "Une autre ligne de bus sera créée",
-          "description": ""
-        },
-        "ru": {
-          "title": "Будут созданы новые автобусные линии",
-          "description": ""
-        },
-        "zh": {
-          "title": "将创建另一条公交线路",
           "description": ""
         }
       },
@@ -4055,6 +4214,288 @@
       "description": ""
     },
     {
+      "id": "91f26d6474ae90b32257",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Główny Urząd Statystyczny",
+      "category": "Biznes",
+      "region": "",
+      "title": "Dochody i warunki życia ludności Polski - raport z badania EU-SILC 2025",
+      "link": "https://stat.gov.pl/obszary-tematyczne/warunki-zycia/dochody-wydatki-i-warunki-zycia-ludnosci/dochody-i-warunki-zycia-ludnosci-polski-raport-z-badania-eu-silc-2025,6,19.html",
+      "date": "2026-12-30T12:25:00+00:00",
+      "credit": "Główny Urząd Statystyczny · Ponowne wykorzystanie informacji publicznej – GUS · https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Revenues and living conditions of Polish population - EU-SILC survey report 2025",
+          "description": ""
+        },
+        "de": {
+          "title": "Einkommen und Lebensbedingungen der polnischen Bevölkerung - EU-SILC-Umfragebericht 2025",
+          "description": ""
+        },
+        "es": {
+          "title": "Ingresos y condiciones de vida de la población polaca - Informe de encuesta UE-SILC 2025",
+          "description": ""
+        },
+        "pt": {
+          "title": "Receitas e condições de vida da população polaca – relatório de inquérito UE-SILC 2025",
+          "description": ""
+        },
+        "fr": {
+          "title": "Revenus et conditions de vie de la population polonaise - rapport d'enquête UE-SILC 2025",
+          "description": ""
+        },
+        "ru": {
+          "title": "Доходы и условия жизни польского населения - отчет об исследовании ЕС-SILC за 2025 год",
+          "description": ""
+        },
+        "zh": {
+          "title": "波兰人口的收入和生活条件 -- -- 2025年欧盟-SILC调查报告",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "531afa283e254e1d3139",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Ministerstwo Rozwoju i Technologii",
+      "category": "Technologie",
+      "region": "",
+      "title": "Polska Strefa Inwestycji na nowych zasadach. Większe możliwości dla inwestorów",
+      "link": "https://www.gov.pl/web/rozwoj-technologia/polska-strefa-inwestycji-na-nowych-zasadach-wieksze-mozliwosci-dla-inwestorow",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Ministerstwo Rozwoju i Technologii · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Polish Investment Zone on new terms. Greater opportunities for investors",
+          "description": ""
+        },
+        "de": {
+          "title": "Polnische Investitionszone zu neuen Bedingungen. Größere Chancen für Investoren",
+          "description": ""
+        },
+        "es": {
+          "title": "Polish Investment Zone on new terms. Mayores oportunidades para los inversores",
+          "description": ""
+        },
+        "pt": {
+          "title": "Zona de Investimento Polaca em novos termos. Maiores oportunidades para investidores",
+          "description": ""
+        },
+        "fr": {
+          "title": "Zone d'investissement polonaise à de nouvelles conditions. Plus de possibilités pour les investisseurs",
+          "description": ""
+        },
+        "ru": {
+          "title": "Польская инвестиционная зона на новых условиях. Большие возможности для инвесторов",
+          "description": ""
+        },
+        "zh": {
+          "title": "波兰投资区新条件. 增加投资者的机会",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "2cf047545df46dd543a9",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Ministerstwo Finansów",
+      "category": "Podatki",
+      "region": "",
+      "title": "Mniej obowiązków związanych z raportowaniem ESG",
+      "link": "https://www.gov.pl/web/finanse/mniej-obowiazkow-zwiazanych-z-raportowaniem-esg",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Ministerstwo Finansów · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Less reporting obligations for ESGs",
+          "description": ""
+        },
+        "de": {
+          "title": "Weniger Berichtspflichten für ESGs",
+          "description": ""
+        },
+        "es": {
+          "title": "Obligaciones menores de presentación de informes para los GEI",
+          "description": ""
+        },
+        "pt": {
+          "title": "Menos obrigações de reporte para os ESG",
+          "description": ""
+        },
+        "fr": {
+          "title": "Moins d ' obligations de déclaration pour les ESG",
+          "description": ""
+        },
+        "ru": {
+          "title": "Меньше обязательств по отчетности для ESG",
+          "description": ""
+        },
+        "zh": {
+          "title": "减去环境管理小组的报告义务",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "4fa566af64a104c89e40",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "wn",
+      "title": "Wicewojewoda Szauer na przekazaniu karetki w Nowym Mieście Lubawskim",
+      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/wicewojewoda-szauer-na-przekazaniu-karetki-w-nowym-miescie-lubawskim",
+      "date": "2026-12-31T00:00:00+00:00",
+      "credit": "Warmińsko-Mazurski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Vice-Voivod Szauer at the transport of ambulance in the New Lubawski City",
+          "description": ""
+        },
+        "de": {
+          "title": "Vize-Voivod Szauer beim Transport des Krankenwagens in der Stadt New Lubawski",
+          "description": ""
+        },
+        "es": {
+          "title": "Vice-Voivod Szauer en el transporte de ambulancias en la ciudad de New Lubawski",
+          "description": ""
+        },
+        "pt": {
+          "title": "Vice-Voivod Szauer no transporte de ambulância na Cidade de Nova Lubawski",
+          "description": ""
+        },
+        "fr": {
+          "title": "Vice-Voivod Szauer au transport d'ambulance dans la ville de New Lubawski",
+          "description": ""
+        },
+        "ru": {
+          "title": "Вице-Воевода Шауэра на транспорте скорой помощи в Новом Любовском городе",
+          "description": ""
+        },
+        "zh": {
+          "title": "新卢巴夫斯基市运送救护车的副市长",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "8f00c70b785f2611d64e",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Ministerstwo Rolnictwa",
+      "category": "Natura",
+      "region": "",
+      "title": "Fundusze promocji do zmian. Większa kontrola wydatków i konkurencyjny wybór wykonawców",
+      "link": "https://www.gov.pl/web/rolnictwo/fundusze-promocji-do-zmian-wieksza-kontrola-wydatkow-i-konkurencyjny-wybor-wykonawcow",
+      "date": "2026-12-29T00:00:00+00:00",
+      "credit": "Ministerstwo Rolnictwa · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Promotion funds for change. Greater expenditure control and competitive selection of economic operators",
+          "description": ""
+        },
+        "de": {
+          "title": "Fördermittel für den Wandel. Höhere Ausgabenkontrolle und wettbewerbliche Auswahl der Wirtschaftsteilnehmer",
+          "description": ""
+        },
+        "es": {
+          "title": "Fondos de promoción para el cambio. Mayor control de gastos y selección competitiva de operadores económicos",
+          "description": ""
+        },
+        "pt": {
+          "title": "Fundos de promoção para mudanças. Maior controlo das despesas e selecção competitiva dos operadores económicos",
+          "description": ""
+        },
+        "fr": {
+          "title": "Fonds de promotion pour le changement. Renforcement du contrôle des dépenses et sélection concurrentielle des opérateurs économiques",
+          "description": ""
+        },
+        "ru": {
+          "title": "Фонды поощрения перемен. Повышение контроля за расходами и конкурентный отбор экономических операторов",
+          "description": ""
+        },
+        "zh": {
+          "title": "推动改革资金。 加强支出控制和竞争性选择经济经营者",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "5dc01004712f5cf4baff",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Świętokrzyski Urząd Wojewódzki",
+      "category": "Regionalne",
+      "region": "sk",
+      "title": "Powstaną kolejne linie autobusowe",
+      "link": "https://www.gov.pl/web/uw-swietokrzyski/powstana-kolejne-linie-autobusowe2",
+      "date": "2026-12-29T00:00:00+00:00",
+      "credit": "Świętokrzyski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Another bus lines will be created",
+          "description": ""
+        },
+        "de": {
+          "title": "Weitere Buslinien werden geschaffen",
+          "description": ""
+        },
+        "es": {
+          "title": "Se crearán otras líneas de autobuses",
+          "description": ""
+        },
+        "pt": {
+          "title": "Outra linha de ônibus será criada",
+          "description": ""
+        },
+        "fr": {
+          "title": "Une autre ligne de bus sera créée",
+          "description": ""
+        },
+        "ru": {
+          "title": "Будут созданы новые автобусные линии",
+          "description": ""
+        },
+        "zh": {
+          "title": "将创建另一条公交线路",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
       "id": "f897064d8b7743d0cb16",
       "country": "PL",
       "publisher_country": "PL",
@@ -4095,147 +4536,6 @@
         },
         "zh": {
           "title": "ALARM.SOIA - 一个新的公共预警和警报工具",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
-      "id": "d300dae6c9999119f17f",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Główny Urząd Statystyczny",
-      "category": "Biznes",
-      "region": "",
-      "title": "Wstępne szacunki produktu krajowego brutto w przekroju regionów w 2025 r.",
-      "link": "https://stat.gov.pl/obszary-tematyczne/rachunki-narodowe/rachunki-regionalne/wstepne-szacunki-produktu-krajowego-brutto-w-przekroju-regionow-w-2025-r-,8,9.html",
-      "date": "2026-12-30T09:00:00+00:00",
-      "credit": "Główny Urząd Statystyczny · Ponowne wykorzystanie informacji publicznej – GUS · https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Preliminary estimates of gross domestic product by region in 2025",
-          "description": ""
-        },
-        "de": {
-          "title": "Vorläufige Schätzungen des Bruttoinlandsprodukts nach Regionen im Jahr 2025",
-          "description": ""
-        },
-        "es": {
-          "title": "Estimaciones preliminares del producto interno bruto por región en 2025",
-          "description": ""
-        },
-        "pt": {
-          "title": "Estimativas preliminares do produto interno bruto por região em 2025",
-          "description": ""
-        },
-        "fr": {
-          "title": "Estimations préliminaires du produit intérieur brut par région en 2025",
-          "description": ""
-        },
-        "ru": {
-          "title": "Предварительные оценки валового внутреннего продукта по регионам в 2025 году",
-          "description": ""
-        },
-        "zh": {
-          "title": "2025年按区域分列的国内生产总值初步估计数",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
-      "id": "c79c4dc3b51bbae25a33",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Ministerstwo Rozwoju i Technologii",
-      "category": "Technologie",
-      "region": "",
-      "title": "Koniec z ustawowym obowiązkiem drukowania dokumentów z KRS i CEIDG",
-      "link": "https://www.gov.pl/web/rozwoj-technologia/koniec-z-ustawowym-obowiazkiem-drukowania-dokumentow-z-krs-i-ceidg",
-      "date": "2026-12-29T00:00:00+00:00",
-      "credit": "Ministerstwo Rozwoju i Technologii · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "No more statutory obligation to print documents from the KRS and CEIDG",
-          "description": ""
-        },
-        "de": {
-          "title": "Keine gesetzliche Verpflichtung mehr, Dokumente aus dem KRS und CEIDG zu drucken",
-          "description": ""
-        },
-        "es": {
-          "title": "No más obligación legal de imprimir documentos del KRS y del CEIDG",
-          "description": ""
-        },
-        "pt": {
-          "title": "Não mais obrigação legal de imprimir documentos do KRS e do CEIDG",
-          "description": ""
-        },
-        "fr": {
-          "title": "Plus d'obligation légale d'imprimer des documents du KRS et du CEIDG",
-          "description": ""
-        },
-        "ru": {
-          "title": "Больше нет законодательной обязанности печатать документы от KRS и CEIDG",
-          "description": ""
-        },
-        "zh": {
-          "title": "不再有法定义务印刷来自科索沃革命军和科索沃民主联盟的文件",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
-      "id": "b67247cd2979408b9e6d",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Ministerstwo Finansów",
-      "category": "Podatki",
-      "region": "",
-      "title": "Webinar na temat zmian w regulacjach dotyczących zrównoważonego rozwoju",
-      "link": "https://www.gov.pl/web/finanse/webinar-na-temat-zmian-w-regulacjach-dotyczacych-zrownowazonego-rozwoju",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Finansów · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Webinar on changes in sustainability regulations",
-          "description": ""
-        },
-        "de": {
-          "title": "Webinar zu Veränderungen der Nachhaltigkeitsvorschriften",
-          "description": ""
-        },
-        "es": {
-          "title": "Webinar sobre cambios en las regulaciones de sostenibilidad",
-          "description": ""
-        },
-        "pt": {
-          "title": "Webinar sobre mudanças na regulamentação de sustentabilidade",
-          "description": ""
-        },
-        "fr": {
-          "title": "Webinaire sur les changements dans les règlements sur la durabilité",
-          "description": ""
-        },
-        "ru": {
-          "title": "Вебинар об изменениях в правилах устойчивого развития",
-          "description": ""
-        },
-        "zh": {
-          "title": "关于可持续性条例变化的网络评论",
           "description": ""
         }
       },
@@ -4337,53 +4637,6 @@
       "description": ""
     },
     {
-      "id": "4850d05309e85a2563e6",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Warmińsko-Mazurski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "wn",
-      "title": "Wicewojewoda Szauer na otwarciu magazynu OLiOC w Pasłęku",
-      "link": "https://www.gov.pl/web/uw-warminsko-mazurski/wicewojewoda-szauer-na-otwarciu-magazynu-obrony-cywilnej-w-pasleku",
-      "date": "2026-12-29T00:00:00+00:00",
-      "credit": "Warmińsko-Mazurski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Vice-voivod Szauer at the opening of OLiOC magazine in Pasłęk",
-          "description": ""
-        },
-        "de": {
-          "title": "Vizevoivod Szauer bei der Eröffnung der Zeitschrift OLiOC in Pasłęk",
-          "description": ""
-        },
-        "es": {
-          "title": "Vicevoivod Szauer en la apertura de la revista OLiOC en Pasłęk",
-          "description": ""
-        },
-        "pt": {
-          "title": "Vice-voivod Szauer na abertura da revista OLiOC em Pasłęk",
-          "description": ""
-        },
-        "fr": {
-          "title": "Vice-voivod Szauer à l'ouverture du magazine OLIOC à Pasłęk",
-          "description": ""
-        },
-        "ru": {
-          "title": "Вице-воевод Шауэр на открытии журнала OLiOC в Пасленке",
-          "description": ""
-        },
-        "zh": {
-          "title": "在Pasłęk开设OLiOC杂志的副省长Szauer",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
       "id": "856208888082edfff8fc",
       "country": "PL",
       "publisher_country": "PL",
@@ -4424,53 +4677,6 @@
         },
         "zh": {
           "title": "更好地伸张正义和承担更大的公司责任。 部长会议通过了司法部的两个项目",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
-      "id": "8f0fc04c8f1ef30c8a15",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Świętokrzyski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "sk",
-      "title": "Pamięci powstańców",
-      "link": "https://www.gov.pl/web/uw-swietokrzyski/pamieci-powstancow",
-      "date": "2026-12-27T00:00:00+00:00",
-      "credit": "Świętokrzyski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Memory of insurgents",
-          "description": ""
-        },
-        "de": {
-          "title": "Erinnerung an Aufständische",
-          "description": ""
-        },
-        "es": {
-          "title": "Memoria de los insurgentes",
-          "description": ""
-        },
-        "pt": {
-          "title": "Memória dos insurgentes",
-          "description": ""
-        },
-        "fr": {
-          "title": "Mémoire des insurgés",
-          "description": ""
-        },
-        "ru": {
-          "title": "Память повстанцев",
-          "description": ""
-        },
-        "zh": {
-          "title": "叛乱分子记忆",
           "description": ""
         }
       },
@@ -4525,46 +4731,46 @@
       "description": ""
     },
     {
-      "id": "b8892e0a157d09f9af9d",
+      "id": "6ec74d9ec54324fca400",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Funduszy i Polityki Regionalnej",
+      "source": "Główny Urząd Statystyczny",
       "category": "Biznes",
       "region": "",
-      "title": "Styczniowe nabory",
-      "link": "https://www.gov.pl/web/fundusze-regiony/styczniowe-nabory",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Funduszy i Polityki Regionalnej · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Rocznik Statystyczny Województw 2026",
+      "link": "https://stat.gov.pl/obszary-tematyczne/roczniki-statystyczne/roczniki-statystyczne/rocznik-statystyczny-wojewodztw-2026,4,21.html",
+      "date": "2026-12-30T09:00:00+00:00",
+      "credit": "Główny Urząd Statystyczny · Ponowne wykorzystanie informacji publicznej – GUS · https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "January calls",
+          "title": "Statistical Yearbook of voivodships 2026",
           "description": ""
         },
         "de": {
-          "title": "Januarrufe",
+          "title": "Statistisches Jahrbuch der Woiwodschaften 2026",
           "description": ""
         },
         "es": {
-          "title": "Enero llamadas",
+          "title": "Statistical Yearbook of voivodships 2026",
           "description": ""
         },
         "pt": {
-          "title": "Chamadas de Janeiro",
+          "title": "Anuário Estatístico das Voivodias 2026",
           "description": ""
         },
         "fr": {
-          "title": "Appels de janvier",
+          "title": "Annuaire statistique des voïvodies 2026",
           "description": ""
         },
         "ru": {
-          "title": "Январские звонки",
+          "title": "Статистический ежегодник воеводств 2026",
           "description": ""
         },
         "zh": {
-          "title": "一月电话",
+          "title": "2026年省统计年鉴.",
           "description": ""
         }
       },
@@ -4572,7 +4778,7 @@
       "description": ""
     },
     {
-      "id": "d168c10951314c1f6e39",
+      "id": "c79c4dc3b51bbae25a33",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
@@ -4580,38 +4786,38 @@
       "source": "Ministerstwo Rozwoju i Technologii",
       "category": "Technologie",
       "region": "",
-      "title": "Rząd przyjął projekt zmian w ustawie usprawniającej funkcjonowanie wspólnot mieszkaniowych",
-      "link": "https://www.gov.pl/web/rozwoj-technologia/rzad-przyjal-projekt-zmian-w-ustawie-usprawniajacej-funkcjonowanie-wspolnot-mieszkaniowych",
+      "title": "Koniec z ustawowym obowiązkiem drukowania dokumentów z KRS i CEIDG",
+      "link": "https://www.gov.pl/web/rozwoj-technologia/koniec-z-ustawowym-obowiazkiem-drukowania-dokumentow-z-krs-i-ceidg",
       "date": "2026-12-29T00:00:00+00:00",
       "credit": "Ministerstwo Rozwoju i Technologii · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "The government adopted a draft amendment to the Act improving the functioning of housing communities",
+          "title": "No more statutory obligation to print documents from the KRS and CEIDG",
           "description": ""
         },
         "de": {
-          "title": "Die Regierung verabschiedete einen Entwurf zur Änderung des Gesetzes zur Verbesserung der Funktionsweise von Wohngemeinschaften",
+          "title": "Keine gesetzliche Verpflichtung mehr, Dokumente aus dem KRS und CEIDG zu drucken",
           "description": ""
         },
         "es": {
-          "title": "El Gobierno aprobó un proyecto de enmienda de la Ley que mejora el funcionamiento de las comunidades de vivienda",
+          "title": "No más obligación legal de imprimir documentos del KRS y del CEIDG",
           "description": ""
         },
         "pt": {
-          "title": "O Governo adoptou um projecto de alteração da Lei que melhora o funcionamento das comunidades habitacionais",
+          "title": "Não mais obrigação legal de imprimir documentos do KRS e do CEIDG",
           "description": ""
         },
         "fr": {
-          "title": "Le Gouvernement a adopté un projet d ' amendement à la loi visant à améliorer le fonctionnement des communautés de logement",
+          "title": "Plus d'obligation légale d'imprimer des documents du KRS et du CEIDG",
           "description": ""
         },
         "ru": {
-          "title": "Правительство приняло проект поправки к Закону об улучшении функционирования жилищных сообществ",
+          "title": "Больше нет законодательной обязанности печатать документы от KRS и CEIDG",
           "description": ""
         },
         "zh": {
-          "title": "政府通过了《改善住房社区运作法》修正案草案",
+          "title": "不再有法定义务印刷来自科索沃革命军和科索沃民主联盟的文件",
           "description": ""
         }
       },
@@ -4619,46 +4825,46 @@
       "description": ""
     },
     {
-      "id": "a5dd57636e696ef80c72",
+      "id": "b67247cd2979408b9e6d",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Rodziny i Pracy",
+      "source": "Ministerstwo Finansów",
       "category": "Podatki",
       "region": "",
-      "title": "2026. Pracowity rok w Ministerstwie Pracy",
-      "link": "https://www.gov.pl/web/rodzina/2026-pracowity-rok-w-ministerstwie-pracy",
+      "title": "Webinar na temat zmian w regulacjach dotyczących zrównoważonego rozwoju",
+      "link": "https://www.gov.pl/web/finanse/webinar-na-temat-zmian-w-regulacjach-dotyczacych-zrownowazonego-rozwoju",
       "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Rodziny i Pracy · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Ministerstwo Finansów · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "2026. Busy Year at the Ministry of Labour",
+          "title": "Webinar on changes in sustainability regulations",
           "description": ""
         },
         "de": {
-          "title": "2026. Geschäftiges Jahr im Arbeitsministerium",
+          "title": "Webinar zu Veränderungen der Nachhaltigkeitsvorschriften",
           "description": ""
         },
         "es": {
-          "title": "2026. Año ocupado del Ministerio de Trabajo",
+          "title": "Webinar sobre cambios en las regulaciones de sostenibilidad",
           "description": ""
         },
         "pt": {
-          "title": "2026. Ano Ocupado no Ministério do Trabalho",
+          "title": "Webinar sobre mudanças na regulamentação de sustentabilidade",
           "description": ""
         },
         "fr": {
-          "title": "2026. Année d ' activité au Ministère du travail",
+          "title": "Webinaire sur les changements dans les règlements sur la durabilité",
           "description": ""
         },
         "ru": {
-          "title": "2026.Занятый год в Министерстве труда",
+          "title": "Вебинар об изменениях в правилах устойчивого развития",
           "description": ""
         },
         "zh": {
-          "title": "2026. 劳动部繁忙年表.",
+          "title": "关于可持续性条例变化的网络评论",
           "description": ""
         }
       },
@@ -4760,7 +4966,7 @@
       "description": ""
     },
     {
-      "id": "e71715732081cd248169",
+      "id": "d300dae6c9999119f17f",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
@@ -4768,38 +4974,38 @@
       "source": "Główny Urząd Statystyczny",
       "category": "Biznes",
       "region": "",
-      "title": "Rocznik Statystyczny Rzeczypospolitej Polskiej 2026",
-      "link": "https://stat.gov.pl/obszary-tematyczne/roczniki-statystyczne/roczniki-statystyczne/rocznik-statystyczny-rzeczypospolitej-polskiej-2026,2,26.html",
-      "date": "2026-12-29T14:00:00+00:00",
+      "title": "Wstępne szacunki produktu krajowego brutto w przekroju regionów w 2025 r.",
+      "link": "https://stat.gov.pl/obszary-tematyczne/rachunki-narodowe/rachunki-regionalne/wstepne-szacunki-produktu-krajowego-brutto-w-przekroju-regionow-w-2025-r-,8,9.html",
+      "date": "2026-12-30T09:00:00+00:00",
       "credit": "Główny Urząd Statystyczny · Ponowne wykorzystanie informacji publicznej – GUS · https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Statistical Yearbook of the Republic of Poland 2026",
+          "title": "Preliminary estimates of gross domestic product by region in 2025",
           "description": ""
         },
         "de": {
-          "title": "Statistisches Jahrbuch der Republik Polen 2026",
+          "title": "Vorläufige Schätzungen des Bruttoinlandsprodukts nach Regionen im Jahr 2025",
           "description": ""
         },
         "es": {
-          "title": "Anuario estadístico de la República de Polonia 2026",
+          "title": "Estimaciones preliminares del producto interno bruto por región en 2025",
           "description": ""
         },
         "pt": {
-          "title": "Anuário Estatístico da República da Polónia 2026",
+          "title": "Estimativas preliminares do produto interno bruto por região em 2025",
           "description": ""
         },
         "fr": {
-          "title": "Annuaire statistique de la République de Pologne 2026",
+          "title": "Estimations préliminaires du produit intérieur brut par région en 2025",
           "description": ""
         },
         "ru": {
-          "title": "Статистический ежегодник Республики Польша 2026",
+          "title": "Предварительные оценки валового внутреннего продукта по регионам в 2025 году",
           "description": ""
         },
         "zh": {
-          "title": "波兰共和国统计年鉴 2026",
+          "title": "2025年按区域分列的国内生产总值初步估计数",
           "description": ""
         }
       },
@@ -4807,46 +5013,93 @@
       "description": ""
     },
     {
-      "id": "f484f7eaabd7289932b3",
+      "id": "d168c10951314c1f6e39",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Finansów",
-      "category": "Podatki",
+      "source": "Ministerstwo Rozwoju i Technologii",
+      "category": "Technologie",
       "region": "",
-      "title": "Program CPN: Niższy VAT na paliwa zostaje utrzymany",
-      "link": "https://www.gov.pl/web/finanse/program-cpn-nizszy-vat-na-paliwa-zostaje-utrzymany",
+      "title": "Rząd przyjął projekt zmian w ustawie usprawniającej funkcjonowanie wspólnot mieszkaniowych",
+      "link": "https://www.gov.pl/web/rozwoj-technologia/rzad-przyjal-projekt-zmian-w-ustawie-usprawniajacej-funkcjonowanie-wspolnot-mieszkaniowych",
       "date": "2026-12-29T00:00:00+00:00",
-      "credit": "Ministerstwo Finansów · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Ministerstwo Rozwoju i Technologii · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "CPN: Lower VAT on fuel is maintained",
+          "title": "The government adopted a draft amendment to the Act improving the functioning of housing communities",
           "description": ""
         },
         "de": {
-          "title": "CPN: Niedrigere Mehrwertsteuer auf Kraftstoff wird beibehalten",
+          "title": "Die Regierung verabschiedete einen Entwurf zur Änderung des Gesetzes zur Verbesserung der Funktionsweise von Wohngemeinschaften",
           "description": ""
         },
         "es": {
-          "title": "PCN: Se mantiene el IVA inferior sobre combustible",
+          "title": "El Gobierno aprobó un proyecto de enmienda de la Ley que mejora el funcionamiento de las comunidades de vivienda",
           "description": ""
         },
         "pt": {
-          "title": "CPN: Mantém-se o IVA mais baixo sobre o combustível",
+          "title": "O Governo adoptou um projecto de alteração da Lei que melhora o funcionamento das comunidades habitacionais",
           "description": ""
         },
         "fr": {
-          "title": "CPN: La TVA sur le carburant est maintenue",
+          "title": "Le Gouvernement a adopté un projet d ' amendement à la loi visant à améliorer le fonctionnement des communautés de logement",
           "description": ""
         },
         "ru": {
-          "title": "CPN: снижение НДС на топливо сохраняется",
+          "title": "Правительство приняло проект поправки к Закону об улучшении функционирования жилищных сообществ",
           "description": ""
         },
         "zh": {
-          "title": "尼泊尔共产党:维持较低的燃料增值税",
+          "title": "政府通过了《改善住房社区运作法》修正案草案",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "a5dd57636e696ef80c72",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Ministerstwo Rodziny i Pracy",
+      "category": "Podatki",
+      "region": "",
+      "title": "2026. Pracowity rok w Ministerstwie Pracy",
+      "link": "https://www.gov.pl/web/rodzina/2026-pracowity-rok-w-ministerstwie-pracy",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Ministerstwo Rodziny i Pracy · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "2026. Busy Year at the Ministry of Labour",
+          "description": ""
+        },
+        "de": {
+          "title": "2026. Geschäftiges Jahr im Arbeitsministerium",
+          "description": ""
+        },
+        "es": {
+          "title": "2026. Año ocupado del Ministerio de Trabajo",
+          "description": ""
+        },
+        "pt": {
+          "title": "2026. Ano Ocupado no Ministério do Trabalho",
+          "description": ""
+        },
+        "fr": {
+          "title": "2026. Année d ' activité au Ministère du travail",
+          "description": ""
+        },
+        "ru": {
+          "title": "2026.Занятый год в Министерстве труда",
+          "description": ""
+        },
+        "zh": {
+          "title": "2026. 劳动部繁忙年表.",
           "description": ""
         }
       },
@@ -4901,46 +5154,93 @@
       "description": ""
     },
     {
-      "id": "66b98c656f9f79394af5",
+      "id": "b8892e0a157d09f9af9d",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Główny Urząd Statystyczny",
+      "source": "Ministerstwo Funduszy i Polityki Regionalnej",
       "category": "Biznes",
       "region": "",
-      "title": "Działalność badawcza i rozwojowa w Polsce w 2025 r.",
-      "link": "https://stat.gov.pl/obszary-tematyczne/nauka-i-technika-spoleczenstwo-informacyjne/nauka-i-technika/dzialalnosc-badawcza-i-rozwojowa-w-polsce-w-2025-r-,15,10.html",
-      "date": "2026-12-29T12:00:00+00:00",
-      "credit": "Główny Urząd Statystyczny · Ponowne wykorzystanie informacji publicznej – GUS · https://bip.stat.gov.pl/kontakt/ponowne-wykorzystywanie-informacji-sektora-publicznego/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Styczniowe nabory",
+      "link": "https://www.gov.pl/web/fundusze-regiony/styczniowe-nabory",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Ministerstwo Funduszy i Polityki Regionalnej · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Research and development activities in Poland in 2025",
+          "title": "January calls",
           "description": ""
         },
         "de": {
-          "title": "Forschungs- und Entwicklungsaktivitäten in Polen im Jahr 2025",
+          "title": "Januarrufe",
           "description": ""
         },
         "es": {
-          "title": "Actividades de investigación y desarrollo en Polonia en 2025",
+          "title": "Enero llamadas",
           "description": ""
         },
         "pt": {
-          "title": "Actividades de investigação e desenvolvimento na Polónia em 2025",
+          "title": "Chamadas de Janeiro",
           "description": ""
         },
         "fr": {
-          "title": "Activités de recherche et développement en Pologne en 2025",
+          "title": "Appels de janvier",
           "description": ""
         },
         "ru": {
-          "title": "Научно-исследовательская деятельность в Польше в 2025 году",
+          "title": "Январские звонки",
           "description": ""
         },
         "zh": {
-          "title": "2025年波兰的研究和开发活动",
+          "title": "一月电话",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "f484f7eaabd7289932b3",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Ministerstwo Finansów",
+      "category": "Podatki",
+      "region": "",
+      "title": "Program CPN: Niższy VAT na paliwa zostaje utrzymany",
+      "link": "https://www.gov.pl/web/finanse/program-cpn-nizszy-vat-na-paliwa-zostaje-utrzymany",
+      "date": "2026-12-29T00:00:00+00:00",
+      "credit": "Ministerstwo Finansów · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "CPN: Lower VAT on fuel is maintained",
+          "description": ""
+        },
+        "de": {
+          "title": "CPN: Niedrigere Mehrwertsteuer auf Kraftstoff wird beibehalten",
+          "description": ""
+        },
+        "es": {
+          "title": "PCN: Se mantiene el IVA inferior sobre combustible",
+          "description": ""
+        },
+        "pt": {
+          "title": "CPN: Mantém-se o IVA mais baixo sobre o combustível",
+          "description": ""
+        },
+        "fr": {
+          "title": "CPN: La TVA sur le carburant est maintenue",
+          "description": ""
+        },
+        "ru": {
+          "title": "CPN: снижение НДС на топливо сохраняется",
+          "description": ""
+        },
+        "zh": {
+          "title": "尼泊尔共产党:维持较低的燃料增值税",
           "description": ""
         }
       },
@@ -5036,7 +5336,7 @@
       "country": "PL",
       "category": "Biznes",
       "region": "",
-      "error": "HTTP Error 503: Service Unavailable"
+      "count": 5
     },
     {
       "source": "Kancelaria Premiera",
@@ -5050,7 +5350,7 @@
       "country": "PL",
       "category": "Technologie",
       "region": "",
-      "count": 1
+      "count": 2
     },
     {
       "source": "Ministerstwo Kultury",
@@ -5064,7 +5364,7 @@
       "country": "PL",
       "category": "Sport",
       "region": "",
-      "count": 1
+      "count": 2
     },
     {
       "source": "Ministerstwo Klimatu i Środowiska",
@@ -5078,7 +5378,7 @@
       "country": "PL",
       "category": "Podatki",
       "region": "",
-      "count": 4
+      "count": 5
     },
     {
       "source": "Ministerstwo Nauki",
@@ -5113,7 +5413,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "wn",
-      "count": 3
+      "count": 5
     },
     {
       "source": "Małopolski Urząd Wojewódzki",
@@ -5164,7 +5464,7 @@
       "country": "GB",
       "category": "Podatki",
       "region": "",
-      "count": 1
+      "count": 2
     },
     {
       "source": "Department for Transport",
@@ -5214,7 +5514,7 @@
       "country": "DE",
       "category": "Regionalne",
       "region": "BY",
-      "count": 2
+      "count": 3
     },
     {
       "source": "Bawaria – Landesamt für Umwelt",
@@ -5263,7 +5563,7 @@
       "country": "PL",
       "category": "Natura",
       "region": "",
-      "count": 2
+      "count": 3
     },
     {
       "source": "Ministerstwo Infrastruktury",
@@ -5277,7 +5577,7 @@
       "country": "PL",
       "category": "Ciekawostki",
       "region": "",
-      "count": 1
+      "count": 2
     },
     {
       "source": "Ministerstwo Funduszy i Polityki Regionalnej",
@@ -5362,7 +5662,7 @@
       "country": "PL",
       "category": "Nauka i kosmos",
       "region": "",
-      "count": 1
+      "count": 2
     },
     {
       "source": "POLSA",
@@ -5488,7 +5788,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "sk",
-      "count": 4
+      "count": 5
     },
     {
       "source": "Podlaski Urząd Wojewódzki",
@@ -5702,5 +6002,5 @@
   ],
   "translation_errors": 0,
   "translation_engine_available": true,
-  "translated": 658
+  "translated": 700
 }
