@@ -4,183 +4,183 @@
       "Polska": {
         "items": 3,
         "languages": {
-          "en": 3,
           "pl": 3,
-          "pt": 2,
+          "en": 3,
+          "es": 2,
           "de": 2,
           "fr": 2,
           "ru": 2,
           "zh": 2,
-          "es": 2
+          "pt": 2
         }
       },
       "Regionalne": {
         "items": 20,
         "languages": {
-          "en": 20,
           "pl": 20,
-          "pt": 19,
+          "en": 20,
+          "es": 19,
           "de": 19,
           "fr": 19,
           "ru": 19,
           "zh": 19,
-          "es": 19
+          "pt": 19
         }
       },
       "Sport": {
         "items": 3,
         "languages": {
-          "en": 3,
           "pl": 3,
-          "pt": 2,
+          "en": 3,
+          "es": 2,
           "de": 2,
           "fr": 2,
           "ru": 2,
           "zh": 2,
-          "es": 2
+          "pt": 2
         }
       },
       "Biznes": {
         "items": 8,
         "languages": {
-          "en": 8,
           "pl": 8,
-          "pt": 7,
+          "en": 8,
+          "es": 7,
           "de": 7,
           "fr": 7,
           "ru": 7,
           "zh": 7,
-          "es": 7
+          "pt": 7
         }
       },
       "Technologie": {
         "items": 7,
         "languages": {
-          "pt": 7,
+          "en": 7,
+          "es": 7,
+          "pl": 7,
           "de": 7,
           "fr": 7,
           "ru": 7,
           "zh": 7,
-          "pl": 7,
-          "es": 7,
-          "en": 7
+          "pt": 7
         }
       },
       "Kultura": {
         "items": 4,
         "languages": {
-          "pt": 4,
+          "en": 4,
+          "es": 4,
+          "pl": 4,
           "de": 4,
           "fr": 4,
           "ru": 4,
           "zh": 4,
-          "pl": 4,
-          "es": 4,
-          "en": 4
+          "pt": 4
         }
       },
       "Podatki": {
         "items": 6,
         "languages": {
-          "pt": 6,
+          "en": 6,
+          "es": 6,
+          "pl": 6,
           "de": 6,
           "fr": 6,
           "ru": 6,
           "zh": 6,
-          "pl": 6,
-          "es": 6,
-          "en": 6
+          "pt": 6
         }
       },
       "Moto": {
         "items": 6,
         "languages": {
-          "pt": 6,
+          "en": 6,
+          "es": 6,
+          "pl": 6,
           "de": 6,
           "fr": 6,
           "ru": 6,
           "zh": 6,
-          "pl": 6,
-          "es": 6,
-          "en": 6
+          "pt": 6
         }
       },
       "Natura": {
         "items": 3,
         "languages": {
-          "pt": 3,
+          "en": 3,
+          "es": 3,
+          "pl": 3,
           "de": 3,
           "fr": 3,
           "ru": 3,
           "zh": 3,
-          "pl": 3,
-          "es": 3,
-          "en": 3
-        }
-      },
-      "Nauka i kosmos": {
-        "items": 2,
-        "languages": {
-          "pt": 2,
-          "de": 2,
-          "fr": 2,
-          "ru": 2,
-          "zh": 2,
-          "pl": 2,
-          "es": 2,
-          "en": 2
+          "pt": 3
         }
       },
       "Prawo i społeczeństwo": {
         "items": 5,
         "languages": {
-          "pt": 5,
+          "en": 5,
+          "es": 5,
+          "pl": 5,
           "de": 5,
           "fr": 5,
           "ru": 5,
           "zh": 5,
-          "pl": 5,
-          "es": 5,
-          "en": 5
+          "pt": 5
+        }
+      },
+      "Nauka i kosmos": {
+        "items": 2,
+        "languages": {
+          "en": 2,
+          "es": 2,
+          "pl": 2,
+          "de": 2,
+          "fr": 2,
+          "ru": 2,
+          "zh": 2,
+          "pt": 2
         }
       },
       "Zdrowie i życie": {
         "items": 2,
         "languages": {
-          "pt": 2,
+          "en": 2,
+          "es": 2,
+          "pl": 2,
           "de": 2,
           "fr": 2,
           "ru": 2,
           "zh": 2,
-          "pl": 2,
-          "es": 2,
-          "en": 2
+          "pt": 2
         }
       },
       "Świat": {
         "items": 3,
         "languages": {
-          "pt": 3,
+          "en": 3,
+          "es": 3,
+          "pl": 3,
           "de": 3,
           "fr": 3,
           "ru": 3,
           "zh": 3,
-          "pl": 3,
-          "es": 3,
-          "en": 3
+          "pt": 3
         }
       },
       "Ciekawostki": {
         "items": 2,
         "languages": {
-          "pt": 2,
+          "en": 2,
+          "es": 2,
+          "pl": 2,
           "de": 2,
           "fr": 2,
           "ru": 2,
           "zh": 2,
-          "pl": 2,
-          "es": 2,
-          "en": 2
+          "pt": 2
         }
       }
     },
@@ -188,8 +188,8 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       },
       "Regionalne": {
@@ -209,8 +209,8 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -218,8 +218,8 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -227,8 +227,8 @@
       "Natura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -236,8 +236,8 @@
       "Podróże": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -245,8 +245,8 @@
       "Świat": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -254,8 +254,8 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -263,8 +263,8 @@
       "Technologie": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -272,88 +272,88 @@
       "Regionalne": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
     "GB": {
-      "Zdrowie i życie": {
-        "items": 2,
-        "languages": {
-          "pt": 2,
-          "de": 2,
-          "fr": 2,
-          "ru": 2,
-          "en": 2,
-          "pl": 2,
-          "zh": 2,
-          "es": 2
-        }
-      },
       "Świat": {
         "items": 3,
         "languages": {
-          "pt": 3,
+          "en": 3,
+          "es": 3,
+          "pl": 3,
           "de": 3,
           "fr": 3,
           "ru": 3,
-          "en": 3,
-          "pl": 3,
           "zh": 3,
-          "es": 3
+          "pt": 3
+        }
+      },
+      "Zdrowie i życie": {
+        "items": 2,
+        "languages": {
+          "en": 2,
+          "es": 2,
+          "pl": 2,
+          "de": 2,
+          "fr": 2,
+          "ru": 2,
+          "zh": 2,
+          "pt": 2
         }
       },
       "Podatki": {
         "items": 2,
         "languages": {
-          "pt": 2,
+          "en": 2,
+          "es": 2,
+          "pl": 2,
           "de": 2,
           "fr": 2,
           "ru": 2,
-          "en": 2,
-          "pl": 2,
           "zh": 2,
-          "es": 2
+          "pt": 2
         }
       },
       "Regionalne": {
         "items": 4,
         "languages": {
-          "pt": 4,
+          "en": 4,
+          "es": 4,
+          "pl": 4,
           "de": 4,
           "fr": 4,
           "ru": 4,
-          "en": 4,
-          "pl": 4,
           "zh": 4,
-          "es": 4
+          "pt": 4
         }
       },
       "Prawo i społeczeństwo": {
         "items": 3,
         "languages": {
-          "pt": 3,
+          "en": 3,
+          "es": 3,
+          "pl": 3,
           "de": 3,
           "fr": 3,
           "ru": 3,
-          "en": 3,
-          "pl": 3,
           "zh": 3,
-          "es": 3
+          "pt": 3
         }
       },
       "Natura": {
         "items": 3,
         "languages": {
-          "pt": 3,
+          "en": 3,
+          "es": 3,
+          "pl": 3,
           "de": 3,
           "fr": 3,
           "ru": 3,
-          "en": 3,
-          "pl": 3,
           "zh": 3,
-          "es": 3
+          "pt": 3
         }
       }
     },
@@ -367,92 +367,92 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "pt": 1,
+          "en": 1,
+          "es": 1,
+          "pl": 1,
           "de": 1,
           "fr": 1,
           "ru": 1,
           "zh": 1,
-          "pl": 1,
-          "es": 1,
-          "en": 1
+          "pt": 1
         }
       },
       "Podatki": {
         "items": 3,
         "languages": {
-          "pt": 3,
+          "en": 3,
+          "es": 3,
+          "pl": 3,
           "de": 3,
           "fr": 3,
           "ru": 3,
           "zh": 3,
-          "pl": 3,
-          "es": 3,
-          "en": 3
+          "pt": 3
         }
       },
       "Technologie": {
         "items": 4,
         "languages": {
-          "pt": 4,
+          "en": 4,
+          "es": 4,
+          "pl": 4,
           "de": 4,
           "fr": 4,
           "ru": 4,
           "zh": 4,
-          "pl": 4,
-          "es": 4,
-          "en": 4
+          "pt": 4
         }
       },
       "Kultura": {
         "items": 4,
         "languages": {
-          "pt": 4,
+          "en": 4,
+          "es": 4,
+          "pl": 4,
           "de": 4,
           "fr": 4,
           "ru": 4,
           "zh": 4,
-          "pl": 4,
-          "es": 4,
-          "en": 4
+          "pt": 4
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "pt": 2,
+          "en": 2,
+          "es": 2,
+          "pl": 2,
           "de": 2,
           "fr": 2,
           "ru": 2,
           "zh": 2,
-          "pl": 2,
-          "es": 2,
-          "en": 2
+          "pt": 2
         }
       },
       "Natura": {
         "items": 5,
         "languages": {
-          "pt": 5,
+          "en": 5,
+          "es": 5,
+          "pl": 5,
           "de": 5,
           "fr": 5,
           "ru": 5,
           "zh": 5,
-          "pl": 5,
-          "es": 5,
-          "en": 5
+          "pt": 5
         }
       },
       "Podróże": {
         "items": 1,
         "languages": {
-          "pt": 1,
+          "en": 1,
+          "es": 1,
+          "pl": 1,
           "de": 1,
           "fr": 1,
           "ru": 1,
           "zh": 1,
-          "pl": 1,
-          "es": 1,
-          "en": 1
+          "pt": 1
         }
       }
     },
@@ -460,28 +460,28 @@
       "Biznes": {
         "items": 5,
         "languages": {
-          "pt": 5,
+          "en": 5,
+          "es": 5,
+          "pl": 5,
           "de": 5,
           "fr": 5,
           "ru": 5,
           "zh": 5,
-          "pl": 5,
-          "es": 5,
-          "en": 5
+          "pt": 5
         }
       }
     },
     "FR": {
       "Prawo i społeczeństwo": {
-        "items": 2,
+        "items": 3,
         "languages": {
-          "fr": 2
+          "fr": 3
         }
       },
       "Biznes": {
-        "items": 2,
+        "items": 3,
         "languages": {
-          "fr": 2
+          "fr": 3
         }
       }
     },
@@ -489,45 +489,45 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "pt": 1,
+          "en": 1,
+          "es": 1,
+          "pl": 1,
           "de": 1,
           "fr": 1,
           "ru": 1,
-          "en": 1,
-          "pl": 1,
           "zh": 1,
-          "es": 1
+          "pt": 1
         }
       },
       "Podróże": {
         "items": 1,
         "languages": {
-          "pt": 1,
+          "en": 1,
+          "es": 1,
+          "pl": 1,
           "de": 1,
           "fr": 1,
           "ru": 1,
-          "en": 1,
-          "pl": 1,
           "zh": 1,
-          "es": 1
+          "pt": 1
         }
       },
       "Technologie": {
         "items": 1,
         "languages": {
-          "pt": 1,
+          "en": 1,
+          "es": 1,
+          "pl": 1,
           "de": 1,
           "fr": 1,
           "ru": 1,
-          "en": 1,
-          "pl": 1,
           "zh": 1,
-          "es": 1
+          "pt": 1
         }
       }
     }
   },
-  "generated_at": "2026-12-31T12:27:44.545686+00:00",
+  "generated_at": "2026-12-31T19:57:27.934325+00:00",
   "items": [
     {
       "id": "fact-1d0e64caf81c611bf36b",
@@ -908,46 +908,46 @@
       }
     },
     {
-      "id": "c02abbb6fcefc1426e4d",
+      "id": "8b1cd77e87bb8390dffb",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Zdrowie i życie",
+      "category": "Świat",
       "region": "",
-      "title": "UKHSA cold-health alerts winter 2026/27",
-      "link": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
-      "date": "2026-12-31T12:21:21+00:00",
+      "title": "2026 wraps with the lowest small boat arrivals in 6 years",
+      "link": "https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years",
+      "date": "2026-12-31T13:33:16+00:00",
       "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Zimą 2026 / 27",
+          "title": "2026 zawija z najniższych małych przylotów łodzi w 6 lat",
           "description": ""
         },
         "de": {
-          "title": "UKHSA Kälte-Gesundheitswarnungen Winter 2026/27",
+          "title": "2026 mit den niedrigsten kleinen Bootsankünften seit 6 Jahren",
           "description": ""
         },
         "es": {
-          "title": "UKHSA alertas de salud fría invierno 2026/27",
+          "title": "2026 envolturas con las pequeñas llegadas en barco más bajas en 6 años",
           "description": ""
         },
         "pt": {
-          "title": "UKHSA alerta para o frio no Inverno 2026/27",
+          "title": "2026 envoltos com as chegadas mais baixas do barco pequeno em 6 anos",
           "description": ""
         },
         "fr": {
-          "title": "Alertes de santé froide de l'UKHSA hiver 2026/27",
+          "title": "2026 enveloppe avec les arrivées de petits bateaux les plus bas en 6 ans",
           "description": ""
         },
         "ru": {
-          "title": "УКХСА предупреждает о холоде зимой 2026/27",
+          "title": "2026 год – самый низкий за последние 6 лет показатель прибытия малых судов",
           "description": ""
         },
         "zh": {
-          "title": "UKHSA 2026/27年冬季冷保健警报",
+          "title": "2026年 6年来最小的小船抵达",
           "description": ""
         }
       },
@@ -955,7 +955,7 @@
       "description": ""
     },
     {
-      "id": "171226331cf529cda8b8",
+      "id": "023b19a79c9bb0c5cc5f",
       "country": "ES",
       "publisher_country": "ES",
       "editorial_reviewed": false,
@@ -963,9 +963,9 @@
       "source": "Open Data Euskadi",
       "category": "Regionalne",
       "region": "PV",
-      "title": "Euskadi cierra 2026 con 30 personas fallecidas por accidente de tráfico, doce menos que en 2025",
-      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/euskadi-cierra-2026-30-personas-fallecidas-accidente-trafico-doce-menos-que-2025/",
-      "date": "2026-12-31T11:15:35+00:00",
+      "title": "Mensaje de Fin de Año del Lehendakari Imanol Pradales",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/mensaje-fin-ano-del-lehendakari-imanol-pradales/",
+      "date": "2026-12-31T13:15:24+00:00",
       "credit": "Open Data Euskadi · Open Data Euskadi – informacje urzędowe z zestawu danych · https://opendata.euskadi.eus/general/-/informacion-legal-opendata/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {},
@@ -1085,7 +1085,7 @@
       "description": ""
     },
     {
-      "id": "fe2f44f43969c77e26c4",
+      "id": "f132d4d9945f3be18104",
       "country": "FR",
       "publisher_country": "FR",
       "editorial_reviewed": false,
@@ -1093,9 +1093,9 @@
       "source": "Service Public / DILA",
       "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Bulletins de paie : changements à anticiper au 1er janvier 2027",
-      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19192?xtor=RSS-111",
-      "date": "2026-12-29T23:00:00+00:00",
+      "title": "Simplification des formalités des entreprises : nouvelles règles",
+      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19206?xtor=RSS-111",
+      "date": "2026-12-30T23:00:00+00:00",
       "credit": "Service Public / DILA · Syndication RSS – nagłówki · https://www.service-public.gouv.fr/P10008 · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja urzędowa",
       "translations": {},
@@ -1152,46 +1152,46 @@
       "description": ""
     },
     {
-      "id": "7c8403bcce02f91f8d43",
+      "id": "c02abbb6fcefc1426e4d",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Świat",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "Professor Francis Livens honoured with CBE by His Majesty the King",
-      "link": "https://www.gov.uk/government/news/professor-francis-livens-honoured-with-cbe-by-his-majesty-the-king",
-      "date": "2026-12-31T11:10:44+00:00",
+      "title": "UKHSA cold-health alerts winter 2026/27",
+      "link": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
+      "date": "2026-12-31T12:21:21+00:00",
       "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Profesor Francis Livens uhonorowany CBE przez Jego Wysokość Króla",
+          "title": "Zimą 2026 / 27",
           "description": ""
         },
         "de": {
-          "title": "Professor Francis Livens mit CBE von Seiner Majestät dem König geehrt",
+          "title": "UKHSA Kälte-Gesundheitswarnungen Winter 2026/27",
           "description": ""
         },
         "es": {
-          "title": "El profesor Francis Livens ha honrado con CBE por Su Majestad el Rey",
+          "title": "UKHSA alertas de salud fría invierno 2026/27",
           "description": ""
         },
         "pt": {
-          "title": "Professor Francis Livens honrado com o CBE por Sua Majestade o Rei",
+          "title": "UKHSA alerta para o frio no Inverno 2026/27",
           "description": ""
         },
         "fr": {
-          "title": "Le professeur Francis Livens honoré par le CBE par Sa Majesté le Roi",
+          "title": "Alertes de santé froide de l'UKHSA hiver 2026/27",
           "description": ""
         },
         "ru": {
-          "title": "Профессор Фрэнсис Ливенс удостоен награды CBE от Его Величества Короля",
+          "title": "УКХСА предупреждает о холоде зимой 2026/27",
           "description": ""
         },
         "zh": {
-          "title": "国王陛下授予弗朗西斯·利文斯教授CBE荣誉",
+          "title": "UKHSA 2026/27年冬季冷保健警报",
           "description": ""
         }
       },
@@ -1358,7 +1358,7 @@
       "description": ""
     },
     {
-      "id": "1ca42d8e7cb47e8407ec",
+      "id": "6f201e1c771e1e6fba02",
       "country": "FR",
       "publisher_country": "FR",
       "editorial_reviewed": false,
@@ -1366,9 +1366,9 @@
       "source": "Entreprendre Service Public / DILA",
       "category": "Biznes",
       "region": "",
-      "title": "Bulletins de paie : changements à anticiper au 1er janvier 2027",
-      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19192?xtor=RSS-112",
-      "date": "2026-12-29T23:00:00+00:00",
+      "title": "Simplification des formalités des entreprises : nouvelles règles",
+      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19206?xtor=RSS-112",
+      "date": "2026-12-30T23:00:00+00:00",
       "credit": "Entreprendre Service Public / DILA · Syndication RSS – nagłówki · https://www.service-public.gouv.fr/P10008 · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja urzędowa",
       "translations": {},
@@ -1631,7 +1631,7 @@
       "description": ""
     },
     {
-      "id": "2e22a73188aad29fdd36",
+      "id": "fe2f44f43969c77e26c4",
       "country": "FR",
       "publisher_country": "FR",
       "editorial_reviewed": false,
@@ -1639,9 +1639,9 @@
       "source": "Service Public / DILA",
       "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Attestation France Travail : simplification des modalités de remise au salarié",
-      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19205?xtor=RSS-111",
-      "date": "2026-12-28T23:00:00+00:00",
+      "title": "Bulletins de paie : changements à anticiper au 1er janvier 2027",
+      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19192?xtor=RSS-111",
+      "date": "2026-12-29T23:00:00+00:00",
       "credit": "Service Public / DILA · Syndication RSS – nagłówki · https://www.service-public.gouv.fr/P10008 · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja urzędowa",
       "translations": {},
@@ -1904,7 +1904,7 @@
       "description": ""
     },
     {
-      "id": "9ec2e0fe4dba890d1dd8",
+      "id": "1ca42d8e7cb47e8407ec",
       "country": "FR",
       "publisher_country": "FR",
       "editorial_reviewed": false,
@@ -1912,9 +1912,9 @@
       "source": "Entreprendre Service Public / DILA",
       "category": "Biznes",
       "region": "",
-      "title": "Attestation France Travail : simplification des modalités de remise au salarié",
-      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19205?xtor=RSS-112",
-      "date": "2026-12-28T23:00:00+00:00",
+      "title": "Bulletins de paie : changements à anticiper au 1er janvier 2027",
+      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19192?xtor=RSS-112",
+      "date": "2026-12-29T23:00:00+00:00",
       "credit": "Entreprendre Service Public / DILA · Syndication RSS – nagłówki · https://www.service-public.gouv.fr/P10008 · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja urzędowa",
       "translations": {},
@@ -2110,6 +2110,24 @@
       "description": ""
     },
     {
+      "id": "2e22a73188aad29fdd36",
+      "country": "FR",
+      "publisher_country": "FR",
+      "editorial_reviewed": false,
+      "lang": "fr",
+      "source": "Service Public / DILA",
+      "category": "Prawo i społeczeństwo",
+      "region": "",
+      "title": "Attestation France Travail : simplification des modalités de remise au salarié",
+      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19205?xtor=RSS-111",
+      "date": "2026-12-28T23:00:00+00:00",
+      "credit": "Service Public / DILA · Syndication RSS – nagłówki · https://www.service-public.gouv.fr/P10008 · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja urzędowa",
+      "translations": {},
+      "description": "",
+      "rights": "A"
+    },
+    {
       "id": "5edd61469ca302f01844",
       "country": "GB",
       "publisher_country": "GB",
@@ -2249,6 +2267,24 @@
       },
       "rights": "A",
       "description": ""
+    },
+    {
+      "id": "9ec2e0fe4dba890d1dd8",
+      "country": "FR",
+      "publisher_country": "FR",
+      "editorial_reviewed": false,
+      "lang": "fr",
+      "source": "Entreprendre Service Public / DILA",
+      "category": "Biznes",
+      "region": "",
+      "title": "Attestation France Travail : simplification des modalités de remise au salarié",
+      "link": "https://entreprendre.service-public.gouv.fr/actualites/A19205?xtor=RSS-112",
+      "date": "2026-12-28T23:00:00+00:00",
+      "credit": "Entreprendre Service Public / DILA · Syndication RSS – nagłówki · https://www.service-public.gouv.fr/P10008 · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja urzędowa",
+      "translations": {},
+      "description": "",
+      "rights": "A"
     },
     {
       "id": "9cf4080ca478297e173b",
@@ -2392,46 +2428,46 @@
       "description": ""
     },
     {
-      "id": "aaa3d7e63bd17094169b",
+      "id": "7c8403bcce02f91f8d43",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "Great British Energy solar panels cut bills for NHS",
-      "link": "https://www.gov.uk/government/news/great-british-energy-solar-panels-cut-bills-for-nhs",
-      "date": "2026-12-29T11:51:51+00:00",
-      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Professor Francis Livens honoured with CBE by His Majesty the King",
+      "link": "https://www.gov.uk/government/news/professor-francis-livens-honoured-with-cbe-by-his-majesty-the-king",
+      "date": "2026-12-31T11:10:44+00:00",
+      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Wielkie British Energy panele słoneczne cięcia rachunków za NHS",
+          "title": "Profesor Francis Livens uhonorowany CBE przez Jego Wysokość Króla",
           "description": ""
         },
         "de": {
-          "title": "Great British Energy Solarmodule schneiden Rechnungen für NHS",
+          "title": "Professor Francis Livens mit CBE von Seiner Majestät dem König geehrt",
           "description": ""
         },
         "es": {
-          "title": "Grandes paneles solares de energía británica cortan las facturas para NHS",
+          "title": "El profesor Francis Livens ha honrado con CBE por Su Majestad el Rey",
           "description": ""
         },
         "pt": {
-          "title": "Grande British Energy painéis solares cortar contas para NHS",
+          "title": "Professor Francis Livens honrado com o CBE por Sua Majestade o Rei",
           "description": ""
         },
         "fr": {
-          "title": "Grands panneaux solaires British Energy coupent les factures pour NHS",
+          "title": "Le professeur Francis Livens honoré par le CBE par Sa Majesté le Roi",
           "description": ""
         },
         "ru": {
-          "title": "Британские солнечные панели сократили расходы на NHS",
+          "title": "Профессор Фрэнсис Ливенс удостоен награды CBE от Его Величества Короля",
           "description": ""
         },
         "zh": {
-          "title": "英国大能源太阳能电池板削减NHS的账单",
+          "title": "国王陛下授予弗朗西斯·利文斯教授CBE荣誉",
           "description": ""
         }
       },
@@ -2533,46 +2569,46 @@
       "description": ""
     },
     {
-      "id": "249a41522eba5ea9b70f",
+      "id": "aaa3d7e63bd17094169b",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "Marine Management Organisation Chief Executive awarded MBE in King's New Year Honours",
-      "link": "https://www.gov.uk/government/news/marine-management-organisation-chief-executive-awarded-mbe-in-kings-new-year-honours",
-      "date": "2026-12-31T09:26:26+00:00",
-      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Great British Energy solar panels cut bills for NHS",
+      "link": "https://www.gov.uk/government/news/great-british-energy-solar-panels-cut-bills-for-nhs",
+      "date": "2026-12-29T11:51:51+00:00",
+      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Dyrektor Naczelny Organizacji Zarządzania Morskiego otrzymał nagrodę MBE w nowym roku",
+          "title": "Wielkie British Energy panele słoneczne cięcia rachunków za NHS",
           "description": ""
         },
         "de": {
-          "title": "Marine Management Organisation Chief Executive ausgezeichnet MBE in King's New Year Honours",
+          "title": "Great British Energy Solarmodule schneiden Rechnungen für NHS",
           "description": ""
         },
         "es": {
-          "title": "Jefe Ejecutivo de la Organización de Gestión Marina otorgó MBE en honores de Año Nuevo de King",
+          "title": "Grandes paneles solares de energía británica cortan las facturas para NHS",
           "description": ""
         },
         "pt": {
-          "title": "Diretor Executivo da Organização de Gestão Marinha premiado MBE em King's New Year Honors",
+          "title": "Grande British Energy painéis solares cortar contas para NHS",
           "description": ""
         },
         "fr": {
-          "title": "Organisation de gestion maritime Le chef de l'exécutif a décerné le MBE à King's New Year Honors",
+          "title": "Grands panneaux solaires British Energy coupent les factures pour NHS",
           "description": ""
         },
         "ru": {
-          "title": "Главный исполнительный директор морской организации награжден MBE в честь Нового года короля",
+          "title": "Британские солнечные панели сократили расходы на NHS",
           "description": ""
         },
         "zh": {
-          "title": "海洋管理组织首席执行官授予MBE国王新年荣誉",
+          "title": "英国大能源太阳能电池板削减NHS的账单",
           "description": ""
         }
       },
@@ -2580,7 +2616,7 @@
       "description": ""
     },
     {
-      "id": "9a8a82fbcd69de782cd6",
+      "id": "171226331cf529cda8b8",
       "country": "ES",
       "publisher_country": "ES",
       "editorial_reviewed": false,
@@ -2588,9 +2624,9 @@
       "source": "Open Data Euskadi",
       "category": "Regionalne",
       "region": "PV",
-      "title": "Autobuses Bizkaia (5 enero):cambios de recorrido en Getxo y Gorliz por la Cabalgata de los Reyes Magos",
-      "link": "https://www.euskadi.eus/informacion/-/noticia/2027/autobuses-bizkaia-5-enero-cambios-de-recorrido-en-getxo-por-la-cabalgata-de-los-reyes-magos/",
-      "date": "2026-12-31T11:08:15+00:00",
+      "title": "Euskadi cierra 2026 con 30 personas fallecidas por accidente de tráfico, doce menos que en 2025",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/euskadi-cierra-2026-30-personas-fallecidas-accidente-trafico-doce-menos-que-2025/",
+      "date": "2026-12-31T11:15:35+00:00",
       "credit": "Open Data Euskadi · Open Data Euskadi – informacje urzędowe z zestawu danych · https://opendata.euskadi.eus/general/-/informacion-legal-opendata/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {},
@@ -2598,46 +2634,46 @@
       "rights": "A"
     },
     {
-      "id": "085a69e34ad6728d7e7f",
+      "id": "15069caf80eb0fe493eb",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Nauki – odkrycia",
-      "category": "Nauka i kosmos",
+      "source": "Ministerstwo Sprawiedliwości",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "W stronę społeczeństwa opartego na wiedzy – podsumowujemy Rok Popularyzacji Nauki",
-      "link": "https://www.gov.pl/web/nauka/w-strone-spoleczenstwa-opartego-na-wiedzy--podsumowujemy-rok-popularyzacji-nauki",
+      "title": "Konkurs na pomoc postpenitencjarną: znamy pierwsze wyniki dla ośmiu okręgów",
+      "link": "https://www.gov.pl/web/sprawiedliwosc/konkurs-na-pomoc-postpenitencjarna-znamy-pierwsze-wyniki-dla-osmiu-okregow",
       "date": "2026-12-31T00:00:00+00:00",
-      "credit": "Ministerstwo Nauki – odkrycia · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Ministerstwo Sprawiedliwości · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Towards a knowledge-based society – summarizes the Year of Popularization of Science",
+          "title": "Postpenitional aid competition: we know the first results for eight districts",
           "description": ""
         },
         "de": {
-          "title": "Auf dem Weg zu einer Wissensgesellschaft – fasst das Jahr der Popularisierung der Wissenschaft zusammen",
+          "title": "Postpenitional Aid Wettbewerb: Wir kennen die ersten Ergebnisse für acht Bezirke",
           "description": ""
         },
         "es": {
-          "title": "Hacia una sociedad basada en el conocimiento – resume el Año de Popularización de la Ciencia",
+          "title": "Competencia de ayuda pospenicional: conocemos los primeros resultados de ocho distritos",
           "description": ""
         },
         "pt": {
-          "title": "Rumo a uma sociedade baseada no conhecimento – resume o Ano da Popularização da Ciência",
+          "title": "Competição de ajuda pós-penitiva: sabemos os primeiros resultados para oito distritos",
           "description": ""
         },
         "fr": {
-          "title": "Vers une société du savoir – résume l'Année de la vulgarisation scientifique",
+          "title": "Concours d'aide post-pénitionnelle : nous connaissons les premiers résultats pour huit districts",
           "description": ""
         },
         "ru": {
-          "title": "На пути к обществу, основанному на знаниях – подводит итоги Года популяризации науки",
+          "title": "Конкурс помощи после отставки: известны первые результаты по восьми округам",
           "description": ""
         },
         "zh": {
-          "title": "建立一个以知识为基础的社会——总结科学普及年",
+          "title": "退休后援助竞赛:我们知道八个地区的第一个结果",
           "description": ""
         }
       },
@@ -2739,46 +2775,46 @@
       "description": ""
     },
     {
-      "id": "15069caf80eb0fe493eb",
+      "id": "085a69e34ad6728d7e7f",
       "country": "PL",
       "publisher_country": "PL",
       "editorial_reviewed": false,
       "lang": "pl",
-      "source": "Ministerstwo Sprawiedliwości",
-      "category": "Prawo i społeczeństwo",
+      "source": "Ministerstwo Nauki – odkrycia",
+      "category": "Nauka i kosmos",
       "region": "",
-      "title": "Konkurs na pomoc postpenitencjarną: znamy pierwsze wyniki dla ośmiu okręgów",
-      "link": "https://www.gov.pl/web/sprawiedliwosc/konkurs-na-pomoc-postpenitencjarna-znamy-pierwsze-wyniki-dla-osmiu-okregow",
+      "title": "W stronę społeczeństwa opartego na wiedzy – podsumowujemy Rok Popularyzacji Nauki",
+      "link": "https://www.gov.pl/web/nauka/w-strone-spoleczenstwa-opartego-na-wiedzy--podsumowujemy-rok-popularyzacji-nauki",
       "date": "2026-12-31T00:00:00+00:00",
-      "credit": "Ministerstwo Sprawiedliwości · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Ministerstwo Nauki – odkrycia · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "en": {
-          "title": "Postpenitional aid competition: we know the first results for eight districts",
+          "title": "Towards a knowledge-based society – summarizes the Year of Popularization of Science",
           "description": ""
         },
         "de": {
-          "title": "Postpenitional Aid Wettbewerb: Wir kennen die ersten Ergebnisse für acht Bezirke",
+          "title": "Auf dem Weg zu einer Wissensgesellschaft – fasst das Jahr der Popularisierung der Wissenschaft zusammen",
           "description": ""
         },
         "es": {
-          "title": "Competencia de ayuda pospenicional: conocemos los primeros resultados de ocho distritos",
+          "title": "Hacia una sociedad basada en el conocimiento – resume el Año de Popularización de la Ciencia",
           "description": ""
         },
         "pt": {
-          "title": "Competição de ajuda pós-penitiva: sabemos os primeiros resultados para oito distritos",
+          "title": "Rumo a uma sociedade baseada no conhecimento – resume o Ano da Popularização da Ciência",
           "description": ""
         },
         "fr": {
-          "title": "Concours d'aide post-pénitionnelle : nous connaissons les premiers résultats pour huit districts",
+          "title": "Vers une société du savoir – résume l'Année de la vulgarisation scientifique",
           "description": ""
         },
         "ru": {
-          "title": "Конкурс помощи после отставки: известны первые результаты по восьми округам",
+          "title": "На пути к обществу, основанному на знаниях – подводит итоги Года популяризации науки",
           "description": ""
         },
         "zh": {
-          "title": "退休后援助竞赛:我们知道八个地区的第一个结果",
+          "title": "建立一个以知识为基础的社会——总结科学普及年",
           "description": ""
         }
       },
@@ -3209,7 +3245,7 @@
       "description": ""
     },
     {
-      "id": "7c48927ca439b8ba86cb",
+      "id": "249a41522eba5ea9b70f",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
@@ -3217,38 +3253,38 @@
       "source": "GOV.UK",
       "category": "Świat",
       "region": "",
-      "title": "How to submit applications and complaints to the CAC",
-      "link": "https://www.gov.uk/government/news/applications-and-complaints",
-      "date": "2026-12-31T08:49:08+00:00",
+      "title": "Marine Management Organisation Chief Executive awarded MBE in King's New Year Honours",
+      "link": "https://www.gov.uk/government/news/marine-management-organisation-chief-executive-awarded-mbe-in-kings-new-year-honours",
+      "date": "2026-12-31T09:26:26+00:00",
       "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Jak składać wnioski i skargi do CAC",
+          "title": "Dyrektor Naczelny Organizacji Zarządzania Morskiego otrzymał nagrodę MBE w nowym roku",
           "description": ""
         },
         "de": {
-          "title": "Wie Sie Anträge und Beschwerden beim CAC einreichen",
+          "title": "Marine Management Organisation Chief Executive ausgezeichnet MBE in King's New Year Honours",
           "description": ""
         },
         "es": {
-          "title": "Cómo presentar solicitudes y denuncias al CAC",
+          "title": "Jefe Ejecutivo de la Organización de Gestión Marina otorgó MBE en honores de Año Nuevo de King",
           "description": ""
         },
         "pt": {
-          "title": "Como apresentar pedidos e queixas ao CAC",
+          "title": "Diretor Executivo da Organização de Gestão Marinha premiado MBE em King's New Year Honors",
           "description": ""
         },
         "fr": {
-          "title": "Comment présenter des demandes et des plaintes à l'ACC",
+          "title": "Organisation de gestion maritime Le chef de l'exécutif a décerné le MBE à King's New Year Honors",
           "description": ""
         },
         "ru": {
-          "title": "Как подать заявления и жалобы в ЦАК",
+          "title": "Главный исполнительный директор морской организации награжден MBE в честь Нового года короля",
           "description": ""
         },
         "zh": {
-          "title": "如何向反腐败委员会提出申请和申诉",
+          "title": "海洋管理组织首席执行官授予MBE国王新年荣誉",
           "description": ""
         }
       },
@@ -3397,7 +3433,7 @@
       "description": ""
     },
     {
-      "id": "2c348253660b4edf9050",
+      "id": "9a8a82fbcd69de782cd6",
       "country": "ES",
       "publisher_country": "ES",
       "editorial_reviewed": false,
@@ -3405,9 +3441,9 @@
       "source": "Open Data Euskadi",
       "category": "Regionalne",
       "region": "PV",
-      "title": "El Gobierno Vasco iniciará en 2027 las obras de 1.680 viviendas públicas y finalizará la construcción de 541",
-      "link": "https://www.euskadi.eus/informacion/-/noticia/2026/el-gobierno-vasco-iniciara-2027-obras-1-680-viviendas-publicas-y-finalizara-construccion-541/",
-      "date": "2026-12-31T08:45:33+00:00",
+      "title": "Autobuses Bizkaia (5 enero):cambios de recorrido en Getxo y Gorliz por la Cabalgata de los Reyes Magos",
+      "link": "https://www.euskadi.eus/informacion/-/noticia/2027/autobuses-bizkaia-5-enero-cambios-de-recorrido-en-getxo-por-la-cabalgata-de-los-reyes-magos/",
+      "date": "2026-12-31T11:08:15+00:00",
       "credit": "Open Data Euskadi · Open Data Euskadi – informacje urzędowe z zestawu danych · https://opendata.euskadi.eus/general/-/informacion-legal-opendata/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {},
@@ -4590,53 +4626,6 @@
       "description": ""
     },
     {
-      "id": "934762c1b50d11fe0338",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Ministerstwo Nauki – odkrycia",
-      "category": "Nauka i kosmos",
-      "region": "",
-      "title": "Ponad 160 mln zł dodatkowego wsparcia dla polskiej nauki i szkolnictwa wyższego",
-      "link": "https://www.gov.pl/web/nauka/ponad-160-mln-zl-dodatkowego-wsparcia-dla-polskiej-nauki-i-szkolnictwa-wyzszego",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Ministerstwo Nauki – odkrycia · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Over 160 million PLN additional support for Polish science and higher education",
-          "description": ""
-        },
-        "de": {
-          "title": "Über 160 Mio. PLN zusätzliche Unterstützung für polnische Wissenschaft und Hochschulbildung",
-          "description": ""
-        },
-        "es": {
-          "title": "Más de 160 millones de PLN de apoyo adicional a la ciencia y la educación superior polacas",
-          "description": ""
-        },
-        "pt": {
-          "title": "Mais de 160 milhões de PLN apoio adicional à ciência polaca e ao ensino superior",
-          "description": ""
-        },
-        "fr": {
-          "title": "Plus de 160 millions de PLN soutien supplémentaire aux sciences polonaises et à l'enseignement supérieur",
-          "description": ""
-        },
-        "ru": {
-          "title": "Более 160 млн злотых на поддержку польской науки и высшего образования",
-          "description": ""
-        },
-        "zh": {
-          "title": "向波兰科学和高等教育提供1.6亿波兰兹罗提的额外支助",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
       "id": "b0a5c0dfe3c05380f606",
       "country": "PL",
       "publisher_country": "PL",
@@ -4677,6 +4666,53 @@
         },
         "zh": {
           "title": "道路安全的进一步变化",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "934762c1b50d11fe0338",
+      "country": "PL",
+      "publisher_country": "PL",
+      "editorial_reviewed": false,
+      "lang": "pl",
+      "source": "Ministerstwo Nauki – odkrycia",
+      "category": "Nauka i kosmos",
+      "region": "",
+      "title": "Ponad 160 mln zł dodatkowego wsparcia dla polskiej nauki i szkolnictwa wyższego",
+      "link": "https://www.gov.pl/web/nauka/ponad-160-mln-zl-dodatkowego-wsparcia-dla-polskiej-nauki-i-szkolnictwa-wyzszego",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Ministerstwo Nauki – odkrycia · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "en": {
+          "title": "Over 160 million PLN additional support for Polish science and higher education",
+          "description": ""
+        },
+        "de": {
+          "title": "Über 160 Mio. PLN zusätzliche Unterstützung für polnische Wissenschaft und Hochschulbildung",
+          "description": ""
+        },
+        "es": {
+          "title": "Más de 160 millones de PLN de apoyo adicional a la ciencia y la educación superior polacas",
+          "description": ""
+        },
+        "pt": {
+          "title": "Mais de 160 milhões de PLN apoio adicional à ciência polaca e ao ensino superior",
+          "description": ""
+        },
+        "fr": {
+          "title": "Plus de 160 millions de PLN soutien supplémentaire aux sciences polonaises et à l'enseignement supérieur",
+          "description": ""
+        },
+        "ru": {
+          "title": "Более 160 млн злотых на поддержку польской науки и высшего образования",
+          "description": ""
+        },
+        "zh": {
+          "title": "向波兰科学和高等教育提供1.6亿波兰兹罗提的额外支助",
           "description": ""
         }
       },
@@ -6571,7 +6607,7 @@
       "country": "PL",
       "category": "Polska",
       "region": "",
-      "count": 1,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 1
     },
     {
@@ -6579,7 +6615,7 @@
       "country": "PL",
       "category": "Technologie",
       "region": "",
-      "count": 3,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 3
     },
     {
@@ -6587,7 +6623,7 @@
       "country": "PL",
       "category": "Kultura",
       "region": "",
-      "count": 4,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 4
     },
     {
@@ -6595,7 +6631,7 @@
       "country": "PL",
       "category": "Sport",
       "region": "",
-      "count": 2,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 2
     },
     {
@@ -6603,7 +6639,7 @@
       "country": "PL",
       "category": "Natura",
       "region": "",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -6611,7 +6647,7 @@
       "country": "PL",
       "category": "Podatki",
       "region": "",
-      "count": 5,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 5
     },
     {
@@ -6619,7 +6655,7 @@
       "country": "PL",
       "category": "Ciekawostki",
       "region": "",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -6627,7 +6663,7 @@
       "country": "PL",
       "category": "Świat",
       "region": "",
-      "count": 3,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 3
     },
     {
@@ -6635,7 +6671,7 @@
       "country": "PL",
       "category": "Moto",
       "region": "",
-      "count": 5,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 5
     },
     {
@@ -6643,7 +6679,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "mz",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -6651,15 +6687,15 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "wn",
-      "count": 5,
-      "retained_count": 5
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
+      "retained_count": 3
     },
     {
       "source": "Małopolski Urząd Wojewódzki",
       "country": "PL",
       "category": "Regionalne",
       "region": "ma",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -6819,7 +6855,7 @@
       "country": "PL",
       "category": "Natura",
       "region": "",
-      "count": 3,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 3
     },
     {
@@ -6827,7 +6863,7 @@
       "country": "PL",
       "category": "Moto",
       "region": "",
-      "count": 1,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 1
     },
     {
@@ -6835,15 +6871,15 @@
       "country": "PL",
       "category": "Ciekawostki",
       "region": "",
-      "count": 2,
-      "retained_count": 2
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
+      "retained_count": 0
     },
     {
       "source": "Ministerstwo Funduszy i Polityki Regionalnej",
       "country": "PL",
       "category": "Biznes",
       "region": "",
-      "count": 2,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 2
     },
     {
@@ -6851,7 +6887,7 @@
       "country": "PL",
       "category": "Technologie",
       "region": "",
-      "count": 4,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 4
     },
     {
@@ -6859,7 +6895,7 @@
       "country": "PL",
       "category": "Ciekawostki",
       "region": "",
-      "count": 2,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 2
     },
     {
@@ -6867,7 +6903,7 @@
       "country": "PL",
       "category": "Podatki",
       "region": "",
-      "count": 1,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 1
     },
     {
@@ -6875,8 +6911,8 @@
       "country": "GB",
       "category": "Regionalne",
       "region": "SCT",
-      "count": 5,
-      "retained_count": 5
+      "count": 0,
+      "retained_count": 3
     },
     {
       "source": "Governo Regional dos Açores",
@@ -6891,7 +6927,7 @@
       "country": "PL",
       "category": "Zdrowie i życie",
       "region": "",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -6899,7 +6935,7 @@
       "country": "PL",
       "category": "Prawo i społeczeństwo",
       "region": "",
-      "count": 5,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 5
     },
     {
@@ -6907,7 +6943,7 @@
       "country": "PL",
       "category": "Dobre wiadomości",
       "region": "",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -6915,7 +6951,7 @@
       "country": "PL",
       "category": "Media społecznościowe",
       "region": "",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -6923,7 +6959,7 @@
       "country": "PL",
       "category": "Historia i tajemnice",
       "region": "",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -6931,7 +6967,7 @@
       "country": "PL",
       "category": "Nauka i kosmos",
       "region": "",
-      "count": 2,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 2
     },
     {
@@ -7043,23 +7079,23 @@
       "country": "FR",
       "category": "Prawo i społeczeństwo",
       "region": "",
-      "count": 2,
-      "retained_count": 2
+      "count": 3,
+      "retained_count": 3
     },
     {
       "source": "Entreprendre Service Public / DILA",
       "country": "FR",
       "category": "Biznes",
       "region": "",
-      "count": 2,
-      "retained_count": 2
+      "count": 3,
+      "retained_count": 3
     },
     {
       "source": "Dolnośląski Urząd Wojewódzki",
       "country": "PL",
       "category": "Regionalne",
       "region": "ds",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -7067,23 +7103,23 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "sk",
-      "count": 5,
-      "retained_count": 5
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
+      "retained_count": 3
     },
     {
       "source": "Podlaski Urząd Wojewódzki",
       "country": "PL",
       "category": "Regionalne",
       "region": "pd",
-      "count": 4,
-      "retained_count": 4
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
+      "retained_count": 3
     },
     {
       "source": "Lubelski Urząd Wojewódzki",
       "country": "PL",
       "category": "Regionalne",
       "region": "lu",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -7091,7 +7127,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "pm",
-      "count": 2,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 2
     },
     {
@@ -7099,7 +7135,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "zp",
-      "count": 1,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 1
     },
     {
@@ -7203,7 +7239,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "kp",
-      "count": 2,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 2
     },
     {
@@ -7211,15 +7247,15 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "lb",
-      "count": 5,
-      "retained_count": 5
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
+      "retained_count": 3
     },
     {
       "source": "Łódzki Urząd Wojewódzki",
       "country": "PL",
       "category": "Regionalne",
       "region": "ld",
-      "count": 2,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 2
     },
     {
@@ -7227,7 +7263,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "op",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -7235,7 +7271,7 @@
       "country": "PL",
       "category": "Regionalne",
       "region": "pk",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -7251,7 +7287,7 @@
       "country": "PL",
       "category": "Zdrowie i życie",
       "region": "",
-      "count": 2,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 2
     },
     {
@@ -7259,7 +7295,7 @@
       "country": "PL",
       "category": "Technologie",
       "region": "",
-      "count": 0,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 0
     },
     {
@@ -7267,7 +7303,7 @@
       "country": "PL",
       "category": "Polska",
       "region": "",
-      "count": 1,
+      "error": "<urlopen error [Errno 101] Network is unreachable>",
       "retained_count": 1
     },
     {
