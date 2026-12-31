@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "timestamp_utc": "2026-12-30T20:31:16.081120+00:00",
-  "timestamp_local": "2026-12-30T21:31:16.081120+01:00",
+  "timestamp_utc": "2026-12-31T01:28:04.797403+00:00",
+  "timestamp_local": "2026-12-31T02:28:04.797403+01:00",
   "results": [
     {
       "group": "Miasta",
@@ -31,10 +31,10 @@
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
       "http": "200",
-      "reason": "manifest_available",
-      "hls": true,
-      "media_ok": true,
-      "segment_cors": true
+      "reason": "http_200_not_hls",
+      "hls": false,
+      "media_ok": false,
+      "segment_cors": false
     },
     {
       "group": "Miasta",
@@ -349,8 +349,8 @@
       "camera": "Parafia pw. Św. Mikołaja Biskupa w Przyszowej",
       "ordinal": 1,
       "host": "cdn02.aztv.pl",
-      "http": "200",
-      "reason": "http_200_not_hls",
+      "http": "404",
+      "reason": "not_found_or_removed_unconfirmed",
       "hls": false,
       "media_ok": false,
       "segment_cors": false
