@@ -20,7 +20,7 @@ def rights(url):
         host=(p.hostname or '').removeprefix('www.')
         if p.scheme!='https' or p.port or p.username or p.password:return None
     except ValueError:return None
-    return next((r for r in RIGHTS if r['host']==host and (p.path or '/').startswith(r['path']) and r['mode']=='public'),None)
+    return next((r for r in RIGHTS if r['host']==host and ((p.path or '/')==r['path'] if r.get('exact') else (p.path or '/').startswith(r['path'])) and r['mode']=='public'),None)
 
 def rights_item(item):
     r=rights(item.get('link',''))
@@ -222,6 +222,17 @@ SOURCES.extend([
 # Russia and China are archived; unreviewed sources cannot
 # enter the published corpus. The country rollout is intentionally staged.
 
+# 2026-12-31: practical, current public information and individually reviewed Seoul notices.
+SOURCES.extend([
+    pl_listing("Główny Inspektorat Sanitarny","gis","wiadomosci","Zdrowie i życie"),
+    pl_listing("Narodowe Centrum Badań i Rozwoju","ncbr","aktualnosci","Technologie"),
+    pl_listing("Komenda Główna PSP","kgpsp","aktualnosci","Polska"),
+    uk_org("Department for Environment, Food & Rural Affairs","department-for-environment-food-rural-affairs","Natura"),
+    dict(country="KR",lang="en",source="Seoul Metropolitan Government (SMG)",category="Kultura",
+        url="https://english.seoul.go.kr/five-new-seoul-exemplary-hanoks-selected-including-baekujae/",domain="english.seoul.go.kr",
+        credit="Seoul Metropolitan Government (SMG), 2026, KOGL Type 1; reviewed City News items only.",
+        format="manual",title_only=True,publisher_type="Informacja samorządowa"),
+])
 # General government bulletins are classified by subject rather than country alone.
 for src in SOURCES:
     if src["source"] in ("La Moncloa","GOV.UK"):
@@ -455,13 +466,16 @@ def main():
             return status,[]
         src=dict(src,title_only=True)
         try:
-            items=fetch(src)
+            items=[] if src.get("format")=="manual" else fetch(src)
             status["count"]=len(items)
+            if src.get("format")=="manual":status["rights"]="A – indywidualnie sprawdzone komunikaty, bez automatycznego pobierania"
         except Exception as e:
             items=[]
             status["error"]=str(e)[:180]
         # Preserve still-current entries and translations when an endpoint temporarily fails.
         existing=[x for x in old_items.values() if x["source"]==src["source"] and (date(x["date"]) or dt.datetime.min.replace(tzinfo=UTC))>=NOW-dt.timedelta(days=7)]
+        if src.get("format")=="manual":
+            existing=[x for x in existing if x.get("reviewed_on") and x.get("country")==src["country"] and x.get("publisher_country")==src["country"]]
         if src.get("auto_category"):
             existing=[dict(x,category=classify(x["title"],x.get("description",""),"" if src.get("only_category") else src["category"])) for x in existing]
             if src.get("only_category"):existing=[x for x in existing if x["category"]==src["only_category"]]
@@ -469,6 +483,8 @@ def main():
             existing=[x for x in existing if x.get("country")==src["country"] and x.get("publisher_country")==src.get("publisher_country") and x.get("editorial_reviewed") is True and editorial_allowed(src,x["title"],x.get("description",""),x["link"],x["category"])]
         combined={x["id"]:x for x in existing if rights_item(x)}
         combined.update({x["id"]:x for x in items if rights_item(x)})
+        if src.get("format")=="manual":status["count"]=len(combined)
+        status["retained_count"]=len(combined)
         return status,sorted(combined.values(),key=lambda x:x["date"],reverse=True)[:MAX_ITEMS]
     with ThreadPoolExecutor(max_workers=5) as pool:
         for status,items in pool.map(collect,SOURCES):

@@ -126,14 +126,15 @@ var News=(function(){
       });
       var keys=settings.regions,merged=[],more=true;
       while(more){more=false;keys.forEach(function(k){if(groups[k]&&groups[k].length){merged.push(groups[k].shift());more=true;}});}
-      return merged;
+      // New regional material comes before archival stories while preserving region rotation.
+      return merged.filter(function(x){return Date.now()-x.t<24*3600000;}).concat(merged.filter(function(x){return Date.now()-x.t>=24*3600000;}));
     }
     var items=[]; // Legacy commercial feed caches are not licensed for redistribution.
     if(typeof IntlNews!=='undefined'){
       var seen=Object.create(null);items.forEach(function(it){seen[it.link]=true;seen[it.title.toLowerCase()]=true;});
       IntlNews.rows(n,settings).forEach(function(it){if(!seen[it.link]&&!seen[it.title.toLowerCase()]){items.push(it);seen[it.link]=true;seen[it.title.toLowerCase()]=true;}});
     }
-    return items;
+    return items.sort(function(a,b){return b.t-a.t;});
   }
   function regionalCount(){
     var seen=Object.create(null);rows(REGIONAL).forEach(function(it){if(it.region)seen[it.region]=true;});return Object.keys(seen).length;

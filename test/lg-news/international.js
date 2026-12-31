@@ -83,11 +83,14 @@ var IntlNews=(function(){
       var reg=regionOf(i);
       if(n===REGIONAL){if(config.country==='MIX')return wanted.indexOf(i.country)>=0&&(!!reg||categoryOf(i)===REGIONAL);return reg?wanted.indexOf(reg)>=0:categoryOf(i)===REGIONAL&&wanted.indexOf('ALL')>=0;}
       return categoryOf(i)===n;
+    }).sort(function(a,b){
+      // Recent stories first within each topic. Preserve country selection, never backfill another edition.
+      return Date.parse(b.date)-Date.parse(a.date);
     }).map(function(i){
       var t=config.readLang!=='original'&&config.readLang!==i.lang&&i.translations&&i.translations[config.readLang];
       var reg=regionOf(i);
       return {country:i.country,publisherCountry:i.publisher_country||i.country,lang:i.lang,readLang:t&&t.title?config.readLang:i.lang,source:i.source+(i.publisher_country&&i.publisher_country!==i.country?' · '+(i.publisher_country==='INT'?'międzynarodowe':countryLabel(i.publisher_country)):''),publisherType:i.publisher_type||'',province:n===REGIONAL?(config.country==='MIX'?countryLabel(i.country)+(reg?' · '+regionName(i.country,reg):''):regionName(i.country,reg)): '',region:config.country==='MIX'?i.country:(reg||'ALL'),
-        title:t&&t.title||i.title,desc:'',detail:'',originalTitle:i.title,originalDesc:'',credit:SourceRights.credit(i),link:i.link,t:Date.parse(i.date),international:true};
+        title:t&&t.title||i.title,desc:'',detail:'',originalTitle:i.title,originalDesc:'',credit:SourceRights.credit(i),link:i.link,t:Date.parse(i.date),datePrecision:i.date_precision||'',international:true};
     });
   }
   function countRegions(config){var a={};rows(REGIONAL,config).forEach(function(i){a[i.region]=true;});return Object.keys(a).length;}
@@ -104,10 +107,10 @@ var IntlNews=(function(){
     categories.forEach(function(c,n){var count=rows(n,config).length;if(count)counts[c.name]=count;});
     return Object.keys(counts).map(function(k){return k+': '+counts[k];}).join(' · ');
   }
-  function stale(){var t=Date.parse(data&&data.generated_at||'');return !isFinite(t)||Date.now()-t>4*60*60*1000||t>Date.now()+5*60000;}
+  function stale(){var t=Date.parse(data&&data.generated_at||'');return !isFinite(t)||Date.now()-t>2.5*60*60*1000||t>Date.now()+5*60000;}
   function info(config){
     var count=items(config).length,raw=(data&&data.items||[]).filter(function(i){return selectedCountries(config).indexOf(i.country)>=0&&freshTime(Date.parse(i.date));}).length;
-    return countryLabel(config.country)+' · '+languages[config.readLang]+' · '+count+' wiadomości w wybranym języku'+(raw>count?' (pominięto '+(raw-count)+' bez tłumaczenia)':'')+'. '+(data?'Baza: '+String(data.generated_at||'').slice(0,16).replace('T',' ')+' UTC.':'Oczekiwanie na bazę tłumaczeń.')+ (stale()?' UWAGA: baza nieaktualna lub brak daty; plan odświeżania co 2 godziny.':' Plan odświeżania co 2 godziny.')+' Regiony z danymi: '+countRegions(config)+' z '+selection(config).length+'.';
+    return countryLabel(config.country)+' · '+languages[config.readLang]+' · '+count+' wiadomości w wybranym języku'+(raw>count?' (pominięto '+(raw-count)+' bez tłumaczenia)':'')+'. '+(data?'Baza: '+String(data.generated_at||'').slice(0,16).replace('T',' ')+' UTC.':'Oczekiwanie na bazę tłumaczeń.')+ (stale()?' UWAGA: baza nieaktualna lub brak daty; plan odświeżania co godzinę.':' Plan odświeżania co godzinę.')+' Regiony z danymi: '+countRegions(config)+' z '+selection(config).length+'.';
   }
   function flag(country){var known=['PL','DE','ES','PT','GB','US','FR'].indexOf(country)>=0,e=el('span','country-flag '+(known?'flag-'+country:'flag-code'),known?'':country==='MIX'?'🌐':country);e.setAttribute('aria-label',countryLabel(country));e.title=countryLabel(country);return e;}
   function mark(item){var src=item.lang||'pl',dest=item.readLang||src;return src.toUpperCase()+(src!==dest?' → '+dest.toUpperCase():'');}
