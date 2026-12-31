@@ -23,6 +23,7 @@ def rights(url):
     return next((r for r in RIGHTS if r['host']==host and ((p.path or '/')==r['path'] if r.get('exact') else (p.path or '/').startswith(r['path'])) and r['mode']=='public'),None)
 
 def rights_item(item):
+    if item.get('rights')=='B':return None
     r=rights(item.get('link',''))
     if not r:return None
     if r["host"]=="ine.pt" and item.get("source")!="INE Portugal":return None
@@ -452,6 +453,39 @@ def models():
         print("Translation engine unavailable",type(e).__name__,str(e)[:160])
         return None
 
+def load_fact_news():
+    """Editorial notes are separate from feed collection and must never be auto-paraphrased."""
+    path=ROOT/"fact-news.json"
+    if not path.exists():return []
+    raw=json.loads(path.read_text(encoding="utf-8"))
+    today=NOW.date().isoformat()
+    def url(u):
+        return isinstance(u,str) and bool(re.fullmatch(r"https://[a-zA-Z0-9.-]+/\S*",u))
+    def short(s,n):
+        return isinstance(s,str) and 0<len(s.strip())<=n and len(s)<=n and '<' not in s and '>' not in s
+    def valid(i):
+        if not isinstance(i,dict) or i.get('rights')!='B' or i.get('editorial_reviewed') is not True or i.get('lang')!='pl':return False
+        if not re.fullmatch(r"fact-[0-9a-f]{20}",i.get('id','')) or i.get('country') in REVIEWED_ONLY:return False
+        if not re.fullmatch(r"[A-Z]{2}",i.get('country','')):return False
+        if not re.fullmatch(r"[A-Z]{2}|INT",i.get('publisher_country','')):return False
+        try:
+            reviewed=dt.date.fromisoformat(i.get('reviewed_on',''))
+            expires=dt.date.fromisoformat(i.get('expires_on',''))
+            published=date(i.get('date',''))
+        except (ValueError,TypeError):return False
+        if not published or published<NOW-dt.timedelta(days=7) or published>NOW+dt.timedelta(minutes=5) or reviewed>NOW.date() or expires<=NOW.date():return False
+        if not short(i.get('title'),160) or not short(i.get('description'),280) or not short(i.get('source'),100) or not url(i.get('link')):return False
+        evidence=i.get('evidence')
+        if not isinstance(evidence,list) or not 1<=len(evidence)<=3 or i['link'] not in evidence or not all(url(u) for u in evidence):return False
+        tr=i.get('translations',{})
+        return isinstance(tr,dict) and all(re.fullmatch(r"[a-z]{2}",k) and isinstance(t,dict) and short(t.get('title'),200) and short(t.get('description'),320) for k,t in tr.items())
+    seen=set()
+    result=[]
+    for i in raw.get('items',[]):
+        if valid(i) and i['link'] not in seen:
+            result.append(i);seen.add(i['link'])
+    return result
+
 def main():
     out=ROOT/"international-data.json"
     try:old=json.loads(out.read_text(encoding="utf-8"))
@@ -532,6 +566,10 @@ def main():
     for i in range(max((len(g) for g in grouped),default=0)):
         for g in grouped:
             if i<len(g):ordered.append(g[i])
+    facts=load_fact_news()
+    fact_links={x["link"] for x in facts}
+    ordered=facts+[x for x in ordered if x["link"] not in fact_links]
+    report.append({"source":"LIBRA NEWS – własne notatki faktograficzne","count":len(facts),"rights":"B – indywidualnie sprawdzone; bez pobierania RSS"})
     coverage={}
     for item in ordered:
         bucket=coverage.setdefault(item["country"],{}).setdefault(item["category"],{"items":0,"languages":{}})

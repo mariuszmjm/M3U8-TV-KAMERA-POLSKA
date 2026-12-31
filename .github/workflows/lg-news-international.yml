@@ -9,6 +9,7 @@ on:
       - '.github/workflows/lg-news-international.yml'
       - 'test/lg-news/tools/build_international.py'
       - 'test/lg-news/source-rights.js'
+      - 'test/lg-news/fact-news.json'
 permissions:
   contents: write
 concurrency:

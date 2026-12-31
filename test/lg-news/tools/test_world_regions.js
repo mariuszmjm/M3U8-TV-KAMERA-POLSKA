@@ -34,3 +34,9 @@ assert(!ctx.SourceRights.allowed({link:'https://gov.uk.evil.example/test'}));
 assert(!ctx.SourceRights.allowed({link:'https://www.lfu.bayern.de/test',lang:'de'},{readLang:'pl'}));
 assert(ctx.SourceRights.allowed({link:'https://www.gov.uk/government/news/test',lang:'en'},{readLang:'pl'}));
 console.log('Source rights: PASS');
+
+const day=new Date().toISOString().slice(0,10),tomorrow=new Date(Date.now()+86400000).toISOString().slice(0,10);
+const fact={id:'fact-1234567890abcdef1234',country:'MX',publisher_country:'MX',category:'Świat',lang:'pl',source:'Example local news',rights:'B',editorial_reviewed:true,title:'Własna informacja',description:'Krótki opis faktu.',link:'https://example.org/news',evidence:['https://example.org/news'],date:new Date().toISOString(),reviewed_on:day,expires_on:tomorrow,translations:{en:{title:'Own note',description:'Short factual note.'}}};
+assert(ctx.SourceRights.allowed(fact));assert(!ctx.SourceRights.allowed({...fact,editorial_reviewed:false}));assert(!ctx.SourceRights.allowed({...fact,expires_on:day}));assert(!ctx.SourceRights.allowed({...fact,evidence:[]}));assert(!ctx.SourceRights.allowed({...fact,country:'RU'}));
+data.items.push(fact);let mx=n.normalize({country:'MX',readLang:'en'});assert.equal(n.rows(1,mx)[0].title,'Own note');assert.equal(n.rows(1,mx)[0].desc,'Short factual note.');assert.equal(n.rows(1,n.normalize({country:'PL',readLang:'pl'})).filter(i=>i.country==='MX').length,0);
+console.log('Editorial facts, expiration, translation and region isolation: PASS');

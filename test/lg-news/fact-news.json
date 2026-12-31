@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "fact-1d0e64caf81c611bf36b",
+      "country": "PL",
+      "publisher_country": "PL",
+      "category": "Polska",
+      "source": "WP",
+      "date": "2026-12-29T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Deszczowe pożegnanie roku w Polsce",
+      "description": "Prognozy na sylwestra wskazują dodatnie temperatury i opady, szczególnie na południu i wschodzie kraju.",
+      "link": "https://wiadomosci.wp.pl/tak-powitamy-nowy-rok-potem-pogoda-zacznie-sie-zmieniac-7366767341906400a",
+      "evidence": [
+        "https://wiadomosci.wp.pl/tak-powitamy-nowy-rok-potem-pogoda-zacznie-sie-zmieniac-7366767341906400a",
+        "https://wiadomosci.onet.pl/kraj/prognoza-na-sylwestrowa-noc-deszcz-obejmie-wiekszosc-wojewodztw-mapa/msb3mxz"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-02",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Rain expected for Poland’s New Year celebrations",
+          "description": "Forecasts point to temperatures above freezing and rain, particularly in southern and eastern Poland."
+        }
+      }
+    },
+    {
+      "id": "fact-673b0b04774a1ed1f3d9",
+      "country": "PL",
+      "publisher_country": "PL",
+      "category": "Regionalne",
+      "source": "Przegląd Praski",
+      "date": "2026-12-31T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Warszawskie metro kursuje w noc sylwestrową",
+      "description": "Obie linie mają przewozić pasażerów również po północy. Zmienione rozkłady części komunikacji obowiązują po świętach.",
+      "link": "https://przegladpraski.pl/sylwester-2026-warszawa-metro-komunikacja-miejska/",
+      "evidence": [
+        "https://przegladpraski.pl/sylwester-2026-warszawa-metro-komunikacja-miejska/",
+        "https://www.raportwarszawski.pl/artykul/5989%2Cmetro-przez-cala-noc-w-sylwestra-warszawa-zmienia-rozklady-jazdy-na-poczatek-roku"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-02",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "mz",
+      "translations": {
+        "en": {
+          "title": "Warsaw metro to run overnight on New Year’s Eve",
+          "description": "Both metro lines are due to operate after midnight. Some public transport services have modified holiday timetables."
+        }
+      }
+    },
+    {
+      "id": "fact-c7f79730a1ee14e2f827",
+      "country": "PL",
+      "publisher_country": "PL",
+      "category": "Sport",
+      "source": "RMF24",
+      "date": "2026-12-28T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Tysiące uczestników krakowskiego biegu sylwestrowego",
+      "description": "Organizator przewiduje rekordową frekwencję; uczestnicy wybierają trasy o długości 5 i 10 km.",
+      "link": "https://www.rmf24.pl/regiony/krakow/news-to-najbardziej-kolorowy-bieg-na-swiecie-rekordowe-pozegnanie,nIdn,1031920",
+      "evidence": [
+        "https://www.rmf24.pl/regiony/krakow/news-to-najbardziej-kolorowy-bieg-na-swiecie-rekordowe-pozegnanie,nIdn,1031920",
+        "https://kobieta.interia.pl/podroze/news-6-tysiecy-biegaczy-przebrania-i-imprezy-do-rana-oto-krakowsk%2CnId%2C23593556",
+        "https://zis.krakow.pl/krakowski-bieg-sylwestrowy/"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-02",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Thousands expected at Krakow’s New Year’s Eve run",
+          "description": "Organisers expect record participation, with runners choosing between 5 km and 10 km distances."
+        }
+      }
+    },
+    {
+      "id": "fact-f973d8d39126707902df",
+      "country": "PL",
+      "publisher_country": "PL",
+      "category": "Biznes",
+      "source": "Business Insider Polska",
+      "date": "2026-12-31T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Grudniowa inflacja według wstępnych danych: 3,2%",
+      "description": "Szacunek GUS wskazuje wzrost cen o 3,2% względem grudnia 2025 r. i o 0,1% w porównaniu z listopadem.",
+      "link": "https://businessinsider.com.pl/gospodarka/tyle-wyniosla-inflacja-w-polsce-w-grudniu-i-calym-2026-r-najnowsze-dane-gus/zk27tkd",
+      "evidence": [
+        "https://businessinsider.com.pl/gospodarka/tyle-wyniosla-inflacja-w-polsce-w-grudniu-i-calym-2026-r-najnowsze-dane-gus/zk27tkd",
+        "https://www.analizy.pl/puls-rynku/41429/inflacja-w-polsce-w-grudniu-2026"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-07",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Poland’s preliminary December inflation rate: 3.2%",
+          "description": "Statistics Poland’s flash estimate shows consumer prices up 3.2% year on year and 0.1% month on month."
+        }
+      }
+    },
+    {
+      "id": "fact-9707fdb787fe8371e97f",
+      "country": "DE",
+      "publisher_country": "PL",
+      "category": "Sport",
+      "source": "Super Sport",
+      "date": "2026-12-31T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Turniej Czterech Skoczni przenosi się do Garmisch-Partenkirchen",
+      "description": "Na 31 grudnia przewidziane są kwalifikacje na niemieckiej skoczni. Po pierwszym konkursie Kacper Tomasiak jest szósty w klasyfikacji turnieju.",
+      "link": "https://supersport.se.pl/sporty-zimowe/skoki-narciarskie/skoki-dzisiaj-o-ktorej-godzinie-turniej-czterech-skoczni-w-sylwestra-czwartek-31122026-aa-v9E6-fT4e-R8zc.html",
+      "evidence": [
+        "https://supersport.se.pl/sporty-zimowe/skoki-narciarskie/skoki-dzisiaj-o-ktorej-godzinie-turniej-czterech-skoczni-w-sylwestra-czwartek-31122026-aa-v9E6-fT4e-R8zc.html",
+        "https://sport.tvp.pl/97278944/skoki-narciarskie-garmisch-partenkirchen-202627-terminarz-zawodow-ps-31-grudnia-1-stycznia-o-ktorej-konkurs-data-godzina"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-02",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Four Hills Tournament moves to Garmisch-Partenkirchen",
+          "description": "Qualifying is scheduled for 31 December. Poland’s Kacper Tomasiak is sixth overall after the opening competition."
+        }
+      }
+    },
+    {
+      "id": "fact-42fd4253943c4cfa0065",
+      "country": "MX",
+      "publisher_country": "MX",
+      "category": "Kultura",
+      "source": "Agencia252",
+      "date": "2026-12-30T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Meksyk: muzyczne powitanie roku na Paseo de la Reforma",
+      "description": "W stolicy zaplanowano bezpłatną imprezę z muzyką tropikalną. Pokaz dronów ma zastąpić fajerwerki, według lokalnej redakcji.",
+      "link": "https://agencia.252.com.mx/home/habra-ley-seca-en-reforma-y-angel-de-la-independencia-para-recibir-el-ano-nuevo-en-evento-magno-no-habra-pirotecnia/",
+      "evidence": [
+        "https://agencia.252.com.mx/home/habra-ley-seca-en-reforma-y-angel-de-la-independencia-para-recibir-el-ano-nuevo-en-evento-magno-no-habra-pirotecnia/",
+        "https://jefaturadegobierno.cdmx.gob.mx/comunicacion/nota/la-ciudad-de-mexico-recibira-el-ano-nuevo-2027-con-una-gran-fiesta-tropical-en-reforma"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-02",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Mexico City plans a tropical music New Year celebration",
+          "description": "A free outdoor event is scheduled in the capital. Local reporting says a drone show will replace fireworks."
+        }
+      }
+    },
+    {
+      "id": "fact-0bfaee3668880796b98a",
+      "country": "AU",
+      "publisher_country": "AU",
+      "category": "Kultura",
+      "source": "ABC News",
+      "date": "2026-12-31T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Sydney przygotowuje pokazy nad portem",
+      "description": "Mieszkańcy zajmują miejsca przy Sydney Harbour przed sylwestrowymi pokazami. W programie przewidziano dwie główne prezentacje.",
+      "link": "https://www.abc.net.au/news/2026-12-31/australia-celebrates-events-fireworks-for-2026-27-new-years-eve/107544430",
+      "evidence": [
+        "https://www.abc.net.au/news/2026-12-31/australia-celebrates-events-fireworks-for-2026-27-new-years-eve/107544430",
+        "https://transportnsw.info/events/2026/12/sydney-new-years-eve-2026"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-02",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Sydney prepares harbour celebrations",
+          "description": "People are gathering along Sydney Harbour ahead of the New Year’s Eve fireworks, with two main displays scheduled."
+        }
+      }
+    },
+    {
+      "id": "fact-05e6f32e8ef44522b7db",
+      "country": "JP",
+      "publisher_country": "JP",
+      "category": "Natura",
+      "source": "The Japan Times",
+      "date": "2026-12-31T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Japonia spodziewa się intensywnego śniegu na początku roku",
+      "description": "Japońscy meteorolodzy prognozują śnieżyce w regionach położonych nad Morzem Japońskim, szczególnie 1 i 2 stycznia.",
+      "link": "https://www.japantimes.co.jp/news/2026/12/31/japan/japan-new-year-major-winter-storm/",
+      "evidence": [
+        "https://www.japantimes.co.jp/news/2026/12/31/japan/japan-new-year-major-winter-storm/",
+        "https://www.jma.go.jp/jma/press/2612/31b/20261231_1.pdf"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-03",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Japan expects heavy snow at the start of 2027",
+          "description": "Japan’s meteorological agency forecasts substantial snowfall along the Sea of Japan side, especially on 1 and 2 January."
+        }
+      }
+    },
+    {
+      "id": "fact-2d50877104e94121dca9",
+      "country": "IN",
+      "publisher_country": "IN",
+      "category": "Podróże",
+      "source": "The Times of India",
+      "date": "2026-12-31T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Indyjskie koleje zmieniają rozkłady w Karnatace",
+      "description": "Od początku stycznia zaplanowano skrócenie czasu przejazdu 96 pociągów i zmiany w kursowaniu ponad 400 połączeń, podaje dziennik.",
+      "link": "https://timesofindia.indiatimes.com/city/bengaluru/karnatakas-rail-connectivity-set-for-a-boost-as-south-western-railway-speeds-up-96-trains-by-up-to-140-minutes-from-january-1-with-revised-schedules-saving-1795-minutes-in-total-heres-what-passengers-need-to-know/photostory/137195301.cms",
+      "evidence": [
+        "https://timesofindia.indiatimes.com/city/bengaluru/karnatakas-rail-connectivity-set-for-a-boost-as-south-western-railway-speeds-up-96-trains-by-up-to-140-minutes-from-january-1-with-revised-schedules-saving-1795-minutes-in-total-heres-what-passengers-need-to-know/photostory/137195301.cms",
+        "https://timesofindia.indiatimes.com/city/bengaluru/south-western-railway-to-save-1795-hours-of-running-time-in-2027-96-trains-to-move-quicker/articleshow/137175889.cms"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-06",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Indian railway schedules change in Karnataka",
+          "description": "The Times of India reports shorter journeys for 96 trains and timetabling changes affecting more than 400 services from January."
+        }
+      }
+    },
+    {
+      "id": "fact-81a534a3d5d69ca94832",
+      "country": "BR",
+      "publisher_country": "BR",
+      "category": "Świat",
+      "source": "Folha de S.Paulo",
+      "date": "2026-12-31T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Upał i awarie prądu w Rio de Janeiro",
+      "description": "Według brazylijskiego dziennika ponad 36 tys. odbiorców pozostawało bez zasilania w ostatnim dniu roku, podczas fali upałów.",
+      "link": "https://www1.folha.uol.com.br/cotidiano/2026/12/rio-chega-a-vespera-do-reveillon-com-36-mil-clientes-sem-luz.shtml",
+      "evidence": [
+        "https://www1.folha.uol.com.br/cotidiano/2026/12/rio-chega-a-vespera-do-reveillon-com-36-mil-clientes-sem-luz.shtml",
+        "https://apnews.com/article/28d68efe463aa6ab658c618d5b0ca512"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-02",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Heat and power outages affect Rio de Janeiro",
+          "description": "Folha de S.Paulo reported more than 36,000 customers without electricity on the last day of the year amid intense heat."
+        }
+      }
+    },
+    {
+      "id": "fact-aed82a9bdb274c873a6c",
+      "country": "ZA",
+      "publisher_country": "INT",
+      "category": "Sport",
+      "source": "Reuters",
+      "date": "2026-12-31T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Kapsztad gospodarzem decydującego meczu krykieta",
+      "description": "Trzeci mecz serii testowej RPA–Anglia rozpocznie się 3 stycznia na stadionie Newlands. Oba zespoły walczą o wynik serii.",
+      "link": "https://www.reuters.com/sports/cricket/england-ponder-changes-series-deciding-third-test-against-south-africa-2026-12-31/",
+      "evidence": [
+        "https://www.reuters.com/sports/cricket/england-ponder-changes-series-deciding-third-test-against-south-africa-2026-12-31/",
+        "https://www.cricket.co.za/the-proteas-men-2026-27-home-fixtures-csa/"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-04",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Cape Town to host deciding cricket Test",
+          "description": "The third Test between South Africa and England is scheduled to begin on 3 January at Newlands."
+        }
+      }
+    },
+    {
+      "id": "fact-556645cfa47fdc3db05b",
+      "country": "SG",
+      "publisher_country": "SG",
+      "category": "Technologie",
+      "source": "CNA",
+      "date": "2026-12-26T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Singapur uruchomił trzy nowe stacje metra",
+      "description": "Pasażerowie korzystają od 26 grudnia ze stacji Bedok South, Sungei Bedok i Xilin. Rozbudowane odcinki mają łącznie 4,3 km.",
+      "link": "https://www.channelnewsasia.com/singapore/bedok-south-xilin-sungei-bedok-mrt-stations-open-6737281",
+      "evidence": [
+        "https://www.channelnewsasia.com/singapore/bedok-south-xilin-sungei-bedok-mrt-stations-open-6737281",
+        "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/11/news-releases/tel5-dtl3e-passenger-service-26-dec-2026.html"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-02",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "",
+      "translations": {
+        "en": {
+          "title": "Singapore opens three new MRT stations",
+          "description": "Bedok South, Sungei Bedok and Xilin opened on 26 December; the new rail extensions total 4.3 km."
+        }
+      }
+    },
+    {
+      "id": "fact-2e9bcfedf1836a7d780f",
+      "country": "CA",
+      "publisher_country": "CA",
+      "category": "Regionalne",
+      "source": "Niagara-on-the-Lake Local",
+      "date": "2026-12-28T00:00:00+00:00",
+      "date_precision": "day",
+      "lang": "pl",
+      "title": "Sylwester przy wodospadzie Niagara",
+      "description": "W Queen Victoria Park zaplanowano powitanie roku. Lokalna gazeta informuje o czasowych zmianach organizacji ruchu wokół parku.",
+      "link": "https://www.notllocal.com/local-news/niagara-falls-road-closures-for-new-years-eve-13165856",
+      "evidence": [
+        "https://www.notllocal.com/local-news/niagara-falls-road-closures-for-new-years-eve-13165856",
+        "https://www.bellmedia.ca/the-lede/press/emma-hunter-and-craig-lauzon-announced-as-hosts-of-canadas-premier-new-years-eve-celebration-live-from-niagara-falls/"
+      ],
+      "reviewed_on": "2026-12-31",
+      "expires_on": "2027-01-02",
+      "rights": "B",
+      "editorial_reviewed": true,
+      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
+      "region": "ALL",
+      "translations": {
+        "en": {
+          "title": "New Year festivities at Niagara Falls",
+          "description": "A celebration is planned in Queen Victoria Park. Local reporting notes temporary road closures near the park."
+        }
+      }
+    }
+  ]
+}

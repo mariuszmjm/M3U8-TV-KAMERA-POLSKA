@@ -134,7 +134,7 @@ var News=(function(){
       var seen=Object.create(null);items.forEach(function(it){seen[it.link]=true;seen[it.title.toLowerCase()]=true;});
       IntlNews.rows(n,settings).forEach(function(it){if(!seen[it.link]&&!seen[it.title.toLowerCase()]){items.push(it);seen[it.link]=true;seen[it.title.toLowerCase()]=true;}});
     }
-    return items.sort(function(a,b){return b.t-a.t;});
+    return items; // IntlNews already ranks fresh editorial notes and then chronological items.
   }
   function regionalCount(){
     var seen=Object.create(null);rows(REGIONAL).forEach(function(it){if(it.region)seen[it.region]=true;});return Object.keys(seen).length;

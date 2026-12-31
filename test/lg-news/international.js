@@ -85,12 +85,14 @@ var IntlNews=(function(){
       return categoryOf(i)===n;
     }).sort(function(a,b){
       // Recent stories first within each topic. Preserve country selection, never backfill another edition.
-      return Date.parse(b.date)-Date.parse(a.date);
+      var cutoff=Date.now()-3*86400000;
+      var af=a.rights==='B'&&Date.parse(a.date)>=cutoff,bf=b.rights==='B'&&Date.parse(b.date)>=cutoff;
+      return Number(bf)-Number(af)||Date.parse(b.date)-Date.parse(a.date);
     }).map(function(i){
       var t=config.readLang!=='original'&&config.readLang!==i.lang&&i.translations&&i.translations[config.readLang];
       var reg=regionOf(i);
       return {country:i.country,publisherCountry:i.publisher_country||i.country,lang:i.lang,readLang:t&&t.title?config.readLang:i.lang,source:i.source+(i.publisher_country&&i.publisher_country!==i.country?' · '+(i.publisher_country==='INT'?'międzynarodowe':countryLabel(i.publisher_country)):''),publisherType:i.publisher_type||'',province:n===REGIONAL?(config.country==='MIX'?countryLabel(i.country)+(reg?' · '+regionName(i.country,reg):''):regionName(i.country,reg)): '',region:config.country==='MIX'?i.country:(reg||'ALL'),
-        title:t&&t.title||i.title,desc:'',detail:'',originalTitle:i.title,originalDesc:'',credit:SourceRights.credit(i),link:i.link,t:Date.parse(i.date),datePrecision:i.date_precision||'',international:true};
+        title:t&&t.title||i.title,rights:i.rights,desc:i.rights==='B'?(t&&t.description||i.description):'',detail:i.rights==='B'?(t&&t.description||i.description):'',originalTitle:i.title,originalDesc:i.rights==='B'?i.description:'',credit:SourceRights.credit(i),link:i.link,t:Date.parse(i.date),datePrecision:i.date_precision||'',international:true};
     });
   }
   function countRegions(config){var a={};rows(REGIONAL,config).forEach(function(i){a[i.region]=true;});return Object.keys(a).length;}

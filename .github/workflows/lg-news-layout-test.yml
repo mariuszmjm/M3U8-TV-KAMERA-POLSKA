@@ -104,8 +104,8 @@ jobs:
                           page.add_init_script("localStorage.setItem('lg-news.preferences.1',"+json.dumps(json.dumps(settings))+");localStorage.setItem('lg-news.international.data.1',"+json.dumps(json.dumps(data))+");")
                           page.goto('http://127.0.0.1:8765/test/lg-news/',wait_until='domcontentloaded')
                           page.wait_for_function("document.querySelectorAll('#board > .news-slot').length === "+str(count),timeout=15000)
-                          page.wait_for_function("CentralPartners.active() && document.querySelectorAll('#board .partner-link').length === 2",timeout=15000)
-                          assert page.locator('#board .partner-disclosure').count()==2
+                          page.wait_for_function("CentralPartners.active() && document.querySelectorAll('#board .partner-link').length === 0",timeout=15000)
+                          assert page.locator('#board .partner-disclosure').count()==0
                           page.evaluate("settings.usageMode='home'; render(boardPages[page])")
                           assert page.locator('#board .partner-link').count()==0
                           page.evaluate("settings.usageMode='public'; render(boardPages[page])")
@@ -127,10 +127,7 @@ jobs:
                               assert abs(slot['newsRight']-slot['mediaLeft'])<2 and slot['mediaWidth']>40,(tag,slot)
                               assert slot['top']>=result['board']['top']-2 and slot['bottom']<=result['board']['bottom']+2,(tag,slot,result['board'])
                               if i:assert slot['top']>=result['slots'][i-1]['bottom']-1,(tag,slot)
-                              if i+1 in (2,4):
-                                  assert slot['ad']=='https://example.org/'+country+str(i+1),(tag,slot)
-                                  assert abs(slot['adHeight']-slot['height'])<2 and abs(slot['adWidth']-slot['mediaWidth'])<3,(tag,slot)
-                              else:assert not slot['ad'],(tag,slot)
+                              assert not slot['ad'],(tag,slot)
                           page.evaluate("document.getElementById('settings').click()")
                           page.locator('[data-pane="topics"]').click()
                           page.wait_for_function("document.querySelectorAll('#choices .field').length === 22")

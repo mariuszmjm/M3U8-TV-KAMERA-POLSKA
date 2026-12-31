@@ -11,12 +11,22 @@ var SourceRights=(function(){
     }
     return null;
   }
+  function factUrl(u){return typeof u==='string'&&/^https:\/\/[a-z0-9.-]+\/[\S]*$/i.test(u);}
+  function factAllowed(i){
+    if(!i||i.rights!=='B'||i.editorial_reviewed!==true||i.lang!=='pl'||!/^fact-[a-f0-9]{20}$/.test(i.id||'')||['RU','CN','IR','CU','KP'].indexOf(i.country)>=0)return false;
+    var today=new Date().toISOString().slice(0,10),day=/^\d{4}-\d{2}-\d{2}$/;
+    if(!day.test(i.reviewed_on||'')||!day.test(i.expires_on||'')||i.reviewed_on>today||i.expires_on<=today||!isFinite(Date.parse(i.date)))return false;
+    function short(x,max){return typeof x==='string'&&x.trim().length>0&&x.length<=max&&!/[<>]/.test(x);}
+    if(!short(i.title,160)||!short(i.description,280)||!short(i.source,100)||!factUrl(i.link)||!Array.isArray(i.evidence)||i.evidence.length<1||i.evidence.length>3||i.evidence.indexOf(i.link)<0||!i.evidence.every(factUrl))return false;
+    return Object.keys(i.translations||{}).every(function(k){var t=i.translations[k];return /^[a-z]{2}$/.test(k)&&t&&short(t.title,200)&&short(t.description,320);});
+  }
   function allowed(item,config){
+    if(item&&item.rights==='B')return factAllowed(item);
     var r=rule(item&&item.link);
     if(!r||r.mode!=='public'||(r.host==='ine.pt'&&item.source!=='INE Portugal'))return false;
     return !config||!config.readLang||config.readLang==='original'||!item.lang||item.lang===config.readLang||r.translate;
   }
-  function credit(item){var r=rule(item.link);return r?item.source+' · '+r.license+' · '+r.terms+' · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.':'';}
+  function credit(item){if(item.rights==='B'&&factAllowed(item))return 'Własna notatka LIBRA NEWS · '+item.source+' · sprawdzono '+item.reviewed_on+' · '+item.evidence.join(' · ');var r=rule(item.link);return r?item.source+' · '+r.license+' · '+r.terms+' · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.':'';}
   function directory(){
     var target=document.getElementById('sourceDirectory');if(!target)return;
     target.textContent='';var seen={};
