@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-31T13:14:35.621297+00:00",
+  "checked_at": "2027-01-01T13:45:43.108841+00:00",
   "total": 79,
   "status_counts": {
     "OK": 13,
-    "HTTP": 63,
-    "SHORT": 3
+    "HTTP": 65,
+    "SHORT": 1
   },
   "sources": [
     {
@@ -14,15 +14,15 @@
       "mode": "json",
       "http": 200,
       "cors": true,
-      "milliseconds": 285,
+      "milliseconds": 237,
       "raw_items": 10,
       "eligible_items": 10,
       "fresh_items": 10,
-      "newest": "2026-12-31T12:00:00+00:00",
-      "median_description": 333,
-      "median_detail": 333,
+      "newest": "2027-01-01T12:13:00+00:00",
+      "median_description": 266,
+      "median_detail": 266,
       "no_description": 0,
-      "short_description": 0,
+      "short_description": 1,
       "status": "OK",
       "reason": "",
       "duplicates": 0,
@@ -36,13 +36,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 1027,
+      "milliseconds": 1163,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-31T13:09:22+00:00",
-      "median_description": 280,
-      "median_detail": 280,
+      "newest": "2027-01-01T13:34:19+00:00",
+      "median_description": 288,
+      "median_detail": 288,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -65,8 +65,8 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Polska",
@@ -75,13 +75,13 @@
       "mode": "json",
       "http": 200,
       "cors": true,
-      "milliseconds": 285,
+      "milliseconds": 231,
       "raw_items": 10,
       "eligible_items": 10,
       "fresh_items": 10,
-      "newest": "2026-12-31T08:02:00+00:00",
+      "newest": "2027-01-01T09:06:00+00:00",
       "median_description": 0,
-      "median_detail": 72,
+      "median_detail": 69,
       "no_description": 10,
       "short_description": 10,
       "status": "SHORT",
@@ -97,13 +97,13 @@
       "mode": "json",
       "http": 200,
       "cors": true,
-      "milliseconds": 287,
+      "milliseconds": 233,
       "raw_items": 10,
       "eligible_items": 10,
       "fresh_items": 10,
-      "newest": "2026-12-31T12:37:24+00:00",
-      "median_description": 272,
-      "median_detail": 272,
+      "newest": "2027-01-01T13:34:09+00:00",
+      "median_description": 229,
+      "median_detail": 229,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -119,15 +119,15 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 670,
+      "milliseconds": 351,
       "raw_items": 32,
       "eligible_items": 32,
-      "fresh_items": 27,
-      "newest": "2026-12-31T12:28:00+00:00",
-      "median_description": 174,
-      "median_detail": 174,
+      "fresh_items": 28,
+      "newest": "2027-01-01T11:55:00+00:00",
+      "median_description": 187,
+      "median_detail": 187,
       "no_description": 0,
-      "short_description": 12,
+      "short_description": 11,
       "status": "OK",
       "reason": "",
       "duplicates": 0,
@@ -148,8 +148,8 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Świat",
@@ -165,8 +165,8 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Biznes",
@@ -175,11 +175,11 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 996,
+      "milliseconds": 831,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-31T07:48:00+00:00",
+      "newest": "2027-01-01T08:27:33+00:00",
       "median_description": 109,
       "median_detail": 109,
       "no_description": 0,
@@ -204,8 +204,8 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Biznes",
@@ -221,8 +221,8 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Biznes",
@@ -235,10 +235,10 @@
       "direct_check": {
         "http": 200,
         "cors": false,
-        "raw_items": 43
+        "raw_items": 39
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -255,7 +255,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -272,7 +272,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -282,13 +282,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 640,
+      "milliseconds": 712,
       "raw_items": 6,
       "eligible_items": 6,
       "fresh_items": 6,
-      "newest": "2026-12-30T16:12:00+00:00",
-      "median_description": 320,
-      "median_detail": 320,
+      "newest": "2027-01-01T07:22:00+00:00",
+      "median_description": 325,
+      "median_detail": 325,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -311,7 +311,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -328,7 +328,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -338,13 +338,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 673,
+      "milliseconds": 707,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-31T12:18:12+00:00",
-      "median_description": 266,
-      "median_detail": 266,
+      "newest": "2027-01-01T13:24:10+00:00",
+      "median_description": 280,
+      "median_detail": 280,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -367,7 +367,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -384,7 +384,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -401,7 +401,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -411,13 +411,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 818,
+      "milliseconds": 1005,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-31T09:21:56+00:00",
-      "median_description": 313,
-      "median_detail": 313,
+      "newest": "2027-01-01T11:03:01+00:00",
+      "median_description": 312,
+      "median_detail": 312,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -440,7 +440,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -457,7 +457,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -467,13 +467,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 693,
+      "milliseconds": 625,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-31T13:03:55+00:00",
-      "median_description": 296,
-      "median_detail": 296,
+      "newest": "2026-12-31T14:21:53+00:00",
+      "median_description": 306,
+      "median_detail": 306,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -496,7 +496,7 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -513,7 +513,7 @@
         "raw_items": 8
       },
       "duplicates": 0,
-      "failure_streak": 17,
+      "failure_streak": 18,
       "review": true
     },
     {
@@ -523,13 +523,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 899,
+      "milliseconds": 810,
       "raw_items": 15,
       "eligible_items": 15,
-      "fresh_items": 3,
+      "fresh_items": 2,
       "newest": "2026-12-30T07:18:49+00:00",
-      "median_description": 200,
-      "median_detail": 200,
+      "median_description": 216,
+      "median_detail": 216,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -545,13 +545,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 748,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 10,
-      "newest": "2026-12-31T10:28:25+00:00",
-      "median_description": 346,
-      "median_detail": 346,
+      "milliseconds": 758,
+      "raw_items": 13,
+      "eligible_items": 13,
+      "fresh_items": 13,
+      "newest": "2027-01-01T08:30:00+00:00",
+      "median_description": 253,
+      "median_detail": 253,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -574,7 +574,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -591,7 +591,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 10,
+      "failure_streak": 11,
       "review": true
     },
     {
@@ -601,7 +601,7 @@
       "mode": "wp",
       "http": 200,
       "cors": true,
-      "milliseconds": 672,
+      "milliseconds": 704,
       "raw_items": 8,
       "eligible_items": 8,
       "fresh_items": 8,
@@ -628,7 +628,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -643,7 +643,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -660,7 +660,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -677,7 +677,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 9,
+      "failure_streak": 10,
       "review": true
     },
     {
@@ -694,7 +694,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -711,7 +711,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -728,7 +728,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -745,7 +745,7 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -760,7 +760,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -777,7 +777,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -794,7 +794,7 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -809,7 +809,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -826,7 +826,7 @@
         "raw_items": 100
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -843,7 +843,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 7,
+      "failure_streak": 8,
       "review": true
     },
     {
@@ -860,7 +860,7 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -877,7 +877,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -889,10 +889,10 @@
       "http": 429,
       "reason": "HTTP 429",
       "direct_check": {
-        "error": "junk after document element: line 428, column 6"
+        "error": "junk after document element: line 449, column 6"
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -909,7 +909,7 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -926,7 +926,7 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -943,7 +943,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -960,7 +960,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -977,7 +977,7 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -994,7 +994,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1011,7 +1011,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1028,7 +1028,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1045,7 +1045,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1062,7 +1062,7 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -1079,7 +1079,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1096,7 +1096,7 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 2,
       "review": false
     },
     {
@@ -1113,7 +1113,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 7,
+      "failure_streak": 8,
       "review": true
     },
     {
@@ -1121,21 +1121,16 @@
       "source": "RMF24",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.rmf24.pl%2Ffakty%2Fpolska%2Ffeed",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 210,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 10,
-      "newest": "2026-12-31T08:02:00+00:00",
-      "median_description": 0,
-      "median_detail": 72,
-      "no_description": 10,
-      "short_description": 10,
-      "status": "SHORT",
-      "reason": "Mediana opisu poniżej 100 znaków",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": false,
+        "raw_items": 50
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -1152,7 +1147,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1169,7 +1164,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 4,
+      "failure_streak": 5,
       "review": true
     },
     {
@@ -1177,21 +1172,16 @@
       "source": "RMF24",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.rmf24.pl%2Ffakty%2Fpolska%2Ffeed",
       "mode": "json",
-      "http": 200,
-      "cors": true,
-      "milliseconds": 207,
-      "raw_items": 10,
-      "eligible_items": 10,
-      "fresh_items": 10,
-      "newest": "2026-12-31T08:02:00+00:00",
-      "median_description": 0,
-      "median_detail": 72,
-      "no_description": 10,
-      "short_description": 10,
-      "status": "SHORT",
-      "reason": "Mediana opisu poniżej 100 znaków",
+      "status": "HTTP",
+      "http": 429,
+      "reason": "HTTP 429",
+      "direct_check": {
+        "http": 200,
+        "cors": false,
+        "raw_items": 50
+      },
       "duplicates": 0,
-      "failure_streak": 0,
+      "failure_streak": 1,
       "review": false
     },
     {
@@ -1208,7 +1198,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1225,7 +1215,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1242,7 +1232,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1259,7 +1249,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1276,7 +1266,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1293,7 +1283,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1310,7 +1300,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1320,13 +1310,13 @@
       "mode": "wp",
       "http": 200,
       "cors": true,
-      "milliseconds": 880,
+      "milliseconds": 843,
       "raw_items": 8,
       "eligible_items": 8,
       "fresh_items": 8,
-      "newest": "2026-12-31T13:12:22+00:00",
-      "median_description": 432,
-      "median_detail": 432,
+      "newest": "2027-01-01T12:31:48+00:00",
+      "median_description": 408,
+      "median_detail": 408,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -1349,7 +1339,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1364,7 +1354,7 @@
         "error": "HTTP Error 403: Forbidden"
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1381,7 +1371,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1398,7 +1388,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1415,7 +1405,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     }
   ]
