@@ -96,7 +96,7 @@ https://s58.ipcamlive.com/streams/3azrh2jlhapdxa3yg/stream.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/b/braniewo-pl.svg" group-title="Miasta",Braniewo
 https://kamery.org.pl/cam3/index.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/z/zalewo-pl.svg" group-title="Miasta",Zalewo
-https://s2.worldcam.live:8082/zalewo-fontanna/tracks-v1/mono.ts.m3u8?token=950f9a111f771beac51fc4119ce610faa4d8433ad0529b52b19018b40b308b65
+https://s2.worldcam.live:8082/zalewo-fontanna/tracks-v1/mono.ts.m3u8?token=4f7aa804ffc1d702eb7beac3a42b7953df242897cdb3084a64dd1b4341f7a931
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/e/elblag-pl.svg" group-title="Miasta",Elbląg - widok na panoramę miasta
 https://hoktastream3.webcamera.pl/elblag_cam_e6c58e/elblag_cam_e6c58e.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/e/elblag-pl.svg" group-title="Miasta",Elbląg - widok na rzekę i Bulwar Zygmunta Augusta
@@ -110,7 +110,7 @@ https://hoktastream2.webcamera.pl/olsztyn_cam_43a997/olsztyn_cam_43a997.stream/p
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/g/gizycko-pl.svg" group-title="Miasta",Giżycko - widok na most obrotowy na Kanale Łuczańskim
 https://hoktastream4.webcamera.pl/gizycko_cam_82df5c/gizycko_cam_82df5c.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/g/grajewo-pl.svg" group-title="Miasta",Grajewo
-https://s2.worldcam.live:8082/grajewo/tracks-v1/mono.ts.m3u8?token=98d74647601869986b0a4d6b2ed91eb5cf3d14869a317ed15b43b930743df02a
+https://s2.worldcam.live:8082/grajewo/tracks-v1/mono.ts.m3u8?token=edbd16da3e44ab1013e0d54e41a8018cdbb12c21a208bceb10b472f840016035
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/suwalki-pl.svg" group-title="Miasta",Suwałki
 https://69e8b5f40802b.streamlock.net:1936/live/plac.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/p/pisz-pl.svg" group-title="Miasta",Pisz: Rondo im. Lecha Kaczyńskiego
@@ -178,7 +178,7 @@ https://s1.worldcam.live:8082/bydgoszcz-panorama/tracks-v1/mono.ts.m3u8?token=6e
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/p/pila-pl.svg" group-title="Miasta",Piła
 https://5cce8c6f0e84c.streamlock.net/live/smil:PlayStream2.smil/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/c/cekcyn-pl.svg" group-title="Miasta", Cekcyn - Bory Tucholskie
-https://s2.worldcam.live:8082/cekcyn/tracks-v1/mono.ts.m3u8?token=113d911bd5304f2aeecc5678126968483bf9f2210236a9276dbfa0583904ac41
+https://s2.worldcam.live:8082/cekcyn/tracks-v1/mono.ts.m3u8?token=fbd2c8826dd3a53a546e61d0036f99206606becd29b2d98679422346bf551b5c
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/c/chojnice-pl.svg" group-title="Miasta",Chojnice
 https://www.chojnice.com/hls/stream.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/d/debrzno-pl.svg" group-title="Miasta",Debrzno
@@ -196,9 +196,9 @@ https://live.mtp.pl/cam1.ts/stream.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/p/poznan-pl.svg" group-title="Miasta",POZNAŃ - widok na Stary Rynek
 https://hoktastream2.webcamera.pl/poznan_cam_a2ec1b/poznan_cam_a2ec1b.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/g/gniezno-pl.svg" group-title="Miasta",Gniezno - Rynek
-https://s2.worldcam.live:8082/gniezno3/tracks-v1/mono.ts.m3u8?token=755220feeb668c84a507572513f067ce149b2b2e7334f874a8bb8b76211feeb9
+https://s2.worldcam.live:8082/gniezno3/tracks-v1/mono.ts.m3u8?token=0c9f865271b28565f5bfabe64e13da58dc1db365845a595f5206f4b446d16544
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/g/glogow-pl.svg" group-title="Miasta",Głogów
-https://s2.worldcam.live:8082/glogow2/tracks-v1/mono.ts.m3u8?token=f837873891ac99df4c6d8721999f4ddbc7663c12aaccb57033e3cb02333c1ad7
+https://s2.worldcam.live:8082/glogow2/tracks-v1/mono.ts.m3u8?token=946f83dcef72b7117b778aaa93d6fab9da7a3e1a9095091e6e503c3d9a949e4e
 #EXTINF:-1   group-title="Miasta",Kalisz Rynek
 https://streaming.airmax.pl/cambox_20251128/index.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/g/gorzow-wielkopolski-pl.svg" group-title="Miasta",GORZÓW WIELKOPOLSKI - panorama na miasto
@@ -428,7 +428,7 @@ https://stream4.stimotion.pl/live/iwonicz2.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/I/Iwonicz-zdroj-pl.svg" group-title="Miasta",Iwonicz Zdrój - Plac Dietla
 https://stream4.stimotion.pl/live/iwonicz1.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/r/Rymanow-pl.svg" group-title="Miasta",Rymanów - Rynek
-https://s2.worldcam.live:8082/rymanow/tracks-v1a1/mono.ts.m3u8?token=4d867b85b6e5e7406ba935f720198d051cdb3a81fb797b93884cd0e3ba452b8c
+https://s2.worldcam.live:8082/rymanow/tracks-v1a1/mono.ts.m3u8?token=a0c1d7f0df3459a9c35d561d245b6c1c989e0665d96f37ab63b5e630cde3c43d
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/sanok-pl.svg" group-title="Miasta",Sanok
 https://str.metrosan.pl/grodka/hls/live.stream.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/sanok-pl.svg" group-title="Miasta",Sanok 2
@@ -474,7 +474,7 @@ https://1650048485.rsc.cdn77.org/live/CZf117.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/l/lubaczow-pl.svg" group-title="Miasta",Lubaczów - Rynek
 https://stream5.mat-sat.pl/str/1lubaczow.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/n/narol-pl.svg" group-title="Miasta", Narol
-https://s2.worldcam.live:8082/narol/index.m3u8?token=96b9ef3d591df912afac138c56b726bca073059ac0f8ee0330ec9345d17c4d5b
+https://s2.worldcam.live:8082/narol/index.m3u8?token=63d62e2abc25cb8ae8cebf41b11075e3776cae3d2dd20c4d88847902a98d899e
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/t/tomaszow-lubelski-pl.svg" group-title="Miasta",Tomaszów Lubelski
 https://newcam.tom-net.pl/memfs/0bf2fec2-11d0-467b-b493-1e0821bb165c.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/z/zamosc-pl.svg" group-title="Miasta",Kamera z widokiem na RYNEK WIELKI w ZAMOŚCIU
@@ -484,9 +484,9 @@ https://newcam.tom-net.pl/memfs/4c157671-50da-47b0-ae5e-86c37423710a.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/S/STALOWA-WOLA-pl.svg" group-title="Miasta",Stalowa Wola
 https://stream.tvkstella.pl/stella/kamera4.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/swidnik-pl.svg" group-title="Miasta",Świdnik - Galeria Venus
-https://s2.worldcam.live:8082/swidnik3/tracks-v1/mono.ts.m3u8?token=ea292c88bd87e5c4b2ec7ee6ba1f6020a8d542b6934db57505db4c1ac0b34dcc
+https://s2.worldcam.live:8082/swidnik3/tracks-v1/mono.ts.m3u8?token=63d288e9da4646c6fb845ddcb78e4367a3607051c060ea4cb33e84858560e334
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/s/swidnik-pl.svg" group-title="Miasta",Świdnik - Plac Konstytucji 3 Maja
-https://s2.worldcam.live:8082/swidnik/tracks-v1/mono.ts.m3u8?token=cf5230c880d792aba178a46679c0903f5d3d95772ff42726959342335f883eb4
+https://s2.worldcam.live:8082/swidnik/tracks-v1/mono.ts.m3u8?token=d3993d89fab87870c1d0250f3ba4b10fca6302fa654aec3f305ccf91e052474e
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/l/lublin-pl.svg" group-title="Miasta",LUBLIN - widok na Bramę Krakowską
 https://1172509122.rsc.cdn77.org/live/Qms618.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/l/lublin-pl.svg" group-title="Miasta",Lublin - widok na Park Ludowy
@@ -526,7 +526,7 @@ https://cd31010201.spaceweb.pl:5443/LiveApp/streams/944252251938117755615424.m3u
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/p/pabianice-pl.svg" group-title="Miasta",Pabianice
 https://cdn-14-go.toya.net.pl/kamery/pabi_zamkowatraugutta.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/z/zgierz-pl.svg" group-title="Miasta",Zgierz
-https://s2.worldcam.live:8082/zgierzlive2/tracks-v1/mono.ts.m3u8?token=e016073f96146fb91c01c2fdf1b0e138167b1833b7c7754831de90976e7d3bb7
+https://s2.worldcam.live:8082/zgierzlive2/tracks-v1/mono.ts.m3u8?token=9778791ac59978ed91d7287dc4597792c6429b820e24ac97f6d65956d0bf6b47
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/l/lodz-pl.svg" group-title="Miasta",ŁÓDŹ - widok na Ulic Piotrkowską
 https://hoktastream3.webcamera.pl/lodz_cam_42fb00/lodz_cam_42fb00.stream/playlist.m3u8
 #EXTINF:-1  tvg-logo="https://www.meteobox.pl/api-svg/polska/l/lodz-pl.svg" group-title="Miasta",Łódź - Plac wolności
@@ -657,7 +657,7 @@ https://online2.kamery24.org/cam/janpawel.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Świątynia Wang
 https://stream.infoo.net/memfs/07f53a7f-ae65-4db2-a51b-b0612c29d76c.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Dębowiec - Tężnia solankowa
-https://s2.worldcam.live:8082/debowieccn/tracks-v1/mono.ts.m3u8?token=71ac0cc421bf29b99c734d747c807eb7fa802c4b72755c91d2d020f459b6cb4b
+https://s2.worldcam.live:8082/debowieccn/tracks-v1/mono.ts.m3u8?token=ccb303d42e48e646d1a7c439e940db5d5c27d2be1babeaf2870087ac2369b1c3
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Srebrna Góra
 https://streaming.airmax.pl/srebrnatwierdza3/tracks-v1/mono.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Jezioro Nidzkie - plaża Jakowo
@@ -3454,27 +3454,27 @@ https://1340016098.rsc.cdn77.org/live/BtE1182.stream/playlist.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Widok na jezioro Wigry z wieży widokowej w Kruszniku
 https://1352096138.rsc.cdn77.org/live/qKP1370.stream/playlist.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Stowarzyszenie "Szansa dla Bociana" w Kozubszczyźnie obok Lublina
-https://s2.worldcam.live:8082/kozubszczyzna1/tracks-v1a1/mono.ts.m3u8?token=489f057c6b4f6adcee44a72d8710caf71127174a94c7118378b2200c7aeb768a
+https://s2.worldcam.live:8082/kozubszczyzna1/tracks-v1a1/mono.ts.m3u8?token=56bace819e434b82c9cf06b56e36ed27584b19f844658ce0db54d58a6c3aa821
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Stowarzyszenie "Szansa dla Bociana" w Kozubszczyźnie obok Lublina 2
-https://s2.worldcam.live:8082/kozubszczyzna2/tracks-v1a1/mono.ts.m3u8?token=c316be114cfc919b0e70c961f1b8008a353b50bce5c4e1cf724e21f48c0424d4
+https://s2.worldcam.live:8082/kozubszczyzna2/tracks-v1a1/mono.ts.m3u8?token=aab35394c79a31142cc6f82b566ed1d2867041b06fa664869d18eb72eb6a2931
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Pasieka przy ZTPO w Krakowie 
-https://s2.worldcam.live:8082/pasieka/tracks-v1a1/mono.ts.m3u8?token=cec3b7aebf8794326508517b6cd8a4adeba9a4e82e149c083e9af0e555fb540d
+https://s2.worldcam.live:8082/pasieka/tracks-v1a1/mono.ts.m3u8?token=58bef9c85fd69c53ed4d11bb9300dd21a55128f6b7ce71ce205e0b49a9028dbb
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Woliery na żywo - MWG Mazury w Popowie
-https://s2.worldcam.live:8082/mwgmazury/tracks-v1/mono.ts.m3u8?token=45fcf9382c67c9e2bf251f341f513c249b1faab50f13cdad029b09e2d61cfa01
+https://s2.worldcam.live:8082/mwgmazury/tracks-v1/mono.ts.m3u8?token=517e9cd6a46a9104e0f1d388e3169f137e0f42ee2c4680f9064cf349260bd671
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Widok ogólny - MWG Mazury w Popowie
-https://s2.worldcam.live:8082/mwgmazury2/tracks-v1/mono.ts.m3u8?token=a2eb3a7cf7c5b434303359a44788fe6a0e05ad89112ea2f0ee7f27c4cbedd255
+https://s2.worldcam.live:8082/mwgmazury2/tracks-v1/mono.ts.m3u8?token=a5fb38b67f14c77dca0e4924a539df06426f91d7cf6e793cd0bfd224bd589917
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Mikuszowice Krakowskie - Bielsko Biała
-https://s2.worldcam.live:8082/neptun/tracks-v1a1/mono.ts.m3u8?token=e6c9bfb1841521ee0ee3185b9daba6645ba26654c3aeead5b1ea0ab09e8babf2
+https://s2.worldcam.live:8082/neptun/tracks-v1a1/mono.ts.m3u8?token=8b3425efb4e8f0da3ad47778e115d0d4f5601895b12d52e010e3ea60711a7386
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Widok na miejscowość Czaszyn / Bieszczady
 https://kl6.tech5.pl:8055/hls/live.stream.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Widok na Lubawkę z Domu Weselnego Na Wzgórzu.
-https://s2.worldcam.live:8082/lubawka2/tracks-v1/mono.ts.m3u8?token=c885d6e7cb000bec0dbda775f657f6775d8a66ecb59804982a5dc393543753c3
+https://s2.worldcam.live:8082/lubawka2/tracks-v1/mono.ts.m3u8?token=8cd4f2ff001acd376d2be6d9eb8f489b81a60fd7a0c5fffc761b235c07b75544
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Widok na żywo na molo nad zalewem w Opocznie
 https://s1.worldcam.live:8082/opocznozalew/index.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Karpacz - Karkonoskie Tajemnice na żywo
-https://s2.worldcam.live:8082/karpacz/tracks-v1/mono.ts.m3u8?token=b521c032c07ea1438a1b6623520bc4c4cdba2a895ae10a80d0131ea2511b6816
+https://s2.worldcam.live:8082/karpacz/tracks-v1/mono.ts.m3u8?token=7062a16053bf9d57e6cec348449e6ec568a9390c386a98cf1e433e4b4d299231
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Jezioro Lipie, Długie, Strzelce Krajeńskie, Lubuskie,
-https://s2.worldcam.live:8082/strzelce-krajenskie-jezioro-lipie/tracks-v1/mono.ts.m3u8?token=e8d8107bb38ea5c4c10f542fc4da1376b04afd088f73c0c1dcc6f98ee0b00a0d
+https://s2.worldcam.live:8082/strzelce-krajenskie-jezioro-lipie/tracks-v1/mono.ts.m3u8?token=5f846168581d56d56c541f6a323073c3a16ba475197882a4b122a2de308e6f4c
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Melsztyn – widok z Zamku /tarnowski
 https://videocdn.km-net.pl/Melsztyn_Zamek/video.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca",Gródek nad Dunajcem – Jezioro
@@ -3512,7 +3512,7 @@ https://play.gawex.pl/szczecinek/mysiawyspa.stream/playlist.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca", Zabytkowa Kopalnia Ignacy w Rybniku
 https://streaming.leon.pl/hls/rybnik4/index.m3u8
 #EXTINF:-1  group-title="Jeziora i inne miejsca", Jezioro Wielkie Cekcyńskie - Bory Tucholskie
-https://s2.worldcam.live:8082/cekcyn-bory-tucholskie/tracks-v1/mono.ts.m3u8?token=04f680dff27296237d338379ffac67f51ea00500a143453a2bf015c852c1ff1f
+https://s2.worldcam.live:8082/cekcyn-bory-tucholskie/tracks-v1/mono.ts.m3u8?token=119a15246b22a9887459c46f91da33e694ab427eae29aa21d88ba0eada535b10
 #EXTINF:-1  group-title="Jeziora i inne miejsca", Koszalin - Park Książąt Pomorskich
 https://kl7.tech5.pl:7998/hls/live.stream.m3u8
 
