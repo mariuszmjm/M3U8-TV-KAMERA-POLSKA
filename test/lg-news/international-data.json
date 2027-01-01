@@ -4,183 +4,183 @@
       "Polska": {
         "items": 4,
         "languages": {
-          "en": 4,
           "pl": 4,
+          "en": 4,
           "fr": 2,
           "de": 2,
-          "pt": 2,
-          "ru": 2,
           "zh": 2,
-          "es": 2
+          "ru": 2,
+          "es": 2,
+          "pt": 2
         }
       },
       "Regionalne": {
-        "items": 20,
+        "items": 19,
         "languages": {
-          "en": 20,
-          "pl": 20,
-          "fr": 19,
-          "de": 19,
-          "pt": 19,
-          "ru": 19,
-          "zh": 19,
-          "es": 19
+          "pl": 19,
+          "en": 19,
+          "fr": 18,
+          "de": 18,
+          "zh": 18,
+          "ru": 18,
+          "es": 18,
+          "pt": 18
         }
       },
       "Sport": {
         "items": 3,
         "languages": {
-          "en": 3,
           "pl": 3,
+          "en": 3,
           "fr": 2,
           "de": 2,
-          "pt": 2,
-          "ru": 2,
           "zh": 2,
-          "es": 2
+          "ru": 2,
+          "es": 2,
+          "pt": 2
         }
       },
       "Biznes": {
         "items": 8,
         "languages": {
-          "en": 8,
           "pl": 8,
+          "en": 8,
           "fr": 7,
           "de": 7,
-          "pt": 7,
-          "ru": 7,
           "zh": 7,
-          "es": 7
+          "ru": 7,
+          "es": 7,
+          "pt": 7
         }
       },
       "Moto": {
         "items": 7,
         "languages": {
-          "en": 7,
           "pl": 7,
+          "en": 7,
           "fr": 6,
           "de": 6,
-          "pt": 6,
-          "ru": 6,
           "zh": 6,
-          "es": 6
+          "ru": 6,
+          "es": 6,
+          "pt": 6
         }
       },
       "Technologie": {
         "items": 7,
         "languages": {
-          "en": 7,
           "fr": 7,
           "de": 7,
-          "pt": 7,
-          "ru": 7,
           "zh": 7,
+          "en": 7,
+          "ru": 7,
+          "es": 7,
           "pl": 7,
-          "es": 7
+          "pt": 7
         }
       },
       "Kultura": {
         "items": 4,
         "languages": {
-          "en": 4,
           "fr": 4,
           "de": 4,
-          "pt": 4,
-          "ru": 4,
           "zh": 4,
+          "en": 4,
+          "ru": 4,
+          "es": 4,
           "pl": 4,
-          "es": 4
+          "pt": 4
         }
       },
       "Podatki": {
         "items": 6,
         "languages": {
-          "en": 6,
           "fr": 6,
           "de": 6,
-          "pt": 6,
-          "ru": 6,
           "zh": 6,
+          "en": 6,
+          "ru": 6,
+          "es": 6,
           "pl": 6,
-          "es": 6
+          "pt": 6
         }
       },
       "Natura": {
         "items": 3,
         "languages": {
-          "en": 3,
           "fr": 3,
           "de": 3,
-          "pt": 3,
-          "ru": 3,
           "zh": 3,
+          "en": 3,
+          "ru": 3,
+          "es": 3,
           "pl": 3,
-          "es": 3
+          "pt": 3
         }
       },
       "Prawo i społeczeństwo": {
         "items": 5,
         "languages": {
-          "en": 5,
           "fr": 5,
           "de": 5,
-          "pt": 5,
-          "ru": 5,
           "zh": 5,
+          "en": 5,
+          "ru": 5,
+          "es": 5,
           "pl": 5,
-          "es": 5
+          "pt": 5
         }
       },
       "Nauka i kosmos": {
         "items": 2,
         "languages": {
-          "en": 2,
           "fr": 2,
           "de": 2,
-          "pt": 2,
-          "ru": 2,
           "zh": 2,
+          "en": 2,
+          "ru": 2,
+          "es": 2,
           "pl": 2,
-          "es": 2
+          "pt": 2
         }
       },
       "Zdrowie i życie": {
         "items": 2,
         "languages": {
-          "en": 2,
           "fr": 2,
           "de": 2,
-          "pt": 2,
-          "ru": 2,
           "zh": 2,
+          "en": 2,
+          "ru": 2,
+          "es": 2,
           "pl": 2,
-          "es": 2
+          "pt": 2
         }
       },
       "Świat": {
-        "items": 3,
+        "items": 2,
         "languages": {
-          "en": 3,
-          "fr": 3,
-          "de": 3,
-          "pt": 3,
-          "ru": 3,
-          "zh": 3,
-          "pl": 3,
-          "es": 3
+          "fr": 2,
+          "de": 2,
+          "zh": 2,
+          "en": 2,
+          "ru": 2,
+          "es": 2,
+          "pl": 2,
+          "pt": 2
         }
       },
       "Ciekawostki": {
         "items": 2,
         "languages": {
-          "en": 2,
           "fr": 2,
           "de": 2,
-          "pt": 2,
-          "ru": 2,
           "zh": 2,
+          "en": 2,
+          "ru": 2,
+          "es": 2,
           "pl": 2,
-          "es": 2
+          "pt": 2
         }
       }
     },
@@ -188,8 +188,8 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       },
       "Regionalne": {
@@ -209,8 +209,8 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -218,8 +218,8 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -227,8 +227,8 @@
       "Natura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -236,8 +236,8 @@
       "Podróże": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -245,8 +245,8 @@
       "Świat": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -254,8 +254,8 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -263,8 +263,8 @@
       "Technologie": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -272,8 +272,8 @@
       "Regionalne": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -281,8 +281,8 @@
       "Świat": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -290,22 +290,22 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       },
       "Natura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       },
       "Świat": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -313,95 +313,95 @@
       "Moto": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       },
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
     "GB": {
+      "Zdrowie i życie": {
+        "items": 3,
+        "languages": {
+          "fr": 3,
+          "pl": 3,
+          "de": 3,
+          "zh": 3,
+          "en": 3,
+          "ru": 3,
+          "es": 3,
+          "pt": 3
+        }
+      },
       "Świat": {
         "items": 3,
         "languages": {
-          "en": 3,
           "fr": 3,
-          "de": 3,
-          "pt": 3,
-          "ru": 3,
-          "zh": 3,
           "pl": 3,
-          "es": 3
-        }
-      },
-      "Zdrowie i życie": {
-        "items": 2,
-        "languages": {
-          "en": 2,
-          "fr": 2,
-          "de": 2,
-          "pt": 2,
-          "ru": 2,
-          "zh": 2,
-          "pl": 2,
-          "es": 2
-        }
-      },
-      "Podatki": {
-        "items": 2,
-        "languages": {
-          "en": 2,
-          "fr": 2,
-          "de": 2,
-          "pt": 2,
-          "ru": 2,
-          "zh": 2,
-          "pl": 2,
-          "es": 2
+          "de": 3,
+          "zh": 3,
+          "en": 3,
+          "ru": 3,
+          "es": 3,
+          "pt": 3
         }
       },
       "Regionalne": {
         "items": 4,
         "languages": {
-          "en": 4,
           "fr": 4,
-          "de": 4,
-          "pt": 4,
-          "ru": 4,
-          "zh": 4,
           "pl": 4,
-          "es": 4
+          "de": 4,
+          "zh": 4,
+          "en": 4,
+          "ru": 4,
+          "es": 4,
+          "pt": 4
+        }
+      },
+      "Podatki": {
+        "items": 2,
+        "languages": {
+          "fr": 2,
+          "pl": 2,
+          "de": 2,
+          "zh": 2,
+          "en": 2,
+          "ru": 2,
+          "es": 2,
+          "pt": 2
         }
       },
       "Prawo i społeczeństwo": {
         "items": 3,
         "languages": {
-          "en": 3,
           "fr": 3,
-          "de": 3,
-          "pt": 3,
-          "ru": 3,
-          "zh": 3,
           "pl": 3,
-          "es": 3
+          "de": 3,
+          "zh": 3,
+          "en": 3,
+          "ru": 3,
+          "es": 3,
+          "pt": 3
         }
       },
       "Natura": {
         "items": 3,
         "languages": {
-          "en": 3,
           "fr": 3,
-          "de": 3,
-          "pt": 3,
-          "ru": 3,
-          "zh": 3,
           "pl": 3,
-          "es": 3
+          "de": 3,
+          "zh": 3,
+          "en": 3,
+          "ru": 3,
+          "es": 3,
+          "pt": 3
         }
       }
     },
@@ -415,92 +415,92 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "en": 1,
           "fr": 1,
-          "de": 1,
-          "pt": 1,
-          "ru": 1,
-          "zh": 1,
           "pl": 1,
-          "es": 1
+          "de": 1,
+          "zh": 1,
+          "en": 1,
+          "ru": 1,
+          "es": 1,
+          "pt": 1
         }
       },
       "Podatki": {
         "items": 3,
         "languages": {
-          "en": 3,
           "fr": 3,
-          "de": 3,
-          "pt": 3,
-          "ru": 3,
-          "zh": 3,
           "pl": 3,
-          "es": 3
+          "de": 3,
+          "zh": 3,
+          "en": 3,
+          "ru": 3,
+          "es": 3,
+          "pt": 3
         }
       },
       "Technologie": {
         "items": 4,
         "languages": {
-          "en": 4,
           "fr": 4,
-          "de": 4,
-          "pt": 4,
-          "ru": 4,
-          "zh": 4,
           "pl": 4,
-          "es": 4
+          "de": 4,
+          "zh": 4,
+          "en": 4,
+          "ru": 4,
+          "es": 4,
+          "pt": 4
         }
       },
       "Kultura": {
         "items": 4,
         "languages": {
-          "en": 4,
           "fr": 4,
-          "de": 4,
-          "pt": 4,
-          "ru": 4,
-          "zh": 4,
           "pl": 4,
-          "es": 4
+          "de": 4,
+          "zh": 4,
+          "en": 4,
+          "ru": 4,
+          "es": 4,
+          "pt": 4
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "en": 2,
           "fr": 2,
-          "de": 2,
-          "pt": 2,
-          "ru": 2,
-          "zh": 2,
           "pl": 2,
-          "es": 2
+          "de": 2,
+          "zh": 2,
+          "en": 2,
+          "ru": 2,
+          "es": 2,
+          "pt": 2
         }
       },
       "Natura": {
         "items": 5,
         "languages": {
-          "en": 5,
           "fr": 5,
-          "de": 5,
-          "pt": 5,
-          "ru": 5,
-          "zh": 5,
           "pl": 5,
-          "es": 5
+          "de": 5,
+          "zh": 5,
+          "en": 5,
+          "ru": 5,
+          "es": 5,
+          "pt": 5
         }
       },
       "Podróże": {
         "items": 1,
         "languages": {
-          "en": 1,
           "fr": 1,
-          "de": 1,
-          "pt": 1,
-          "ru": 1,
-          "zh": 1,
           "pl": 1,
-          "es": 1
+          "de": 1,
+          "zh": 1,
+          "en": 1,
+          "ru": 1,
+          "es": 1,
+          "pt": 1
         }
       }
     },
@@ -508,14 +508,14 @@
       "Biznes": {
         "items": 5,
         "languages": {
-          "en": 5,
           "fr": 5,
           "de": 5,
-          "pt": 5,
-          "ru": 5,
           "zh": 5,
+          "en": 5,
+          "ru": 5,
+          "es": 5,
           "pl": 5,
-          "es": 5
+          "pt": 5
         }
       }
     },
@@ -537,45 +537,45 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
           "fr": 1,
-          "de": 1,
-          "pt": 1,
-          "ru": 1,
-          "zh": 1,
           "pl": 1,
-          "es": 1
+          "de": 1,
+          "zh": 1,
+          "en": 1,
+          "ru": 1,
+          "es": 1,
+          "pt": 1
         }
       },
       "Podróże": {
         "items": 1,
         "languages": {
-          "en": 1,
           "fr": 1,
-          "de": 1,
-          "pt": 1,
-          "ru": 1,
-          "zh": 1,
           "pl": 1,
-          "es": 1
+          "de": 1,
+          "zh": 1,
+          "en": 1,
+          "ru": 1,
+          "es": 1,
+          "pt": 1
         }
       },
       "Technologie": {
         "items": 1,
         "languages": {
-          "en": 1,
           "fr": 1,
-          "de": 1,
-          "pt": 1,
-          "ru": 1,
-          "zh": 1,
           "pl": 1,
-          "es": 1
+          "de": 1,
+          "zh": 1,
+          "en": 1,
+          "ru": 1,
+          "es": 1,
+          "pt": 1
         }
       }
     }
   },
-  "generated_at": "2026-12-31T20:11:05.361343+00:00",
+  "generated_at": "2027-01-01T01:26:24.386924+00:00",
   "items": [
     {
       "id": "fact-1d0e64caf81c611bf36b",
@@ -1181,46 +1181,46 @@
       }
     },
     {
-      "id": "8b1cd77e87bb8390dffb",
+      "id": "4af73b3430f86cb586c4",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "2026 wraps with the lowest small boat arrivals in 6 years",
-      "link": "https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years",
-      "date": "2026-12-31T13:33:16+00:00",
-      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Historic day in fight against harms of smoking",
+      "link": "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking",
+      "date": "2027-01-01T00:01:08+00:00",
+      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "2026 zawija z najniższych małych przylotów łodzi w 6 lat",
+          "title": "Historyczny dzień walki z szkodami w zakresie palenia",
           "description": ""
         },
         "de": {
-          "title": "2026 mit den niedrigsten kleinen Bootsankünften seit 6 Jahren",
+          "title": "Historischer Tag im Kampf gegen die Schäden des Rauchens",
           "description": ""
         },
         "es": {
-          "title": "2026 envolturas con las pequeñas llegadas en barco más bajas en 6 años",
+          "title": "Día histórico en lucha contra los daños de fumar",
           "description": ""
         },
         "pt": {
-          "title": "2026 envoltos com as chegadas mais baixas do barco pequeno em 6 anos",
+          "title": "Dia histórico na luta contra os danos do tabagismo",
           "description": ""
         },
         "fr": {
-          "title": "2026 enveloppe avec les arrivées de petits bateaux les plus bas en 6 ans",
+          "title": "Journée historique de lutte contre les méfaits du tabagisme",
           "description": ""
         },
         "ru": {
-          "title": "2026 год – самый низкий за последние 6 лет показатель прибытия малых судов",
+          "title": "Исторический день в борьбе с вредом курения",
           "description": ""
         },
         "zh": {
-          "title": "2026年 6年来最小的小船抵达",
+          "title": "打击吸烟危害的历史日",
           "description": ""
         }
       },
@@ -1425,46 +1425,46 @@
       "description": ""
     },
     {
-      "id": "c02abbb6fcefc1426e4d",
+      "id": "15b71904db0d57ee71e6",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Zdrowie i życie",
+      "category": "Świat",
       "region": "",
-      "title": "UKHSA cold-health alerts winter 2026/27",
-      "link": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
-      "date": "2026-12-31T12:21:21+00:00",
+      "title": "Biggest Great British Rail Sale yet: 4 million half-price tickets on offer",
+      "link": "https://www.gov.uk/government/news/biggest-great-british-rail-sale-yet-4-million-half-price-tickets-on-offer",
+      "date": "2027-01-01T00:01:08+00:00",
       "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Zimą 2026 / 27",
+          "title": "Największa brytyjska kolej Jeszcze sprzeda?: 4 mln po? rednich biletów na oferty",
           "description": ""
         },
         "de": {
-          "title": "UKHSA Kälte-Gesundheitswarnungen Winter 2026/27",
+          "title": "Größte britische Eisenbahn Verkauf noch: 4 Millionen Halbpreistickets im Angebot",
           "description": ""
         },
         "es": {
-          "title": "UKHSA alertas de salud fría invierno 2026/27",
+          "title": "Gran Gran tren británico Venta todavía: 4 millones de billetes de medio precio en oferta",
           "description": ""
         },
         "pt": {
-          "title": "UKHSA alerta para o frio no Inverno 2026/27",
+          "title": "Maior Grande Ferrovia Britânica Venda ainda: 4 milhões de bilhetes a meio preço em oferta",
           "description": ""
         },
         "fr": {
-          "title": "Alertes de santé froide de l'UKHSA hiver 2026/27",
+          "title": "Le plus grand Grand Chemin de fer britannique Vente encore: 4 millions de billets demi-prix offerts",
           "description": ""
         },
         "ru": {
-          "title": "УКХСА предупреждает о холоде зимой 2026/27",
+          "title": "Крупнейшая британская железная дорога Продажа еще: 4 миллиона билетов по полцены",
           "description": ""
         },
         "zh": {
-          "title": "UKHSA 2026/27年冬季冷保健警报",
+          "title": "大不列颠铁路 售价:400万张半价票",
           "description": ""
         }
       },
@@ -1533,8 +1533,8 @@
       "credit": "Bawaria – Landesamt für Umwelt · Pressemitteilungen – źródło obowiązkowe · https://www.lfu.bayern.de/impressum/index.htm · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {},
-      "description": "",
-      "rights": "A"
+      "rights": "A",
+      "description": ""
     },
     {
       "id": "b7aa348a8175e5e9ee50",
@@ -1698,46 +1698,46 @@
       "description": ""
     },
     {
-      "id": "d95f00b9b954d738e762",
+      "id": "c96ef8cc5b2c4750cd85",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Podatki",
-      "region": "",
-      "title": "Edition 10: Making Tax Digital for Income Tax — software developer newsletter",
-      "link": "https://www.gov.uk/government/publications/edition-10-making-tax-digital-for-income-tax-software-developer-newsletter",
-      "date": "2026-12-31T09:35:19+00:00",
-      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Scottish Government",
+      "category": "Regionalne",
+      "region": "SCT",
+      "title": "Creating a smoke-free generation",
+      "link": "https://www.gov.scot/news/creating-a-smoke-free-generation/",
+      "date": "2027-01-01T00:00:00+00:00",
+      "credit": "Scottish Government · Open Government Licence 3.0 · https://www.gov.scot/publications/guide-to-information/pages/copyright/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Wydanie 10: Podatek cyfrowy dla podatku dochodowego - newsletter programisty",
+          "title": "Tworzenie pokolenia wolnego od dymu",
           "description": ""
         },
         "de": {
-          "title": "Edition 10: Making Tax Digital for Income Tax — Softwareentwickler Newsletter",
+          "title": "Schaffung einer rauchfreien Generation",
           "description": ""
         },
         "es": {
-          "title": "Edición 10: Making Tax Digital for Income Tax — newsletter del desarrollador de software",
+          "title": "Creación de una generación libre de humo",
           "description": ""
         },
         "pt": {
-          "title": "Edição 10: Tornar o imposto digital para o imposto de renda — newsletter desenvolvedor de software",
+          "title": "Criar uma geração livre de fumo",
           "description": ""
         },
         "fr": {
-          "title": "Édition 10: Rendre l'impôt numérique pour l'impôt sur le revenu — bulletin de développement de logiciels",
+          "title": "Créer une génération sans fumée",
           "description": ""
         },
         "ru": {
-          "title": "Издание 10: Making Tax Digital for Income Tax — информационный бюллетень для разработчиков программного обеспечения",
+          "title": "Создание поколения без дыма",
           "description": ""
         },
         "zh": {
-          "title": "第10版:将税收数字化用于所得税——软件开发商通讯",
+          "title": "创造无烟一代",
           "description": ""
         }
       },
@@ -1971,46 +1971,46 @@
       "description": ""
     },
     {
-      "id": "980e0cd5bb02620d5d57",
+      "id": "d95f00b9b954d738e762",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Northern Ireland Office",
-      "category": "Regionalne",
-      "region": "NIR",
-      "title": "UK celebrates recipients from Northern Ireland in HM The King's New Year Honours List",
-      "link": "https://www.gov.uk/government/news/uk-celebrates-recipients-from-northern-ireland-in-hm-the-kings-new-year-honours-list",
-      "date": "2026-12-30T22:30:01+00:00",
-      "credit": "Northern Ireland Office · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "HM Revenue & Customs",
+      "category": "Podatki",
+      "region": "",
+      "title": "Edition 10: Making Tax Digital for Income Tax — software developer newsletter",
+      "link": "https://www.gov.uk/government/publications/edition-10-making-tax-digital-for-income-tax-software-developer-newsletter",
+      "date": "2026-12-31T09:35:19+00:00",
+      "credit": "HM Revenue & Customs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Wielka Brytania obchodzi odbiorców z Irlandii Północnej w HM The King 's New Year Honours List",
+          "title": "Wydanie 10: Podatek cyfrowy dla podatku dochodowego - newsletter programisty",
           "description": ""
         },
         "de": {
-          "title": "Großbritannien feiert Empfänger aus Nordirland in HM The King's New Year Honours List",
+          "title": "Edition 10: Making Tax Digital for Income Tax — Softwareentwickler Newsletter",
           "description": ""
         },
         "es": {
-          "title": "Reino Unido celebra los receptores de Irlanda del Norte en HM The King's New Year Honours List",
+          "title": "Edición 10: Making Tax Digital for Income Tax — newsletter del desarrollador de software",
           "description": ""
         },
         "pt": {
-          "title": "Reino Unido celebra destinatários da Irlanda do Norte em HM The King's New Year Honors List",
+          "title": "Edição 10: Tornar o imposto digital para o imposto de renda — newsletter desenvolvedor de software",
           "description": ""
         },
         "fr": {
-          "title": "Le Royaume-Uni célèbre les récipiendaires d'Irlande du Nord à HM The New Year Honors List",
+          "title": "Édition 10: Rendre l'impôt numérique pour l'impôt sur le revenu — bulletin de développement de logiciels",
           "description": ""
         },
         "ru": {
-          "title": "Великобритания отмечает получателей из Северной Ирландии в Списке почестей короля",
+          "title": "Издание 10: Making Tax Digital for Income Tax — информационный бюллетень для разработчиков программного обеспечения",
           "description": ""
         },
         "zh": {
-          "title": "英国在HM庆祝来自北爱尔兰的获奖者 国王新年荣誉名单",
+          "title": "第10版:将税收数字化用于所得税——软件开发商通讯",
           "description": ""
         }
       },
@@ -2195,46 +2195,46 @@
       "rights": "A"
     },
     {
-      "id": "03dfb1df0f63373176a0",
+      "id": "980e0cd5bb02620d5d57",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Ministry of Justice",
-      "category": "Prawo i społeczeństwo",
-      "region": "",
-      "title": "100 places added to South-West prison to keep streets safe",
-      "link": "https://www.gov.uk/government/news/100-places-added-to-south-west-prison-to-keep-streets-safe",
-      "date": "2026-12-30T00:01:02+00:00",
-      "credit": "Ministry of Justice · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Northern Ireland Office",
+      "category": "Regionalne",
+      "region": "NIR",
+      "title": "UK celebrates recipients from Northern Ireland in HM The King's New Year Honours List",
+      "link": "https://www.gov.uk/government/news/uk-celebrates-recipients-from-northern-ireland-in-hm-the-kings-new-year-honours-list",
+      "date": "2026-12-30T22:30:01+00:00",
+      "credit": "Northern Ireland Office · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "100 miejsc dodanych do więzienia South- West, aby ulice były bezpieczne",
+          "title": "Wielka Brytania obchodzi odbiorców z Irlandii Północnej w HM The King 's New Year Honours List",
           "description": ""
         },
         "de": {
-          "title": "100 Plätze zum Südwestgefängnis hinzugefügt, um Straßen sicher zu halten",
+          "title": "Großbritannien feiert Empfänger aus Nordirland in HM The King's New Year Honours List",
           "description": ""
         },
         "es": {
-          "title": "100 lugares añadidos a la prisión Sur-Oeste para mantener las calles seguras",
+          "title": "Reino Unido celebra los receptores de Irlanda del Norte en HM The King's New Year Honours List",
           "description": ""
         },
         "pt": {
-          "title": "100 lugares adicionados à prisão Sudoeste para manter as ruas seguras",
+          "title": "Reino Unido celebra destinatários da Irlanda do Norte em HM The King's New Year Honors List",
           "description": ""
         },
         "fr": {
-          "title": "100 places ajoutées à la prison du Sud-Ouest pour protéger les rues",
+          "title": "Le Royaume-Uni célèbre les récipiendaires d'Irlande du Nord à HM The New Year Honors List",
           "description": ""
         },
         "ru": {
-          "title": "100 мест добавлено в тюрьму на юго-западе, чтобы обеспечить безопасность улиц",
+          "title": "Великобритания отмечает получателей из Северной Ирландии в Списке почестей короля",
           "description": ""
         },
         "zh": {
-          "title": "西南监狱增加100个地方,以保障街道安全",
+          "title": "英国在HM庆祝来自北爱尔兰的获奖者 国王新年荣誉名单",
           "description": ""
         }
       },
@@ -2401,46 +2401,46 @@
       "rights": "A"
     },
     {
-      "id": "5edd61469ca302f01844",
+      "id": "03dfb1df0f63373176a0",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department for Environment, Food & Rural Affairs",
-      "category": "Natura",
+      "source": "Ministry of Justice",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "Government confirms £7.5m for new national forest in North East",
-      "link": "https://www.gov.uk/government/news/government-confirms-75m-for-new-national-forest-in-north-east",
+      "title": "100 places added to South-West prison to keep streets safe",
+      "link": "https://www.gov.uk/government/news/100-places-added-to-south-west-prison-to-keep-streets-safe",
       "date": "2026-12-30T00:01:02+00:00",
-      "credit": "Department for Environment, Food & Rural Affairs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "credit": "Ministry of Justice · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Rząd potwierdza 7,5 mln funtów na nowy las narodowy na północnym wschodzie",
+          "title": "100 miejsc dodanych do więzienia South- West, aby ulice były bezpieczne",
           "description": ""
         },
         "de": {
-          "title": "Regierung bestätigt 7,5 Millionen Pfund für neuen Nationalwald im Nordosten",
+          "title": "100 Plätze zum Südwestgefängnis hinzugefügt, um Straßen sicher zu halten",
           "description": ""
         },
         "es": {
-          "title": "Government confirms £7.5m for new national forest in North East",
+          "title": "100 lugares añadidos a la prisión Sur-Oeste para mantener las calles seguras",
           "description": ""
         },
         "pt": {
-          "title": "Governo confirma £7,5m para nova floresta nacional no Nordeste",
+          "title": "100 lugares adicionados à prisão Sudoeste para manter as ruas seguras",
           "description": ""
         },
         "fr": {
-          "title": "Le gouvernement confirme 7,5 millions de livres pour la nouvelle forêt nationale dans le Nord-Est",
+          "title": "100 places ajoutées à la prison du Sud-Ouest pour protéger les rues",
           "description": ""
         },
         "ru": {
-          "title": "Правительство утвердило 7,5 млн фунтов стерлингов на новый национальный лес на северо-востоке страны",
+          "title": "100 мест добавлено в тюрьму на юго-западе, чтобы обеспечить безопасность улиц",
           "description": ""
         },
         "zh": {
-          "title": "政府确认在东北新建国家森林750万英镑",
+          "title": "西南监狱增加100个地方,以保障街道安全",
           "description": ""
         }
       },
@@ -2560,46 +2560,46 @@
       "rights": "A"
     },
     {
-      "id": "9cf4080ca478297e173b",
+      "id": "5edd61469ca302f01844",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Scottish Government",
-      "category": "Regionalne",
-      "region": "SCT",
-      "title": "Improving facilities for people with disabilities",
-      "link": "https://www.gov.scot/news/improving-facilities-for-people-with-disabilities/",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Scottish Government · Open Government Licence 3.0 · https://www.gov.scot/publications/guide-to-information/pages/copyright/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Department for Environment, Food & Rural Affairs",
+      "category": "Natura",
+      "region": "",
+      "title": "Government confirms £7.5m for new national forest in North East",
+      "link": "https://www.gov.uk/government/news/government-confirms-75m-for-new-national-forest-in-north-east",
+      "date": "2026-12-30T00:01:02+00:00",
+      "credit": "Department for Environment, Food & Rural Affairs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Poprawa infrastruktury dla osób niepełnosprawnych",
+          "title": "Rząd potwierdza 7,5 mln funtów na nowy las narodowy na północnym wschodzie",
           "description": ""
         },
         "de": {
-          "title": "Verbesserung der Einrichtungen für Menschen mit Behinderungen",
+          "title": "Regierung bestätigt 7,5 Millionen Pfund für neuen Nationalwald im Nordosten",
           "description": ""
         },
         "es": {
-          "title": "Mejora de las instalaciones para las personas con discapacidad",
+          "title": "Government confirms £7.5m for new national forest in North East",
           "description": ""
         },
         "pt": {
-          "title": "Melhorar as instalações das pessoas com deficiência",
+          "title": "Governo confirma £7,5m para nova floresta nacional no Nordeste",
           "description": ""
         },
         "fr": {
-          "title": "Amélioration des installations pour les personnes handicapées",
+          "title": "Le gouvernement confirme 7,5 millions de livres pour la nouvelle forêt nationale dans le Nord-Est",
           "description": ""
         },
         "ru": {
-          "title": "Улучшение условий для инвалидов",
+          "title": "Правительство утвердило 7,5 млн фунтов стерлингов на новый национальный лес на северо-востоке страны",
           "description": ""
         },
         "zh": {
-          "title": "改善残疾人设施",
+          "title": "政府确认在东北新建国家森林750万英镑",
           "description": ""
         }
       },
@@ -2701,46 +2701,46 @@
       "description": ""
     },
     {
-      "id": "7c8403bcce02f91f8d43",
+      "id": "c02abbb6fcefc1426e4d",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Świat",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "Professor Francis Livens honoured with CBE by His Majesty the King",
-      "link": "https://www.gov.uk/government/news/professor-francis-livens-honoured-with-cbe-by-his-majesty-the-king",
-      "date": "2026-12-31T11:10:44+00:00",
+      "title": "UKHSA cold-health alerts winter 2026/27",
+      "link": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
+      "date": "2026-12-31T12:21:21+00:00",
       "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Profesor Francis Livens uhonorowany CBE przez Jego Wysokość Króla",
+          "title": "Zimą 2026 / 27",
           "description": ""
         },
         "de": {
-          "title": "Professor Francis Livens mit CBE von Seiner Majestät dem König geehrt",
+          "title": "UKHSA Kälte-Gesundheitswarnungen Winter 2026/27",
           "description": ""
         },
         "es": {
-          "title": "El profesor Francis Livens ha honrado con CBE por Su Majestad el Rey",
+          "title": "UKHSA alertas de salud fría invierno 2026/27",
           "description": ""
         },
         "pt": {
-          "title": "Professor Francis Livens honrado com o CBE por Sua Majestade o Rei",
+          "title": "UKHSA alerta para o frio no Inverno 2026/27",
           "description": ""
         },
         "fr": {
-          "title": "Le professeur Francis Livens honoré par le CBE par Sa Majesté le Roi",
+          "title": "Alertes de santé froide de l'UKHSA hiver 2026/27",
           "description": ""
         },
         "ru": {
-          "title": "Профессор Фрэнсис Ливенс удостоен награды CBE от Его Величества Короля",
+          "title": "УКХСА предупреждает о холоде зимой 2026/27",
           "description": ""
         },
         "zh": {
-          "title": "国王陛下授予弗朗西斯·利文斯教授CBE荣誉",
+          "title": "UKHSA 2026/27年冬季冷保健警报",
           "description": ""
         }
       },
@@ -2842,46 +2842,46 @@
       "description": ""
     },
     {
-      "id": "aaa3d7e63bd17094169b",
+      "id": "2fef836c89ae3175fb6c",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "Great British Energy solar panels cut bills for NHS",
-      "link": "https://www.gov.uk/government/news/great-british-energy-solar-panels-cut-bills-for-nhs",
-      "date": "2026-12-29T11:51:51+00:00",
-      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Professor Madeleine Campbell reappointed as chair of the Animal Welfare Committee, along with five committee members",
+      "link": "https://www.gov.uk/government/news/professor-madeleine-campbell-reappointed-as-chair-of-the-animal-welfare-committee-along-with-five-committee-members",
+      "date": "2027-01-01T00:01:07+00:00",
+      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Wielkie British Energy panele słoneczne cięcia rachunków za NHS",
+          "title": "Profesor Madeleine Campbell ponownie mianowany przewodniczącym Komitetu ds. Dobrostanu Zwierząt wraz z pięcioma członkami komitetu",
           "description": ""
         },
         "de": {
-          "title": "Great British Energy Solarmodule schneiden Rechnungen für NHS",
+          "title": "Professor Madeleine Campbell wurde zusammen mit fünf Ausschussmitgliedern wieder zum Vorsitzenden des Tierschutzausschusses ernannt",
           "description": ""
         },
         "es": {
-          "title": "Grandes paneles solares de energía británica cortan las facturas para NHS",
+          "title": "El profesor Madeleine Campbell volvió a nombrar presidente del Comité de Bienestar Animal, junto con cinco miembros del comité",
           "description": ""
         },
         "pt": {
-          "title": "Grande British Energy painéis solares cortar contas para NHS",
+          "title": "A professora Madeleine Campbell foi nomeada presidente do Comitê de Bem-Estar Animal, juntamente com cinco membros do comitê",
           "description": ""
         },
         "fr": {
-          "title": "Grands panneaux solaires British Energy coupent les factures pour NHS",
+          "title": "La professeure Madeleine Campbell a de nouveau été nommée présidente du Comité du bien-être des animaux, ainsi que cinq membres du Comité.",
           "description": ""
         },
         "ru": {
-          "title": "Британские солнечные панели сократили расходы на NHS",
+          "title": "Профессор Мадлен Кэмпбелл вновь назначена председателем Комитета по защите животных вместе с пятью членами комитета.",
           "description": ""
         },
         "zh": {
-          "title": "英国大能源太阳能电池板削减NHS的账单",
+          "title": "Madeleine Campbell教授与五名委员会成员再次被任命为动物福利委员会主席",
           "description": ""
         }
       },
@@ -2954,46 +2954,46 @@
       "description": ""
     },
     {
-      "id": "61ad3edccd3a7cb958d4",
+      "id": "9cf4080ca478297e173b",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "HM Revenue & Customs",
-      "category": "Podatki",
-      "region": "",
-      "title": "Thousands wrap up their tax returns over Christmas",
-      "link": "https://www.gov.uk/government/news/thousands-wrap-up-their-tax-returns-over-christmas",
-      "date": "2026-12-29T10:59:15+00:00",
-      "credit": "HM Revenue & Customs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Scottish Government",
+      "category": "Regionalne",
+      "region": "SCT",
+      "title": "Improving facilities for people with disabilities",
+      "link": "https://www.gov.scot/news/improving-facilities-for-people-with-disabilities/",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Scottish Government · Open Government Licence 3.0 · https://www.gov.scot/publications/guide-to-information/pages/copyright/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Tysiące zawijają swoje deklaracje podatkowe w Boże Narodzenie",
+          "title": "Poprawa infrastruktury dla osób niepełnosprawnych",
           "description": ""
         },
         "de": {
-          "title": "Tausende verpacken ihre Steuererklärungen über Weihnachten",
+          "title": "Verbesserung der Einrichtungen für Menschen mit Behinderungen",
           "description": ""
         },
         "es": {
-          "title": "Miles envuelven sus declaraciones de impuestos sobre Navidad",
+          "title": "Mejora de las instalaciones para las personas con discapacidad",
           "description": ""
         },
         "pt": {
-          "title": "Milhares terminam suas declarações de impostos no Natal",
+          "title": "Melhorar as instalações das pessoas com deficiência",
           "description": ""
         },
         "fr": {
-          "title": "Des milliers de personnes ont terminé leurs déclarations de revenus pour Noël",
+          "title": "Amélioration des installations pour les personnes handicapées",
           "description": ""
         },
         "ru": {
-          "title": "Тысячи людей заполняют свои налоговые декларации на Рождество",
+          "title": "Улучшение условий для инвалидов",
           "description": ""
         },
         "zh": {
-          "title": "上千人在圣诞节后完成纳税申报",
+          "title": "改善残疾人设施",
           "description": ""
         }
       },
@@ -3095,46 +3095,46 @@
       "description": ""
     },
     {
-      "id": "6b6f5b171e3f734c6cc2",
+      "id": "61ad3edccd3a7cb958d4",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department for Work and Pensions",
-      "category": "Prawo i społeczeństwo",
+      "source": "HM Revenue & Customs",
+      "category": "Podatki",
       "region": "",
-      "title": "A year in employment: 400,000 more in work, new opportunities for young people and sick pay from day one",
-      "link": "https://www.gov.uk/government/news/a-year-in-employment-400000-more-in-work-new-opportunities-for-young-people-and-sick-pay-from-day-one",
-      "date": "2026-12-29T19:13:04+00:00",
-      "credit": "Department for Work and Pensions · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Thousands wrap up their tax returns over Christmas",
+      "link": "https://www.gov.uk/government/news/thousands-wrap-up-their-tax-returns-over-christmas",
+      "date": "2026-12-29T10:59:15+00:00",
+      "credit": "HM Revenue & Customs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Rok zatrudnienia: 400,000 więcej w pracy, nowe możliwości dla młodych ludzi i chorobowe od pierwszego dnia",
+          "title": "Tysiące zawijają swoje deklaracje podatkowe w Boże Narodzenie",
           "description": ""
         },
         "de": {
-          "title": "Ein Jahr Beschäftigung: 400.000 mehr Arbeit, neue Chancen für junge Menschen und Krankengeld vom ersten Tag an",
+          "title": "Tausende verpacken ihre Steuererklärungen über Weihnachten",
           "description": ""
         },
         "es": {
-          "title": "Un año de empleo: 400.000 más en el trabajo, nuevas oportunidades para los jóvenes y el pago por enfermedad desde el primer día",
+          "title": "Miles envuelven sus declaraciones de impuestos sobre Navidad",
           "description": ""
         },
         "pt": {
-          "title": "Um ano de emprego: 400.000 mais no trabalho, novas oportunidades para os jovens e salário de doentes desde o primeiro dia",
+          "title": "Milhares terminam suas declarações de impostos no Natal",
           "description": ""
         },
         "fr": {
-          "title": "Une année d'emploi: 400 000 emplois supplémentaires, de nouvelles opportunités pour les jeunes et une rémunération de maladie à partir du premier jour",
+          "title": "Des milliers de personnes ont terminé leurs déclarations de revenus pour Noël",
           "description": ""
         },
         "ru": {
-          "title": "Год в сфере занятости: на 400 000 больше в сфере труда, новые возможности для молодежи и больничная зарплата с первого дня",
+          "title": "Тысячи людей заполняют свои налоговые декларации на Рождество",
           "description": ""
         },
         "zh": {
-          "title": "就业一年:再就业400 000人,为年轻人提供新的机会和从第一天起的病假工资",
+          "title": "上千人在圣诞节后完成纳税申报",
           "description": ""
         }
       },
@@ -3236,46 +3236,46 @@
       "description": ""
     },
     {
-      "id": "9876aa31d558f4f307b5",
+      "id": "6b6f5b171e3f734c6cc2",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department for Environment, Food & Rural Affairs",
-      "category": "Natura",
+      "source": "Department for Work and Pensions",
+      "category": "Prawo i społeczeństwo",
       "region": "",
-      "title": "A greener and more resilient Britain in 2026: New bathing waters, record rooftop solar and flood defences",
-      "link": "https://www.gov.uk/government/news/a-greener-and-more-resilient-britain-in-2026-new-bathing-waters-record-rooftop-solar-and-flood-defences",
-      "date": "2026-12-28T00:01:02+00:00",
-      "credit": "Department for Environment, Food & Rural Affairs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "A year in employment: 400,000 more in work, new opportunities for young people and sick pay from day one",
+      "link": "https://www.gov.uk/government/news/a-year-in-employment-400000-more-in-work-new-opportunities-for-young-people-and-sick-pay-from-day-one",
+      "date": "2026-12-29T19:13:04+00:00",
+      "credit": "Department for Work and Pensions · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Zielniejsza i bardziej odporna Wielka Brytania w 2026 r.: Nowe wody kąpielowe, rekordowa ochrona dachu słonecznego i przeciwpowodziowego",
+          "title": "Rok zatrudnienia: 400,000 więcej w pracy, nowe możliwości dla młodych ludzi i chorobowe od pierwszego dnia",
           "description": ""
         },
         "de": {
-          "title": "Ein grüneres und widerstandsfähigeres Großbritannien im Jahr 2026: Neue Badegewässer, Rekorddach-Solar- und Hochwasserschutz",
+          "title": "Ein Jahr Beschäftigung: 400.000 mehr Arbeit, neue Chancen für junge Menschen und Krankengeld vom ersten Tag an",
           "description": ""
         },
         "es": {
-          "title": "Gran Bretaña más verde y más resiliente en 2026: Nuevas aguas de baño, récord de defensas solares e inundaciones en la azotea",
+          "title": "Un año de empleo: 400.000 más en el trabajo, nuevas oportunidades para los jóvenes y el pago por enfermedad desde el primer día",
           "description": ""
         },
         "pt": {
-          "title": "Uma Grã-Bretanha mais verde e mais resistente em 2026: Novas águas balneares, novas defesas solares e inundações",
+          "title": "Um ano de emprego: 400.000 mais no trabalho, novas oportunidades para os jovens e salário de doentes desde o primeiro dia",
           "description": ""
         },
         "fr": {
-          "title": "Une Grande-Bretagne plus verte et plus résiliente en 2026 : de nouvelles eaux de baignade, des défenses solaires et des inondations records sur les toits",
+          "title": "Une année d'emploi: 400 000 emplois supplémentaires, de nouvelles opportunités pour les jeunes et une rémunération de maladie à partir du premier jour",
           "description": ""
         },
         "ru": {
-          "title": "Более экологичная и устойчивая Британия в 2026 году: новые воды для купания, рекордные солнечные батареи на крыше и защита от наводнений",
+          "title": "Год в сфере занятости: на 400 000 больше в сфере труда, новые возможности для молодежи и больничная зарплата с первого дня",
           "description": ""
         },
         "zh": {
-          "title": "2026年更绿色、更坚韧的英国: 新的浴地,",
+          "title": "就业一年:再就业400 000人,为年轻人提供新的机会和从第一天起的病假工资",
           "description": ""
         }
       },
@@ -3377,46 +3377,46 @@
       "description": ""
     },
     {
-      "id": "c4d2a38e53d527f5afa3",
+      "id": "9876aa31d558f4f307b5",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Scottish Government",
-      "category": "Regionalne",
-      "region": "SCT",
-      "title": "The King’s New Year’s Honours 2027",
-      "link": "https://www.gov.scot/news/the-kings-new-years-honours-2027/",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Scottish Government · Open Government Licence 3.0 · https://www.gov.scot/publications/guide-to-information/pages/copyright/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Department for Environment, Food & Rural Affairs",
+      "category": "Natura",
+      "region": "",
+      "title": "A greener and more resilient Britain in 2026: New bathing waters, record rooftop solar and flood defences",
+      "link": "https://www.gov.uk/government/news/a-greener-and-more-resilient-britain-in-2026-new-bathing-waters-record-rooftop-solar-and-flood-defences",
+      "date": "2026-12-28T00:01:02+00:00",
+      "credit": "Department for Environment, Food & Rural Affairs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Honory nowego roku 2027",
+          "title": "Zielniejsza i bardziej odporna Wielka Brytania w 2026 r.: Nowe wody kąpielowe, rekordowa ochrona dachu słonecznego i przeciwpowodziowego",
           "description": ""
         },
         "de": {
-          "title": "Die Neujahrsehre des Königs 2027",
+          "title": "Ein grüneres und widerstandsfähigeres Großbritannien im Jahr 2026: Neue Badegewässer, Rekorddach-Solar- und Hochwasserschutz",
           "description": ""
         },
         "es": {
-          "title": "Año Nuevo del Rey 2027",
+          "title": "Gran Bretaña más verde y más resiliente en 2026: Nuevas aguas de baño, récord de defensas solares e inundaciones en la azotea",
           "description": ""
         },
         "pt": {
-          "title": "As Honras do Ano Novo do Rei 2027",
+          "title": "Uma Grã-Bretanha mais verde e mais resistente em 2026: Novas águas balneares, novas defesas solares e inundações",
           "description": ""
         },
         "fr": {
-          "title": "Le Roi du Nouvel An Récompenses 2027",
+          "title": "Une Grande-Bretagne plus verte et plus résiliente en 2026 : de nouvelles eaux de baignade, des défenses solaires et des inondations records sur les toits",
           "description": ""
         },
         "ru": {
-          "title": "Новогодние почести короля 2027",
+          "title": "Более экологичная и устойчивая Британия в 2026 году: новые воды для купания, рекордные солнечные батареи на крыше и защита от наводнений",
           "description": ""
         },
         "zh": {
-          "title": "王新年荣誉2027年",
+          "title": "2026年更绿色、更坚韧的英国: 新的浴地,",
           "description": ""
         }
       },
@@ -3518,46 +3518,46 @@
       "description": ""
     },
     {
-      "id": "249a41522eba5ea9b70f",
+      "id": "aaa3d7e63bd17094169b",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "Marine Management Organisation Chief Executive awarded MBE in King's New Year Honours",
-      "link": "https://www.gov.uk/government/news/marine-management-organisation-chief-executive-awarded-mbe-in-kings-new-year-honours",
-      "date": "2026-12-31T09:26:26+00:00",
-      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Great British Energy solar panels cut bills for NHS",
+      "link": "https://www.gov.uk/government/news/great-british-energy-solar-panels-cut-bills-for-nhs",
+      "date": "2026-12-29T11:51:51+00:00",
+      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Dyrektor Naczelny Organizacji Zarządzania Morskiego otrzymał nagrodę MBE w nowym roku",
+          "title": "Wielkie British Energy panele słoneczne cięcia rachunków za NHS",
           "description": ""
         },
         "de": {
-          "title": "Marine Management Organisation Chief Executive ausgezeichnet MBE in King's New Year Honours",
+          "title": "Great British Energy Solarmodule schneiden Rechnungen für NHS",
           "description": ""
         },
         "es": {
-          "title": "Jefe Ejecutivo de la Organización de Gestión Marina otorgó MBE en honores de Año Nuevo de King",
+          "title": "Grandes paneles solares de energía británica cortan las facturas para NHS",
           "description": ""
         },
         "pt": {
-          "title": "Diretor Executivo da Organização de Gestão Marinha premiado MBE em King's New Year Honors",
+          "title": "Grande British Energy painéis solares cortar contas para NHS",
           "description": ""
         },
         "fr": {
-          "title": "Organisation de gestion maritime Le chef de l'exécutif a décerné le MBE à King's New Year Honors",
+          "title": "Grands panneaux solaires British Energy coupent les factures pour NHS",
           "description": ""
         },
         "ru": {
-          "title": "Главный исполнительный директор морской организации награжден MBE в честь Нового года короля",
+          "title": "Британские солнечные панели сократили расходы на NHS",
           "description": ""
         },
         "zh": {
-          "title": "海洋管理组织首席执行官授予MBE国王新年荣誉",
+          "title": "英国大能源太阳能电池板削减NHS的账单",
           "description": ""
         }
       },
@@ -3659,46 +3659,46 @@
       "description": ""
     },
     {
-      "id": "fdd7c89568c8134631c6",
+      "id": "8b1cd77e87bb8390dffb",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department for Work and Pensions",
-      "category": "Prawo i społeczeństwo",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "Up to one million households access vital support thanks to government innovation – are you missing out?",
-      "link": "https://www.gov.uk/government/news/up-to-one-million-households-access-vital-support-thanks-to-government-innovation-are-you-missing-out",
-      "date": "2026-12-29T18:48:38+00:00",
-      "credit": "Department for Work and Pensions · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "2026 wraps with the lowest small boat arrivals in 6 years",
+      "link": "https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years",
+      "date": "2026-12-31T13:33:16+00:00",
+      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Czy nawet milion gospodarstw domowych ma dostęp do niezbędnego wsparcia dzięki innowacjom rządowym?",
+          "title": "2026 zawija z najniższych małych przylotów łodzi w 6 lat",
           "description": ""
         },
         "de": {
-          "title": "Bis zu einer Million Haushalte haben dank staatlicher Innovationen Zugang zu lebenswichtiger Unterstützung – verpassen Sie das?",
+          "title": "2026 mit den niedrigsten kleinen Bootsankünften seit 6 Jahren",
           "description": ""
         },
         "es": {
-          "title": "Hasta un millón de hogares acceden al apoyo vital gracias a la innovación del gobierno – ¿te estás perdiendo?",
+          "title": "2026 envolturas con las pequeñas llegadas en barco más bajas en 6 años",
           "description": ""
         },
         "pt": {
-          "title": "Até um milhão de famílias têm acesso a apoio vital graças à inovação governamental – está a perder?",
+          "title": "2026 envoltos com as chegadas mais baixas do barco pequeno em 6 anos",
           "description": ""
         },
         "fr": {
-          "title": "Jusqu'à un million de ménages ont accès à un soutien vital grâce à l'innovation gouvernementale – manquez-vous?",
+          "title": "2026 enveloppe avec les arrivées de petits bateaux les plus bas en 6 ans",
           "description": ""
         },
         "ru": {
-          "title": "До миллиона домохозяйств получают жизненно важную поддержку благодаря правительственным инновациям.",
+          "title": "2026 год – самый низкий за последние 6 лет показатель прибытия малых судов",
           "description": ""
         },
         "zh": {
-          "title": "多亏政府创新, 多达100万户家庭获得重要支持,",
+          "title": "2026年 6年来最小的小船抵达",
           "description": ""
         }
       },
@@ -3771,46 +3771,46 @@
       "description": ""
     },
     {
-      "id": "09ab1c20c1a1b5be9570",
+      "id": "c4d2a38e53d527f5afa3",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department for Environment, Food & Rural Affairs",
-      "category": "Natura",
-      "region": "",
-      "title": "Millions of people set to benefit from new National River Walks",
-      "link": "https://www.gov.uk/government/news/millions-of-people-set-to-benefit-from-new-national-river-walks",
-      "date": "2026-12-26T00:01:04+00:00",
-      "credit": "Department for Environment, Food & Rural Affairs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Scottish Government",
+      "category": "Regionalne",
+      "region": "SCT",
+      "title": "The King’s New Year’s Honours 2027",
+      "link": "https://www.gov.scot/news/the-kings-new-years-honours-2027/",
+      "date": "2026-12-30T00:00:00+00:00",
+      "credit": "Scottish Government · Open Government Licence 3.0 · https://www.gov.scot/publications/guide-to-information/pages/copyright/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Miliony ludzi, którzy chcą skorzystać z nowych National River Walks",
+          "title": "Honory nowego roku 2027",
           "description": ""
         },
         "de": {
-          "title": "Millionen von Menschen profitieren von neuen National River Walks",
+          "title": "Die Neujahrsehre des Königs 2027",
           "description": ""
         },
         "es": {
-          "title": "Millones de personas se beneficiaron de nuevos paseos por el Río Nacional",
+          "title": "Año Nuevo del Rey 2027",
           "description": ""
         },
         "pt": {
-          "title": "Milhões de pessoas começaram a se beneficiar de novas Caminhadas Nacionais do Rio",
+          "title": "As Honras do Ano Novo do Rei 2027",
           "description": ""
         },
         "fr": {
-          "title": "Des millions de personnes vont bénéficier de nouvelles promenades sur la rivière nationale",
+          "title": "Le Roi du Nouvel An Récompenses 2027",
           "description": ""
         },
         "ru": {
-          "title": "Миллионы людей получат выгоду от новых прогулок по реке",
+          "title": "Новогодние почести короля 2027",
           "description": ""
         },
         "zh": {
-          "title": "数百万人准备从新的 \" 国家河流行走 \" 中受益",
+          "title": "王新年荣誉2027年",
           "description": ""
         }
       },
@@ -3912,46 +3912,46 @@
       "description": ""
     },
     {
-      "id": "8f7a3154e6ccd7fb1c85",
+      "id": "fdd7c89568c8134631c6",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Scottish Government",
-      "category": "Regionalne",
-      "region": "SCT",
-      "title": "The King’s New Year Honours 2027 – Police, Fire and Ambulance",
-      "link": "https://www.gov.scot/news/the-kings-new-year-honours-2027-police-fire-and-ambulance/",
-      "date": "2026-12-30T00:00:00+00:00",
-      "credit": "Scottish Government · Open Government Licence 3.0 · https://www.gov.scot/publications/guide-to-information/pages/copyright/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "source": "Department for Work and Pensions",
+      "category": "Prawo i społeczeństwo",
+      "region": "",
+      "title": "Up to one million households access vital support thanks to government innovation – are you missing out?",
+      "link": "https://www.gov.uk/government/news/up-to-one-million-households-access-vital-support-thanks-to-government-innovation-are-you-missing-out",
+      "date": "2026-12-29T18:48:38+00:00",
+      "credit": "Department for Work and Pensions · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Nowy Rok Króla Honours 2027 - Policja, Ogień i Karetka",
+          "title": "Czy nawet milion gospodarstw domowych ma dostęp do niezbędnego wsparcia dzięki innowacjom rządowym?",
           "description": ""
         },
         "de": {
-          "title": "Die Neujahrsehre des Königs 2027 - Polizei, Feuer und Krankenwagen",
+          "title": "Bis zu einer Million Haushalte haben dank staatlicher Innovationen Zugang zu lebenswichtiger Unterstützung – verpassen Sie das?",
           "description": ""
         },
         "es": {
-          "title": "Año Nuevo del Rey 2027 – Policía, Fuego y Ambulancia",
+          "title": "Hasta un millón de hogares acceden al apoyo vital gracias a la innovación del gobierno – ¿te estás perdiendo?",
           "description": ""
         },
         "pt": {
-          "title": "O Ano Novo do Rei honra 2027 – Polícia, Fogo e Ambulância",
+          "title": "Até um milhão de famílias têm acesso a apoio vital graças à inovação governamental – está a perder?",
           "description": ""
         },
         "fr": {
-          "title": "Le Roi rend hommage au Nouvel An 2027 – Police, incendie et ambulance",
+          "title": "Jusqu'à un million de ménages ont accès à un soutien vital grâce à l'innovation gouvernementale – manquez-vous?",
           "description": ""
         },
         "ru": {
-          "title": "Новый год короля 2027: полиция, пожарная и скорая помощь",
+          "title": "До миллиона домохозяйств получают жизненно важную поддержку благодаря правительственным инновациям.",
           "description": ""
         },
         "zh": {
-          "title": "国王的2027年新年荣誉——警察、消防和救护车",
+          "title": "多亏政府创新, 多达100万户家庭获得重要支持,",
           "description": ""
         }
       },
@@ -4046,6 +4046,53 @@
         },
         "zh": {
           "title": "WOPR的新设备将加强西波美拉尼亚居民的安全",
+          "description": ""
+        }
+      },
+      "rights": "A",
+      "description": ""
+    },
+    {
+      "id": "09ab1c20c1a1b5be9570",
+      "country": "GB",
+      "publisher_country": "GB",
+      "editorial_reviewed": false,
+      "lang": "en",
+      "source": "Department for Environment, Food & Rural Affairs",
+      "category": "Natura",
+      "region": "",
+      "title": "Millions of people set to benefit from new National River Walks",
+      "link": "https://www.gov.uk/government/news/millions-of-people-set-to-benefit-from-new-national-river-walks",
+      "date": "2026-12-26T00:01:04+00:00",
+      "credit": "Department for Environment, Food & Rural Affairs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "publisher_type": "Informacja publiczna",
+      "translations": {
+        "pl": {
+          "title": "Miliony ludzi, którzy chcą skorzystać z nowych National River Walks",
+          "description": ""
+        },
+        "de": {
+          "title": "Millionen von Menschen profitieren von neuen National River Walks",
+          "description": ""
+        },
+        "es": {
+          "title": "Millones de personas se beneficiaron de nuevos paseos por el Río Nacional",
+          "description": ""
+        },
+        "pt": {
+          "title": "Milhões de pessoas começaram a se beneficiar de novas Caminhadas Nacionais do Rio",
+          "description": ""
+        },
+        "fr": {
+          "title": "Des millions de personnes vont bénéficier de nouvelles promenades sur la rivière nationale",
+          "description": ""
+        },
+        "ru": {
+          "title": "Миллионы людей получат выгоду от новых прогулок по реке",
+          "description": ""
+        },
+        "zh": {
+          "title": "数百万人准备从新的 \" 国家河流行走 \" 中受益",
           "description": ""
         }
       },
@@ -5275,53 +5322,6 @@
       "description": ""
     },
     {
-      "id": "b8875067b94d668ca0d6",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "Kujawsko-Pomorski Urząd Wojewódzki",
-      "category": "Regionalne",
-      "region": "kp",
-      "title": "Życzenia Bożonarodzeniowe Wojewody Kujawsko-Pomorskiego Michała Sztybla",
-      "link": "https://www.gov.pl/web/uw-kujawsko-pomorski/zyczenia-bozonarodzeniowe-wojewody-kujawsko-pomorskiego-michala-sztybla-2026",
-      "date": "2026-12-25T00:00:00+00:00",
-      "credit": "Kujawsko-Pomorski Urząd Wojewódzki · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Christmas Wishes of the Kujawsko-Pomorskie Voivodeship Michał Sztybel",
-          "description": ""
-        },
-        "de": {
-          "title": "Weihnachtswünsche der Woiwodschaft Kujawsko-Pomorskie Michał Sztybel",
-          "description": ""
-        },
-        "es": {
-          "title": "Deseos de Navidad del Voivodeship Kujawsko-Pomorskie Michał Sztybel",
-          "description": ""
-        },
-        "pt": {
-          "title": "Desejos de Natal da Voivodia Kujawsko-Pomorskie Michał Sztybel",
-          "description": ""
-        },
-        "fr": {
-          "title": "Souhaits de Noël de la Voïvodie de Kujawsko-Pomorskie Michał Sztybel",
-          "description": ""
-        },
-        "ru": {
-          "title": "Рождественские пожелания Куявско-Поморского воеводства Михала Штыбеля",
-          "description": ""
-        },
-        "zh": {
-          "title": "Kujawsko-Pomorskie省Michağ Sztybel的圣诞愿望",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
       "id": "51f2367efbda417f0266",
       "country": "PL",
       "publisher_country": "PL",
@@ -5926,53 +5926,6 @@
         },
         "zh": {
           "title": "ALARM.SOIA - 一个新的公共预警和警报工具",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
-      "id": "3db12515b38c30d33796",
-      "country": "PL",
-      "publisher_country": "PL",
-      "editorial_reviewed": false,
-      "lang": "pl",
-      "source": "MSZ",
-      "category": "Świat",
-      "region": "",
-      "title": "Oświadczenie ws. zestrzelenia rosyjskiej rakiety nad terytorium Finlandii",
-      "link": "https://www.gov.pl/web/dyplomacja/oswiadczenie-ws-zestrzelenia-rosyjskiej-rakiety-nad-terytorium-finlandii",
-      "date": "2026-12-25T00:00:00+00:00",
-      "credit": "MSZ · CC BY-SA 4.0 · https://www.gov.pl/web/gov/prawa-autorskie · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "en": {
-          "title": "Statement of the Russian missile being shot down over Finland",
-          "description": ""
-        },
-        "de": {
-          "title": "Erklärung, dass die russische Rakete über Finnland abgeschossen wird",
-          "description": ""
-        },
-        "es": {
-          "title": "Declaración del misil ruso sobre Finlandia",
-          "description": ""
-        },
-        "pt": {
-          "title": "Declaração do míssil russo abatido sobre a Finlândia",
-          "description": ""
-        },
-        "fr": {
-          "title": "Déclaration du missile russe abattu sur la Finlande",
-          "description": ""
-        },
-        "ru": {
-          "title": "Заявление российской ракеты, сбитой над Финляндией",
-          "description": ""
-        },
-        "zh": {
-          "title": "俄罗斯导弹在芬兰上空被击落的声明",
           "description": ""
         }
       },
@@ -6833,7 +6786,7 @@
       "category": "Świat",
       "region": "",
       "count": 5,
-      "retained_count": 5
+      "retained_count": 8
     },
     {
       "source": "La Moncloa",
@@ -6856,7 +6809,7 @@
       "country": "PT",
       "category": "Biznes",
       "region": "",
-      "error": "<urlopen error timed out>",
+      "error": "HTTP Error 403: Forbidden",
       "retained_count": 5
     },
     {
@@ -6872,7 +6825,7 @@
       "country": "PL",
       "category": "Biznes",
       "region": "",
-      "count": 5,
+      "error": "HTTP Error 503: Service Unavailable",
       "retained_count": 5
     },
     {
@@ -6937,7 +6890,7 @@
       "category": "Świat",
       "region": "",
       "error": "<urlopen error [Errno 101] Network is unreachable>",
-      "retained_count": 3
+      "retained_count": 2
     },
     {
       "source": "GDDKiA",
@@ -7024,8 +6977,8 @@
       "country": "GB",
       "category": "Moto",
       "region": "",
-      "count": 0,
-      "retained_count": 0
+      "count": 1,
+      "retained_count": 1
     },
     {
       "source": "Department for Business and Trade",
@@ -7080,7 +7033,7 @@
       "country": "DE",
       "category": "Natura",
       "region": "BY",
-      "count": 1,
+      "error": "HTTP Error 500: Internal Server Error",
       "retained_count": 1
     },
     {
@@ -7088,7 +7041,7 @@
       "country": "ES",
       "category": "Podatki",
       "region": "",
-      "error": "<urlopen error timed out>",
+      "count": 2,
       "retained_count": 2
     },
     {
@@ -7096,7 +7049,7 @@
       "country": "ES",
       "category": "Natura",
       "region": "",
-      "error": "<urlopen error timed out>",
+      "count": 5,
       "retained_count": 5
     },
     {
@@ -7104,23 +7057,23 @@
       "country": "ES",
       "category": "Technologie",
       "region": "",
-      "error": "<urlopen error timed out>",
-      "retained_count": 4
+      "count": 5,
+      "retained_count": 5
     },
     {
       "source": "BOE – kultura",
       "country": "ES",
       "category": "Kultura",
       "region": "",
-      "error": "<urlopen error timed out>",
-      "retained_count": 4
+      "count": 5,
+      "retained_count": 5
     },
     {
       "source": "BOE – turystyka",
       "country": "ES",
       "category": "Podróże",
       "region": "",
-      "error": "<urlopen error timed out>",
+      "count": 1,
       "retained_count": 1
     },
     {
@@ -7264,8 +7217,8 @@
       "country": "GB",
       "category": "Zdrowie i życie",
       "region": "",
-      "count": 1,
-      "retained_count": 1
+      "count": 2,
+      "retained_count": 2
     },
     {
       "source": "Ministry of Justice",
@@ -7513,7 +7466,7 @@
       "category": "Regionalne",
       "region": "kp",
       "error": "<urlopen error [Errno 101] Network is unreachable>",
-      "retained_count": 2
+      "retained_count": 1
     },
     {
       "source": "Lubuski Urząd Wojewódzki",
@@ -7584,8 +7537,8 @@
       "country": "GB",
       "category": "Natura",
       "region": "",
-      "count": 3,
-      "retained_count": 3
+      "count": 4,
+      "retained_count": 4
     },
     {
       "source": "Seoul Metropolitan Government (SMG)",
@@ -7651,5 +7604,5 @@
   ],
   "translation_errors": 0,
   "translation_engine_available": true,
-  "translated": 826
+  "translated": 819
 }
