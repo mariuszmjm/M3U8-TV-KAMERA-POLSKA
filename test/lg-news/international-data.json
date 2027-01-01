@@ -4,183 +4,183 @@
       "Polska": {
         "items": 4,
         "languages": {
-          "en": 4,
           "pl": 4,
-          "de": 2,
-          "fr": 2,
-          "zh": 2,
+          "en": 4,
           "es": 2,
           "pt": 2,
-          "ru": 2
+          "ru": 2,
+          "fr": 2,
+          "de": 2,
+          "zh": 2
         }
       },
       "Regionalne": {
         "items": 19,
         "languages": {
-          "en": 19,
           "pl": 19,
-          "de": 18,
-          "fr": 18,
-          "zh": 18,
+          "en": 19,
           "es": 18,
           "pt": 18,
-          "ru": 18
+          "ru": 18,
+          "fr": 18,
+          "de": 18,
+          "zh": 18
         }
       },
       "Sport": {
         "items": 3,
         "languages": {
-          "en": 3,
           "pl": 3,
-          "de": 2,
-          "fr": 2,
-          "zh": 2,
+          "en": 3,
           "es": 2,
           "pt": 2,
-          "ru": 2
+          "ru": 2,
+          "fr": 2,
+          "de": 2,
+          "zh": 2
         }
       },
       "Biznes": {
         "items": 8,
         "languages": {
-          "en": 8,
           "pl": 8,
-          "de": 7,
-          "fr": 7,
-          "zh": 7,
+          "en": 8,
           "es": 7,
           "pt": 7,
-          "ru": 7
+          "ru": 7,
+          "fr": 7,
+          "de": 7,
+          "zh": 7
         }
       },
       "Moto": {
         "items": 7,
         "languages": {
-          "en": 7,
           "pl": 7,
-          "de": 6,
-          "fr": 6,
-          "zh": 6,
+          "en": 7,
           "es": 6,
           "pt": 6,
-          "ru": 6
+          "ru": 6,
+          "fr": 6,
+          "de": 6,
+          "zh": 6
         }
       },
       "Technologie": {
         "items": 7,
         "languages": {
-          "de": 7,
-          "fr": 7,
-          "en": 7,
-          "zh": 7,
           "es": 7,
           "pt": 7,
+          "pl": 7,
           "ru": 7,
-          "pl": 7
+          "fr": 7,
+          "de": 7,
+          "zh": 7,
+          "en": 7
         }
       },
       "Kultura": {
         "items": 4,
         "languages": {
-          "de": 4,
-          "fr": 4,
-          "en": 4,
-          "zh": 4,
           "es": 4,
           "pt": 4,
+          "pl": 4,
           "ru": 4,
-          "pl": 4
+          "fr": 4,
+          "de": 4,
+          "zh": 4,
+          "en": 4
         }
       },
       "Podatki": {
         "items": 6,
         "languages": {
-          "de": 6,
-          "fr": 6,
-          "en": 6,
-          "zh": 6,
           "es": 6,
           "pt": 6,
+          "pl": 6,
           "ru": 6,
-          "pl": 6
+          "fr": 6,
+          "de": 6,
+          "zh": 6,
+          "en": 6
         }
       },
       "Natura": {
         "items": 3,
         "languages": {
-          "de": 3,
-          "fr": 3,
-          "en": 3,
-          "zh": 3,
           "es": 3,
           "pt": 3,
+          "pl": 3,
           "ru": 3,
-          "pl": 3
+          "fr": 3,
+          "de": 3,
+          "zh": 3,
+          "en": 3
         }
       },
       "Prawo i społeczeństwo": {
         "items": 5,
         "languages": {
-          "de": 5,
-          "fr": 5,
-          "en": 5,
-          "zh": 5,
           "es": 5,
           "pt": 5,
+          "pl": 5,
           "ru": 5,
-          "pl": 5
+          "fr": 5,
+          "de": 5,
+          "zh": 5,
+          "en": 5
         }
       },
       "Nauka i kosmos": {
         "items": 2,
         "languages": {
-          "de": 2,
-          "fr": 2,
-          "en": 2,
-          "zh": 2,
           "es": 2,
           "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "pl": 2
+          "fr": 2,
+          "de": 2,
+          "zh": 2,
+          "en": 2
         }
       },
       "Zdrowie i życie": {
         "items": 2,
         "languages": {
-          "de": 2,
-          "fr": 2,
-          "en": 2,
-          "zh": 2,
           "es": 2,
           "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "pl": 2
+          "fr": 2,
+          "de": 2,
+          "zh": 2,
+          "en": 2
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "de": 2,
-          "fr": 2,
-          "en": 2,
-          "zh": 2,
           "es": 2,
           "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "pl": 2
+          "fr": 2,
+          "de": 2,
+          "zh": 2,
+          "en": 2
         }
       },
       "Ciekawostki": {
         "items": 2,
         "languages": {
-          "de": 2,
-          "fr": 2,
-          "en": 2,
-          "zh": 2,
           "es": 2,
           "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "pl": 2
+          "fr": 2,
+          "de": 2,
+          "zh": 2,
+          "en": 2
         }
       }
     },
@@ -188,8 +188,8 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       },
       "Regionalne": {
@@ -209,8 +209,8 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -218,8 +218,8 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -227,8 +227,8 @@
       "Natura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -236,8 +236,8 @@
       "Podróże": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -245,8 +245,8 @@
       "Świat": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -254,8 +254,8 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -263,8 +263,8 @@
       "Technologie": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -272,8 +272,8 @@
       "Regionalne": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -281,8 +281,8 @@
       "Świat": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -290,22 +290,22 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       },
       "Natura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       },
       "Świat": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
@@ -313,95 +313,95 @@
       "Moto": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       },
       "Kultura": {
         "items": 1,
         "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 1,
+          "en": 1
         }
       }
     },
     "GB": {
-      "Świat": {
-        "items": 3,
-        "languages": {
-          "de": 3,
-          "fr": 3,
-          "en": 3,
-          "zh": 3,
-          "es": 3,
-          "pt": 3,
-          "ru": 3,
-          "pl": 3
-        }
-      },
       "Zdrowie i życie": {
         "items": 3,
         "languages": {
-          "de": 3,
-          "fr": 3,
-          "en": 3,
-          "zh": 3,
           "es": 3,
           "pt": 3,
+          "pl": 3,
           "ru": 3,
-          "pl": 3
+          "fr": 3,
+          "de": 3,
+          "zh": 3,
+          "en": 3
+        }
+      },
+      "Świat": {
+        "items": 3,
+        "languages": {
+          "es": 3,
+          "pt": 3,
+          "pl": 3,
+          "ru": 3,
+          "fr": 3,
+          "de": 3,
+          "zh": 3,
+          "en": 3
         }
       },
       "Regionalne": {
         "items": 4,
         "languages": {
-          "de": 4,
-          "fr": 4,
-          "en": 4,
-          "zh": 4,
           "es": 4,
           "pt": 4,
+          "pl": 4,
           "ru": 4,
-          "pl": 4
+          "fr": 4,
+          "de": 4,
+          "zh": 4,
+          "en": 4
         }
       },
       "Podatki": {
         "items": 2,
         "languages": {
-          "de": 2,
-          "fr": 2,
-          "en": 2,
-          "zh": 2,
           "es": 2,
           "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "pl": 2
+          "fr": 2,
+          "de": 2,
+          "zh": 2,
+          "en": 2
         }
       },
       "Prawo i społeczeństwo": {
         "items": 3,
         "languages": {
-          "de": 3,
-          "fr": 3,
-          "en": 3,
-          "zh": 3,
           "es": 3,
           "pt": 3,
+          "pl": 3,
           "ru": 3,
-          "pl": 3
+          "fr": 3,
+          "de": 3,
+          "zh": 3,
+          "en": 3
         }
       },
       "Natura": {
         "items": 3,
         "languages": {
-          "de": 3,
-          "fr": 3,
-          "en": 3,
-          "zh": 3,
           "es": 3,
           "pt": 3,
+          "pl": 3,
           "ru": 3,
-          "pl": 3
+          "fr": 3,
+          "de": 3,
+          "zh": 3,
+          "en": 3
         }
       }
     },
@@ -415,92 +415,92 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "de": 1,
-          "fr": 1,
-          "en": 1,
-          "zh": 1,
           "es": 1,
           "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "pl": 1
+          "fr": 1,
+          "de": 1,
+          "zh": 1,
+          "en": 1
         }
       },
       "Podatki": {
         "items": 3,
         "languages": {
-          "de": 3,
-          "fr": 3,
-          "en": 3,
-          "zh": 3,
           "es": 3,
           "pt": 3,
+          "pl": 3,
           "ru": 3,
-          "pl": 3
+          "fr": 3,
+          "de": 3,
+          "zh": 3,
+          "en": 3
         }
       },
       "Technologie": {
         "items": 4,
         "languages": {
-          "de": 4,
-          "fr": 4,
-          "en": 4,
-          "zh": 4,
           "es": 4,
           "pt": 4,
+          "pl": 4,
           "ru": 4,
-          "pl": 4
+          "fr": 4,
+          "de": 4,
+          "zh": 4,
+          "en": 4
         }
       },
       "Kultura": {
         "items": 4,
         "languages": {
-          "de": 4,
-          "fr": 4,
-          "en": 4,
-          "zh": 4,
           "es": 4,
           "pt": 4,
+          "pl": 4,
           "ru": 4,
-          "pl": 4
+          "fr": 4,
+          "de": 4,
+          "zh": 4,
+          "en": 4
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "de": 2,
-          "fr": 2,
-          "en": 2,
-          "zh": 2,
           "es": 2,
           "pt": 2,
+          "pl": 2,
           "ru": 2,
-          "pl": 2
+          "fr": 2,
+          "de": 2,
+          "zh": 2,
+          "en": 2
         }
       },
       "Natura": {
         "items": 5,
         "languages": {
-          "de": 5,
-          "fr": 5,
-          "en": 5,
-          "zh": 5,
           "es": 5,
           "pt": 5,
+          "pl": 5,
           "ru": 5,
-          "pl": 5
+          "fr": 5,
+          "de": 5,
+          "zh": 5,
+          "en": 5
         }
       },
       "Podróże": {
         "items": 1,
         "languages": {
-          "de": 1,
-          "fr": 1,
-          "en": 1,
-          "zh": 1,
           "es": 1,
           "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "pl": 1
+          "fr": 1,
+          "de": 1,
+          "zh": 1,
+          "en": 1
         }
       }
     },
@@ -508,14 +508,14 @@
       "Biznes": {
         "items": 5,
         "languages": {
-          "de": 5,
-          "fr": 5,
-          "en": 5,
-          "zh": 5,
           "es": 5,
           "pt": 5,
+          "pl": 5,
           "ru": 5,
-          "pl": 5
+          "fr": 5,
+          "de": 5,
+          "zh": 5,
+          "en": 5
         }
       }
     },
@@ -537,45 +537,45 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "de": 1,
-          "fr": 1,
-          "en": 1,
-          "zh": 1,
           "es": 1,
           "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "pl": 1
+          "fr": 1,
+          "de": 1,
+          "zh": 1,
+          "en": 1
         }
       },
       "Podróże": {
         "items": 1,
         "languages": {
-          "de": 1,
-          "fr": 1,
-          "en": 1,
-          "zh": 1,
           "es": 1,
           "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "pl": 1
+          "fr": 1,
+          "de": 1,
+          "zh": 1,
+          "en": 1
         }
       },
       "Technologie": {
         "items": 1,
         "languages": {
-          "de": 1,
-          "fr": 1,
-          "en": 1,
-          "zh": 1,
           "es": 1,
           "pt": 1,
+          "pl": 1,
           "ru": 1,
-          "pl": 1
+          "fr": 1,
+          "de": 1,
+          "zh": 1,
+          "en": 1
         }
       }
     }
   },
-  "generated_at": "2027-01-01T09:49:02.360552+00:00",
+  "generated_at": "2027-01-01T18:14:27.159781+00:00",
   "items": [
     {
       "id": "fact-1d0e64caf81c611bf36b",
@@ -1181,46 +1181,46 @@
       }
     },
     {
-      "id": "15b71904db0d57ee71e6",
+      "id": "cd68544c67cc28379147",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "Biggest Great British Rail Sale yet: 4 million half-price tickets on offer",
-      "link": "https://www.gov.uk/government/news/biggest-great-british-rail-sale-yet-4-million-half-price-tickets-on-offer",
-      "date": "2027-01-01T00:01:08+00:00",
-      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "A very hopeful day- a smoke-free generation",
+      "link": "https://www.gov.uk/government/speeches/a-very-hopeful-day-a-smoke-free-generation",
+      "date": "2027-01-01T11:02:03+00:00",
+      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Największa brytyjska kolej Jeszcze sprzeda?: 4 mln po? rednich biletów na oferty",
+          "title": "Nadziejny dzień.",
           "description": ""
         },
         "de": {
-          "title": "Größte britische Eisenbahn Verkauf noch: 4 Millionen Halbpreistickets im Angebot",
+          "title": "Ein sehr hoffnungsvoller Tag - eine rauchfreie Generation",
           "description": ""
         },
         "es": {
-          "title": "Gran Gran tren británico Venta todavía: 4 millones de billetes de medio precio en oferta",
+          "title": "Un día muy esperanzador, una generación libre de humo",
           "description": ""
         },
         "pt": {
-          "title": "Maior Grande Ferrovia Britânica Venda ainda: 4 milhões de bilhetes a meio preço em oferta",
+          "title": "Um dia muito esperançoso, uma geração livre de fumo",
           "description": ""
         },
         "fr": {
-          "title": "Le plus grand Grand Chemin de fer britannique Vente encore: 4 millions de billets demi-prix offerts",
+          "title": "Une journée pleine d'espoir, une génération sans fumée",
           "description": ""
         },
         "ru": {
-          "title": "Крупнейшая британская железная дорога Продажа еще: 4 миллиона билетов по полцены",
+          "title": "Очень обнадеживающий день - поколение без дыма",
           "description": ""
         },
         "zh": {
-          "title": "大不列颠铁路 售价:400万张半价票",
+          "title": "充满希望的一天 一代无烟人",
           "description": ""
         }
       },
@@ -1425,46 +1425,46 @@
       "description": ""
     },
     {
-      "id": "4af73b3430f86cb586c4",
+      "id": "a383aae7e6b31d22c4ab",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "Historic day in fight against harms of smoking",
-      "link": "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking",
-      "date": "2027-01-01T00:01:08+00:00",
-      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Support to give millions breathing space comes into force",
+      "link": "https://www.gov.uk/government/news/support-to-give-millions-breathing-space-comes-into-force",
+      "date": "2027-01-01T10:22:54+00:00",
+      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Historyczny dzień walki z szkodami w zakresie palenia",
+          "title": "Wchodzi w życie wsparcie, aby dać milionom przestrzeni do oddychania",
           "description": ""
         },
         "de": {
-          "title": "Historischer Tag im Kampf gegen die Schäden des Rauchens",
+          "title": "Unterstützung, um Millionen Atempause zu geben, tritt in Kraft",
           "description": ""
         },
         "es": {
-          "title": "Día histórico en lucha contra los daños de fumar",
+          "title": "Apoyo para dar a millones de espacios respiratorios entra en vigor",
           "description": ""
         },
         "pt": {
-          "title": "Dia histórico na luta contra os danos do tabagismo",
+          "title": "O apoio para dar espaço a milhões de pessoas entra em vigor",
           "description": ""
         },
         "fr": {
-          "title": "Journée historique de lutte contre les méfaits du tabagisme",
+          "title": "Le soutien pour donner des millions d'espace respiratoire entre en vigueur",
           "description": ""
         },
         "ru": {
-          "title": "Исторический день в борьбе с вредом курения",
+          "title": "Вступила в силу поддержка в предоставлении миллионам дыхательного пространства",
           "description": ""
         },
         "zh": {
-          "title": "打击吸烟危害的历史日",
+          "title": "支持提供数百万个呼吸空间生效",
           "description": ""
         }
       },
@@ -2701,46 +2701,46 @@
       "description": ""
     },
     {
-      "id": "2fef836c89ae3175fb6c",
+      "id": "4af73b3430f86cb586c4",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "Professor Madeleine Campbell reappointed as chair of the Animal Welfare Committee, along with five committee members",
-      "link": "https://www.gov.uk/government/news/professor-madeleine-campbell-reappointed-as-chair-of-the-animal-welfare-committee-along-with-five-committee-members",
-      "date": "2027-01-01T00:01:07+00:00",
-      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Historic day in fight against harms of smoking",
+      "link": "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking",
+      "date": "2027-01-01T00:01:08+00:00",
+      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Profesor Madeleine Campbell ponownie mianowany przewodniczącym Komitetu ds. Dobrostanu Zwierząt wraz z pięcioma członkami komitetu",
+          "title": "Historyczny dzień walki z szkodami w zakresie palenia",
           "description": ""
         },
         "de": {
-          "title": "Professor Madeleine Campbell wurde zusammen mit fünf Ausschussmitgliedern wieder zum Vorsitzenden des Tierschutzausschusses ernannt",
+          "title": "Historischer Tag im Kampf gegen die Schäden des Rauchens",
           "description": ""
         },
         "es": {
-          "title": "El profesor Madeleine Campbell volvió a nombrar presidente del Comité de Bienestar Animal, junto con cinco miembros del comité",
+          "title": "Día histórico en lucha contra los daños de fumar",
           "description": ""
         },
         "pt": {
-          "title": "A professora Madeleine Campbell foi nomeada presidente do Comitê de Bem-Estar Animal, juntamente com cinco membros do comitê",
+          "title": "Dia histórico na luta contra os danos do tabagismo",
           "description": ""
         },
         "fr": {
-          "title": "La professeure Madeleine Campbell a de nouveau été nommée présidente du Comité du bien-être des animaux, ainsi que cinq membres du Comité.",
+          "title": "Journée historique de lutte contre les méfaits du tabagisme",
           "description": ""
         },
         "ru": {
-          "title": "Профессор Мадлен Кэмпбелл вновь назначена председателем Комитета по защите животных вместе с пятью членами комитета.",
+          "title": "Исторический день в борьбе с вредом курения",
           "description": ""
         },
         "zh": {
-          "title": "Madeleine Campbell教授与五名委员会成员再次被任命为动物福利委员会主席",
+          "title": "打击吸烟危害的历史日",
           "description": ""
         }
       },
@@ -2842,46 +2842,46 @@
       "description": ""
     },
     {
-      "id": "c02abbb6fcefc1426e4d",
+      "id": "15b71904db0d57ee71e6",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
       "source": "GOV.UK",
-      "category": "Zdrowie i życie",
+      "category": "Świat",
       "region": "",
-      "title": "UKHSA cold-health alerts winter 2026/27",
-      "link": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
-      "date": "2026-12-31T12:21:21+00:00",
+      "title": "Biggest Great British Rail Sale yet: 4 million half-price tickets on offer",
+      "link": "https://www.gov.uk/government/news/biggest-great-british-rail-sale-yet-4-million-half-price-tickets-on-offer",
+      "date": "2027-01-01T00:01:08+00:00",
       "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Zimą 2026 / 27",
+          "title": "Największa brytyjska kolej Jeszcze sprzeda?: 4 mln po? rednich biletów na oferty",
           "description": ""
         },
         "de": {
-          "title": "UKHSA Kälte-Gesundheitswarnungen Winter 2026/27",
+          "title": "Größte britische Eisenbahn Verkauf noch: 4 Millionen Halbpreistickets im Angebot",
           "description": ""
         },
         "es": {
-          "title": "UKHSA alertas de salud fría invierno 2026/27",
+          "title": "Gran Gran tren británico Venta todavía: 4 millones de billetes de medio precio en oferta",
           "description": ""
         },
         "pt": {
-          "title": "UKHSA alerta para o frio no Inverno 2026/27",
+          "title": "Maior Grande Ferrovia Britânica Venda ainda: 4 milhões de bilhetes a meio preço em oferta",
           "description": ""
         },
         "fr": {
-          "title": "Alertes de santé froide de l'UKHSA hiver 2026/27",
+          "title": "Le plus grand Grand Chemin de fer britannique Vente encore: 4 millions de billets demi-prix offerts",
           "description": ""
         },
         "ru": {
-          "title": "УКХСА предупреждает о холоде зимой 2026/27",
+          "title": "Крупнейшая британская железная дорога Продажа еще: 4 миллиона билетов по полцены",
           "description": ""
         },
         "zh": {
-          "title": "UKHSA 2026/27年冬季冷保健警报",
+          "title": "大不列颠铁路 售价:400万张半价票",
           "description": ""
         }
       },
@@ -3518,46 +3518,46 @@
       "description": ""
     },
     {
-      "id": "8b1cd77e87bb8390dffb",
+      "id": "aaa3d7e63bd17094169b",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "GOV.UK",
-      "category": "Świat",
+      "source": "Department of Health and Social Care",
+      "category": "Zdrowie i życie",
       "region": "",
-      "title": "2026 wraps with the lowest small boat arrivals in 6 years",
-      "link": "https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years",
-      "date": "2026-12-31T13:33:16+00:00",
-      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Great British Energy solar panels cut bills for NHS",
+      "link": "https://www.gov.uk/government/news/great-british-energy-solar-panels-cut-bills-for-nhs",
+      "date": "2026-12-29T11:51:51+00:00",
+      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "2026 zawija z najniższych małych przylotów łodzi w 6 lat",
+          "title": "Wielkie British Energy panele słoneczne cięcia rachunków za NHS",
           "description": ""
         },
         "de": {
-          "title": "2026 mit den niedrigsten kleinen Bootsankünften seit 6 Jahren",
+          "title": "Great British Energy Solarmodule schneiden Rechnungen für NHS",
           "description": ""
         },
         "es": {
-          "title": "2026 envolturas con las pequeñas llegadas en barco más bajas en 6 años",
+          "title": "Grandes paneles solares de energía británica cortan las facturas para NHS",
           "description": ""
         },
         "pt": {
-          "title": "2026 envoltos com as chegadas mais baixas do barco pequeno em 6 anos",
+          "title": "Grande British Energy painéis solares cortar contas para NHS",
           "description": ""
         },
         "fr": {
-          "title": "2026 enveloppe avec les arrivées de petits bateaux les plus bas en 6 ans",
+          "title": "Grands panneaux solaires British Energy coupent les factures pour NHS",
           "description": ""
         },
         "ru": {
-          "title": "2026 год – самый низкий за последние 6 лет показатель прибытия малых судов",
+          "title": "Британские солнечные панели сократили расходы на NHS",
           "description": ""
         },
         "zh": {
-          "title": "2026年 6年来最小的小船抵达",
+          "title": "英国大能源太阳能电池板削减NHS的账单",
           "description": ""
         }
       },
@@ -3659,46 +3659,46 @@
       "description": ""
     },
     {
-      "id": "aaa3d7e63bd17094169b",
+      "id": "2fef836c89ae3175fb6c",
       "country": "GB",
       "publisher_country": "GB",
       "editorial_reviewed": false,
       "lang": "en",
-      "source": "Department of Health and Social Care",
-      "category": "Zdrowie i życie",
+      "source": "GOV.UK",
+      "category": "Świat",
       "region": "",
-      "title": "Great British Energy solar panels cut bills for NHS",
-      "link": "https://www.gov.uk/government/news/great-british-energy-solar-panels-cut-bills-for-nhs",
-      "date": "2026-12-29T11:51:51+00:00",
-      "credit": "Department of Health and Social Care · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
+      "title": "Professor Madeleine Campbell reappointed as chair of the Animal Welfare Committee, along with five committee members",
+      "link": "https://www.gov.uk/government/news/professor-madeleine-campbell-reappointed-as-chair-of-the-animal-welfare-committee-along-with-five-committee-members",
+      "date": "2027-01-01T00:01:07+00:00",
+      "credit": "GOV.UK · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
       "publisher_type": "Informacja publiczna",
       "translations": {
         "pl": {
-          "title": "Wielkie British Energy panele słoneczne cięcia rachunków za NHS",
+          "title": "Profesor Madeleine Campbell ponownie mianowany przewodniczącym Komitetu ds. Dobrostanu Zwierząt wraz z pięcioma członkami komitetu",
           "description": ""
         },
         "de": {
-          "title": "Great British Energy Solarmodule schneiden Rechnungen für NHS",
+          "title": "Professor Madeleine Campbell wurde zusammen mit fünf Ausschussmitgliedern wieder zum Vorsitzenden des Tierschutzausschusses ernannt",
           "description": ""
         },
         "es": {
-          "title": "Grandes paneles solares de energía británica cortan las facturas para NHS",
+          "title": "El profesor Madeleine Campbell volvió a nombrar presidente del Comité de Bienestar Animal, junto con cinco miembros del comité",
           "description": ""
         },
         "pt": {
-          "title": "Grande British Energy painéis solares cortar contas para NHS",
+          "title": "A professora Madeleine Campbell foi nomeada presidente do Comitê de Bem-Estar Animal, juntamente com cinco membros do comitê",
           "description": ""
         },
         "fr": {
-          "title": "Grands panneaux solaires British Energy coupent les factures pour NHS",
+          "title": "La professeure Madeleine Campbell a de nouveau été nommée présidente du Comité du bien-être des animaux, ainsi que cinq membres du Comité.",
           "description": ""
         },
         "ru": {
-          "title": "Британские солнечные панели сократили расходы на NHS",
+          "title": "Профессор Мадлен Кэмпбелл вновь назначена председателем Комитета по защите животных вместе с пятью членами комитета.",
           "description": ""
         },
         "zh": {
-          "title": "英国大能源太阳能电池板削减NHS的账单",
+          "title": "Madeleine Campbell教授与五名委员会成员再次被任命为动物福利委员会主席",
           "description": ""
         }
       },
@@ -6786,7 +6786,7 @@
       "category": "Świat",
       "region": "",
       "count": 5,
-      "retained_count": 5
+      "retained_count": 7
     },
     {
       "source": "La Moncloa",
@@ -7137,8 +7137,8 @@
       "country": "GB",
       "category": "Regionalne",
       "region": "SCT",
-      "count": 0,
-      "retained_count": 3
+      "count": 5,
+      "retained_count": 5
     },
     {
       "source": "Governo Regional dos Açores",
@@ -7217,8 +7217,8 @@
       "country": "GB",
       "category": "Zdrowie i życie",
       "region": "",
-      "count": 2,
-      "retained_count": 2
+      "count": 3,
+      "retained_count": 3
     },
     {
       "source": "Ministry of Justice",
