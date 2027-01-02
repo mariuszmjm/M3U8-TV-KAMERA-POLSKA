@@ -1,56 +1,17 @@
 {
   "coverage": {
     "PL": {
-      "Polska": {
-        "items": 4,
-        "languages": {
-          "en": 4,
-          "pl": 4,
-          "es": 2,
-          "zh": 2,
-          "fr": 2,
-          "ru": 2,
-          "de": 2,
-          "pt": 2
-        }
-      },
-      "Regionalne": {
-        "items": 19,
-        "languages": {
-          "en": 19,
-          "pl": 19,
-          "es": 18,
-          "zh": 18,
-          "fr": 18,
-          "ru": 18,
-          "de": 18,
-          "pt": 18
-        }
-      },
-      "Sport": {
-        "items": 3,
-        "languages": {
-          "en": 3,
-          "pl": 3,
-          "es": 2,
-          "zh": 2,
-          "fr": 2,
-          "ru": 2,
-          "de": 2,
-          "pt": 2
-        }
-      },
       "Biznes": {
         "items": 8,
         "languages": {
           "en": 8,
           "pl": 8,
-          "es": 7,
           "zh": 7,
-          "fr": 7,
           "ru": 7,
-          "de": 7,
-          "pt": 7
+          "es": 7,
+          "pt": 7,
+          "fr": 7,
+          "de": 7
         }
       },
       "Moto": {
@@ -58,168 +19,168 @@
         "languages": {
           "en": 7,
           "pl": 7,
-          "es": 6,
           "zh": 6,
-          "fr": 6,
           "ru": 6,
-          "de": 6,
-          "pt": 6
+          "es": 6,
+          "pt": 6,
+          "fr": 6,
+          "de": 6
+        }
+      },
+      "Polska": {
+        "items": 3,
+        "languages": {
+          "en": 3,
+          "pl": 3,
+          "zh": 2,
+          "ru": 2,
+          "es": 2,
+          "pt": 2,
+          "fr": 2,
+          "de": 2
         }
       },
       "Technologie": {
         "items": 7,
         "languages": {
-          "es": 7,
-          "pl": 7,
           "zh": 7,
-          "fr": 7,
-          "en": 7,
           "ru": 7,
-          "de": 7,
-          "pt": 7
+          "pl": 7,
+          "en": 7,
+          "es": 7,
+          "pt": 7,
+          "fr": 7,
+          "de": 7
         }
       },
       "Kultura": {
         "items": 4,
         "languages": {
-          "es": 4,
-          "pl": 4,
           "zh": 4,
-          "fr": 4,
-          "en": 4,
           "ru": 4,
-          "de": 4,
-          "pt": 4
+          "pl": 4,
+          "en": 4,
+          "es": 4,
+          "pt": 4,
+          "fr": 4,
+          "de": 4
+        }
+      },
+      "Sport": {
+        "items": 2,
+        "languages": {
+          "zh": 2,
+          "ru": 2,
+          "pl": 2,
+          "en": 2,
+          "es": 2,
+          "pt": 2,
+          "fr": 2,
+          "de": 2
         }
       },
       "Podatki": {
         "items": 6,
         "languages": {
-          "es": 6,
-          "pl": 6,
           "zh": 6,
-          "fr": 6,
-          "en": 6,
           "ru": 6,
-          "de": 6,
-          "pt": 6
+          "pl": 6,
+          "en": 6,
+          "es": 6,
+          "pt": 6,
+          "fr": 6,
+          "de": 6
+        }
+      },
+      "Regionalne": {
+        "items": 18,
+        "languages": {
+          "zh": 18,
+          "ru": 18,
+          "pl": 18,
+          "en": 18,
+          "es": 18,
+          "pt": 18,
+          "fr": 18,
+          "de": 18
         }
       },
       "Natura": {
         "items": 3,
         "languages": {
-          "es": 3,
-          "pl": 3,
           "zh": 3,
-          "fr": 3,
-          "en": 3,
           "ru": 3,
-          "de": 3,
-          "pt": 3
+          "pl": 3,
+          "en": 3,
+          "es": 3,
+          "pt": 3,
+          "fr": 3,
+          "de": 3
         }
       },
       "Prawo i społeczeństwo": {
         "items": 5,
         "languages": {
-          "es": 5,
-          "pl": 5,
           "zh": 5,
-          "fr": 5,
-          "en": 5,
           "ru": 5,
-          "de": 5,
-          "pt": 5
+          "pl": 5,
+          "en": 5,
+          "es": 5,
+          "pt": 5,
+          "fr": 5,
+          "de": 5
         }
       },
       "Nauka i kosmos": {
         "items": 2,
         "languages": {
-          "es": 2,
-          "pl": 2,
           "zh": 2,
-          "fr": 2,
-          "en": 2,
           "ru": 2,
-          "de": 2,
-          "pt": 2
+          "pl": 2,
+          "en": 2,
+          "es": 2,
+          "pt": 2,
+          "fr": 2,
+          "de": 2
         }
       },
       "Zdrowie i życie": {
         "items": 2,
         "languages": {
-          "es": 2,
-          "pl": 2,
           "zh": 2,
-          "fr": 2,
-          "en": 2,
           "ru": 2,
-          "de": 2,
-          "pt": 2
+          "pl": 2,
+          "en": 2,
+          "es": 2,
+          "pt": 2,
+          "fr": 2,
+          "de": 2
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "es": 2,
-          "pl": 2,
           "zh": 2,
-          "fr": 2,
-          "en": 2,
           "ru": 2,
-          "de": 2,
-          "pt": 2
+          "pl": 2,
+          "en": 2,
+          "es": 2,
+          "pt": 2,
+          "fr": 2,
+          "de": 2
         }
       },
       "Ciekawostki": {
         "items": 2,
         "languages": {
-          "es": 2,
-          "pl": 2,
           "zh": 2,
-          "fr": 2,
-          "en": 2,
           "ru": 2,
-          "de": 2,
-          "pt": 2
-        }
-      }
-    },
-    "DE": {
-      "Sport": {
-        "items": 1,
-        "languages": {
-          "en": 1,
-          "pl": 1
-        }
-      },
-      "Regionalne": {
-        "items": 3,
-        "languages": {
-          "de": 3
-        }
-      },
-      "Natura": {
-        "items": 1,
-        "languages": {
-          "de": 1
-        }
-      }
-    },
-    "MX": {
-      "Kultura": {
-        "items": 1,
-        "languages": {
-          "en": 1,
-          "pl": 1
-        }
-      }
-    },
-    "AU": {
-      "Kultura": {
-        "items": 1,
-        "languages": {
-          "en": 1,
-          "pl": 1
+          "pl": 2,
+          "en": 2,
+          "es": 2,
+          "pt": 2,
+          "fr": 2,
+          "de": 2
         }
       }
     },
@@ -241,35 +202,8 @@
         }
       }
     },
-    "BR": {
-      "Świat": {
-        "items": 1,
-        "languages": {
-          "en": 1,
-          "pl": 1
-        }
-      }
-    },
     "ZA": {
       "Sport": {
-        "items": 1,
-        "languages": {
-          "en": 1,
-          "pl": 1
-        }
-      }
-    },
-    "SG": {
-      "Technologie": {
-        "items": 1,
-        "languages": {
-          "en": 1,
-          "pl": 1
-        }
-      }
-    },
-    "CA": {
-      "Regionalne": {
         "items": 1,
         "languages": {
           "en": 1,
@@ -329,79 +263,79 @@
       "Świat": {
         "items": 3,
         "languages": {
-          "es": 3,
-          "pl": 3,
           "zh": 3,
-          "fr": 3,
-          "en": 3,
           "ru": 3,
-          "de": 3,
-          "pt": 3
+          "pl": 3,
+          "en": 3,
+          "es": 3,
+          "pt": 3,
+          "fr": 3,
+          "de": 3
         }
       },
       "Zdrowie i życie": {
         "items": 3,
         "languages": {
-          "es": 3,
-          "pl": 3,
           "zh": 3,
-          "fr": 3,
-          "en": 3,
           "ru": 3,
-          "de": 3,
-          "pt": 3
+          "pl": 3,
+          "en": 3,
+          "es": 3,
+          "pt": 3,
+          "fr": 3,
+          "de": 3
         }
       },
       "Natura": {
-        "items": 4,
+        "items": 3,
         "languages": {
-          "es": 4,
-          "pl": 4,
-          "zh": 4,
-          "fr": 4,
-          "en": 4,
-          "ru": 4,
-          "de": 4,
-          "pt": 4
+          "zh": 3,
+          "ru": 3,
+          "pl": 3,
+          "en": 3,
+          "es": 3,
+          "pt": 3,
+          "fr": 3,
+          "de": 3
         }
       },
       "Regionalne": {
         "items": 4,
         "languages": {
-          "es": 4,
-          "pl": 4,
           "zh": 4,
-          "fr": 4,
-          "en": 4,
           "ru": 4,
-          "de": 4,
-          "pt": 4
+          "pl": 4,
+          "en": 4,
+          "es": 4,
+          "pt": 4,
+          "fr": 4,
+          "de": 4
         }
       },
       "Podatki": {
         "items": 2,
         "languages": {
-          "es": 2,
-          "pl": 2,
           "zh": 2,
-          "fr": 2,
-          "en": 2,
           "ru": 2,
-          "de": 2,
-          "pt": 2
+          "pl": 2,
+          "en": 2,
+          "es": 2,
+          "pt": 2,
+          "fr": 2,
+          "de": 2
         }
       },
       "Prawo i społeczeństwo": {
         "items": 3,
         "languages": {
-          "es": 3,
-          "pl": 3,
           "zh": 3,
-          "fr": 3,
-          "en": 3,
           "ru": 3,
-          "de": 3,
-          "pt": 3
+          "pl": 3,
+          "en": 3,
+          "es": 3,
+          "pt": 3,
+          "fr": 3,
+          "de": 3
         }
       }
     },
@@ -415,92 +349,106 @@
       "Sport": {
         "items": 1,
         "languages": {
-          "es": 1,
-          "pl": 1,
           "zh": 1,
-          "fr": 1,
-          "en": 1,
           "ru": 1,
-          "de": 1,
-          "pt": 1
+          "pl": 1,
+          "en": 1,
+          "es": 1,
+          "pt": 1,
+          "fr": 1,
+          "de": 1
         }
       },
       "Podatki": {
         "items": 3,
         "languages": {
-          "es": 3,
-          "pl": 3,
           "zh": 3,
-          "fr": 3,
-          "en": 3,
           "ru": 3,
-          "de": 3,
-          "pt": 3
+          "pl": 3,
+          "en": 3,
+          "es": 3,
+          "pt": 3,
+          "fr": 3,
+          "de": 3
         }
       },
       "Technologie": {
         "items": 4,
         "languages": {
-          "es": 4,
-          "pl": 4,
           "zh": 4,
-          "fr": 4,
-          "en": 4,
           "ru": 4,
-          "de": 4,
-          "pt": 4
+          "pl": 4,
+          "en": 4,
+          "es": 4,
+          "pt": 4,
+          "fr": 4,
+          "de": 4
         }
       },
       "Kultura": {
         "items": 4,
         "languages": {
-          "es": 4,
-          "pl": 4,
           "zh": 4,
-          "fr": 4,
-          "en": 4,
           "ru": 4,
-          "de": 4,
-          "pt": 4
+          "pl": 4,
+          "en": 4,
+          "es": 4,
+          "pt": 4,
+          "fr": 4,
+          "de": 4
         }
       },
       "Świat": {
         "items": 2,
         "languages": {
-          "es": 2,
-          "pl": 2,
           "zh": 2,
-          "fr": 2,
-          "en": 2,
           "ru": 2,
-          "de": 2,
-          "pt": 2
+          "pl": 2,
+          "en": 2,
+          "es": 2,
+          "pt": 2,
+          "fr": 2,
+          "de": 2
         }
       },
       "Natura": {
         "items": 5,
         "languages": {
-          "es": 5,
-          "pl": 5,
           "zh": 5,
-          "fr": 5,
-          "en": 5,
           "ru": 5,
-          "de": 5,
-          "pt": 5
+          "pl": 5,
+          "en": 5,
+          "es": 5,
+          "pt": 5,
+          "fr": 5,
+          "de": 5
         }
       },
       "Podróże": {
         "items": 1,
         "languages": {
-          "es": 1,
-          "pl": 1,
           "zh": 1,
-          "fr": 1,
-          "en": 1,
           "ru": 1,
-          "de": 1,
-          "pt": 1
+          "pl": 1,
+          "en": 1,
+          "es": 1,
+          "pt": 1,
+          "fr": 1,
+          "de": 1
+        }
+      }
+    },
+    "DE": {
+      "Regionalne": {
+        "items": 3,
+        "languages": {
+          "de": 3
+        }
+      },
+      "Natura": {
+        "items": 1,
+        "languages": {
+          "de": 1
         }
       }
     },
@@ -508,14 +456,14 @@
       "Biznes": {
         "items": 5,
         "languages": {
-          "de": 5,
-          "pl": 5,
           "zh": 5,
-          "fr": 5,
-          "en": 5,
           "ru": 5,
+          "pl": 5,
+          "en": 5,
           "es": 5,
-          "pt": 5
+          "pt": 5,
+          "fr": 5,
+          "de": 5
         }
       }
     },
@@ -537,134 +485,46 @@
       "Kultura": {
         "items": 1,
         "languages": {
-          "es": 1,
-          "pl": 1,
           "zh": 1,
-          "fr": 1,
-          "en": 1,
           "ru": 1,
-          "de": 1,
-          "pt": 1
+          "pl": 1,
+          "en": 1,
+          "es": 1,
+          "pt": 1,
+          "fr": 1,
+          "de": 1
         }
       },
       "Podróże": {
         "items": 1,
         "languages": {
-          "es": 1,
-          "pl": 1,
           "zh": 1,
-          "fr": 1,
-          "en": 1,
           "ru": 1,
-          "de": 1,
-          "pt": 1
+          "pl": 1,
+          "en": 1,
+          "es": 1,
+          "pt": 1,
+          "fr": 1,
+          "de": 1
         }
       },
       "Technologie": {
         "items": 1,
         "languages": {
-          "es": 1,
-          "pl": 1,
           "zh": 1,
-          "fr": 1,
-          "en": 1,
           "ru": 1,
-          "de": 1,
-          "pt": 1
+          "pl": 1,
+          "en": 1,
+          "es": 1,
+          "pt": 1,
+          "fr": 1,
+          "de": 1
         }
       }
     }
   },
-  "generated_at": "2027-01-01T23:42:00.339805+00:00",
+  "generated_at": "2027-01-02T06:15:43.339818+00:00",
   "items": [
-    {
-      "id": "fact-1d0e64caf81c611bf36b",
-      "country": "PL",
-      "publisher_country": "PL",
-      "category": "Polska",
-      "source": "WP",
-      "date": "2026-12-29T00:00:00+00:00",
-      "date_precision": "day",
-      "lang": "pl",
-      "title": "Deszczowe pożegnanie roku w Polsce",
-      "description": "Prognozy na sylwestra wskazują dodatnie temperatury i opady, szczególnie na południu i wschodzie kraju.",
-      "link": "https://wiadomosci.wp.pl/tak-powitamy-nowy-rok-potem-pogoda-zacznie-sie-zmieniac-7366767341906400a",
-      "evidence": [
-        "https://wiadomosci.wp.pl/tak-powitamy-nowy-rok-potem-pogoda-zacznie-sie-zmieniac-7366767341906400a",
-        "https://wiadomosci.onet.pl/kraj/prognoza-na-sylwestrowa-noc-deszcz-obejmie-wiekszosc-wojewodztw-mapa/msb3mxz"
-      ],
-      "reviewed_on": "2026-12-31",
-      "expires_on": "2027-01-02",
-      "rights": "B",
-      "editorial_reviewed": true,
-      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
-      "region": "",
-      "translations": {
-        "en": {
-          "title": "Rain expected for Poland’s New Year celebrations",
-          "description": "Forecasts point to temperatures above freezing and rain, particularly in southern and eastern Poland."
-        }
-      }
-    },
-    {
-      "id": "fact-673b0b04774a1ed1f3d9",
-      "country": "PL",
-      "publisher_country": "PL",
-      "category": "Regionalne",
-      "source": "Przegląd Praski",
-      "date": "2026-12-31T00:00:00+00:00",
-      "date_precision": "day",
-      "lang": "pl",
-      "title": "Warszawskie metro kursuje w noc sylwestrową",
-      "description": "Obie linie mają przewozić pasażerów również po północy. Zmienione rozkłady części komunikacji obowiązują po świętach.",
-      "link": "https://przegladpraski.pl/sylwester-2026-warszawa-metro-komunikacja-miejska/",
-      "evidence": [
-        "https://przegladpraski.pl/sylwester-2026-warszawa-metro-komunikacja-miejska/",
-        "https://www.raportwarszawski.pl/artykul/5989%2Cmetro-przez-cala-noc-w-sylwestra-warszawa-zmienia-rozklady-jazdy-na-poczatek-roku"
-      ],
-      "reviewed_on": "2026-12-31",
-      "expires_on": "2027-01-02",
-      "rights": "B",
-      "editorial_reviewed": true,
-      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
-      "region": "mz",
-      "translations": {
-        "en": {
-          "title": "Warsaw metro to run overnight on New Year’s Eve",
-          "description": "Both metro lines are due to operate after midnight. Some public transport services have modified holiday timetables."
-        }
-      }
-    },
-    {
-      "id": "fact-c7f79730a1ee14e2f827",
-      "country": "PL",
-      "publisher_country": "PL",
-      "category": "Sport",
-      "source": "RMF24",
-      "date": "2026-12-28T00:00:00+00:00",
-      "date_precision": "day",
-      "lang": "pl",
-      "title": "Tysiące uczestników krakowskiego biegu sylwestrowego",
-      "description": "Organizator przewiduje rekordową frekwencję; uczestnicy wybierają trasy o długości 5 i 10 km.",
-      "link": "https://www.rmf24.pl/regiony/krakow/news-to-najbardziej-kolorowy-bieg-na-swiecie-rekordowe-pozegnanie,nIdn,1031920",
-      "evidence": [
-        "https://www.rmf24.pl/regiony/krakow/news-to-najbardziej-kolorowy-bieg-na-swiecie-rekordowe-pozegnanie,nIdn,1031920",
-        "https://kobieta.interia.pl/podroze/news-6-tysiecy-biegaczy-przebrania-i-imprezy-do-rana-oto-krakowsk%2CnId%2C23593556",
-        "https://zis.krakow.pl/krakowski-bieg-sylwestrowy/"
-      ],
-      "reviewed_on": "2026-12-31",
-      "expires_on": "2027-01-02",
-      "rights": "B",
-      "editorial_reviewed": true,
-      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
-      "region": "",
-      "translations": {
-        "en": {
-          "title": "Thousands expected at Krakow’s New Year’s Eve run",
-          "description": "Organisers expect record participation, with runners choosing between 5 km and 10 km distances."
-        }
-      }
-    },
     {
       "id": "fact-f973d8d39126707902df",
       "country": "PL",
@@ -691,93 +551,6 @@
         "en": {
           "title": "Poland’s preliminary December inflation rate: 3.2%",
           "description": "Statistics Poland’s flash estimate shows consumer prices up 3.2% year on year and 0.1% month on month."
-        }
-      }
-    },
-    {
-      "id": "fact-9707fdb787fe8371e97f",
-      "country": "DE",
-      "publisher_country": "PL",
-      "category": "Sport",
-      "source": "Super Sport",
-      "date": "2026-12-31T00:00:00+00:00",
-      "date_precision": "day",
-      "lang": "pl",
-      "title": "Turniej Czterech Skoczni przenosi się do Garmisch-Partenkirchen",
-      "description": "Na 31 grudnia przewidziane są kwalifikacje na niemieckiej skoczni. Po pierwszym konkursie Kacper Tomasiak jest szósty w klasyfikacji turnieju.",
-      "link": "https://supersport.se.pl/sporty-zimowe/skoki-narciarskie/skoki-dzisiaj-o-ktorej-godzinie-turniej-czterech-skoczni-w-sylwestra-czwartek-31122026-aa-v9E6-fT4e-R8zc.html",
-      "evidence": [
-        "https://supersport.se.pl/sporty-zimowe/skoki-narciarskie/skoki-dzisiaj-o-ktorej-godzinie-turniej-czterech-skoczni-w-sylwestra-czwartek-31122026-aa-v9E6-fT4e-R8zc.html",
-        "https://sport.tvp.pl/97278944/skoki-narciarskie-garmisch-partenkirchen-202627-terminarz-zawodow-ps-31-grudnia-1-stycznia-o-ktorej-konkurs-data-godzina"
-      ],
-      "reviewed_on": "2026-12-31",
-      "expires_on": "2027-01-02",
-      "rights": "B",
-      "editorial_reviewed": true,
-      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
-      "region": "",
-      "translations": {
-        "en": {
-          "title": "Four Hills Tournament moves to Garmisch-Partenkirchen",
-          "description": "Qualifying is scheduled for 31 December. Poland’s Kacper Tomasiak is sixth overall after the opening competition."
-        }
-      }
-    },
-    {
-      "id": "fact-42fd4253943c4cfa0065",
-      "country": "MX",
-      "publisher_country": "MX",
-      "category": "Kultura",
-      "source": "Agencia252",
-      "date": "2026-12-30T00:00:00+00:00",
-      "date_precision": "day",
-      "lang": "pl",
-      "title": "Meksyk: muzyczne powitanie roku na Paseo de la Reforma",
-      "description": "W stolicy zaplanowano bezpłatną imprezę z muzyką tropikalną. Pokaz dronów ma zastąpić fajerwerki, według lokalnej redakcji.",
-      "link": "https://agencia.252.com.mx/home/habra-ley-seca-en-reforma-y-angel-de-la-independencia-para-recibir-el-ano-nuevo-en-evento-magno-no-habra-pirotecnia/",
-      "evidence": [
-        "https://agencia.252.com.mx/home/habra-ley-seca-en-reforma-y-angel-de-la-independencia-para-recibir-el-ano-nuevo-en-evento-magno-no-habra-pirotecnia/",
-        "https://jefaturadegobierno.cdmx.gob.mx/comunicacion/nota/la-ciudad-de-mexico-recibira-el-ano-nuevo-2027-con-una-gran-fiesta-tropical-en-reforma"
-      ],
-      "reviewed_on": "2026-12-31",
-      "expires_on": "2027-01-02",
-      "rights": "B",
-      "editorial_reviewed": true,
-      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
-      "region": "",
-      "translations": {
-        "en": {
-          "title": "Mexico City plans a tropical music New Year celebration",
-          "description": "A free outdoor event is scheduled in the capital. Local reporting says a drone show will replace fireworks."
-        }
-      }
-    },
-    {
-      "id": "fact-0bfaee3668880796b98a",
-      "country": "AU",
-      "publisher_country": "AU",
-      "category": "Kultura",
-      "source": "ABC News",
-      "date": "2026-12-31T00:00:00+00:00",
-      "date_precision": "day",
-      "lang": "pl",
-      "title": "Sydney przygotowuje pokazy nad portem",
-      "description": "Mieszkańcy zajmują miejsca przy Sydney Harbour przed sylwestrowymi pokazami. W programie przewidziano dwie główne prezentacje.",
-      "link": "https://www.abc.net.au/news/2026-12-31/australia-celebrates-events-fireworks-for-2026-27-new-years-eve/107544430",
-      "evidence": [
-        "https://www.abc.net.au/news/2026-12-31/australia-celebrates-events-fireworks-for-2026-27-new-years-eve/107544430",
-        "https://transportnsw.info/events/2026/12/sydney-new-years-eve-2026"
-      ],
-      "reviewed_on": "2026-12-31",
-      "expires_on": "2027-01-02",
-      "rights": "B",
-      "editorial_reviewed": true,
-      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
-      "region": "",
-      "translations": {
-        "en": {
-          "title": "Sydney prepares harbour celebrations",
-          "description": "People are gathering along Sydney Harbour ahead of the New Year’s Eve fireworks, with two main displays scheduled."
         }
       }
     },
@@ -840,35 +613,6 @@
       }
     },
     {
-      "id": "fact-81a534a3d5d69ca94832",
-      "country": "BR",
-      "publisher_country": "BR",
-      "category": "Świat",
-      "source": "Folha de S.Paulo",
-      "date": "2026-12-31T00:00:00+00:00",
-      "date_precision": "day",
-      "lang": "pl",
-      "title": "Upał i awarie prądu w Rio de Janeiro",
-      "description": "Według brazylijskiego dziennika ponad 36 tys. odbiorców pozostawało bez zasilania w ostatnim dniu roku, podczas fali upałów.",
-      "link": "https://www1.folha.uol.com.br/cotidiano/2026/12/rio-chega-a-vespera-do-reveillon-com-36-mil-clientes-sem-luz.shtml",
-      "evidence": [
-        "https://www1.folha.uol.com.br/cotidiano/2026/12/rio-chega-a-vespera-do-reveillon-com-36-mil-clientes-sem-luz.shtml",
-        "https://apnews.com/article/28d68efe463aa6ab658c618d5b0ca512"
-      ],
-      "reviewed_on": "2026-12-31",
-      "expires_on": "2027-01-02",
-      "rights": "B",
-      "editorial_reviewed": true,
-      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
-      "region": "",
-      "translations": {
-        "en": {
-          "title": "Heat and power outages affect Rio de Janeiro",
-          "description": "Folha de S.Paulo reported more than 36,000 customers without electricity on the last day of the year amid intense heat."
-        }
-      }
-    },
-    {
       "id": "fact-aed82a9bdb274c873a6c",
       "country": "ZA",
       "publisher_country": "INT",
@@ -894,64 +638,6 @@
         "en": {
           "title": "Cape Town to host deciding cricket Test",
           "description": "The third Test between South Africa and England is scheduled to begin on 3 January at Newlands."
-        }
-      }
-    },
-    {
-      "id": "fact-556645cfa47fdc3db05b",
-      "country": "SG",
-      "publisher_country": "SG",
-      "category": "Technologie",
-      "source": "CNA",
-      "date": "2026-12-26T00:00:00+00:00",
-      "date_precision": "day",
-      "lang": "pl",
-      "title": "Singapur uruchomił trzy nowe stacje metra",
-      "description": "Pasażerowie korzystają od 26 grudnia ze stacji Bedok South, Sungei Bedok i Xilin. Rozbudowane odcinki mają łącznie 4,3 km.",
-      "link": "https://www.channelnewsasia.com/singapore/bedok-south-xilin-sungei-bedok-mrt-stations-open-6737281",
-      "evidence": [
-        "https://www.channelnewsasia.com/singapore/bedok-south-xilin-sungei-bedok-mrt-stations-open-6737281",
-        "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/11/news-releases/tel5-dtl3e-passenger-service-26-dec-2026.html"
-      ],
-      "reviewed_on": "2026-12-31",
-      "expires_on": "2027-01-02",
-      "rights": "B",
-      "editorial_reviewed": true,
-      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
-      "region": "",
-      "translations": {
-        "en": {
-          "title": "Singapore opens three new MRT stations",
-          "description": "Bedok South, Sungei Bedok and Xilin opened on 26 December; the new rail extensions total 4.3 km."
-        }
-      }
-    },
-    {
-      "id": "fact-2e9bcfedf1836a7d780f",
-      "country": "CA",
-      "publisher_country": "CA",
-      "category": "Regionalne",
-      "source": "Niagara-on-the-Lake Local",
-      "date": "2026-12-28T00:00:00+00:00",
-      "date_precision": "day",
-      "lang": "pl",
-      "title": "Sylwester przy wodospadzie Niagara",
-      "description": "W Queen Victoria Park zaplanowano powitanie roku. Lokalna gazeta informuje o czasowych zmianach organizacji ruchu wokół parku.",
-      "link": "https://www.notllocal.com/local-news/niagara-falls-road-closures-for-new-years-eve-13165856",
-      "evidence": [
-        "https://www.notllocal.com/local-news/niagara-falls-road-closures-for-new-years-eve-13165856",
-        "https://www.bellmedia.ca/the-lede/press/emma-hunter-and-craig-lauzon-announced-as-hosts-of-canadas-premier-new-years-eve-celebration-live-from-niagara-falls/"
-      ],
-      "reviewed_on": "2026-12-31",
-      "expires_on": "2027-01-02",
-      "rights": "B",
-      "editorial_reviewed": true,
-      "publisher_type": "Notatka faktograficzna LIBRA NEWS",
-      "region": "ALL",
-      "translations": {
-        "en": {
-          "title": "New Year festivities at Niagara Falls",
-          "description": "A celebration is planned in Queen Victoria Park. Local reporting notes temporary road closures near the park."
         }
       }
     },
@@ -4194,53 +3880,6 @@
       "description": ""
     },
     {
-      "id": "09ab1c20c1a1b5be9570",
-      "country": "GB",
-      "publisher_country": "GB",
-      "editorial_reviewed": false,
-      "lang": "en",
-      "source": "Department for Environment, Food & Rural Affairs",
-      "category": "Natura",
-      "region": "",
-      "title": "Millions of people set to benefit from new National River Walks",
-      "link": "https://www.gov.uk/government/news/millions-of-people-set-to-benefit-from-new-national-river-walks",
-      "date": "2026-12-26T00:01:04+00:00",
-      "credit": "Department for Environment, Food & Rural Affairs · Open Government Licence 3.0 · https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ · Tytuł; tłumaczenie nieoficjalne, jeśli zastosowano.",
-      "publisher_type": "Informacja publiczna",
-      "translations": {
-        "pl": {
-          "title": "Miliony ludzi, którzy chcą skorzystać z nowych National River Walks",
-          "description": ""
-        },
-        "de": {
-          "title": "Millionen von Menschen profitieren von neuen National River Walks",
-          "description": ""
-        },
-        "es": {
-          "title": "Millones de personas se beneficiaron de nuevos paseos por el Río Nacional",
-          "description": ""
-        },
-        "pt": {
-          "title": "Milhões de pessoas começaram a se beneficiar de novas Caminhadas Nacionais do Rio",
-          "description": ""
-        },
-        "fr": {
-          "title": "Des millions de personnes vont bénéficier de nouvelles promenades sur la rivière nationale",
-          "description": ""
-        },
-        "ru": {
-          "title": "Миллионы людей получат выгоду от новых прогулок по реке",
-          "description": ""
-        },
-        "zh": {
-          "title": "数百万人准备从新的 \" 国家河流行走 \" 中受益",
-          "description": ""
-        }
-      },
-      "rights": "A",
-      "description": ""
-    },
-    {
       "id": "9185944958cd4a4d6f7d",
       "country": "ES",
       "publisher_country": "ES",
@@ -6833,7 +6472,7 @@
       "category": "Świat",
       "region": "",
       "count": 5,
-      "retained_count": 6
+      "retained_count": 5
     },
     {
       "source": "La Moncloa",
@@ -6872,7 +6511,7 @@
       "country": "PL",
       "category": "Biznes",
       "region": "",
-      "error": "HTTP Error 503: Service Unavailable",
+      "count": 5,
       "retained_count": 5
     },
     {
@@ -7184,8 +6823,8 @@
       "country": "GB",
       "category": "Regionalne",
       "region": "SCT",
-      "count": 5,
-      "retained_count": 5
+      "count": 0,
+      "retained_count": 3
     },
     {
       "source": "Governo Regional dos Açores",
@@ -7584,8 +7223,8 @@
       "country": "GB",
       "category": "Natura",
       "region": "",
-      "count": 4,
-      "retained_count": 4
+      "count": 3,
+      "retained_count": 3
     },
     {
       "source": "Seoul Metropolitan Government (SMG)",
@@ -7598,7 +7237,7 @@
     },
     {
       "source": "LIBRA NEWS – własne notatki faktograficzne",
-      "count": 21,
+      "count": 12,
       "rights": "B – indywidualnie sprawdzone; bez pobierania RSS"
     }
   ],
@@ -7651,5 +7290,5 @@
   ],
   "translation_errors": 0,
   "translation_engine_available": true,
-  "translated": 826
+  "translated": 810
 }
