@@ -1,10 +1,10 @@
 {
-  "checked_at": "2027-01-01T13:45:43.108841+00:00",
+  "checked_at": "2027-01-02T12:22:18.281895+00:00",
   "total": 79,
   "status_counts": {
-    "OK": 13,
-    "HTTP": 65,
-    "SHORT": 1
+    "OK": 19,
+    "SHORT": 6,
+    "HTTP": 54
   },
   "sources": [
     {
@@ -14,15 +14,15 @@
       "mode": "json",
       "http": 200,
       "cors": true,
-      "milliseconds": 237,
+      "milliseconds": 276,
       "raw_items": 10,
       "eligible_items": 10,
       "fresh_items": 10,
-      "newest": "2027-01-01T12:13:00+00:00",
-      "median_description": 266,
-      "median_detail": 266,
+      "newest": "2027-01-01T22:21:00+00:00",
+      "median_description": 268,
+      "median_detail": 268,
       "no_description": 0,
-      "short_description": 1,
+      "short_description": 0,
       "status": "OK",
       "reason": "",
       "duplicates": 0,
@@ -36,13 +36,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 1163,
+      "milliseconds": 877,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2027-01-01T13:34:19+00:00",
-      "median_description": 288,
-      "median_detail": 288,
+      "newest": "2027-01-02T11:51:06+00:00",
+      "median_description": 354,
+      "median_detail": 354,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -56,17 +56,22 @@
       "source": "Interia Wydarzenia",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwydarzenia.interia.pl%2Fkraj%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 10
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 257,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2026-12-30T14:41:02+00:00",
+      "median_description": 0,
+      "median_detail": 0,
+      "no_description": 10,
+      "short_description": 10,
+      "status": "SHORT",
+      "reason": "Mediana opisu poniżej 100 znaków",
       "duplicates": 0,
-      "failure_streak": 3,
-      "review": true
+      "failure_streak": 0,
+      "review": false
     },
     {
       "category": "Polska",
@@ -75,13 +80,13 @@
       "mode": "json",
       "http": 200,
       "cors": true,
-      "milliseconds": 231,
+      "milliseconds": 295,
       "raw_items": 10,
       "eligible_items": 10,
       "fresh_items": 10,
-      "newest": "2027-01-01T09:06:00+00:00",
+      "newest": "2027-01-02T10:28:00+00:00",
       "median_description": 0,
-      "median_detail": 69,
+      "median_detail": 72,
       "no_description": 10,
       "short_description": 10,
       "status": "SHORT",
@@ -97,15 +102,15 @@
       "mode": "json",
       "http": 200,
       "cors": true,
-      "milliseconds": 233,
+      "milliseconds": 261,
       "raw_items": 10,
       "eligible_items": 10,
       "fresh_items": 10,
-      "newest": "2027-01-01T13:34:09+00:00",
-      "median_description": 229,
-      "median_detail": 229,
+      "newest": "2027-01-02T08:04:03+00:00",
+      "median_description": 260,
+      "median_detail": 260,
       "no_description": 0,
-      "short_description": 0,
+      "short_description": 1,
       "status": "OK",
       "reason": "",
       "duplicates": 0,
@@ -119,15 +124,15 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 351,
+      "milliseconds": 677,
       "raw_items": 32,
       "eligible_items": 32,
-      "fresh_items": 28,
-      "newest": "2027-01-01T11:55:00+00:00",
-      "median_description": 187,
-      "median_detail": 187,
+      "fresh_items": 30,
+      "newest": "2027-01-02T11:19:00+00:00",
+      "median_description": 174,
+      "median_detail": 174,
       "no_description": 0,
-      "short_description": 11,
+      "short_description": 12,
       "status": "OK",
       "reason": "",
       "duplicates": 0,
@@ -139,34 +144,44 @@
       "source": "Polsat News",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.polsatnews.pl%2Frss%2Fswiat.xml",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 214,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2027-01-02T08:09:00+00:00",
+      "median_description": 276,
+      "median_detail": 276,
+      "no_description": 0,
+      "short_description": 0,
+      "status": "OK",
+      "reason": "",
       "duplicates": 0,
-      "failure_streak": 3,
-      "review": true
+      "failure_streak": 0,
+      "review": false
     },
     {
       "category": "Świat",
       "source": "RMF24",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.rmf24.pl%2Ffakty%2Fswiat%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 218,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2027-01-02T07:55:00+00:00",
+      "median_description": 0,
+      "median_detail": 84,
+      "no_description": 10,
+      "short_description": 10,
+      "status": "SHORT",
+      "reason": "Mediana opisu poniżej 100 znaków",
       "duplicates": 0,
-      "failure_streak": 3,
-      "review": true
+      "failure_streak": 0,
+      "review": false
     },
     {
       "category": "Biznes",
@@ -175,11 +190,11 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 831,
+      "milliseconds": 1047,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2027-01-01T08:27:33+00:00",
+      "newest": "2027-01-02T05:51:07+00:00",
       "median_description": 109,
       "median_detail": 109,
       "no_description": 0,
@@ -195,50 +210,65 @@
       "source": "Polsat News",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.polsatnews.pl%2Frss%2Fbiznes.xml",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 223,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 4,
+      "newest": "2027-01-02T06:46:00+00:00",
+      "median_description": 278,
+      "median_detail": 278,
+      "no_description": 0,
+      "short_description": 0,
+      "status": "OK",
+      "reason": "",
       "duplicates": 0,
-      "failure_streak": 3,
-      "review": true
+      "failure_streak": 0,
+      "review": false
     },
     {
       "category": "Biznes",
       "source": "Interia Biznes",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fbiznes.interia.pl%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 206,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2026-12-29T13:20:47+00:00",
+      "median_description": 262,
+      "median_detail": 262,
+      "no_description": 0,
+      "short_description": 0,
+      "status": "OK",
+      "reason": "",
       "duplicates": 0,
-      "failure_streak": 3,
-      "review": true
+      "failure_streak": 0,
+      "review": false
     },
     {
       "category": "Biznes",
       "source": "Bankier.pl",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.bankier.pl%2Frss%2Fwiadomosci.xml",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 39
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 504,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 9,
+      "newest": "2027-01-02T08:20:00+00:00",
+      "median_description": 253,
+      "median_detail": 253,
+      "no_description": 0,
+      "short_description": 0,
+      "status": "OK",
+      "reason": "",
       "duplicates": 0,
-      "failure_streak": 2,
+      "failure_streak": 0,
       "review": false
     },
     {
@@ -246,34 +276,44 @@
       "source": "RMF24",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.rmf24.pl%2Fekonomia%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 2471,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2027-01-01T18:34:00+00:00",
+      "median_description": 0,
+      "median_detail": 66,
+      "no_description": 10,
+      "short_description": 10,
+      "status": "SHORT",
+      "reason": "Mediana opisu poniżej 100 znaków",
       "duplicates": 0,
-      "failure_streak": 5,
-      "review": true
+      "failure_streak": 0,
+      "review": false
     },
     {
       "category": "Sport",
       "source": "Polsat Sport",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.polsatsport.pl%2Frss%2Fwszystkie.xml",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 200,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2026-12-31T21:31:00+00:00",
+      "median_description": 254,
+      "median_detail": 254,
+      "no_description": 0,
+      "short_description": 0,
+      "status": "OK",
+      "reason": "",
       "duplicates": 0,
-      "failure_streak": 5,
-      "review": true
+      "failure_streak": 0,
+      "review": false
     },
     {
       "category": "Sport",
@@ -282,13 +322,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 712,
+      "milliseconds": 596,
       "raw_items": 6,
       "eligible_items": 6,
       "fresh_items": 6,
-      "newest": "2027-01-01T07:22:00+00:00",
-      "median_description": 325,
-      "median_detail": 325,
+      "newest": "2027-01-01T20:54:00+00:00",
+      "median_description": 312,
+      "median_detail": 312,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -302,17 +342,22 @@
       "source": "Interia Sport",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fsport.interia.pl%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 212,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2027-01-02T07:47:11+00:00",
+      "median_description": 401,
+      "median_detail": 401,
+      "no_description": 0,
+      "short_description": 0,
+      "status": "OK",
+      "reason": "",
       "duplicates": 0,
-      "failure_streak": 5,
-      "review": true
+      "failure_streak": 0,
+      "review": false
     },
     {
       "category": "Sport",
@@ -328,7 +373,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -338,13 +383,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 707,
+      "milliseconds": 862,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2027-01-01T13:24:10+00:00",
-      "median_description": 280,
-      "median_detail": 280,
+      "newest": "2027-01-02T12:00:55+00:00",
+      "median_description": 290,
+      "median_detail": 290,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -367,7 +412,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -384,7 +429,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -401,7 +446,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -411,7 +456,7 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 1005,
+      "milliseconds": 766,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
@@ -440,7 +485,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -457,7 +502,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -467,13 +512,13 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 625,
+      "milliseconds": 806,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 15,
-      "newest": "2026-12-31T14:21:53+00:00",
-      "median_description": 306,
-      "median_detail": 306,
+      "newest": "2027-01-02T12:09:01+00:00",
+      "median_description": 249,
+      "median_detail": 249,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -496,7 +541,7 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -513,7 +558,7 @@
         "raw_items": 8
       },
       "duplicates": 0,
-      "failure_streak": 18,
+      "failure_streak": 19,
       "review": true
     },
     {
@@ -523,7 +568,7 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 810,
+      "milliseconds": 758,
       "raw_items": 15,
       "eligible_items": 15,
       "fresh_items": 2,
@@ -545,7 +590,7 @@
       "mode": "rss",
       "http": 200,
       "cors": true,
-      "milliseconds": 758,
+      "milliseconds": 746,
       "raw_items": 13,
       "eligible_items": 13,
       "fresh_items": 13,
@@ -574,7 +619,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -591,7 +636,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 11,
+      "failure_streak": 12,
       "review": true
     },
     {
@@ -601,7 +646,7 @@
       "mode": "wp",
       "http": 200,
       "cors": true,
-      "milliseconds": 704,
+      "milliseconds": 820,
       "raw_items": 8,
       "eligible_items": 8,
       "fresh_items": 8,
@@ -628,7 +673,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -643,7 +688,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -660,7 +705,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -677,7 +722,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 10,
+      "failure_streak": 11,
       "review": true
     },
     {
@@ -694,7 +739,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -711,7 +756,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -728,7 +773,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -745,8 +790,8 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Natura",
@@ -760,7 +805,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -777,7 +822,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -794,7 +839,7 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -809,7 +854,7 @@
         "error": "Atom: aplikacja oczekuje RSS item"
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -826,7 +871,7 @@
         "raw_items": 100
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -843,7 +888,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 8,
+      "failure_streak": 9,
       "review": true
     },
     {
@@ -860,8 +905,8 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Media społecznościowe",
@@ -877,7 +922,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -892,7 +937,7 @@
         "error": "junk after document element: line 449, column 6"
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -909,8 +954,8 @@
         "raw_items": 15
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Nie z tej ziemi",
@@ -926,8 +971,8 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Nie z tej ziemi",
@@ -943,7 +988,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -960,7 +1005,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -977,8 +1022,8 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Nauka i kosmos",
@@ -994,7 +1039,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1011,7 +1056,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1028,7 +1073,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1045,7 +1090,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1062,8 +1107,8 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Historia i tajemnice",
@@ -1079,7 +1124,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1096,8 +1141,8 @@
         "raw_items": 30
       },
       "duplicates": 0,
-      "failure_streak": 2,
-      "review": false
+      "failure_streak": 3,
+      "review": true
     },
     {
       "category": "Dobre wiadomości",
@@ -1113,7 +1158,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 8,
+      "failure_streak": 9,
       "review": true
     },
     {
@@ -1121,16 +1166,21 @@
       "source": "RMF24",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.rmf24.pl%2Ffakty%2Fpolska%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 210,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2027-01-02T10:28:00+00:00",
+      "median_description": 0,
+      "median_detail": 72,
+      "no_description": 10,
+      "short_description": 10,
+      "status": "SHORT",
+      "reason": "Mediana opisu poniżej 100 znaków",
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 0,
       "review": false
     },
     {
@@ -1147,7 +1197,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1164,7 +1214,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 5,
+      "failure_streak": 6,
       "review": true
     },
     {
@@ -1172,16 +1222,21 @@
       "source": "RMF24",
       "url": "https://api.rss2json.com/v1/api.json?rss_url=https%3A%2F%2Fwww.rmf24.pl%2Ffakty%2Fpolska%2Ffeed",
       "mode": "json",
-      "status": "HTTP",
-      "http": 429,
-      "reason": "HTTP 429",
-      "direct_check": {
-        "http": 200,
-        "cors": false,
-        "raw_items": 50
-      },
+      "http": 200,
+      "cors": true,
+      "milliseconds": 188,
+      "raw_items": 10,
+      "eligible_items": 10,
+      "fresh_items": 10,
+      "newest": "2027-01-02T10:28:00+00:00",
+      "median_description": 0,
+      "median_detail": 72,
+      "no_description": 10,
+      "short_description": 10,
+      "status": "SHORT",
+      "reason": "Mediana opisu poniżej 100 znaków",
       "duplicates": 0,
-      "failure_streak": 1,
+      "failure_streak": 0,
       "review": false
     },
     {
@@ -1198,7 +1253,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1215,7 +1270,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1232,7 +1287,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1249,7 +1304,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1266,7 +1321,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1283,7 +1338,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1300,7 +1355,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1310,13 +1365,13 @@
       "mode": "wp",
       "http": 200,
       "cors": true,
-      "milliseconds": 843,
+      "milliseconds": 1002,
       "raw_items": 8,
       "eligible_items": 8,
       "fresh_items": 8,
-      "newest": "2027-01-01T12:31:48+00:00",
-      "median_description": 408,
-      "median_detail": 408,
+      "newest": "2027-01-02T11:39:43+00:00",
+      "median_description": 417,
+      "median_detail": 417,
       "no_description": 0,
       "short_description": 0,
       "status": "OK",
@@ -1339,7 +1394,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1354,7 +1409,7 @@
         "error": "HTTP Error 403: Forbidden"
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1371,7 +1426,7 @@
         "raw_items": 10
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1388,7 +1443,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     },
     {
@@ -1405,7 +1460,7 @@
         "raw_items": 50
       },
       "duplicates": 0,
-      "failure_streak": 6,
+      "failure_streak": 7,
       "review": true
     }
   ]
